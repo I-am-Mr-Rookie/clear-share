@@ -146,16 +146,15 @@ pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<Fil
 
 /// Rule 9, with whatever head office has changed.
 fn limit_of(file: &LoanFile, w: &World, p: &Policy) -> i64 {
-    let mut land = w.clear;
-    if w.held < Frac::from_f64(file.area_decimals) {
-        land = land * Frac::from_f64(p.undivided_percent) / Frac::new(100, 1);
-    }
-    if let Some(cap) = p.max_decimals {
+    let t = if w.held < Frac::from_f64(file.area_decimals) { &p.undivided } else { &p.whole };
+    let hundred = Frac::new(100, 1);
+    let mut land = w.clear * Frac::from_f64(t.land_percent) / hundred;
+    if let Some(cap) = t.max_decimals {
         land = land.min(Frac::from_f64(cap));
     }
-    let percent = Frac::from_f64(p.loan_percent) * Frac::from_f64(p.price_percent) / Frac::new(10_000, 1);
-    let limit = (land * Frac::from_f64(file.price_per_decimal) * percent).floor_to(p.round_down_to);
-    p.max_loan.map_or(limit, |cap| limit.min(cap))
+    let price = Frac::from_f64(t.price_per_decimal.unwrap_or(file.price_per_decimal)) * Frac::from_f64(t.price_percent) / hundred;
+    let limit = (land * price * Frac::from_f64(t.loan_percent) / hundred).floor_to(t.round_down_to);
+    t.max_loan.map_or(limit, |cap| limit.min(cap))
 }
 
 // ---------------------------------------------------------------- reading the facts into claims
@@ -457,9 +456,13 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
             }
         }
         let opened = n.facts.iter().any(|f| !f.denies && f.firsthand);
-        if agree.len() >= policy.witnesses_needed && deny.is_empty() {
+        let needed = match *policy.witnesses_by_kind.get(claim_kind(n)).unwrap_or(&policy.witnesses_needed) {
+            0 => usize::MAX,
+            count => count,
+        };
+        if agree.len() >= needed && deny.is_empty() {
             decided.push((i, Status::True, format!("{} people who know it first-hand and gain nothing agree.", agree.len())));
-        } else if deny.len() >= policy.witnesses_needed && agree.is_empty() {
+        } else if deny.len() >= needed && agree.is_empty() {
             decided.push((i, Status::False, format!("{} people who know it first-hand and gain nothing deny it.", deny.len())));
         } else if !opened {
             decided.push((i, Status::False, "Nobody who knows it first-hand has said this, so it opens nothing.".into()));
@@ -472,6 +475,23 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
         nodes[i].reason = reason;
     }
     Ok(())
+}
+
+/// The names a circular's witness rule uses. A sale and a gift are told apart by the words used.
+fn claim_kind(n: &Node) -> &'static str {
+    const GIFT: [&str; 8] = ["gift", "donat", "heba", "hiba", "হেবা", "দানপত্র", "দান কর", "গিফট"];
+    match n.kind {
+        FactKind::Transfer if n.facts.iter().any(|f| GIFT.iter().any(|g| f.quote.to_lowercase().contains(g))) => "gift",
+        FactKind::Transfer => "sale",
+        FactKind::Child => "child",
+        FactKind::Spouse => "spouse",
+        FactKind::DeathOrder => "death_order",
+        FactKind::Mortgage => "mortgage",
+        FactKind::Release => "release",
+        FactKind::CourtOrder => "court_order",
+        FactKind::CourtOrderLifted => "court_order_lifted",
+        _ => "death",
+    }
 }
 
 fn says_yes(n: &Node, f: &Fact) -> bool {

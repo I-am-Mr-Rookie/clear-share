@@ -2,6 +2,7 @@
 
 use crate::dates::{Span, bangla_span, gregorian_span};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Desk {
@@ -140,29 +141,51 @@ impl Fact {
     }
 }
 
-/// The parts of rules 8 to 18 that a circular may change.
+/// The parts of rules 8 to 18 that a circular may change, as they bear on one file.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Policy {
+    /// The limit terms when the borrower holds the whole plot.
+    pub whole: Terms,
+    /// The limit terms when the borrower holds less than the whole plot.
+    pub undivided: Terms,
+    pub witnesses_needed: usize,
+    /// Kinds of claim that need another number of witnesses. 0 means only an office settles it.
+    /// The kinds are "death", "child", "spouse", "death_order", "sale", "gift", "mortgage",
+    /// "release", "court_order" and "court_order_lifted".
+    pub witnesses_by_kind: BTreeMap<String, usize>,
+}
+
+/// Rule 9.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Terms {
     pub loan_percent: f64,
+    /// The percentage of the price that is used.
     pub price_percent: f64,
-    /// Applied when the borrower holds less than the whole plot.
-    pub undivided_percent: f64,
+    /// Replaces the price given in the file.
+    pub price_per_decimal: Option<f64>,
+    /// The percentage of the clear land that is counted.
+    pub land_percent: f64,
     pub round_down_to: i64,
     pub max_loan: Option<i64>,
     pub max_decimals: Option<f64>,
-    pub witnesses_needed: usize,
 }
 
 impl Default for Policy {
     fn default() -> Self {
-        Policy {
+        let terms = Terms {
             loan_percent: 50.0,
             price_percent: 100.0,
-            undivided_percent: 100.0,
+            price_per_decimal: None,
+            land_percent: 100.0,
             round_down_to: 1000,
             max_loan: None,
             max_decimals: None,
+        };
+        Policy {
+            whole: terms.clone(),
+            undivided: terms,
             witnesses_needed: 2,
+            witnesses_by_kind: BTreeMap::new(),
         }
     }
 }
