@@ -102,6 +102,7 @@ struct Node<'a> {
     plot_share: Option<Frac>,
     /// Number of the mortgage or court order whose land contains this one's, on an office's word.
     inside: Option<String>,
+    inside_decimals: Option<Frac>,
     sex: Option<String>,
     deed_no: Option<String>,
     loan_no: Option<String>,
@@ -319,6 +320,7 @@ fn build_claims<'a>(facts: &[&'a Fact]) -> Vec<Node<'a>> {
             share: None,
             plot_share: None,
             inside: None,
+            inside_decimals: None,
             sex: None,
             deed_no: f.deed_no.clone(),
             loan_no: f.loan_no.clone(),
@@ -373,6 +375,7 @@ fn endings_of<'a>(burden: &Node, all: &[Node], facts: &[&'a Fact]) -> Vec<Node<'
                 share: None,
                 plot_share: None,
                 inside: None,
+                inside_decimals: None,
                 sex: None,
                 deed_no: burden.deed_no.clone(),
                 loan_no: burden.loan_no.clone(),
@@ -399,6 +402,10 @@ fn summarise(n: &mut Node) {
     n.share = said().find_map(|f| f.share.as_deref().and_then(parse_share));
     n.plot_share = said().find_map(|f| f.plot_share.as_deref().and_then(parse_share));
     n.inside = said().filter(|f| f.speaker_is_office || f.corrected_by.is_some()).find_map(|f| f.inside.clone());
+    n.inside_decimals = said()
+        .filter(|f| f.inside.is_some() && f.inside == n.inside)
+        .find_map(|f| f.inside_decimals)
+        .map(Frac::from_f64);
     n.sex = said().find_map(|f| f.sex.clone());
     n.deed_no = said().find_map(|f| f.deed_no.clone()).or(n.deed_no.take());
     n.loan_no = said().find_map(|f| f.loan_no.clone()).or(n.loan_no.take());
@@ -465,13 +472,12 @@ fn settle_by_office(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact]) {
     // Every number this plot has had: today's, the starting record's, and those an office links to it.
     let settled_alias = |f: &Fact| f.kind == FactKind::PlotAlias && (f.speaker_is_office || f.corrected_by.is_some()) && !f.denies;
     let mut plots = numbers(&file.plot, None);
-    plots.extend(
-        facts
-            .iter()
-            .filter(|f| f.kind == FactKind::StartShare || settled_alias(f))
-            .filter_map(|f| f.plot.as_deref())
-            .flat_map(|p| numbers(p, None)),
-    );
+    let of_start = facts.iter().filter(|f| f.kind == FactKind::StartShare).filter_map(|f| f.plot.as_deref());
+    plots.extend(of_start.flat_map(|p| numbers(p, None)));
+    // A letter may also say what became of some other plot.
+    let ours = plots.clone();
+    let settled_alias = |f: &Fact| settled_alias(f) && f.plot.as_deref().is_some_and(|p| same_plot(&numbers(p, None), &ours));
+    plots.extend(facts.iter().filter(|f| settled_alias(f)).filter_map(|f| f.plot.as_deref()).flat_map(|p| numbers(p, None)));
     let rs_starts = facts.iter().filter(|f| settled_alias(f)).filter_map(|f| f.from_year).min();
     let death_dates: HashMap<String, Span> = nodes
         .iter()
@@ -869,33 +875,45 @@ fn walk(file: &LoanFile, events: &[Event], line: &[usize], on: &[&Node], start: 
         let same = |r: &Node| r.kind == end && r.a == n.a && r.b == n.b && ref_key(&r.deed_no) == ref_key(&n.deed_no) && ref_key(&r.loan_no) == ref_key(&n.loan_no);
         on.iter().filter(|r| same(r)).copied().collect::<Vec<&Node>>()
     };
-    let in_full: Vec<&Node> = burdens.iter().map(|b| b.0).filter(|n| endings(n).is_empty()).collect();
+    let freed = |n: &Node, land: Frac| {
+        let part = |r: &Node| r.stated(file).or(r.share.map(|s| s * land)).unwrap_or(land);
+        endings(n).iter().fold(ZERO, |t, r| t + part(r)).min(land)
+    };
+    // What each one still holds, where no release of a part of it is in question.
+    let holding: Vec<(&Node, Frac)> = burdens
+        .iter()
+        .filter(|(n, _)| endings(n).iter().all(|r| r.status == Status::True))
+        .map(|&(n, land)| (n, land - freed(n, land)))
+        .collect();
     for (n, mut land) in burdens {
         let what = if n.kind == FactKind::Mortgage { "mortgage" } else { "court order" };
         let ended = endings(n);
         if !ended.is_empty() {
-            let part = |r: &Node| r.stated(file).or(r.share.map(|s| s * land)).unwrap_or(land);
-            let freed = ended.iter().fold(ZERO, |t, r| t + part(r)).min(land);
+            let gone = freed(n, land);
             let docs = ended.iter().flat_map(|r| sources(r)).chain(sources(n)).collect();
-            let text = if freed == land {
+            let text = if gone == land {
                 format!("The {what} over {} decimals has ended.", land.round2())
             } else {
-                format!("The {what} over {} decimals has ended for {} of them.", land.round2(), freed.round2())
+                format!("The {what} over {} decimals has ended for {} of them.", land.round2(), gone.round2())
             };
             steps.push(step(text, docs, &owners));
-            land = land - freed;
-        } else if let Some(outer) = n
+            land = land - gone;
+        } else if let Some((outer, left)) = n
             .inside
             .as_ref()
-            .and_then(|i| in_full.iter().find(|o| !std::ptr::eq(**o, n) && o.inside.is_none() && o.is_called(i)))
+            .and_then(|i| holding.iter().find(|(o, _)| !std::ptr::eq(*o, n) && o.inside.is_none() && o.is_called(i)))
         {
-            let docs = sources(n).into_iter().chain(sources(outer)).collect();
-            steps.push(step(
-                format!("The {} decimals under a {what} are inside land already taken away.", land.round2()),
-                docs,
-                &owners,
-            ));
-            continue;
+            let twice = n.inside_decimals.unwrap_or(land).min(land).min(*left);
+            if !twice.is_zero() {
+                let docs = sources(n).into_iter().chain(sources(outer)).collect();
+                let text = format!(
+                    "{} of the {} decimals under a {what} lie inside land taken away for another reason.",
+                    twice.round2(),
+                    land.round2()
+                );
+                steps.push(step(text, docs, &owners));
+                land = land - twice;
+            }
         }
         // A burden someone else made counts only against land that person has passed on.
         let kept = if n.a.is_empty() || n.a == file.borrower {
@@ -1104,6 +1122,8 @@ mod tests {
         let mortgage = json!({"kind": "mortgage", "a": "Rahima", "b": "Bank", "loan_no": "N-15", "decimals": 40});
         let order = json!({"kind": "court_order", "deed_no": "9/2020", "decimals": 10, "inside": "N-15"});
         assert_eq!(clear(&whole(), &[mortgage.clone(), order.clone()]), (60.0, 60.0));
+        let partly = json!({"kind": "court_order", "deed_no": "9/2020", "decimals": 15, "inside": "N-15", "inside_decimals": 8});
+        assert_eq!(clear(&whole(), &[mortgage.clone(), partly]), (53.0, 53.0));
         // Once the mortgage has ended, the order still holds its own land.
         let release = json!({"kind": "release", "a": "Rahima", "b": "Bank", "loan_no": "N-15"});
         assert_eq!(clear(&whole(), &[mortgage, order, release]), (90.0, 90.0));
@@ -1147,5 +1167,9 @@ mod tests {
         let search = |plot: &str| json!({"kind": "search", "plot": plot, "from_year": 2005, "to_year": 2015});
         assert_eq!(clear(&whole(), &[sale.clone(), search("SA 50")]), (70.0, 100.0));
         assert_eq!(clear(&whole(), &[sale, search("আরএস ৫০")]), (100.0, 100.0));
+        // What became of SA 50 says nothing about RS 50.
+        let sale = json!({"kind": "transfer", "a": "Rahima", "b": "Karim", "decimals": 30, "date": "2010-05-01", "speaker": "Karim", "speaker_is_office": false});
+        let other = json!({"kind": "plot_alias", "plot": "SA 50 / RS 77"});
+        assert_eq!(clear(&whole(), &[sale, search("SA 50"), other]), (70.0, 100.0));
     }
 }

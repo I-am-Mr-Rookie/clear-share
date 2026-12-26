@@ -114,8 +114,10 @@ pub struct Fact {
     pub share: Option<String>,
     /// The part of the whole plot, not of the giver's holding, in the same forms as `share`.
     pub plot_share: Option<String>,
-    /// For a mortgage or court order: the number of another one whose land contains all of this land.
+    /// For a mortgage or court order: the number of another one whose land contains all or part of this land.
     pub inside: Option<String>,
+    /// How much of it lies inside, when not all of it does.
+    pub inside_decimals: Option<f64>,
     pub deed_no: Option<String>,
     pub loan_no: Option<String>,
     /// The plot number searched, or named in the starting record. A plot_alias gives both numbers.

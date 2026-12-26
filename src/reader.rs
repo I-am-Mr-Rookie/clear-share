@@ -103,6 +103,10 @@ pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Reading
             Value::Null => BTreeMap::new(),
             given => serde_json::from_value(given.clone()).map_err(|e| format!("\"transcripts\": {e}"))?,
         };
+        // With one photo it may answer in the form for one paper.
+        if let ([only], Some(words)) = (with_photo.as_slice(), v["transcript"].as_str()) {
+            transcripts.entry(only.to_string()).or_insert_with(|| words.to_string());
+        }
         transcripts.retain(|doc, words| with_photo.contains(&doc.as_str()) && !words.trim().is_empty());
         if let Some(doc) = with_photo.iter().find(|doc| !transcripts.contains_key(**doc)) {
             return Err(format!("the transcript of {doc} is missing"));
@@ -256,6 +260,20 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
     let gone: Vec<bool> = (0..facts.len()).map(taken_back).collect();
     let mut gone = gone.into_iter();
     facts.retain(|_| !gone.next().unwrap_or(false));
+    // Two amounts under one number would count as one, and the other land would look clear.
+    for (i, f) in facts
+        .iter()
+        .enumerate()
+        .filter(|(_, f)| matches!(f.kind, FactKind::Mortgage | FactKind::CourtOrder) && !f.denies && (f.deed_no.is_some() || f.loan_no.is_some()))
+    {
+        let same = |g: &&Fact| (&g.doc_id, &g.file_id, g.kind, &g.deed_no, &g.loan_no) == (&f.doc_id, &f.file_id, f.kind, &f.deed_no, &f.loan_no);
+        if facts[..i].iter().filter(same).any(|g| !g.denies && g.decimals != f.decimals) {
+            not_found.push(format!(
+                "{} gives two amounts for one mortgage or court order; give one fact with the total in \"decimals\" and any overlap in \"inside_decimals\"",
+                f.doc_id
+            ));
+        }
+    }
     if not_found.is_empty() { Ok(facts) } else { Err(not_found.join("; ")) }
 }
 
