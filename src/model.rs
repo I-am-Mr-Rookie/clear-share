@@ -142,15 +142,93 @@ impl Fact {
 
 /// The parts of rules 8 to 18 that a circular may change.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Policy {
     pub loan_percent: f64,
     pub price_percent: f64,
-    /// Applied when the borrower holds less than the whole plot.
+    /// Fixed price per decimal override, if a circular sets a flat valuation rate.
+    pub fixed_price_per_decimal: Option<f64>,
+    /// Applied when the borrower holds less than the whole plot (0.0 = undivided land rejected).
     pub undivided_percent: f64,
     pub round_down_to: i64,
     pub max_loan: Option<i64>,
     pub max_decimals: Option<f64>,
+    /// Whether land with an unreleased mortgage on the plot is still eligible (default true).
+    pub mortgage_allowed: bool,
+    /// Whether any active court order on the plot blocks the whole file (default false).
+    pub court_order_blocks_file: bool,
+    /// Default number of neutral first-hand witnesses needed (Rule 11).
     pub witnesses_needed: usize,
+    /// Per-claim-kind witness counts keyed by FactKind snake_case name (e.g. "transfer").
+    pub witnesses_by_kind: std::collections::BTreeMap<String, usize>,
+    /// Whether a single contrary neutral witness blocks settlement (Rule 11).
+    pub contrary_witness_blocks: bool,
+    /// Claim kinds (snake_case) that can only be settled by an office record, never by witnesses.
+    pub office_only_kinds: std::collections::BTreeSet<String>,
+    /// If true, non-office papers cannot settle any claim.
+    pub ignore_non_office_papers: bool,
+    /// Desk-level operational overrides (Rules 15 to 18).
+    pub assistant_days_override: Option<u32>,
+    pub assistant_days_delta: i32,
+    pub calls_allowed_override: Option<u32>,
+    pub calls_allowed_delta: i32,
+    pub questions_per_call_override: Option<u32>,
+    pub check_fee_percent: f64,
+    pub check_fee_cap: Option<i64>,
+}
+
+impl Policy {
+    pub fn fact_kind_key(kind: FactKind) -> &'static str {
+        match kind {
+            FactKind::StartShare => "start_share",
+            FactKind::Death => "death",
+            FactKind::DeathOrder => "death_order",
+            FactKind::Child => "child",
+            FactKind::Spouse => "spouse",
+            FactKind::ChildrenComplete => "children_complete",
+            FactKind::Transfer => "transfer",
+            FactKind::Mortgage => "mortgage",
+            FactKind::Release => "release",
+            FactKind::CourtOrder => "court_order",
+            FactKind::CourtOrderLifted => "court_order_lifted",
+            FactKind::Search => "search",
+            FactKind::PlotAlias => "plot_alias",
+            FactKind::Kin => "kin",
+            FactKind::MoneyInterest => "money_interest",
+            FactKind::Retraction => "retraction",
+        }
+    }
+
+    pub fn witnesses_for(&self, kind: FactKind) -> usize {
+        self.witnesses_by_kind
+            .get(Self::fact_kind_key(kind))
+            .copied()
+            .unwrap_or(self.witnesses_needed)
+    }
+
+    pub fn is_office_only(&self, kind: FactKind) -> bool {
+        self.ignore_non_office_papers || self.office_only_kinds.contains(Self::fact_kind_key(kind))
+    }
+
+    pub fn effective_assistant_days(&self, base: u32) -> u32 {
+        let start = self.assistant_days_override.unwrap_or(base) as i32;
+        (start + self.assistant_days_delta).max(0) as u32
+    }
+
+    pub fn effective_calls_allowed(&self, base: u32) -> u32 {
+        let start = self.calls_allowed_override.unwrap_or(base) as i32;
+        (start + self.calls_allowed_delta).max(0) as u32
+    }
+
+    pub fn effective_questions_per_call(&self, base: u32) -> u32 {
+        self.questions_per_call_override.unwrap_or(base)
+    }
+
+    pub fn effective_check_fee(&self, base_fee: i64) -> i64 {
+        let scaled = ((base_fee as f64) * self.check_fee_percent / 100.0).round() as i64;
+        let non_neg = scaled.max(0);
+        self.check_fee_cap.map_or(non_neg, |cap| non_neg.min(cap))
+    }
 }
 
 impl Default for Policy {
@@ -158,11 +236,25 @@ impl Default for Policy {
         Policy {
             loan_percent: 50.0,
             price_percent: 100.0,
+            fixed_price_per_decimal: None,
             undivided_percent: 100.0,
             round_down_to: 1000,
             max_loan: None,
             max_decimals: None,
+            mortgage_allowed: true,
+            court_order_blocks_file: false,
             witnesses_needed: 2,
+            witnesses_by_kind: std::collections::BTreeMap::new(),
+            contrary_witness_blocks: true,
+            office_only_kinds: std::collections::BTreeSet::new(),
+            ignore_non_office_papers: false,
+            assistant_days_override: None,
+            assistant_days_delta: 0,
+            calls_allowed_override: None,
+            calls_allowed_delta: 0,
+            questions_per_call_override: None,
+            check_fee_percent: 100.0,
+            check_fee_cap: None,
         }
     }
 }
