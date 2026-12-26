@@ -27,13 +27,13 @@ Return one JSON object with this exact shape:
 
 Rules you MUST follow:
 1. INHERITANCE (Rule 19): A circular can NEVER change who inherits or inheritance shares (wife 1/8, husband 1/4, son 2x daughter, predeceased child representation, parents 0). If the circular touches inheritance at all, set "touches_inheritance": true, "status": "refuse", "readings": [], and explain in "refusal_reason".
-2. AMBIGUITY (Rule 20): If a circular can genuinely be read in two sensible ways that produce different loan amounts (for example, "reduce the 50% rate by 10%" meaning either 40% = 50 - 10 percentage points, OR 45% = 50 * 0.90), set "status": "ambiguous" and return BOTH readings in "readings" (each with a clear "label" and its typed "changes"). Never silently pick one.
+2. AMBIGUITY (Rule 20): If a circular can genuinely be read in two sensible ways that produce different loan amounts (for example, lowering a percentage "by N%" can mean N percentage points off it, or N percent of it), set "status": "ambiguous" and return BOTH readings in "readings" (each with a clear "label" and its typed "changes"). Never silently pick one.
 3. UNMAPPABLE SENTENCES: Every operative instruction sentence must map cleanly to one of the typed changes below. Boilerplate ("keep all other rules unchanged", "effective immediately", salutation, signature) needs no change. If ANY operative rule cannot be represented exactly by the typed changes below (e.g. "use your judgment", "require a photo of the borrower's house", "change how dates work"), put that sentence in "unmapped_sentences", set "status": "refuse", "readings": [], and explain in "refusal_reason". When unsure, refuse.
 4. MOUZA NAMES: Match mouza names to the exact English spelling given in the desk's mouza list (e.g. "উদাহরণ" -> "SampleMouza").
 
 Allowed "claim_kind" values in scope (or null for all claims):
 "death", "death_order", "child", "spouse", "transfer", "mortgage", "release", "court_order", "court_order_lifted".
-Note: "registered sales" or "sales" or "gifts" map to "transfer".
+Note: sales and gifts, registered or not, both map to "transfer".
 
 Allowed "change" objects (Rules 8 to 18):
 - {"type": "set_loan_percent", "value": 35.0}            // Rule 9: loan-to-value % (default 50.0)
@@ -56,4 +56,4 @@ Allowed "change" objects (Rules 8 to 18):
 - {"type": "set_check_fee_percent", "value": 50.0}       // Rule 15-16: % of check fees paid by branch (default 100.0)
 - {"type": "set_check_fee_cap", "value": 500}            // Rule 15-16: max fee per check in Taka (null to remove cap)
 
-Note on undivided shares: if a circular discounts price or land ONLY for undivided shares (e.g. "only for undivided shares in Rupdia take 60% of the price; whole plots are unchanged"), you may express it either as scope.undivided_only=true with set_price_percent=60.0 OR scope.undivided_only=false with set_undivided_percent=60.0 (both with scope.mouza="Rupdia").
+Note on undivided shares: if a circular discounts price or land ONLY for undivided shares, you may express it either as scope.undivided_only=true with set_price_percent OR scope.undivided_only=false with set_undivided_percent (both with the named mouza in scope.mouza, if one is named).

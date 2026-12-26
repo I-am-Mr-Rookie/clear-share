@@ -39,11 +39,12 @@ Output ONLY one JSON object:
 
 Strict checks:
 - Inheritance (Rule 19): circulars may NEVER alter who inherits or heir fractions. If it mentions changing inheritance/heir shares, set touches_inheritance=true, status="refuse", readings=[].
-- Ambiguity (Rule 20): if phrasing has two reasonable numeric/rule meanings that yield different loan limits (for example, cutting a 50% rate by 10% could mean 40% or 45%), set status="ambiguous" and provide both readings.
+- Ambiguity (Rule 20): if phrasing has two reasonable numeric/rule meanings that yield different loan limits (for example, lowering a percentage "by N%" can mean N percentage points off it, or N percent of it), set status="ambiguous" and provide both readings.
 - Unmappable rules: if any operative requirement does not map cleanly to the allowed change types below, list it in unmapped_sentences and set status="refuse". When uncertain, refuse.
 - Match mouza names to the exact English names provided in the desk context.
 
-claim_kind values (or null): "death", "death_order", "child", "spouse", "transfer", "mortgage", "release", "court_order", "court_order_lifted". (Sales and gifts are "transfer".)
+claim_kind values (or null): "death", "death_order", "child", "spouse", "transfer", "mortgage", "release", "court_order", "court_order_lifted". Sales and gifts, registered or not, map to "transfer": that mapping counts as exact and is never a reason to refuse.
+The app already lets witnesses settle only what no office record settles, so a phrase saying a witness rule is only for claims that no record already proves restates how the app always works: it needs no scope or change, never goes in unmapped_sentences and is never a reason to refuse.
 
 Allowed change types:
 - {"type": "set_loan_percent", "value": <number>}
@@ -397,12 +398,10 @@ pub fn second_model_for(primary: &str) -> String {
     {
         return m.trim().to_string();
     }
-    if primary.contains("anthropic") || primary.contains("claude") {
-        "openai/gpt-5.2".into()
-    } else if primary.contains("openai") || primary.contains("gpt") {
+    if primary.starts_with("openai/") {
         "anthropic/claude-haiku-5.5".into()
     } else {
-        "anthropic/claude-haiku-5.5".into()
+        "openai/gpt-6.1-terra".into()
     }
 }
 
@@ -454,11 +453,11 @@ pub async fn evaluate_circular(
         Ok(resp)
     };
 
-    // Reading 1: Primary model + prompts/circular.md
-    let r1 = ai.ask(PRIMARY_PROMPT, &user_msg, &[], accept).await?;
-    // Reading 2: Different model (ai.with_model) + differently worded prompt
+    // Two readings, asked together: the primary model with prompts/circular.md, and a different
+    // model with a differently worded prompt.
     let second_ai = ai.with_model(&second_model_for(&ai.model), ai.effort.clone());
-    let r2 = second_ai.ask(SECOND_PROMPT, &user_msg, &[], accept).await?;
+    let (r1, r2) = futures::join!(ai.ask(PRIMARY_PROMPT, &user_msg, &[], accept), second_ai.ask(SECOND_PROMPT, &user_msg, &[], accept));
+    let (r1, r2) = (r1?, r2?);
 
     Ok(reconcile_readings(circular_id, from, text, desk, facts, accepted, &r1, &r2))
 }
@@ -504,32 +503,22 @@ fn reconcile_readings(
 
     // Collect genuinely ambiguous readings only when ambiguity is explicitly identified and corroborated.
     let mut candidate_readings: Vec<ParsedReading> = vec![];
+    let agrees = |reading: &ParsedReading, among: &[ParsedReading]| {
+        let canon = canonicalize_changes(&reading.changes);
+        !canon.is_empty() && among.iter().any(|other| same_effect(desk, accepted, &canon, &canonicalize_changes(&other.changes)))
+    };
     if r1.status == "ambiguous" && r2.status == "ambiguous" && r1.readings.len() >= 2 && r2.readings.len() >= 2 {
-        let s1: Vec<Vec<TypedChange>> = r1.readings.iter().map(|r| canonicalize_changes(&r.changes)).collect();
-        let s2: Vec<Vec<TypedChange>> = r2.readings.iter().map(|r| canonicalize_changes(&r.changes)).collect();
         // Keep only readings corroborated by both models so a hallucination is never offered as a choice.
-        for (reading, canon) in r1.readings.iter().zip(s1.iter()) {
-            if !canon.is_empty() && s2.contains(canon) {
-                candidate_readings.push(reading.clone());
-            }
-        }
+        candidate_readings.extend(r1.readings.iter().filter(|r| agrees(r, &r2.readings)).cloned());
     } else if r1.status == "ambiguous" && r1.readings.len() >= 2 {
         // r2 returned "exact": allow choices ONLY if r2's reading is one of r1's ambiguous interpretations.
-        if let Some(b) = r2.readings.first() {
-            let cb = canonicalize_changes(&b.changes);
-            let corroborated = !cb.is_empty() && r1.readings.iter().any(|r| canonicalize_changes(&r.changes) == cb);
-            if corroborated {
-                candidate_readings.extend(r1.readings.iter().cloned());
-            }
+        if r2.readings.first().is_some_and(|b| agrees(b, &r1.readings)) {
+            candidate_readings.extend(r1.readings.iter().cloned());
         }
     } else if r2.status == "ambiguous" && r2.readings.len() >= 2 {
         // r1 returned "exact": allow choices ONLY if r1's reading is one of r2's ambiguous interpretations.
-        if let Some(a) = r1.readings.first() {
-            let ca = canonicalize_changes(&a.changes);
-            let corroborated = !ca.is_empty() && r2.readings.iter().any(|r| canonicalize_changes(&r.changes) == ca);
-            if corroborated {
-                candidate_readings.extend(r2.readings.iter().cloned());
-            }
+        if r1.readings.first().is_some_and(|a| agrees(a, &r2.readings)) {
+            candidate_readings.extend(r2.readings.iter().cloned());
         }
     } else if let (Some(a), Some(b)) = (r1.readings.first(), r2.readings.first()) {
         if a.changes.is_empty() || b.changes.is_empty() {
@@ -537,7 +526,7 @@ fn reconcile_readings(
         }
         let ca = canonicalize_changes(&a.changes);
         let cb = canonicalize_changes(&b.changes);
-        if ca == cb {
+        if same_effect(desk, accepted, &ca, &cb) {
             // Exact agreement between both models!
             let deltas = preview_changes(desk, facts, accepted, &ca);
             return CircularProposal {
@@ -638,6 +627,24 @@ pub fn accept_proposal(proposal: &CircularProposal, choice: Option<usize>) -> Re
     })
 }
 
+/// Whether two readings leave every file on the desk under the same terms. Naming every file, or
+/// restating a term already in force, is then no disagreement.
+fn same_effect(desk: &Desk, accepted: &[AcceptedCircular], a: &[TypedChange], b: &[TypedChange]) -> bool {
+    let with = |changes: &[TypedChange]| {
+        let mut all = accepted.to_vec();
+        all.push(AcceptedCircular {
+            circular_id: String::new(),
+            from: String::new(),
+            text: String::new(),
+            understood: String::new(),
+            typed_changes: changes.to_vec(),
+        });
+        all
+    };
+    let (a, b) = (with(a), with(b));
+    desk.files.iter().all(|file| policy_for_file(file, &a) == policy_for_file(file, &b))
+}
+
 /// Calculates before/after figures for every file on the desk if `candidate` were accepted next.
 pub fn preview_changes(desk: &Desk, facts: &[Fact], accepted: &[AcceptedCircular], candidate: &[TypedChange]) -> Vec<FileDelta> {
     let mut with_next = accepted.to_vec();
@@ -651,7 +658,7 @@ pub fn preview_changes(desk: &Desk, facts: &[Fact], accepted: &[AcceptedCircular
 
     let mut deltas = vec![];
     for file in &desk.files {
-        let file_facts: Vec<Fact> = facts.iter().filter(|f| f.file_id == file.file_id).cloned().collect();
+        let file_facts = crate::reader::facts_for(&file.file_id, facts);
         let before_pol = policy_for_file(file, accepted);
         let after_pol = policy_for_file(file, &with_next);
         if let (Ok(before_res), Ok(after_res)) = (calculate(file, &file_facts, &before_pol), calculate(file, &file_facts, &after_pol)) {
@@ -673,7 +680,7 @@ pub fn preview_changes(desk: &Desk, facts: &[Fact], accepted: &[AcceptedCircular
 pub fn calculate_desk_figures(desk: &Desk, facts: &[Fact], accepted: &[AcceptedCircular]) -> BTreeMap<String, FileFigures> {
     let mut out = BTreeMap::new();
     for file in &desk.files {
-        let file_facts: Vec<Fact> = facts.iter().filter(|f| f.file_id == file.file_id).cloned().collect();
+        let file_facts = crate::reader::facts_for(&file.file_id, facts);
         let pol = policy_for_file(file, accepted);
         if let Ok(res) = calculate(file, &file_facts, &pol) {
             out.insert(file.file_id.clone(), FileFigures::from(&res));
