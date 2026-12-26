@@ -31,6 +31,10 @@ COPY --from=web-build /build/web/dist ./web/dist
 COPY --chmod=755 <<'EOF' /usr/local/bin/clear-share-entrypoint
 #!/bin/sh
 set -eu
+if [ -n "${RAILWAY_ENVIRONMENT_ID:-}" ] && [ "${RAILWAY_VOLUME_MOUNT_PATH:-}" != /data ]; then
+    echo 'Clear Share needs its Railway volume mounted at /data.' >&2
+    exit 1
+fi
 # Railway mounts /data as root. Initialize it, then drop privileges before serving.
 if [ "$(id -u)" = 0 ]; then
     install -d -o 10001 -g 10001 -- "$DATA_DIR" "$CACHE_DIR"
