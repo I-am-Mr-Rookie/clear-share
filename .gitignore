@@ -6,3 +6,7 @@ web/dist/
 bench/results/raw/
 __pycache__/
 *.log
+Data Pack/
+Problem Statement.pdf
+Problem Statement.txt
+.claude/
