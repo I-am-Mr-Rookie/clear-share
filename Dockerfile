@@ -4,12 +4,13 @@ WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*
 COPY Cargo.toml Cargo.lock ./
 # Use a different crate name so Cargo can reuse dependencies, never a stub application.
-RUN sed -i 's/^name = "clear-share"$/name = "clear-share-deps"/' Cargo.toml Cargo.lock \
+RUN sed -i 's/\r$//; s/^name = "clear-share"$/name = "clear-share-deps"/' Cargo.toml Cargo.lock \
     && sed -i '/^default-run = /d' Cargo.toml \
     && mkdir src && touch src/lib.rs \
     && cargo build --release --locked --lib
 COPY . .
-RUN cargo build --release --locked --bin clear-share
+# Uploaded files can be older than the empty library above, which Cargo would then keep.
+RUN touch src/lib.rs src/main.rs && cargo build --release --locked --bin clear-share
 
 FROM node:24-bookworm-slim AS web-build
 WORKDIR /build
