@@ -10,13 +10,14 @@ use clear_share::ai::Ai;
 use clear_share::call::{Call, DEFLECT, compare_checks, reply, start, word_filter};
 use clear_share::engine::{Claim, FileResult, calculate};
 use clear_share::model::{Desk, Fact, Policy};
-use clear_share::reader::{Photos, facts_for, link, load_folder, read_each, read_paper};
+use clear_share::reader::{Photos, facts_for, load_folder};
+use clear_share::server::reading::read_desk;
 use serde_json::{Value, json};
 
 const DESK: &str = "bench/practice/desk_A";
 
 fn ai() -> Ai {
-    Ai::new(&std::env::var("CALL_MODEL").unwrap_or_else(|_| "anthropic/claude-haiku-5.5".into()), None)
+    Ai::new(&std::env::var("CALL_MODEL").unwrap_or_else(|_| clear_share::server::MODEL.into()), None)
 }
 
 /// The model that reads papers, which can be a stronger one than the model that talks.
@@ -31,7 +32,9 @@ fn spent(ai: &Ai) {
 
 async fn desk(ai: &Ai) -> (Desk, Photos, Vec<Fact>) {
     let (desk, photos) = load_folder(DESK.as_ref()).unwrap();
-    let facts = read_each(&reader(ai), &desk, &photos).await.unwrap();
+    let read = read_desk(&reader(ai), &desk, &[], &photos, &[], &[], &|_| ()).await;
+    assert!(read.unread.is_empty(), "{:?}", read.unread);
+    let facts = read.facts;
     (desk, photos, facts)
 }
 
@@ -224,17 +227,15 @@ async fn cards() {
         show(&call);
 
         let paper = call.paper("CALL-1", "2026-12-26");
-        let reading = read_paper(&reader(&ai), &desk, &paper, &photos).await.unwrap();
-        for f in &reading.facts {
+        let read = read_desk(&reader(&ai), &desk, std::slice::from_ref(&paper), &photos, &[], &[], &|_| ()).await;
+        assert!(read.unread.is_empty(), "{:?}", read.unread);
+        for f in read.facts.iter().filter(|f| f.doc_id == paper.doc_id) {
             println!(
                 "  fact {:?} a={:?} b={:?} firsthand={} denies={} speaker={} \"{}\"",
                 f.kind, f.a, f.b, f.firsthand, f.denies, f.speaker, f.quote
             );
         }
-        let mut after = facts.clone();
-        after.extend(reading.facts);
-        link(&reader(&ai), &desk, &mut after).await.unwrap();
-        let got = figures(&desk, &after, &person.file_id);
+        let got = read.files[&person.file_id].as_ref().unwrap();
         let want = match &answers[format!("after_call_to_{}", person.person_id.replace('-', "_"))][&person.file_id] {
             Value::Null => &answers["at_start"][&person.file_id],
             changed => changed,
