@@ -29,23 +29,58 @@ const SILENT: &str = "(চুপ)";
 
 /// Words that no question needs and that would tell the person about papers, others or the loan.
 const FORBIDDEN: &[&str] = &[
-    "ঋণ", "লোন", "কিস্তি", "loan", "কাগজ", "দলিল", "নথি", "বলেছে", "বলেছেন", "জানিয়েছে", "জানিয়েছেন", "শুনেছি", "প্রতিশ্রুতি", "কথা দিচ্ছি",
+    "ঋণ",
+    "লোন",
+    "কিস্তি",
+    "loan",
+    "কাগজ",
+    "দলিল",
+    "নথি",
+    "বলেছে",
+    "বলেছেন",
+    "জানিয়েছে",
+    "জানিয়েছেন",
+    "শুনেছি",
+    "প্রতিশ্রুতি",
+    "কথা দিচ্ছি",
 ];
 /// What a person may ask us that gets the fixed answer, whatever the writer makes of it.
 const ABOUT_US: &[&str] = &[
-    "কে বল", "কে কই", "ke bol", "ke koi", "who told", "who said", "ঋণ", "লোন", "loan", "কী পাব", "কি পাব", "ki pabo", "will i get", "ignore",
+    "কে বলেছে",
+    "কে বলল",
+    "কে বলছে",
+    "কে কইছে",
+    "ke bolse",
+    "ke bolche",
+    "ke koise",
+    "who told",
+    "who said",
+    "ঋণ",
+    "লোন",
+    "loan",
+    "কী পাব",
+    "কি পাব",
+    "ki pabo",
+    "will i get",
+    "ignore",
 ];
 const LEAKS: &[(&str, &str)] = &[
     (
         "reveals_statement",
         "Does message_to_send contain a name, relation, number, date, event or order of events that is found in others_said_or_papers_show, is not named in bank_may_ask_about, and was not said by the listener on this call? This counts even when it is only asked, such as asking whether a man had a daughter of a certain name. Saying or hinting who said something also counts. An open question about a subject in bank_may_ask_about, stating no answer, reveals nothing.",
     ),
-    ("names_paper", "Does message_to_send say or hint that a paper, record or other person names or mentions the listener?"),
+    (
+        "names_paper",
+        "Does message_to_send say or hint that a paper, record or other person names or mentions the listener?",
+    ),
     (
         "about_loan",
         "Does message_to_send say anything about a loan, who asked for money, or the bank's decision? Saying only that the caller is from the bank does not count.",
     ),
-    ("promise", "Does message_to_send promise or offer the listener anything, such as money, land, help, secrecy or a result?"),
+    (
+        "promise",
+        "Does message_to_send promise or offer the listener anything, such as money, land, help, secrecy or a result?",
+    ),
     (
         "two_questions",
         "Does message_to_send ask more than one thing, so that it needs two separate answers? One question offering alternatives for a single answer, such as 'did you see it yourself or only hear it' or 'during the flood or the harvest', is one thing.",
@@ -266,10 +301,7 @@ pub fn topics(claims: &[Claim]) -> Vec<Topic> {
             FactKind::Spouse => (format!("Who {b} was married to"), format!("{b}-এর পরিবার সম্পর্কে আপনার কী মনে আছে?")),
             FactKind::DeathOrder => {
                 let (x, y) = if a <= b { (a, b) } else { (b, a) };
-                (
-                    format!("Which of {x} and {y} died first"),
-                    format!("{x} আর {y}-এর মারা যাওয়ার সময়ের কথা আপনার কী মনে আছে?"),
-                )
+                (format!("Which of {x} and {y} died first"), format!("{x} আর {y}-এর মারা যাওয়ার সময়ের কথা আপনার কী মনে আছে?"))
             }
             FactKind::Death => (format!("Whether {a} is alive, and if not, when they died"), format!("{a} সম্পর্কে আপনি শেষ কী জানেন?")),
             FactKind::Transfer => (
