@@ -6,10 +6,10 @@ Deadline 23:00 (Koushik, from the portal). Times are Asia/Dhaka, 26 Dec 2026. Pl
 | T1 practice cases | done | | Astra | | 12 files, 14 events |
 | T2 sealed cases | to 21:30 | | Astra | nobody opens them | running |
 | R1 reader, calculator, design and model benchmark | 19:55-20:25 | T1 | this thread | Koushik picks the model | |
-| R2 desk server | 19:55-20:25 | contract | Opus 5.6 | Kawsar | runs/R2-server.md |
-| R3 web page | 19:55-20:25 | contract | Opus 5.6 | Koushik picks the look | runs/R3-web.md |
-| R4 calls | 19:55-20:25 | contract | Opus 5.6 | Tonmoy | runs/R4-calls.md |
-| R5 week plan, circulars | 19:55-20:25 | T1 | Opus 5.6 | Tonmoy | runs/R5-plan-circular.md |
+| R2 desk server | 19:55-20:25 | contract | Sonnet 5.6 | Kawsar | runs/R2-server.md |
+| R3 web page | 19:55-20:25 | contract | Sonnet 5.6 | Koushik picks the look | runs/R3-web.md |
+| R4 calls | 19:55-20:25 | contract | Sonnet 5.6 | Tonmoy | runs/R4-calls.md |
+| R5 week plan, circulars | 19:55-20:25 | T1 | Sonnet 5.6 | Tonmoy | runs/R5-plan-circular.md |
 | R6 public link | 19:55-20:25 | | Sol | Kawsar | runs/R6-deploy.md |
 | R7 put it together | 20:25-20:55 | R1-R6 | this thread | Kawsar | |
 | R8 attack | 20:55-21:20 | R7 | Astra + Fardin + Tonmoy | Fardin | runs/R8-attack.md |

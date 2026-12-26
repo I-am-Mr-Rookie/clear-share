@@ -51,7 +51,12 @@ async fn main() {
     let only = option("--only");
     let effort = option("--effort");
 
-    let mut folders: Vec<_> = std::fs::read_dir(&root).expect("desks folder").flatten().map(|e| e.path()).filter(|p| p.join("desk.json").exists()).collect();
+    let mut folders: Vec<_> = std::fs::read_dir(&root)
+        .expect("desks folder")
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.join("desk.json").exists())
+        .collect();
     folders.sort();
     folders.retain(|f| only.as_ref().is_none_or(|o| f.to_string_lossy().ends_with(o.as_str())));
 
@@ -67,7 +72,15 @@ async fn main() {
     }
     for r in rows.iter().filter(|r| !(r.low_ok && r.high_ok && r.safe_ok)) {
         let got = r.got.as_ref().map(|g| format!("{}/{} safe {}", g.low_decimals, g.high_decimals, g.safe_amount));
-        println!("MISS {} {} got {} want {}/{} safe {}", r.arm, r.file, got.or(r.error.clone()).unwrap_or_default(), r.want.low_decimals, r.want.high_decimals, r.want.safe_amount);
+        println!(
+            "MISS {} {} got {} want {}/{} safe {}",
+            r.arm,
+            r.file,
+            got.or(r.error.clone()).unwrap_or_default(),
+            r.want.low_decimals,
+            r.want.high_decimals,
+            r.want.safe_amount
+        );
     }
     for s in &summary {
         println!("{s}");
@@ -84,16 +97,29 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
     let answers = match arm {
         "single" => single_prompt(ai, &desk, &photos).await,
         _ => {
-            let read = if arm == "whole" { read_whole(ai, &desk, &photos).await } else { read_each(ai, &desk, &photos).await };
+            let read = if arm == "whole" {
+                read_whole(ai, &desk, &photos).await
+            } else {
+                read_each(ai, &desk, &photos).await
+            };
             read.map(|facts| {
                 if print_facts {
                     for f in &facts {
                         let v = serde_json::to_value(f).unwrap();
-                        let short: serde_json::Map<String, Value> = v.as_object().unwrap().iter().filter(|(_, v)| !v.is_null() && **v != json!([]) && **v != json!(false)).map(|(k, v)| (k.clone(), v.clone())).collect();
+                        let short: serde_json::Map<String, Value> = v
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .filter(|(_, v)| !v.is_null() && **v != json!([]) && **v != json!(false))
+                            .map(|(k, v)| (k.clone(), v.clone()))
+                            .collect();
                         println!("{}", Value::Object(short));
                     }
                 }
-                desk.files.iter().map(|file| (file.file_id.clone(), figures(calculate(file, &facts_for(&file.file_id, &facts), &Policy::default())))).collect()
+                desk.files
+                    .iter()
+                    .map(|file| (file.file_id.clone(), figures(calculate(file, &facts_for(&file.file_id, &facts), &Policy::default()))))
+                    .collect()
             })
         }
     };
@@ -127,17 +153,35 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
 }
 
 fn figures(r: Result<clear_share::engine::FileResult, String>) -> Result<Figures, String> {
-    r.map(|r| Figures { low_decimals: r.low_decimals, high_decimals: r.high_decimals, low_limit: r.low_limit, high_limit: r.high_limit, safe_amount: r.safe_amount })
+    r.map(|r| Figures {
+        low_decimals: r.low_decimals,
+        high_decimals: r.high_decimals,
+        low_limit: r.low_limit,
+        high_limit: r.high_limit,
+        safe_amount: r.safe_amount,
+    })
 }
 
 /// The simplest alternative: the same model gets the whole desk and the rules in one prompt.
 async fn single_prompt(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<BTreeMap<String, Result<Figures, String>>, String> {
     let papers: Vec<String> = desk.documents.iter().map(paper_text).collect();
     let images: Vec<_> = desk.documents.iter().flat_map(|p| photo_of(p, photos)).collect();
-    let user = format!("{}\n\nPAPERS (photos are attached in the order of the papers that have one)\n\n{}", json!({"files": desk.files, "people": desk.people}), papers.join("\n\n"));
+    let user = format!(
+        "{}\n\nPAPERS (photos are attached in the order of the papers that have one)\n\n{}",
+        json!({"files": desk.files, "people": desk.people}),
+        papers.join("\n\n")
+    );
     let accept = |v: &Value| -> Result<BTreeMap<String, Result<Figures, String>>, String> {
         let files = v["files"].as_array().ok_or("\"files\" is missing")?;
-        files.iter().map(|f| Ok((f["file_id"].as_str().unwrap_or("").to_string(), Ok(serde_json::from_value(f.clone()).map_err(|e| e.to_string())?)))).collect()
+        files
+            .iter()
+            .map(|f| {
+                Ok((
+                    f["file_id"].as_str().unwrap_or("").to_string(),
+                    Ok(serde_json::from_value(f.clone()).map_err(|e| e.to_string())?),
+                ))
+            })
+            .collect()
     };
     ai.ask(&format!("{SINGLE}{RULES}"), &user, &images, accept).await
 }
@@ -145,8 +189,16 @@ async fn single_prompt(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<BTreeMap
 /// Reads truth.json, or the figures at the start from the supplied practice answers.
 fn truth(folder: &Path) -> BTreeMap<String, (Figures, Option<i64>)> {
     let read = |name: &str| std::fs::read_to_string(folder.join(name)).ok().map(|t| serde_json::from_str::<Value>(&t).expect(name));
-    let files = read("truth.json").map(|v| v["files"].clone()).or_else(|| read("answers_A.json").map(|v| v["at_start"].clone())).expect("no truth for this desk");
-    files.as_object().unwrap().iter().map(|(id, v)| (id.clone(), (serde_json::from_value(v.clone()).expect("figures"), v["true_limit"].as_i64()))).collect()
+    let files = read("truth.json")
+        .map(|v| v["files"].clone())
+        .or_else(|| read("answers_A.json").map(|v| v["at_start"].clone()))
+        .expect("no truth for this desk");
+    files
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(id, v)| (id.clone(), (serde_json::from_value(v.clone()).expect("figures"), v["true_limit"].as_i64())))
+        .collect()
 }
 
 fn summarise(model: &str, arm: &str, rows: &[Row], ai: &Ai, wall: f64) -> Value {

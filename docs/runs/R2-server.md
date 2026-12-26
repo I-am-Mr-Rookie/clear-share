@@ -1,4 +1,4 @@
-# R2 Desk server (Opus 5.6 high)
+# R2 Desk server (Sonnet 5.6 high)
 Read `docs/runs/COMMON.md` first. RUN = R2. Owned: `src/main.rs`, `src/server/**`, `src/store.rs`.
 Build the axum server for every row of `docs/contract.md` except the bodies of calls, circulars and the week plan. Other runs are writing those modules, so do not import them. Answer 501 with a plain sentence and keep each one in a small handler of its own, so the planner can connect it in R7.
 Must hold:

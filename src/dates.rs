@@ -32,12 +32,21 @@ pub fn bangla_span(year: i64, month: Option<i64>, d: Option<i64>) -> Span {
     };
     let new_year = day(year + 593, 4, 14);
     let Some(m) = month.filter(|m| (1..=12).contains(m)) else {
-        return Span { from: new_year, to: day(year + 594, 4, 13) };
+        return Span {
+            from: new_year,
+            to: day(year + 594, 4, 13),
+        };
     };
     let start = new_year + lengths[..m as usize - 1].iter().sum::<i64>();
     match d {
-        Some(d) => Span { from: start + d - 1, to: start + d - 1 },
-        None => Span { from: start, to: start + lengths[m as usize - 1] - 1 },
+        Some(d) => Span {
+            from: start + d - 1,
+            to: start + d - 1,
+        },
+        None => Span {
+            from: start,
+            to: start + lengths[m as usize - 1] - 1,
+        },
     }
 }
 
@@ -45,7 +54,10 @@ pub fn bangla_span(year: i64, month: Option<i64>, d: Option<i64>) -> Span {
 pub fn gregorian_span(text: &str) -> Option<Span> {
     let parts: Vec<i64> = text.trim().split('-').map(|p| p.parse().ok()).collect::<Option<_>>()?;
     match parts[..] {
-        [y] => Some(Span { from: day(y, 1, 1), to: day(y, 12, 31) }),
+        [y] => Some(Span {
+            from: day(y, 1, 1),
+            to: day(y, 12, 31),
+        }),
         [y, m] if (1..=12).contains(&m) => {
             let next = if m == 12 { day(y + 1, 1, 1) } else { day(y, m + 1, 1) };
             Some(Span { from: day(y, m, 1), to: next - 1 })

@@ -9,3 +9,4 @@
 - AI goes through `src/ai.rs`: `ask` for JSON from a chat model, `decide` for the Decisions API, `with_model` for another model. The key comes from OPENROUTER_API_KEY in your shell; ask Koushik for it privately. Mark those tests `#[ignore]` and run them with `cargo test -- --ignored`; never print, save or commit it. Only R4 and R5 may spend on AI, at most $0.40 each. All other runs use fake answers.
 - Skills: Ponytail for writing code, Superpowers for debugging and stress testing. A missing plugin is no reason to stop.
 - Finish by committing, pushing `run/<RUN>`, and replying with: what works, the checks you ran and their results, what is missing, AI money spent.
+- Default chat model for now: `anthropic/claude-haiku-5.5`. The final choice comes from the R1 benchmark, so keep the model name in one place.

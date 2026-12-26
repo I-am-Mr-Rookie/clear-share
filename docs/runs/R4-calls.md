@@ -1,4 +1,4 @@
-# R4 Calls (Opus 5.6 high). Worth 20 marks
+# R4 Calls (Sonnet 5.6 high). Worth 20 marks
 Read `docs/runs/COMMON.md` first. RUN = R4. Owned: `src/call.rs`, `prompts/call*.md`, `tests/call*.rs`.
 Rules 17 and 18 decide everything. One leak and the call earns nothing.
 Build `start(desk, claims, person)` and `reply(call, text)`:

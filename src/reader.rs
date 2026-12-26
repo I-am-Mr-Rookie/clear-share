@@ -47,7 +47,9 @@ pub fn paper_text(p: &Paper) -> String {
 }
 
 pub fn photo_of(p: &Paper, photos: &Photos) -> Vec<Photo> {
-    let Some((path, bytes)) = p.photo.as_ref().and_then(|path| Some((path, photos.get(path)?))) else { return vec![] };
+    let Some((path, bytes)) = p.photo.as_ref().and_then(|path| Some((path, photos.get(path)?))) else {
+        return vec![];
+    };
     let mime = match path.rsplit('.').next().map(str::to_lowercase).as_deref() {
         Some("png") => "image/png",
         Some("webp") => "image/webp",
@@ -85,7 +87,10 @@ pub async fn read_paper(ai: &Ai, desk: &Desk, paper: &Paper, photos: &Photos) ->
 
 /// The starting records are typed in the desk itself, so they are read as one more paper.
 pub async fn read_starts(ai: &Ai, desk: &Desk) -> Result<Vec<Fact>, String> {
-    let user = format!("{}\n\nThere is no paper here. Give only the start_share facts from the starting records above. Skip a file whose starting record points to a paper.", desk_header(desk));
+    let user = format!(
+        "{}\n\nThere is no paper here. Give only the start_share facts from the starting records above. Skip a file whose starting record points to a paper.",
+        desk_header(desk)
+    );
     ai.ask(FACTS, &user, &[], |v| parse_facts(v, desk, &[], |_| String::new())).await
 }
 
@@ -100,7 +105,11 @@ pub async fn link(ai: &Ai, desk: &Desk, facts: &mut [Fact]) -> Result<(), String
     type Links = (BTreeMap<String, String>, BTreeMap<String, Vec<String>>);
     let accept = |v: &Value| -> Result<Links, String> {
         let names = serde_json::from_value(v["names"].clone()).map_err(|e| format!("\"names\": {e}"))?;
-        let back = if v["retractions"].is_null() { BTreeMap::new() } else { serde_json::from_value(v["retractions"].clone()).map_err(|e| format!("\"retractions\": {e}"))? };
+        let back = if v["retractions"].is_null() {
+            BTreeMap::new()
+        } else {
+            serde_json::from_value(v["retractions"].clone()).map_err(|e| format!("\"retractions\": {e}"))?
+        };
         Ok((names, back))
     };
     let (names, back) = ai.ask(LINK, &user, &[], accept).await?;
@@ -136,7 +145,11 @@ pub async fn read_each(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fact
 pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fact>, String> {
     let papers: Vec<String> = desk.documents.iter().map(paper_text).collect();
     let images: Vec<Photo> = desk.documents.iter().flat_map(|p| photo_of(p, photos)).collect();
-    let user = format!("{}\n\nRead all these papers. Photos are attached in the order of the papers that have one.\n\n{}", desk_header(desk), papers.join("\n\n"));
+    let user = format!(
+        "{}\n\nRead all these papers. Photos are attached in the order of the papers that have one.\n\n{}",
+        desk_header(desk),
+        papers.join("\n\n")
+    );
     ai.ask(FACTS, &user, &images, |v| parse_facts(v, desk, &desk.documents, |_| String::new())).await
 }
 
@@ -181,7 +194,12 @@ fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper)
 
 /// Compares letters and digits only, and lets a quote skip words with "...".
 pub fn contains_quote(text: &str, quote: &str) -> bool {
-    let plain = |s: &str| s.chars().filter(|c| !c.is_whitespace() && !c.is_ascii_punctuation() && !"।‘’“”–—\u{200c}\u{200d}".contains(*c)).flat_map(char::to_lowercase).collect::<String>();
+    let plain = |s: &str| {
+        s.chars()
+            .filter(|c| !c.is_whitespace() && !c.is_ascii_punctuation() && !"।‘’“”–—\u{200c}\u{200d}".contains(*c))
+            .flat_map(char::to_lowercase)
+            .collect::<String>()
+    };
     let mut rest = plain(text);
     for part in quote.replace('…', "...").split("...").map(plain).filter(|p| !p.is_empty()) {
         match rest.find(&part) {
@@ -194,5 +212,9 @@ pub fn contains_quote(text: &str, quote: &str) -> bool {
 
 /// The facts that bear on one file. Family ties and debts count wherever they were written down.
 pub fn facts_for(file_id: &str, facts: &[Fact]) -> Vec<Fact> {
-    facts.iter().filter(|f| f.file_id == file_id || matches!(f.kind, FactKind::Kin | FactKind::MoneyInterest | FactKind::Retraction)).cloned().collect()
+    facts
+        .iter()
+        .filter(|f| f.file_id == file_id || matches!(f.kind, FactKind::Kin | FactKind::MoneyInterest | FactKind::Retraction))
+        .cloned()
+        .collect()
 }

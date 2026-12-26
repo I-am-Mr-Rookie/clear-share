@@ -1,4 +1,4 @@
-# R3 Web page (Opus 5.6 high)
+# R3 Web page (Sonnet 5.6 high)
 Read `docs/runs/COMMON.md` first. RUN = R3. Owned: `web/**`.
 TypeScript with no framework, compiled by `tsc-rs` pinned to 0.9.1 in `web/package.json` (the laptop has an older 0.4.2, so use `npx tsc-rs`). Browser ES modules, no bundler. Output in `web/dist`.
 First 8 minutes: look at Mobbin (MCP, or the website in Chrome) for dense review and inbox screens, then show Koushik 3 rough HTML previews and build the one he picks. If he hasn't answered in 3 minutes, build your recommendation. Skill if Mobbin is not enough: design-taste-frontend.

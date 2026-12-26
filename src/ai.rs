@@ -56,14 +56,21 @@ impl Ai {
 
     /// A copy whose next requests go to an address that never answers, for the judges' failure switch.
     pub fn broken(&self) -> Self {
-        Ai { url: UNPLUGGED.into(), ..self.clone() }
+        Ai {
+            url: UNPLUGGED.into(),
+            ..self.clone()
+        }
     }
 
     /// The same connection and cost record with another model, for a second opinion.
     /// Answers are stored per model and prompt, so asking the same model the same thing again
     /// only returns its first answer.
     pub fn with_model(&self, model: &str, effort: Option<String>) -> Self {
-        Ai { model: model.into(), effort, ..self.clone() }
+        Ai {
+            model: model.into(),
+            effort,
+            ..self.clone()
+        }
     }
 
     /// Typed questions about `state`, answered by a decision model with probabilities. Nothing is stored.
@@ -165,13 +172,20 @@ impl Ai {
         }
         let text = choice["message"]["content"].as_str().unwrap_or("");
         let json = text.find('{').zip(text.rfind('}')).filter(|(a, b)| a < b).map(|(a, b)| &text[a..=b]);
-        json.and_then(|j| serde_json::from_str(j).ok()).ok_or_else(|| Failure::Passing("The answer was not valid JSON".into()))
+        json.and_then(|j| serde_json::from_str(j).ok())
+            .ok_or_else(|| Failure::Passing("The answer was not valid JSON".into()))
     }
 
     async fn send(&self, path: &str, body: &Value) -> Result<Value, Failure> {
         let started = Instant::now();
         let sent = self.http.post(format!("{}/{path}", self.url)).bearer_auth(&self.key).json(body).send().await;
-        let response = sent.map_err(|e| Failure::Passing(if e.is_timeout() { "The AI service took too long".into() } else { "The AI service could not be reached".into() }))?;
+        let response = sent.map_err(|e| {
+            Failure::Passing(if e.is_timeout() {
+                "The AI service took too long".into()
+            } else {
+                "The AI service could not be reached".into()
+            })
+        })?;
         let status = response.status();
         let answer: Value = response.json().await.map_err(|_| Failure::Passing("The AI service sent an unreadable answer".into()))?;
         {

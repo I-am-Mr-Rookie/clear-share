@@ -163,14 +163,19 @@ fn limit_of(file: &LoanFile, w: &World, p: &Policy) -> i64 {
 /// Rule 13: a statement its source has taken back no longer counts.
 fn taken_back(f: &Fact, all: &[Fact]) -> bool {
     !f.speaker_is_office
-        && all.iter().any(|r| r.kind == FactKind::Retraction && r.doc_id != f.doc_id && r.speaker == f.speaker && r.refers_to.contains(&f.doc_id))
+        && all
+            .iter()
+            .any(|r| r.kind == FactKind::Retraction && r.doc_id != f.doc_id && r.speaker == f.speaker && r.refers_to.contains(&f.doc_id))
 }
 
 fn starting_owners(file: &LoanFile, facts: &[&Fact]) -> Result<Start, String> {
     let area = Frac::from_f64(file.area_decimals);
     let all: Vec<&&Fact> = facts.iter().filter(|f| f.kind == FactKind::StartShare && f.a.is_some()).collect();
     let from_header = all.iter().any(|f| f.doc_id.ends_with("-START"));
-    let mut start = Start { owners: Owners::new(), docs: vec![] };
+    let mut start = Start {
+        owners: Owners::new(),
+        docs: vec![],
+    };
     for f in all.into_iter().filter(|f| !from_header || f.doc_id.ends_with("-START")) {
         let share = f.share.as_deref().and_then(parse_share).unwrap_or(ONE);
         let land = f.decimals.map_or(share * area, Frac::from_f64);
@@ -232,13 +237,10 @@ fn build_claims<'a>(facts: &[&'a Fact]) -> Vec<Node<'a>> {
         let same: Box<dyn Fn(&Node) -> bool> = match f.kind {
             FactKind::Death if !a.is_empty() => Box::new(|n| n.a == a),
             FactKind::Child if !a.is_empty() && !b.is_empty() => Box::new(|n| n.a == a && n.b == b),
-            FactKind::Spouse | FactKind::DeathOrder if !a.is_empty() && !b.is_empty() => {
-                Box::new(|n| (n.a == a && n.b == b) || (n.a == b && n.b == a))
-            }
+            FactKind::Spouse | FactKind::DeathOrder if !a.is_empty() && !b.is_empty() => Box::new(|n| (n.a == a && n.b == b) || (n.a == b && n.b == a)),
             // Rule 2: a paper that was never registered moves nothing.
             FactKind::Transfer if !a.is_empty() && f.registered.as_deref() != Some("no") => Box::new(|n| same_deal(n, f)),
             FactKind::Mortgage | FactKind::CourtOrder => Box::new(|n| same_deal(n, f)),
-            FactKind::Release | FactKind::CourtOrderLifted => Box::new(|n| same_reference(n, &f.deed_no, &f.loan_no)),
             _ => continue,
         };
         if let Some(n) = nodes.iter_mut().find(|n| n.kind == f.kind && same(n)) {
@@ -263,24 +265,65 @@ fn build_claims<'a>(facts: &[&'a Fact]) -> Vec<Node<'a>> {
     }
 
     for n in &mut nodes {
-        n.facts.sort_by_key(|f| (f.corrected_by.is_none(), !f.speaker_is_office, f.id.clone()));
-        let said = || n.facts.iter().filter(|f| !f.denies);
-        if n.b.is_empty() {
-            n.b = said().find_map(|f| f.b.clone()).unwrap_or_default();
-        }
-        n.decimals = said().find_map(|f| f.decimals).map(Frac::from_f64);
-        n.share = said().find_map(|f| f.share.as_deref().and_then(parse_share));
-        n.sex = said().find_map(|f| f.sex.clone());
-        n.deed_no = said().find_map(|f| f.deed_no.clone()).or(n.deed_no.take());
-        n.loan_no = said().find_map(|f| f.loan_no.clone()).or(n.loan_no.take());
-        n.span = office_span(n).unwrap_or_else(|| {
-            let spans: Vec<Span> = said().filter_map(|f| f.span()).collect();
-            let from = spans.iter().map(|s| s.from).min();
-            let to = spans.iter().map(|s| s.to).max();
-            from.zip(to).map_or(ANY_TIME, |(from, to)| Span { from, to })
-        });
+        summarise(n);
     }
+    let endings: Vec<Node> = nodes.iter().filter_map(|n| ending_of(n, facts)).collect();
+    nodes.extend(endings);
     nodes
+}
+
+/// Every statement that this one mortgage was released, or this one court order lifted, is one claim.
+fn ending_of<'a>(burden: &Node, facts: &[&'a Fact]) -> Option<Node<'a>> {
+    let kind = match burden.kind {
+        FactKind::Mortgage => FactKind::Release,
+        FactKind::CourtOrder => FactKind::CourtOrderLifted,
+        _ => return None,
+    };
+    let about_this = |f: &&&Fact| {
+        let named = f.deed_no.is_some() || f.loan_no.is_some();
+        let same_person = burden.a.is_empty() || f.a.as_ref().is_none_or(|a| *a == burden.a);
+        f.kind == kind && same_reference(burden, &f.deed_no, &f.loan_no) && (named || same_person)
+    };
+    let said: Vec<&Fact> = facts.iter().filter(about_this).copied().collect();
+    if said.is_empty() {
+        return None;
+    }
+    let mut n = Node {
+        kind,
+        a: burden.a.clone(),
+        b: burden.b.clone(),
+        facts: said,
+        span: ANY_TIME,
+        decimals: None,
+        share: None,
+        sex: None,
+        deed_no: burden.deed_no.clone(),
+        loan_no: burden.loan_no.clone(),
+        status: Status::Open,
+        reason: String::new(),
+    };
+    summarise(&mut n);
+    Some(n)
+}
+
+/// Fills in what the statements in a claim say, an office's own words first.
+fn summarise(n: &mut Node) {
+    n.facts.sort_by_key(|f| (f.corrected_by.is_none(), !f.speaker_is_office, f.id.clone()));
+    let said = || n.facts.iter().filter(|f| !f.denies);
+    if n.b.is_empty() {
+        n.b = said().find_map(|f| f.b.clone()).unwrap_or_default();
+    }
+    n.decimals = said().find_map(|f| f.decimals).map(Frac::from_f64);
+    n.share = said().find_map(|f| f.share.as_deref().and_then(parse_share));
+    n.sex = said().find_map(|f| f.sex.clone());
+    n.deed_no = said().find_map(|f| f.deed_no.clone()).or(n.deed_no.take());
+    n.loan_no = said().find_map(|f| f.loan_no.clone()).or(n.loan_no.take());
+    n.span = office_span(n).unwrap_or_else(|| {
+        let spans: Vec<Span> = said().filter_map(|f| f.span()).collect();
+        let from = spans.iter().map(|s| s.from).min();
+        let to = spans.iter().map(|s| s.to).max();
+        from.zip(to).map_or(ANY_TIME, |(from, to)| Span { from, to })
+    });
 }
 
 /// Two accounts describe one deal when the giver matches and nothing they state differs.
@@ -326,13 +369,19 @@ fn same_reference(n: &Node, deed: &Option<String>, loan: &Option<String>) -> boo
 // ---------------------------------------------------------------- rule 10: offices
 
 fn office_span(n: &Node) -> Option<Span> {
-    n.facts.iter().filter(|f| (f.speaker_is_office || f.corrected_by.is_some()) && !f.denies).find_map(|f| f.span())
+    n.facts
+        .iter()
+        .filter(|f| (f.speaker_is_office || f.corrected_by.is_some()) && !f.denies)
+        .find_map(|f| f.span())
 }
 
 fn settle_by_office(nodes: &mut [Node], facts: &[&Fact]) {
     let rs_starts = facts.iter().filter(|f| f.kind == FactKind::PlotAlias).filter_map(|f| f.from_year).min();
-    let death_dates: HashMap<String, Span> =
-        nodes.iter().filter(|n| n.kind == FactKind::Death).filter_map(|n| Some((n.a.clone(), office_span(n)?))).collect();
+    let death_dates: HashMap<String, Span> = nodes
+        .iter()
+        .filter(|n| n.kind == FactKind::Death)
+        .filter_map(|n| Some((n.a.clone(), office_span(n)?)))
+        .collect();
 
     for n in nodes.iter_mut() {
         if n.kind == FactKind::DeathOrder
@@ -350,12 +399,12 @@ fn settle_by_office(nodes: &mut [Node], facts: &[&Fact]) {
         } else if n.facts.iter().any(|f| f.speaker_is_office) {
             Some((false, "The office's own record rules it out.".into()))
         } else if n.kind == FactKind::Child
-            && facts.iter().any(|f| f.kind == FactKind::ChildrenComplete && f.speaker_is_office && f.a.as_deref() == Some(&n.b))
+            && facts
+                .iter()
+                .any(|f| f.kind == FactKind::ChildrenComplete && f.speaker_is_office && f.a.as_deref() == Some(&n.b))
         {
             Some((false, format!("The office's full list of {}'s children does not include this name.", n.b)))
-        } else if matches!(n.kind, FactKind::Transfer | FactKind::Mortgage)
-            && facts.iter().any(|f| f.kind == FactKind::Search && f.speaker_is_office && covers(f, n, rs_starts))
-        {
+        } else if matches!(n.kind, FactKind::Transfer | FactKind::Mortgage) && facts.iter().any(|f| f.kind == FactKind::Search && f.speaker_is_office && covers(f, n, rs_starts)) {
             Some((false, "The registry searched this plot for these years and found no such deed.".into()))
         } else {
             None
@@ -374,7 +423,9 @@ fn covers(search: &Fact, n: &Node, rs_starts: Option<i64>) -> bool {
     if n.span.from == i64::MIN || n.span.to == i64::MAX || (!deed.is_empty() && search.found_deeds.iter().any(|d| ref_key(&Some(d.clone())) == deed)) {
         return false;
     }
-    let (Some(mut from), Some(mut to)) = (search.from_year, search.to_year) else { return false };
+    let (Some(mut from), Some(mut to)) = (search.from_year, search.to_year) else {
+        return false;
+    };
     match (rs_starts, search.survey.as_deref()) {
         (Some(y), Some("RS")) => from = from.max(y),
         (Some(y), Some("SA")) => to = to.min(y - 1),
@@ -398,7 +449,11 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
         for f in evidence_facts(n, facts).into_iter().filter(|f| f.firsthand && !f.speaker_is_office) {
             let yes = says_yes(n, f);
             if !gains(&f.speaker, yes, i, nodes, &worlds, facts, file) {
-                if yes { agree.insert(&f.speaker) } else { deny.insert(&f.speaker) };
+                if yes {
+                    agree.insert(&f.speaker)
+                } else {
+                    deny.insert(&f.speaker)
+                };
             }
         }
         let opened = n.facts.iter().any(|f| !f.denies && f.firsthand);
@@ -477,9 +532,9 @@ fn gains(person: &str, version: bool, claim: usize, nodes: &[Node], worlds: &[Wo
     if kin.iter().any(|p| better(&|w| land(p, w)).0) {
         return true;
     }
-    let owed = facts.iter().any(|f| {
-        f.kind == FactKind::MoneyInterest && f.a.as_deref() == Some(person) && !f.denies && f.b.as_ref().is_none_or(|b| *b == file.borrower)
-    });
+    let owed = facts
+        .iter()
+        .any(|f| f.kind == FactKind::MoneyInterest && f.a.as_deref() == Some(person) && !f.denies && f.b.as_ref().is_none_or(|b| *b == file.borrower));
     (owed || kin.contains(&file.borrower)) && better(&|w| w.clear).0
 }
 
@@ -506,7 +561,10 @@ fn enumerate(file: &LoanFile, nodes: &[Node], start: &Start) -> Result<Vec<World
             .map(|n| {
                 // When the order of two deaths is in question, only an office's date fixes them in time.
                 let disputed = n.kind == FactKind::Death && orders.iter().any(|&o| nodes[o].a == n.a || nodes[o].b == n.a);
-                Event { node: n, span: if disputed { office_span(n).unwrap_or(ANY_TIME) } else { n.span } }
+                Event {
+                    node: n,
+                    span: if disputed { office_span(n).unwrap_or(ANY_TIME) } else { n.span },
+                }
             })
             .collect();
         let mut lines = vec![];
@@ -606,7 +664,9 @@ fn walk(file: &LoanFile, events: &[Event], line: &[usize], on: &[&Node], start: 
                     let slot = owners.entry(heir).or_insert(ZERO);
                     *slot = *slot + held * part;
                 }
-                let family = on.iter().filter(|f| (f.kind == FactKind::Child && f.b == n.a) || (f.kind == FactKind::Spouse && (f.a == n.a || f.b == n.a)));
+                let family = on
+                    .iter()
+                    .filter(|f| (f.kind == FactKind::Child && f.b == n.a) || (f.kind == FactKind::Spouse && (f.a == n.a || f.b == n.a)));
                 let docs = family.flat_map(|f| sources(f)).chain(sources(n)).collect();
                 steps.push(step(format!("{} dies owning {}. Heirs: {}", n.a, held.round2(), parts.join("; ")), docs, &owners));
             }
@@ -630,7 +690,11 @@ fn walk(file: &LoanFile, events: &[Event], line: &[usize], on: &[&Node], start: 
                     *slot = *slot + passed;
                 }
                 let deed = n.deed_no.as_ref().map(|d| format!(" by deed {d}")).unwrap_or_default();
-                let short = if wanted > had { format!(" The deed says {}, but {} had only {} that day.", wanted.round2(), n.a, had.round2()) } else { String::new() };
+                let short = if wanted > had {
+                    format!(" The deed says {}, but {} had only {} that day.", wanted.round2(), n.a, had.round2())
+                } else {
+                    String::new()
+                };
                 steps.push(step(format!("{} passes {} to {receiver}{deed}.{short}", n.a, passed.round2()), sources(n), &owners));
             }
             _ => {
@@ -644,27 +708,49 @@ fn walk(file: &LoanFile, events: &[Event], line: &[usize], on: &[&Node], start: 
     let held = owners.get(&file.borrower).copied().unwrap_or(ZERO);
     let mut clear = held;
     for (n, land) in burdens {
-        let (end, what) = if n.kind == FactKind::Mortgage { (FactKind::Release, "mortgage") } else { (FactKind::CourtOrderLifted, "court order") };
+        let (end, what) = if n.kind == FactKind::Mortgage {
+            (FactKind::Release, "mortgage")
+        } else {
+            (FactKind::CourtOrderLifted, "court order")
+        };
         if let Some(r) = on.iter().find(|r| r.kind == end && same_reference(n, &r.deed_no, &r.loan_no)) {
             let docs = sources(n).into_iter().chain(sources(r)).collect();
             steps.push(step(format!("The {what} over {} decimals has ended.", land.round2()), docs, &owners));
             continue;
         }
         // A burden someone else made counts only against land that person has passed on.
-        let kept = if n.a.is_empty() || n.a == file.borrower { ZERO } else { owners.get(&n.a).copied().unwrap_or(ZERO) };
+        let kept = if n.a.is_empty() || n.a == file.borrower {
+            ZERO
+        } else {
+            owners.get(&n.a).copied().unwrap_or(ZERO)
+        };
         let cut = (land - kept).max(ZERO).min(clear);
         if !cut.is_zero() {
             clear = clear - cut;
             steps.push(step(format!("Take away {} decimals under a {what}.", cut.round2()), sources(n), &owners));
         }
     }
-    steps.push(step(format!("{} owns {} decimals, {} of them clear.", file.borrower, held.round2(), clear.round2()), vec![], &owners));
-    World { clear, held, steps, owners, answers: HashMap::new() }
+    steps.push(step(
+        format!("{} owns {} decimals, {} of them clear.", file.borrower, held.round2(), clear.round2()),
+        vec![],
+        &owners,
+    ));
+    World {
+        clear,
+        held,
+        steps,
+        owners,
+        answers: HashMap::new(),
+    }
 }
 
 fn step(text: String, docs: Vec<String>, owners: &Owners) -> Step {
     let docs: BTreeSet<String> = docs.into_iter().collect();
-    Step { text, docs: docs.into_iter().collect(), owners: owners.iter().map(|(p, v)| (p.clone(), v.to_string())).collect() }
+    Step {
+        text,
+        docs: docs.into_iter().collect(),
+        owners: owners.iter().map(|(p, v)| (p.clone(), v.to_string())).collect(),
+    }
 }
 
 fn sources(n: &Node) -> Vec<String> {
@@ -698,7 +784,8 @@ fn heirs(person: &str, on: &[&Node], dead: &HashSet<&str>) -> Vec<(String, Frac)
 }
 
 fn has_living_line(person: &str, on: &[&Node], dead: &HashSet<&str>) -> bool {
-    on.iter().any(|n| n.kind == FactKind::Child && n.b == person && (!dead.contains(n.a.as_str()) || has_living_line(&n.a, on, dead)))
+    on.iter()
+        .any(|n| n.kind == FactKind::Child && n.b == person && (!dead.contains(n.a.as_str()) || has_living_line(&n.a, on, dead)))
 }
 
 fn split_among_children(parent: &str, estate: Frac, on: &[&Node], dead: &HashSet<&str>, out: &mut Vec<(String, Frac)>) {
@@ -740,11 +827,26 @@ fn explain(i: usize, nodes: &[Node], worlds: &[World], facts: &[&Fact], file: &L
             } else {
                 Weight::Witness
             };
-            Evidence { doc_id: f.doc_id.clone(), fact_id: f.id.clone(), quote: f.quote.clone(), speaker: f.speaker.clone(), supports, weight }
+            Evidence {
+                doc_id: f.doc_id.clone(),
+                fact_id: f.id.clone(),
+                quote: f.quote.clone(),
+                speaker: f.speaker.clone(),
+                supports,
+                weight,
+            }
         })
         .collect();
     let key = format!("{:?}:{}>{}#{}", n.kind, n.a, n.b, ref_key(&n.deed_no));
-    Claim { key, kind: n.kind, status: n.status, text: describe(n), reason: n.reason.clone(), evidence, moves }
+    Claim {
+        key,
+        kind: n.kind,
+        status: n.status,
+        text: describe(n),
+        reason: n.reason.clone(),
+        evidence,
+        moves,
+    }
 }
 
 fn describe(n: &Node) -> String {
