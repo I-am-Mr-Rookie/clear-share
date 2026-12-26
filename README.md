@@ -16,6 +16,8 @@ Built by team rookieCoders (Koushik, Kawsar, Tonmoy, Fardin) during the mock hac
 6. **Circulars**: two different models read the circular into the same list of allowed changes. If they differ, each looks again with the other's answer in view. A rule with two meanings ("lower the rate by 10%") is shown both ways for the officer to choose; if the readers still differ, or the rule cannot be expressed exactly, it is refused. Nothing changes before she accepts.
 7. **When the AI does not answer or a photo cannot be read**, the paper is shown as unread, every file it could change becomes Waiting, and Retry reads it again. "Fail the next AI request" on a desk really sends that request to a dead address.
 
+Known limit: the app treats sales and gifts as one kind of transfer. A circular that eases the proof for gifts only ("one witness is enough for a gift") is applied to sales as well. The officer sees every changed file before she accepts.
+
 | Where | What |
 |---|---|
 | `src/reader.rs`, `prompts/facts.md` | reading papers into facts, checking quotes |
