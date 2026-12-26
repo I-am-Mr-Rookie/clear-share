@@ -1,0 +1,13 @@
+{
+  "name": "clear-share-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc-rs -p tsconfig.json --noEmit",
+    "build": "tsc-rs -p tsconfig.json && node -e \"require('fs').cpSync('static','dist',{recursive:true})\"",
+    "mock": "node dev/mock.mjs"
+  },
+  "devDependencies": {
+    "tsc-rs": "0.9.1"
+  }
+}

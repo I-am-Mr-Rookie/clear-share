@@ -1,0 +1,44 @@
+{
+  "id": "demo", "desk_id": "M", "day": 1, "assistant_days": 5, "calls_allowed": 3, "calls_used": 0,
+  "reading": [], "read": 3, "total": 4,
+  "unread": [{ "doc_id": "M-04", "reason": "The AI service took too long.", "may_affect": ["M2"] }],
+  "files": [
+    {
+      "file_id": "M1", "borrower": "Rahim Uddin", "plot": "RS 210", "requested": 500000, "decision": "CHECK", "problem": null, "next_check": "M1-K1",
+      "result": {
+        "file_id": "M1", "low_decimals": 30, "high_decimals": 45, "low_limit": 300000, "high_limit": 450000, "safe_amount": 300000, "best_case_amount": 450000, "low_exact": "30", "high_exact": "45",
+        "claims": [
+          {
+            "key": "Child:Salma>Karim#", "kind": "child", "status": "open", "text": "Salma is a child of Karim Uddin", "reason": "No office has settled it, and not enough people who gain nothing agree.", "moves": true,
+            "evidence": [{ "doc_id": "M-03", "fact_id": "f3", "quote": "করিমের একটা মেয়েও আছে, সালমা।", "speaker": "Jamal Mia", "supports": true, "weight": "witness" }]
+          }
+        ],
+        "low_path": [
+          { "text": "Start: Karim Uddin owns 90 decimals", "docs": ["M1-START"], "owners": { "Karim Uddin": "90" } },
+          { "text": "Karim Uddin dies owning 90. Heirs: Rahim Uddin 2/5 = 36; Sattar Uddin 2/5 = 36; Salma 1/5 = 18", "docs": ["M-01", "M-03"], "owners": { "Rahim Uddin": "36", "Salma": "18", "Sattar Uddin": "36" } },
+          { "text": "Take away 6 decimals under a mortgage.", "docs": ["M-02"], "owners": { "Rahim Uddin": "36", "Salma": "18", "Sattar Uddin": "36" } },
+          { "text": "Rahim Uddin owns 36 decimals, 30 of them clear.", "docs": [], "owners": { "Rahim Uddin": "36" } }
+        ],
+        "high_path": [
+          { "text": "Start: Karim Uddin owns 90 decimals", "docs": ["M1-START"], "owners": { "Karim Uddin": "90" } },
+          { "text": "Rahim Uddin owns 45 decimals, 45 of them clear.", "docs": ["M-01"], "owners": { "Rahim Uddin": "45" } }
+        ],
+        "documents_used": ["M-01", "M-02", "M-03"]
+      }
+    },
+    { "file_id": "M2", "borrower": "আমেনা বেগম", "plot": "RS 88", "requested": 200000, "decision": "PENDING", "result": null, "problem": null, "next_check": null }
+  ],
+  "plan": {
+    "checks": [{ "check_id": "M1-K1", "start_day": 1, "back_day": 2, "why": "If Salma exists the limit falls; the register would settle it." }],
+    "calls": [{ "person_id": "P1", "why": "A neighbour who gains nothing; a free call could settle the same point." }],
+    "not_worth_it": [{ "id": "M1-K2", "why": "Covers the wrong years, so it answers nothing." }]
+  },
+  "papers": [
+    { "doc_id": "M-01", "file_ids": ["M1"], "received_on": "2026-12-20", "given_by": "Union Parishad office", "kind": "Family register", "text": "করিম উদ্দিন, মৃত। সন্তান: পুত্র রহিম উদ্দিন, পুত্র সাত্তার উদ্দিন।", "transcript": null, "photo_url": null, "facts": [{ "id": "f1", "doc_id": "M-01", "file_id": "M1", "kind": "child", "quote": "পুত্র রহিম উদ্দিন", "a": "Rahim Uddin", "b": "Karim Uddin", "sex": "m", "denies": false }] },
+    { "doc_id": "M-02", "file_ids": ["M1"], "received_on": "2026-12-21", "given_by": "Padmapar Bank", "kind": "Mortgage letter", "text": "Rahim Uddin mortgaged 6 decimals of RS plot 210 to this bank. <img src=x onerror=alert(1)> Loan 112/2024.", "transcript": null, "photo_url": null, "facts": [{ "id": "f2", "doc_id": "M-02", "file_id": "M1", "kind": "mortgage", "quote": "mortgaged 6 decimals of RS plot 210", "a": "Rahim Uddin", "b": "the bank", "decimals": 6, "loan_no": "112/2024", "denies": false }] },
+    { "doc_id": "M-03", "file_ids": ["M1"], "received_on": "2026-12-22", "given_by": "Jamal Mia", "kind": "Phone note", "text": "জামাল: 'করিমের একটা মেয়েও আছে, সালমা। আমি নিজে দেখছি।'", "transcript": null, "photo_url": null, "facts": [{ "id": "f3", "doc_id": "M-03", "file_id": "M1", "kind": "child", "quote": "করিমের একটা মেয়েও আছে, সালমা।", "a": "Salma", "b": "Karim Uddin", "sex": "f", "denies": false }] }
+  ],
+  "people": [{ "person_id": "P1", "name": "Jamal Mia", "file_id": "M1", "known_as": "Neighbour, number from M-03" }, { "person_id": "P2", "name": "Sattar Uddin", "file_id": "M1", "known_as": "Brother of the borrower" }],
+  "circulars": [],
+  "history": []
+}
