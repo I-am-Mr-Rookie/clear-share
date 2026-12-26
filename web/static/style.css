@@ -138,3 +138,10 @@ main > div > section.narrow { width: min(680px, calc(100% - 24px)); margin: 16px
 .bubble.mine { align-self: flex-end; background: var(--accent); color: #fff; }
 .reply { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; }
 .reply textarea { flex: 1; min-width: 0; }
+
+/* measured results */
+table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+th, td { padding: 8px 0 8px 12px; text-align: right; border-bottom: 1px solid var(--line, #e6e6ee); }
+tbody th { font-weight: 400; }
+th:first-child, td:first-child { padding-left: 0; text-align: left; }
+pre { overflow-x: auto; padding: 12px; border-radius: 8px; background: #f4f4f8; }

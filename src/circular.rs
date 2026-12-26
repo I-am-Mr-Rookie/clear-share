@@ -7,7 +7,7 @@ use crate::ai::Ai;
 use crate::engine::{FileResult, calculate};
 use crate::model::{Desk, Fact, LoanFile, Policy};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
 const PRIMARY_PROMPT: &str = include_str!("../prompts/circular.md");
@@ -44,7 +44,8 @@ Strict checks:
 - Match mouza names to the exact English names provided in the desk context.
 
 claim_kind values (or null): "death", "death_order", "child", "spouse", "transfer", "mortgage", "release", "court_order", "court_order_lifted". Sales and gifts, registered or not, map to "transfer": that mapping counts as exact and is never a reason to refuse.
-The app already lets witnesses settle only what no office record settles, so a phrase saying a witness rule is only for claims that no record already proves restates how the app always works: it needs no scope or change, never goes in unmapped_sentences and is never a reason to refuse.
+The app already lets witnesses settle only what no office record settles, so a phrase saying a witness rule is only for claims that no record already proves restates how the app always works: it needs no scope or change, never goes in unmapped_sentences and is never a reason to refuse. The same holds for calling the witness "neutral", "independent", "first-hand" or "with nothing to gain": only such witnesses ever count.
+How many days the assistant has or can work this week, in any wording ("only one working day in total"), maps exactly to set_assistant_days.
 
 Allowed change types:
 - {"type": "set_loan_percent", "value": <number>}
@@ -440,8 +441,22 @@ pub async fn evaluate_circular(
 
     let mouzas: BTreeSet<&str> = desk.files.iter().map(|f| f.mouza.as_str()).collect();
     let file_ids: Vec<&str> = desk.files.iter().map(|f| f.file_id.as_str()).collect();
+    // "Reduce the current rate by 10%" has to start from the rate now in force, not from the first one.
+    let in_force = if accepted.is_empty() {
+        String::new()
+    } else {
+        let files: BTreeMap<&str, Policy> = desk.files.iter().map(|f| (f.file_id.as_str(), policy_for_file(f, accepted))).collect();
+        let whole = desk_policy(accepted);
+        format!(
+            "\n- Terms in force now, after earlier circulars. A relative change (\"reduce the current rate by ...\") starts from these, not from the defaults: {}\n- In force now for the desk: assistant days {}, calls allowed {}, questions per call {}",
+            json!(files),
+            whole.effective_assistant_days(desk.assistant_days),
+            whole.effective_calls_allowed(desk.calls_allowed),
+            whole.effective_questions_per_call(desk.questions_per_call)
+        )
+    };
     let user_msg = format!(
-        "Desk context:\n- Mouzas: {:?}\n- File IDs: {:?}\n\nSender: {from}\nCircular text:\n{text}",
+        "Desk context:\n- Mouzas: {:?}\n- File IDs: {:?}{in_force}\n\nSender: {from}\nCircular text:\n{text}",
         mouzas, file_ids
     );
 

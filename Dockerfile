@@ -29,6 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 WORKDIR /app
 COPY --from=rust-build /build/target/release/clear-share /usr/local/bin/clear-share
 COPY --from=web-build /build/web/dist ./web/dist
+COPY bench/results ./bench/results
 COPY --chmod=755 <<'EOF' /usr/local/bin/clear-share-entrypoint
 #!/bin/sh
 set -eu

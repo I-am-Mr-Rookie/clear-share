@@ -73,7 +73,7 @@ export function alertUser(message: string): void {
 export const clearAlert = (): void => void (document.getElementById('alert')!.hidden = true);
 
 /** Runs one request with the button held down, so a slow answer is never sent twice. */
-export async function busy(button: HTMLButtonElement | null, work: () => Promise<void>): Promise<void> {
+export async function busy(button: HTMLButtonElement | HTMLInputElement | null, work: () => Promise<void>): Promise<void> {
   clearAlert();
   const label = button?.textContent ?? '';
   if (button) {

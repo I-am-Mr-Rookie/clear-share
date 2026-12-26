@@ -117,6 +117,7 @@ pub fn router(app: Shared) -> Router {
         .route("/api/desks/{id}/checks/{check_id}", post(set_check))
         .route("/api/desks/{id}/papers", post(add_paper))
         .route("/api/desks/{id}/papers/{doc_id}/retry", post(retry))
+        .route("/api/desks/{id}/papers/{doc_id}/photo", post(clearer_photo))
         .route("/api/desks/{id}/photos/{doc_id}", get(photo))
         .route("/api/desks/{id}/facts/{fact_id}", patch(correct))
         .route("/api/desks/{id}/circulars", post(circulars::preview))
@@ -289,18 +290,26 @@ async fn set_check(State(app): State<Shared>, Path((id, check_id)): Path<(String
         return Err(refuse("A check can only be marked \"started\" or \"back\"."));
     }
     app.change(&live, |r| {
-        if !r.desk.files.iter().flat_map(|f| &f.checks).any(|c| c.check_id == check_id) {
-            return Err(missing("check"));
-        }
+        let found = r
+            .desk
+            .files
+            .iter()
+            .find_map(|f| Some((f.decide_by_day, f.checks.iter().find(|c| c.check_id == check_id)?.days)));
+        let (decide_by, days) = found.ok_or_else(|| missing("check"))?;
         if r.checks.get(&check_id) != Some(&status) {
             if status == "started" {
                 if let Some((other, _)) = week::running(r) {
                     return Err(refuse(format!("The assistant is still on check {other}. One check at a time.")));
                 }
+                let (back, last) = (r.day + days.saturating_sub(1), decide_by.min(week::days(r)));
+                if back > last {
+                    return Err(refuse(format!("Check {check_id} would be back on day {back}, but it is needed by day {last}.")));
+                }
                 r.started.insert(check_id.clone(), r.day);
             }
-            note(r, format!("Check {check_id} marked {status}"));
+            let what = format!("Check {check_id} marked {status}");
             r.checks.insert(check_id, status);
+            note(r, what);
         }
         Ok(())
     })?;
@@ -383,6 +392,38 @@ async fn retry(State(app): State<Shared>, Path((id, doc_id)): Path<(String, Stri
     state_of(&live)
 }
 
+/// Replaces a photo that could not be read.
+async fn clearer_photo(State(app): State<Shared>, Path((id, doc_id)): Path<(String, String)>, parts: Multipart) -> Answer {
+    let live = app.desk(&id)?;
+    let photo = form(parts).await?.remove("photo").unwrap_or_default();
+    let extension = upload::photo_type(&photo).map_err(refuse)?;
+    app.change(&live, |r| {
+        if r.is_reading() || !r.landed.unread.contains_key(&doc_id) {
+            return Err(refuse("Only the photo of a paper that has not been read can be replaced."));
+        }
+        let path = format!("photos/clearer-{}-{doc_id}.{extension}", r.version);
+        let paper = r
+            .desk
+            .documents
+            .iter_mut()
+            .chain(&mut r.added)
+            .find(|p| p.doc_id == doc_id)
+            .ok_or_else(|| missing("paper"))?;
+        store::write_atomic(&app.dir.join(&r.id).join(&path), &photo).map_err(not_saved)?;
+        paper.photo = Some(path);
+        r.causes.push(Cause {
+            what: format!("A clearer photo of paper {doc_id} added"),
+            doc_id: Some(doc_id.clone()),
+            words: None,
+        });
+        r.version += 1;
+        r.done.clear();
+        Ok(())
+    })?;
+    desk::reread(&app, &live).await;
+    state_of(&live)
+}
+
 async fn correct(State(app): State<Shared>, Path((id, fact_id)): Path<(String, String)>, json: Body<Map<String, Value>>) -> Answer {
     let live = app.desk(&id)?;
     let patch = body(json, "the fields to change")?;
@@ -445,13 +486,16 @@ async fn photo(State(app): State<Shared>, Path((id, doc_id)): Path<(String, Stri
     Ok(([(header::CONTENT_TYPE, mime(&path))], bytes).into_response())
 }
 
-/// The measured results, written by the benchmark run.
-async fn proof() -> Result<Response, Fail> {
-    let path = std::env::var("PROOF_FILE").unwrap_or_else(|_| "bench/results/proof.json".into());
-    let bytes = tokio::fs::read(path)
+/// The measured results as the benchmark wrote them, and our notes on where the app is wrong.
+async fn proof() -> Answer {
+    let read = async |name: &str| {
+        let text = tokio::fs::read(format!("bench/results/{name}.json")).await.ok()?;
+        serde_json::from_slice::<serde_json::Value>(&text).ok()
+    };
+    let results = read("proof")
         .await
-        .map_err(|_| Fail(StatusCode::NOT_FOUND, "No measured results have been published yet.".into()))?;
-    Ok(([(header::CONTENT_TYPE, "application/json")], bytes).into_response())
+        .ok_or_else(|| Fail(StatusCode::NOT_FOUND, "No measured results have been published yet.".into()))?;
+    Ok(axum::Json(json!({"results": results, "notes": read("notes").await})))
 }
 
 fn mime(path: &str) -> &'static str {

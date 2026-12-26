@@ -21,7 +21,13 @@ createServer(async (req, res) => {
   const text = Buffer.concat(chunks).toString();
 
   if (path === '/api/proof') {
-    return send(res, 200, { cases: 40, our_app: { safe_amount_right: '36 of 40', lent_above_limit_taka: 0 }, single_prompt: { safe_amount_right: '22 of 40', lent_above_limit_taka: 410000 }, failures: [{ case: 'H-17', what_went_wrong: 'A very long description of one real failure that has to wrap on a narrow phone without scrolling sideways.' }] });
+    const arm = (name, right, above) => ({ arm: name, files: 40, low_right: right, high_right: right, safe_right: right, failed: 0, lent_above_true: above, held_back: 90000, cost_usd: 0.4 });
+    const figures = { low_decimals: 40, high_decimals: 64, safe_amount: 400000 };
+    const row = (name) => ({ file: 'H17', arm: name, low_ok: false, high_ok: true, safe_ok: false, lent_above_true: 0, got: figures, want: { ...figures, low_decimals: 24 }, error: null });
+    return send(res, 200, {
+      results: { desks: 10, model: 'a model', commit: 'abcdef0123', command: 'bench --desks somewhere', summary: [arm('app', 39, 0), arm('single', 38, 410000)], lend: { files: 22, above_true: 0, at_most_in_100: 12.7 }, rows: [row('app'), row('single')] },
+      notes: { about: ['Invented text.'], failures: [{ title: 'Blurred stamps', what: 'A long description of one failure that has to wrap on a narrow phone without scrolling sideways.', notice: 'The paper page shows the words beside the photo.' }] },
+    });
   }
   if (path === '/api/calls/c1') return send(res, 200, call);
   if (path === '/api/calls/c1/reply') {

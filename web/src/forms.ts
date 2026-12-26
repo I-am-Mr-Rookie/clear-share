@@ -1,6 +1,6 @@
 // Open a desk, add a paper, and apply a circular.
 
-import { api, enc, type Preview, type PreviewChange, type State } from './api.js';
+import { api, enc, type Preview, type PreviewChange, type PreviewWeek, type State } from './api.js';
 import { alertUser, beforeAfter, busy, button, el, type Child } from './dom.js';
 import type { Update } from './desk.js';
 
@@ -13,7 +13,7 @@ export function openView(): Child {
     'section',
     { class: 'card narrow' },
     el('h1', {}, 'Clear Share'),
-    el('p', {}, 'Upload one desk as a zip file. Reading the papers takes a few minutes; you can watch each one.'),
+    el('p', {}, 'Upload one desk as a zip file. Reading a desk usually takes one to two minutes.'),
     el(
       'form',
       {
@@ -92,8 +92,13 @@ export function addPaperView(s: State, query: URLSearchParams, update: Update): 
   return el('section', { class: 'narrow' }, el('h1', {}, 'Add a paper'), form);
 }
 
-const changes = (list: PreviewChange[]): Child =>
-  list.length ? list.map((c) => beforeAfter(c.file_id, c.before, c.after)) : el('p', { class: 'muted' }, 'No file would change.');
+const changes = (list: PreviewChange[], week: PreviewWeek | null): Child => {
+  const named = (w: PreviewWeek['before']) => [...w.checks.map((c) => `check ${c}`), ...w.calls.map((c) => `call ${c}`)].join(', ') || 'nothing';
+  return [
+    list.length ? list.map((c) => beforeAfter(c.file_id, c.before, c.after)) : el('p', { class: 'muted' }, 'No file would change.'),
+    week ? el('p', {}, el('b', {}, 'Plan for the week: '), `${named(week.before)} → ${named(week.after)}`) : null,
+  ];
+};
 
 function previewCard(s: State, p: Preview, update: Update): HTMLElement {
   let choice: number | null = null;
@@ -108,10 +113,10 @@ function previewCard(s: State, p: Preview, update: Update): HTMLElement {
   accept.disabled = p.choices.length > 0;
   return el(
     'section',
-    { class: `card ${p.can_apply ? '' : 'warn'}` },
+    { class: `card ${p.can_apply || p.choices.length ? '' : 'warn'}` },
     el('h2', {}, 'How it was understood'),
     el('p', {}, p.understood),
-    p.can_apply
+    p.can_apply || p.choices.length
       ? [
           p.choices.length ? el('p', {}, el('b', {}, 'It can be read in more than one way. Choose one.')) : null,
           p.choices.map((c, i) =>
@@ -129,12 +134,12 @@ function previewCard(s: State, p: Preview, update: Update): HTMLElement {
                     accept.disabled = false;
                   },
                 }),
-                ` ${typeof c === 'string' ? c : (c.understood ?? c.label ?? `Reading ${i + 1}`)}`,
+                ` ${c.label}`,
               ),
-              typeof c !== 'string' && c.changes ? changes(c.changes) : null,
+              changes(c.changes, c.week),
             ),
           ),
-          p.choices.length && !p.changes.length ? null : [el('h3', {}, 'What would change'), changes(p.changes)],
+          p.choices.length ? null : [el('h3', {}, 'What would change'), changes(p.changes, p.week)],
           el('p', { class: 'muted small' }, 'Nothing is changed until you accept.'),
           accept,
         ]

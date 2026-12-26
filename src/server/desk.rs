@@ -143,19 +143,19 @@ fn figures(result: Option<&Value>, next_check: Option<&str>) -> Value {
     })
 }
 
+/// Every file's decision and figures now.
+pub fn standing(r: &Record, plan: &Value) -> Vec<(String, Value)> {
+    let of = |id: &str| figures(result(r, id).ok(), next_check(r, plan, id).as_deref());
+    r.desk.files.iter().map(|f| (f.file_id.clone(), of(&f.file_id))).collect()
+}
+
 /// Once the desk is read in full, writes what has happened since the last time into the history,
 /// with only the files whose figures changed.
 pub fn settle(r: &mut Record) {
     if r.is_reading() || !r.landed.unread.is_empty() {
         return;
     }
-    let plan = week::plan(r);
-    let now: Vec<(String, Value)> = r
-        .desk
-        .files
-        .iter()
-        .map(|f| (f.file_id.clone(), figures(result(r, &f.file_id).ok(), next_check(r, &plan, &f.file_id).as_deref())))
-        .collect();
+    let now = standing(r, &week::plan(r));
     if !r.causes.is_empty() {
         let unknown = figures(None, None);
         let changes: Vec<Value> = now

@@ -1,7 +1,7 @@
 // The desk: files and their decisions, the week plan, papers, history and the failure switch.
 
 import { api, enc, type Call, type DeskFile, type State } from './api.js';
-import { alertUser, avatar, badge, beforeAfter, button, el, money, stats, type Child } from './dom.js';
+import { alertUser, avatar, badge, beforeAfter, busy, button, el, money, stats, type Child } from './dom.js';
 import { openPaper } from './paper.js';
 
 export type Update = (next: State) => void;
@@ -50,6 +50,21 @@ function progress(s: State, update: Update): Child {
   );
 }
 
+function clearerPhoto(s: State, docId: string, update: Update): HTMLElement {
+  const input = el('input', {
+    type: 'file',
+    accept: 'image/*',
+    onchange: () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const data = new FormData();
+      data.append('photo', file);
+      void busy(input, async () => update(await api<State>(`/api/desks/${enc(s.id)}/papers/${enc(docId)}/photo`, 'POST', data)));
+    },
+  });
+  return el('label', { class: 'small' }, 'Or choose a clearer photo of it ', input);
+}
+
 function unreadBox(s: State, update: Update): Child {
   if (!s.unread.length) return null;
   return el(
@@ -64,6 +79,7 @@ function unreadBox(s: State, update: Update): Child {
         el('div', {}, paperLink(s, u.doc_id, null, update), ` ${u.reason}`),
         el('div', { class: 'muted small' }, `Could affect: ${u.may_affect.join(', ') || 'any file'}`),
         button('Try reading again', async () => update(await api<State>(`/api/desks/${enc(s.id)}/papers/${enc(u.doc_id)}/retry`, 'POST'))),
+        s.papers.some((p) => p.doc_id === u.doc_id && p.photo_url) ? clearerPhoto(s, u.doc_id, update) : null,
       ),
     ),
   );

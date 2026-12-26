@@ -104,6 +104,8 @@ struct Node<'a> {
     loan_no: Option<String>,
     status: Status,
     reason: String,
+    /// The statements that did not count when witnesses settled it, because the speaker gains.
+    gaining: Vec<&'a str>,
 }
 
 pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<FileResult, String> {
@@ -125,6 +127,13 @@ pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<Fil
     for c in claims.iter().filter(|c| c.moves || c.status != Status::Open) {
         used.extend(c.evidence.iter().map(|e| e.doc_id.as_str()));
     }
+    // A statement taken back leaves no claim, so the paper that took it back is named here.
+    used.extend(
+        input
+            .iter()
+            .filter(|r| r.kind == FactKind::Retraction && input.iter().any(|f| withdraws(r, f)))
+            .map(|r| r.doc_id.as_str()),
+    );
     let documents_used = used.into_iter().filter(|d| !d.ends_with("-START")).map(String::from).collect();
 
     Ok(FileResult {
@@ -173,10 +182,11 @@ fn limit_of(file: &LoanFile, w: &World, p: &Policy) -> i64 {
 
 /// Rule 13: a statement its source has taken back no longer counts.
 fn taken_back(f: &Fact, all: &[Fact]) -> bool {
-    !f.speaker_is_office
-        && all
-            .iter()
-            .any(|r| r.kind == FactKind::Retraction && r.doc_id != f.doc_id && r.speaker == f.speaker && r.refers_to.contains(&f.doc_id))
+    all.iter().any(|r| withdraws(r, f))
+}
+
+fn withdraws(r: &Fact, f: &Fact) -> bool {
+    !f.speaker_is_office && r.kind == FactKind::Retraction && r.doc_id != f.doc_id && r.speaker == f.speaker && r.refers_to.contains(&f.doc_id)
 }
 
 fn starting_owners(file: &LoanFile, facts: &[&Fact]) -> Result<Start, String> {
@@ -272,6 +282,7 @@ fn build_claims<'a>(facts: &[&'a Fact]) -> Vec<Node<'a>> {
             loan_no: f.loan_no.clone(),
             status: Status::Open,
             reason: String::new(),
+            gaining: vec![],
         });
     }
 
@@ -312,6 +323,7 @@ fn ending_of<'a>(burden: &Node, facts: &[&'a Fact]) -> Option<Node<'a>> {
         loan_no: burden.loan_no.clone(),
         status: Status::Open,
         reason: String::new(),
+        gaining: vec![],
     };
     summarise(&mut n);
     Some(n)
@@ -476,7 +488,7 @@ fn covers(search: &Fact, n: &Node, rs_starts: Option<i64>) -> bool {
 
 // ---------------------------------------------------------------- rule 11: witnesses
 
-fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], start: &Start, policy: &Policy) -> Result<(), String> {
+fn settle_by_witnesses<'a>(file: &LoanFile, nodes: &mut [Node<'a>], facts: &[&'a Fact], start: &Start, policy: &Policy) -> Result<(), String> {
     if nodes.iter().all(|n| n.status != Status::Open) {
         return Ok(());
     }
@@ -485,6 +497,7 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
     for (i, n) in nodes.iter().enumerate().filter(|(_, n)| n.status == Status::Open) {
         let mut agree = HashSet::new();
         let mut deny = HashSet::new();
+        let mut gaining = vec![];
         for f in evidence_facts(n, facts).into_iter().filter(|f| f.firsthand && !f.speaker_is_office) {
             let yes = says_yes(n, f);
             if !gains(&f.speaker, yes, i, nodes, &worlds, facts, file) {
@@ -493,6 +506,8 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
                 } else {
                     deny.insert(&f.speaker)
                 };
+            } else {
+                gaining.push(f.id.as_str());
             }
         }
         let opened = n.facts.iter().any(|f| !f.denies && f.firsthand);
@@ -501,20 +516,21 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
         let agree_ok = !office_only && agree.len() >= needed && if policy.contrary_witness_blocks { deny.is_empty() } else { agree.len() > deny.len() };
         let deny_ok = !office_only && deny.len() >= needed && if policy.contrary_witness_blocks { agree.is_empty() } else { deny.len() > agree.len() };
         if agree_ok {
-            decided.push((i, Status::True, format!("{} people who know it first-hand and gain nothing agree.", agree.len())));
+            decided.push((i, Status::True, format!("{} people who know it first-hand and gain nothing agree.", agree.len()), gaining));
         } else if deny_ok {
-            decided.push((i, Status::False, format!("{} people who know it first-hand and gain nothing deny it.", deny.len())));
+            decided.push((i, Status::False, format!("{} people who know it first-hand and gain nothing deny it.", deny.len()), gaining));
         } else if !opened {
-            decided.push((i, Status::False, "Nobody who knows it first-hand has said this, so it opens nothing.".into()));
+            decided.push((i, Status::False, "Nobody who knows it first-hand has said this, so it opens nothing.".into(), gaining));
         } else if office_only {
-            decided.push((i, Status::Open, "Policy requires an office record for this claim.".into()));
+            decided.push((i, Status::Open, "Policy requires an office record for this claim.".into(), gaining));
         } else {
-            decided.push((i, Status::Open, "No office has settled it, and not enough people who gain nothing agree.".into()));
+            decided.push((i, Status::Open, "No office has settled it, and not enough people who gain nothing agree.".into(), gaining));
         }
     }
-    for (i, status, reason) in decided {
+    for (i, status, reason, gaining) in decided {
         nodes[i].status = status;
         nodes[i].reason = reason;
+        nodes[i].gaining = gaining;
     }
     Ok(())
 }
@@ -867,7 +883,7 @@ fn explain(i: usize, nodes: &[Node], worlds: &[World], facts: &[&Fact], file: &L
                 Weight::Office
             } else if !f.firsthand {
                 Weight::Hearsay
-            } else if n.status == Status::Open && gains(&f.speaker, supports, i, nodes, worlds, facts, file) {
+            } else if n.gaining.contains(&f.id.as_str()) || n.status == Status::Open && gains(&f.speaker, supports, i, nodes, worlds, facts, file) {
                 Weight::Gains
             } else {
                 Weight::Witness

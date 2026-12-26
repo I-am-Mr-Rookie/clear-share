@@ -1,10 +1,11 @@
 //! Measures the app against the simplest alternative on desks whose true history is known.
 //!
-//!   bench --desks bench/dev --arms single,app,later [--model openai/gpt-6.1-terra] [--effort low] [--out results.json]
+//!   bench --desks bench/dev --arms single,app,later [--model openai/gpt-6.1-terra] [--effort low] [--out results.json] [--commit <sha>]
 //!   bench --desks bench/dev --facts D1        prints what was read on one desk
 
 use clear_share::ai::Ai;
-use clear_share::model::Desk;
+use clear_share::model::{Desk, Policy};
+use clear_share::plan::{Decision, PlanState, decide_file, plan_week};
 use clear_share::reader::{Photos, load_folder, paper_text, photo_of};
 use clear_share::server::{MODEL, reading::read_desk};
 use serde::{Deserialize, Serialize};
@@ -40,6 +41,8 @@ struct Row {
     got: Option<Figures>,
     want: Figures,
     true_limit: Option<i64>,
+    /// What the app says on day 1. The single prompt makes no plan, so it has none.
+    decision: Option<Decision>,
     error: Option<String>,
 }
 
@@ -88,7 +91,17 @@ async fn main() {
         println!("{s}");
     }
     if let Some(out) = option("--out") {
-        let report = json!({"desks": root, "model": model, "effort": effort, "command": args.join(" "), "summary": summary, "rows": rows});
+        let lend: Vec<&Row> = rows
+            .iter()
+            .filter(|r| r.arm == "app" && r.decision == Some(Decision::Lend) && r.true_limit.is_some())
+            .collect();
+        let above = lend.iter().filter(|r| r.lent_above_true > 0).count();
+        let report = json!({
+            "desks": folders.len(), "folder": root, "model": model, "effort": effort, "commit": option("--commit"),
+            "command": args.join(" "), "summary": summary,
+            "lend": {"files": lend.len(), "above_true": above, "at_most_in_100": 100.0 * at_most(above, lend.len())},
+            "rows": rows,
+        });
         std::fs::write(&out, serde_json::to_string_pretty(&report).unwrap()).expect("write results");
     }
 }
@@ -96,6 +109,7 @@ async fn main() {
 async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<Row> {
     let (desk, photos) = load_folder(folder).unwrap_or_else(|e| panic!("{}: {e}", folder.display()));
     let truth = truth(folder);
+    let mut decisions = BTreeMap::new();
     let answers = match arm {
         "single" => single_prompt(ai, &desk, &photos).await,
         _ => {
@@ -117,6 +131,12 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
                     fact.as_object_mut().unwrap().retain(|_, v| !v.is_null() && *v != json!([]) && *v != json!(false));
                     println!("{fact}");
                 }
+            }
+            let settled: BTreeMap<_, _> = read.files.iter().filter_map(|(id, r)| Some((id.clone(), r.as_ref().ok()?.clone()))).collect();
+            let plan = plan_week(&desk, 1, &settled, &read.facts, &Policy::default(), &PlanState::default());
+            for file in &desk.files {
+                let result = settled.get(&file.file_id);
+                decisions.insert(file.file_id.clone(), decide_file(file, result, result.is_none(), &plan).0);
             }
             Ok(read.files.into_iter().map(|(id, r)| (id, figures(r))).collect())
         }
@@ -141,6 +161,7 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
                 safe_ok: got.as_ref().is_ok_and(|g| g.safe_amount == want.safe_amount),
                 lent_above_true: true_limit.map_or(0, |t| (loan - t).max(0)),
                 held_back: true_limit.map_or(0, |t| (t.min(file.requested) - loan).max(0)),
+                decision: decisions.get(&file.file_id).copied(),
                 error: got.as_ref().err().cloned(),
                 got: got.ok(),
                 want,
@@ -197,6 +218,28 @@ fn truth(folder: &Path) -> BTreeMap<String, (Figures, Option<i64>)> {
         .iter()
         .map(|(id, v)| (id.clone(), (serde_json::from_value(v.clone()).expect("figures"), v["true_limit"].as_i64())))
         .collect()
+}
+
+/// The highest true rate of bad loans that would still show `bad` or fewer in `n` files one time in twenty.
+fn at_most(bad: usize, n: usize) -> f64 {
+    let as_few = |p: f64| {
+        let mut term = (1.0 - p).powi(n as i32);
+        let mut sum = term;
+        for k in 1..=bad {
+            term *= (n - k + 1) as f64 / k as f64 * p / (1.0 - p);
+            sum += term;
+        }
+        sum
+    };
+    if bad >= n {
+        return 1.0;
+    }
+    let (mut low, mut high) = (0.0, 1.0);
+    for _ in 0..60 {
+        let middle = (low + high) / 2.0;
+        if as_few(middle) > 0.05 { low = middle } else { high = middle }
+    }
+    high
 }
 
 fn summarise(model: &str, arm: &str, rows: &[Row], ai: &Ai, wall: f64) -> Value {

@@ -114,8 +114,19 @@ export interface Preview {
   understood: string;
   can_apply: boolean;
   refusal: string | null;
-  choices: (string | { understood?: string; label?: string; changes?: PreviewChange[] })[];
+  choices: { label: string; changes: PreviewChange[]; week: PreviewWeek | null }[];
   changes: PreviewChange[];
+  week: PreviewWeek | null;
+}
+
+interface Week {
+  checks: string[];
+  calls: string[];
+}
+
+export interface PreviewWeek {
+  before: Week;
+  after: Week;
 }
 
 export interface PreviewChange {

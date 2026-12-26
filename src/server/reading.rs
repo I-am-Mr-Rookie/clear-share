@@ -114,17 +114,24 @@ pub async fn read_desk(
             .await;
             out.facts = first.facts;
             out.transcripts = first.transcripts;
+            let mut unreadable = first.unreadable;
             for (paper, read) in later.iter().zip(readings) {
                 match read {
                     Ok(reading) => {
                         out.facts.extend(reading.facts);
                         out.transcripts.extend(reading.transcripts);
+                        unreadable.extend(reading.unreadable);
                     }
                     Err(e) => {
                         out.unread.insert(paper.doc_id.clone(), e);
                     }
                 }
             }
+            out.unread.extend(
+                unreadable
+                    .into_iter()
+                    .map(|(doc, what)| (doc, format!("The photo cannot be read clearly: {what}. Add a clearer photo of this paper"))),
+            );
         }
     }
 

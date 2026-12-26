@@ -59,6 +59,9 @@ pub struct Record {
     /// The last circular shown to her and not yet accepted.
     #[serde(default)]
     pub proposal: Option<CircularProposal>,
+    /// What the desk stood at when that circular was previewed.
+    #[serde(default)]
+    pub previewed_at: Value,
     #[serde(default)]
     pub calls: Vec<Call>,
     pub causes: Vec<Cause>,
@@ -85,6 +88,7 @@ impl Record {
             started: BTreeMap::new(),
             circulars: vec![],
             proposal: None,
+            previewed_at: Value::Null,
             calls: vec![],
             causes: vec![],
             settled: BTreeMap::new(),

@@ -99,6 +99,15 @@ pub struct NewPaper {
     pub photo: Vec<u8>,
 }
 
+pub fn photo_type(photo: &[u8]) -> Result<&'static str, String> {
+    match photo {
+        [0xff, 0xd8, 0xff, ..] => Ok("jpg"),
+        [0x89, b'P', b'N', b'G', ..] => Ok("png"),
+        [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => Ok("webp"),
+        _ => Err("The photo must be a JPEG, PNG or WebP picture.".into()),
+    }
+}
+
 impl NewPaper {
     /// The paper's id comes from what is on it, so the same papers get the same ids in any order.
     pub fn into_paper(self, desk: &Desk) -> Result<(Paper, Vec<u8>), String> {
@@ -120,13 +129,7 @@ impl NewPaper {
         if !self.check_id.is_empty() && !desk.files.iter().flat_map(|f| &f.checks).any(|c| c.check_id == self.check_id) {
             return Err(format!("There is no check {} on this desk.", self.check_id));
         }
-        let extension = match self.photo.as_slice() {
-            [] => None,
-            [0xff, 0xd8, 0xff, ..] => Some("jpg"),
-            [0x89, b'P', b'N', b'G', ..] => Some("png"),
-            [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => Some("webp"),
-            _ => return Err("The photo must be a JPEG, PNG or WebP picture.".into()),
-        };
+        let extension = if self.photo.is_empty() { None } else { Some(photo_type(&self.photo)?) };
         let mut hash = Sha256::new();
         for part in [&self.given_by, &self.received_on, &self.kind, &self.text, &self.file_id, &self.check_id] {
             hash.update((part.len() as u64).to_le_bytes());

@@ -14,6 +14,7 @@ A desk belongs to a random `id` in the page address. There is no login.
 | `POST /api/desks/{id}/papers` | multipart `given_by`, `received_on`, `kind`, `text`, optional `photo`, `file_id`, `check_id` | State |
 | `POST /api/desks/{id}/papers/{doc_id}/retry` | | State |
 | `PATCH /api/desks/{id}/facts/{fact_id}` | any of the fact's fields, or `{"removed": true}` | State; the record says "corrected by Nasrin" |
+| `POST /api/desks/{id}/papers/{doc_id}/photo` | form with `photo` | State; replaces the photo of a paper that could not be read |
 | `POST /api/desks/{id}/circulars` | `{"from": "...", "text": "..."}` | `{"circular_id", "understood": "...", "can_apply": true, "refusal": null, "choices": [], "changes": [{"file_id", "before", "after"}]}`; nothing is applied yet |
 | `POST /api/desks/{id}/circulars/{circular_id}/accept` | `{"choice": 0}` when there are choices | State |
 | `POST /api/desks/{id}/calls` | `{"person_id": "..."}` | `{"call_id", "link", "messages": [{"from": "bank", "text"}], "questions_left", "ended"}` |

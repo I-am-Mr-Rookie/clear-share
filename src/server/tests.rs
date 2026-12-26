@@ -28,6 +28,11 @@ async fn fake_answer(body: axum::Json<Value>) -> Response {
     static REFUSED: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(Default::default);
     let content = body["messages"][1]["content"].as_array().unwrap();
     let user = content[0]["text"].as_str().unwrap();
+    if let Some((_, circular)) = user.split_once("Circular text:\n") {
+        let change = json!({"change": {"type": "set_loan_percent", "value": circular.trim().parse::<f64>().unwrap()}});
+        let answer = json!({"status": "exact", "understood": "A new rate", "readings": [{"label": "one", "changes": [change]}]});
+        return axum::Json(json!({"choices": [{"message": {"content": answer.to_string()}}]})).into_response();
+    }
     let fact = |kind: &str, quote: &str| json!({"doc_id": "x", "file_id": "F1", "kind": kind, "quote": quote, "speaker": "Office", "speaker_is_office": true});
     let refused = || (StatusCode::UNAUTHORIZED, axum::Json(json!({"error": {"message": "test refusal"}}))).into_response();
     // Only the papers this request is for: all of the first ones, or the one after "NEW PAPER".
@@ -41,6 +46,7 @@ async fn fake_answer(body: axum::Json<Value>) -> Response {
         facts.push(start);
     }
     let mut transcripts = json!({});
+    let mut unreadable = json!({});
     for paper in asked.split("PAPER ").skip(1).filter(|p| p.contains("typed text: ")) {
         let doc = paper.lines().next().unwrap();
         let text = paper.split_once("typed text: ").unwrap().1.lines().next().unwrap();
@@ -63,11 +69,19 @@ async fn fake_answer(body: axum::Json<Value>) -> Response {
         }));
         if paper.contains("photo: attached") {
             transcripts[doc] = json!(text);
+            if words.contains(&"BLURRED") && image_is(&content[1], &[0xff, 0xd8, 0xff, 0x00]) {
+                unreadable[doc] = json!("the date");
+            }
         }
     }
     let transcript = transcripts.as_object().unwrap().values().next().cloned();
-    let answer = json!({"facts": facts, "transcripts": transcripts, "transcript": transcript});
+    let answer = json!({"facts": facts, "transcripts": transcripts, "transcript": transcript, "unreadable": unreadable});
     axum::Json(json!({"choices": [{"message": {"content": answer.to_string()}}]})).into_response()
+}
+
+fn image_is(content: &Value, bytes: &[u8]) -> bool {
+    let data = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, bytes);
+    content["image_url"]["url"].as_str().is_some_and(|url| url.ends_with(&data))
 }
 
 /// Starts the stand-in once and points every `Ai` made afterwards at it.
@@ -244,7 +258,6 @@ async fn upload_reads_the_desk_and_bad_requests_change_nothing() {
 
     for (status, (got, answer)) in [
         (404, server.get("/api/desks/nothing").await),
-        (404, server.get("/api/proof").await),
         (404, server.get("/api/nothing").await),
         (400, server.post(&format!("/api/desks/{id}/day"), json!({"day": "soon"})).await),
         (400, server.post(&format!("/api/desks/{id}/day"), json!({"day": 9})).await),
@@ -282,6 +295,47 @@ async fn an_unread_paper_leaves_files_pending_until_it_is_read() {
     let change = &state["history"][0]["changes"][0];
     assert_eq!((&change["from"]["safe_amount"], &change["to"]["safe_amount"]), (&json!(40_000), &json!(35_000)));
     assert_eq!(change["because"], "MORTGAGE 10 2012 FAIL");
+}
+
+#[tokio::test]
+async fn the_assistant_is_busy_until_a_check_is_over() {
+    let server = Server::start(&scratch("busy")).await;
+    let (id, _) = server.upload("busy", &["SALE 20 2010"]).await;
+    let check = async |status: &str| server.post(&format!("/api/desks/{id}/checks/F1-K1"), json!({"status": status})).await;
+    server.post(&format!("/api/desks/{id}/day"), json!({"day": 6})).await;
+    assert_eq!(check("started").await.0, 400);
+    server.post(&format!("/api/desks/{id}/day"), json!({"day": 5})).await;
+    assert_eq!(check("started").await.0, 200);
+}
+
+#[tokio::test]
+async fn a_circular_shown_before_a_new_paper_must_be_shown_again() {
+    let server = Server::start(&scratch("stale")).await;
+    let (id, _) = server.upload("stale", &["SALE 20 2010"]).await;
+    let circulars = format!("/api/desks/{id}/circulars");
+    let show = async || server.post(&circulars, json!({"from": "Head Office", "text": "25"})).await.1;
+    let accept = async |shown: &Value| server.post(&format!("{circulars}/{}/accept", shown["circular_id"].as_str().unwrap()), json!({})).await;
+
+    let shown = show().await;
+    assert_eq!(shown["changes"][0]["after"]["safe_amount"], 20_000, "{shown}");
+    server.add(&id, "SALE 10 2011").await;
+    server.settled(&id).await;
+    assert_eq!(accept(&shown).await.0, 409);
+    assert_eq!(accept(&show().await).await.0, 200);
+    assert_eq!(file(&server.settled(&id).await), ("LEND", &json!(17_000)));
+}
+
+#[tokio::test]
+async fn a_blurred_photo_keeps_files_pending_until_a_clearer_one_comes() {
+    let server = Server::start(&scratch("blurred")).await;
+    let (id, state) = server.upload("blurred", &["SALE 20 2010 BLURRED", "MORTGAGE 10 2012"]).await;
+    assert_eq!(file(&state), ("PENDING", &Value::Null));
+    assert_eq!(state["unread"][0]["doc_id"], "P-1");
+    assert_eq!(state["unread"].as_array().unwrap().len(), 1);
+
+    let photo: [(&str, &[u8]); 1] = [("photo", &[0xff, 0xd8, 0xff, 0x01])];
+    assert_eq!(server.form(&format!("/api/desks/{id}/papers/P-1/photo"), &photo).await.0, 200);
+    assert_eq!(file(&server.settled(&id).await), ("LEND", &json!(35_000)));
 }
 
 #[tokio::test]

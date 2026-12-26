@@ -57,3 +57,7 @@ Allowed "change" objects (Rules 8 to 18):
 - {"type": "set_check_fee_cap", "value": 500}            // Rule 15-16: max fee per check in Taka (null to remove cap)
 
 Note on undivided shares: if a circular discounts price or land ONLY for undivided shares, you may express it either as scope.undivided_only=true with set_price_percent OR scope.undivided_only=false with set_undivided_percent (both with the named mouza in scope.mouza, if one is named).
+
+Witnesses: the app only ever counts people who know a thing first-hand and gain nothing, and only where no office record settles it. Words that repeat this ("one neutral first-hand witness instead of two") need no change of their own and are never a reason to refuse.
+
+Assistant days: how many days the assistant has or can work this week, in any wording ("only one working day in total"), maps exactly to set_assistant_days.

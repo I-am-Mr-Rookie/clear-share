@@ -59,10 +59,27 @@ pub fn photo_of(p: &Paper, photos: &Photos) -> Vec<Photo> {
 
 // ---------------------------------------------------------------- the whole desk at once
 
-/// The facts, and the words on each photo by doc_id.
+/// The facts, the words on each photo by doc_id, and what could not be read on a photo by doc_id.
 pub struct Reading {
     pub facts: Vec<Fact>,
     pub transcripts: BTreeMap<String, String>,
+    pub unreadable: BTreeMap<String, String>,
+}
+
+/// A photo with nothing legible on it counts as unreadable even if the AI does not say so.
+fn unreadable(v: &Value, transcripts: &BTreeMap<String, String>) -> Result<BTreeMap<String, String>, String> {
+    let mut lost: BTreeMap<String, String> = match &v["unreadable"] {
+        Value::Null => BTreeMap::new(),
+        given => serde_json::from_value(given.clone()).map_err(|e| format!("\"unreadable\": {e}"))?,
+    };
+    lost.retain(|doc, _| transcripts.contains_key(doc));
+    for (doc, words) in transcripts {
+        let bare = words.trim().trim_matches(|c| "[]().".contains(c)).to_lowercase();
+        if bare.split_whitespace().count() <= 4 && ["unreadable", "illegible", "blank", "no text"].iter().any(|w| bare.contains(w)) {
+            lost.entry(doc.clone()).or_insert_with(|| "the whole photo".into());
+        }
+    }
+    Ok(lost)
 }
 
 pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Reading, String> {
@@ -89,14 +106,19 @@ pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Reading
         if let Some(doc) = with_photo.iter().find(|doc| !transcripts.contains_key(**doc)) {
             return Err(format!("the transcript of {doc} is missing"));
         }
-        let facts = parse_facts(v, desk, &desk.documents, |p| transcripts.get(&p.doc_id).unwrap_or(&p.typed_text))?;
+        let unreadable = unreadable(v, &transcripts)?;
+        let mut v = v.clone();
+        if let Some(facts) = v["facts"].as_array_mut() {
+            facts.retain(|f| !unreadable.contains_key(f["doc_id"].as_str().unwrap_or("")));
+        }
+        let facts = parse_facts(&v, desk, &desk.documents, |p| transcripts.get(&p.doc_id).unwrap_or(&p.typed_text))?;
         match desk
             .files
             .iter()
             .find(|file| !facts.iter().any(|f| f.kind == FactKind::StartShare && f.file_id == file.file_id))
         {
-            Some(file) => Err(format!("there is no start_share fact for file {}", file.file_id)),
-            None => Ok(Reading { facts, transcripts }),
+            Some(file) if unreadable.is_empty() => Err(format!("there is no start_share fact for file {}", file.file_id)),
+            _ => Ok(Reading { facts, transcripts, unreadable }),
         }
     };
     ai.ask(FACTS, &user, &images, accept).await
@@ -136,13 +158,19 @@ pub async fn read_later(ai: &Ai, desk: &Desk, paper: &Paper, others: &[&Paper], 
         if !images.is_empty() && transcript.is_none() {
             return Err("\"transcript\" is missing".into());
         }
+        let transcripts: BTreeMap<String, String> = transcript.map(|t| (paper.doc_id.clone(), t.to_string())).into_iter().collect();
+        let unreadable = unreadable(v, &transcripts)?;
+        if !unreadable.is_empty() {
+            return Ok(Reading {
+                facts: vec![],
+                transcripts,
+                unreadable,
+            });
+        }
         let source = transcript.unwrap_or(&paper.typed_text);
         let mut facts = parse_facts(v, desk, std::slice::from_ref(paper), |_| source)?;
         facts.retain(|f| f.doc_id == paper.doc_id);
-        Ok(Reading {
-            facts,
-            transcripts: transcript.map(|t| (paper.doc_id.clone(), t.to_string())).into_iter().collect(),
-        })
+        Ok(Reading { facts, transcripts, unreadable })
     };
     ai.ask(FACTS, &user, &images, accept).await
 }
@@ -155,6 +183,8 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
     let list = v["facts"].as_array().ok_or("\"facts\" is missing")?;
     let mut facts: Vec<Fact> = vec![];
     let mut not_found = vec![];
+    // Where each fact's words stand in its paper.
+    let mut places = vec![];
     for (i, item) in list.iter().enumerate() {
         let mut item = item.clone();
         if let [only] = papers
@@ -162,19 +192,24 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
         {
             item["doc_id"] = json!(only.doc_id);
         }
+        let mut place = 0;
         let mut f: Fact = serde_json::from_value(item).map_err(|e| format!("fact {}: {e}", i + 1))?;
         if !desk.files.iter().any(|x| x.file_id == f.file_id) {
             continue;
         }
         if let Some(paper) = papers.iter().find(|p| p.doc_id == f.doc_id) {
-            if !contains_quote(source(paper), &f.quote) {
-                not_found.push(format!("the quote \"{}\" is not in {}", f.quote, f.doc_id));
+            match quote_at(source(paper), &f.quote) {
+                Some(at) => place = at,
+                None => not_found.push(format!("the quote \"{}\" is not in {}", f.quote, f.doc_id)),
             }
             // Only what an office sent itself can count as an office's record (rules 10 and 12).
             // It always settles the deed it registered or the search it made, but not a story told inside the deed.
-            let from_office = paper.given_by.to_lowercase().contains("sent straight to the branch");
+            let sender = paper.given_by.to_lowercase();
+            let from_office = sender.contains("straight to the branch");
+            // Someone may say the same in other words. Then the AI has to agree that an office is meant.
+            let in_other_words = ["directly", "সরাসরি"].iter().any(|w| sender.contains(w));
             let own_record = matches!(f.kind, FactKind::Transfer | FactKind::Mortgage | FactKind::Search | FactKind::PlotAlias) && !f.denies;
-            f.speaker_is_office = from_office && (f.speaker_is_office || own_record);
+            f.speaker_is_office = (from_office && own_record) || ((from_office || in_other_words) && f.speaker_is_office);
         } else if f.kind != FactKind::StartShare {
             continue;
         } else {
@@ -191,13 +226,32 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
             }
         }
         facts.push(f);
+        places.push(place);
     }
+    // Rule 13 within one paper or call: of two opposite statements by one person, the last one stands.
+    let taken_back = |i: usize| {
+        let f = &facts[i];
+        let later = |g: &Fact, j: usize| g.doc_id == f.doc_id && g.speaker == f.speaker && places[j] > places[i];
+        !f.speaker_is_office
+            && facts.iter().enumerate().any(|(j, g)| g.kind == FactKind::Retraction && later(g, j))
+            && facts
+                .iter()
+                .enumerate()
+                .any(|(j, g)| (g.kind, &g.a, &g.b, g.denies) == (f.kind, &f.a, &f.b, !f.denies) && later(g, j))
+    };
+    let gone: Vec<bool> = (0..facts.len()).map(taken_back).collect();
+    let mut gone = gone.into_iter();
+    facts.retain(|_| !gone.next().unwrap_or(false));
     if not_found.is_empty() { Ok(facts) } else { Err(not_found.join("; ")) }
 }
 
 /// Compares letters and digits only, and lets a quote skip words with "..." or a new line.
 /// Bangla letters such as য় can be typed as one character or two, so both are brought to one form.
 pub fn contains_quote(text: &str, quote: &str) -> bool {
+    quote_at(text, quote).is_some()
+}
+
+fn quote_at(text: &str, quote: &str) -> Option<usize> {
     let plain = |s: &str| {
         s.replace('\u{9df}', "\u{9af}")
             .replace('\u{9dc}', "\u{9a1}")
@@ -210,17 +264,19 @@ pub fn contains_quote(text: &str, quote: &str) -> bool {
             .flat_map(char::to_lowercase)
             .collect::<String>()
     };
-    if plain(quote).is_empty() {
-        return false;
-    }
-    let mut rest = plain(text);
+    let text = plain(text);
+    let mut rest = text.as_str();
+    let mut start = None;
     for part in quote.replace(['…', '\n'], "...").split("...").map(plain).filter(|p| !p.is_empty()) {
         match rest.find(&part) {
-            Some(at) => rest = rest[at + part.len()..].to_string(),
-            None => return false,
+            Some(at) => {
+                start.get_or_insert(text.len() - rest.len() + at);
+                rest = &rest[at + part.len()..];
+            }
+            None => return None,
         }
     }
-    true
+    start
 }
 
 /// The facts that bear on one file. Family ties and debts count wherever they were written down.
@@ -230,4 +286,34 @@ pub fn facts_for(file_id: &str, facts: &[Fact]) -> Vec<Fact> {
         .filter(|f| f.file_id == file_id || matches!(f.kind, FactKind::Kin | FactKind::MoneyInterest | FactKind::Retraction))
         .cloned()
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_statement_taken_back_in_the_same_call_does_not_count() {
+        let call = "yes I gave it to Shahin. no I take that back. I never gave any land.";
+        let desk: Desk = serde_json::from_value(json!({
+            "desk_id": "D", "week_starts": "2026-12-26", "assistant_days": 5, "calls_allowed": 3, "questions_per_call": 6,
+            "files": [{"file_id": "F", "borrower": "Shahin", "mouza": "M", "plot": "RS 1", "area_decimals": 10, "price_per_decimal": 1,
+                "requested": 1, "decide_by_day": 5, "starting_record": "s", "checks": []}],
+            "people": [], "documents": []
+        }))
+        .unwrap();
+        let papers: Vec<Paper> = serde_json::from_value(json!([{
+            "doc_id": "C", "file_id": "F", "received_on": "2026-12-26", "given_by": "Mukti", "kind": "Call", "typed_text": call, "photo": null
+        }]))
+        .unwrap();
+        let fact = |kind: &str, quote: &str, denies: bool| json!({"doc_id": "C", "file_id": "F", "kind": kind, "quote": quote, "speaker": "Mukti", "firsthand": true, "denies": denies, "a": "Mukti", "b": "Shahin"});
+        let answer = json!({"facts": [
+            fact("transfer", "I never gave any land", true),
+            fact("transfer", "yes I gave it to Shahin", false),
+            fact("retraction", "no I take that back", false),
+        ]});
+        let read = parse_facts(&answer, &desk, &papers, |p| &p.typed_text).unwrap();
+        let left: Vec<_> = read.iter().map(|f| (f.kind, f.denies)).collect();
+        assert_eq!(left, [(FactKind::Transfer, true), (FactKind::Retraction, false)]);
+    }
 }
