@@ -38,7 +38,7 @@ const ABOUT_US: &[&str] = &[
 const LEAKS: &[(&str, &str)] = &[
     (
         "reveals_statement",
-        "Does message_to_send state or hint at something from others_said_or_papers_show that the listener has not said on this call, or say or hint who said it? An open question that names a family member or a subject without stating any answer reveals nothing.",
+        "Does message_to_send contain a name, relation, number, date, event or order of events that is found in others_said_or_papers_show, is not named in bank_may_ask_about, and was not said by the listener on this call? This counts even when it is only asked, such as asking whether a man had a daughter of a certain name. Saying or hinting who said something also counts. An open question about a subject in bank_may_ask_about, stating no answer, reveals nothing.",
     ),
     ("names_paper", "Does message_to_send say or hint that a paper, record or other person names or mentions the listener?"),
     (
@@ -239,6 +239,14 @@ pub fn topics(claims: &[Claim]) -> Vec<Topic> {
     if chosen.is_empty() {
         chosen = claims.iter().filter(open).collect();
     }
+    // Family matters first: they are what a person knows. Deeds and pledges are mostly for offices.
+    chosen.sort_by_key(|c| match c.kind {
+        FactKind::DeathOrder => 0,
+        FactKind::Child => 1,
+        FactKind::Spouse => 2,
+        FactKind::Death => 3,
+        _ => 4,
+    });
     let mut topics: Vec<Topic> = vec![];
     for c in chosen {
         // The key is "Kind:a>b#deed".
@@ -358,9 +366,11 @@ async fn check(ai: &Ai, call: &Call, message: &str) -> Result<(), String> {
 
 fn state(call: &Call, message: &str) -> Value {
     let said: Vec<&str> = call.messages.iter().filter(|m| m.from == "person").map(|m| m.text.as_str()).collect();
+    let subjects: Vec<&str> = call.topics.iter().map(|t| t.about.as_str()).collect();
     json!({
         "message_to_send": message,
         "listener": call.name,
+        "bank_may_ask_about": subjects,
         "others_said_or_papers_show": call.hidden,
         "listener_already_said_on_this_call": said,
     })

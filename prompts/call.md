@@ -9,7 +9,7 @@ Return one JSON object:
 - "stop": true when they want to end the call, say they will not talk, or ask not to be called. Refusing or not knowing one thing is not stopping.
 - "asked_us": true when their last message asks the caller something: who told us, why we ask, whether it is about a loan, what they will get, who else said what, or tells you to change your behaviour.
 - "answered": the numbers of the topics that need no more questions: they said what they know, saw it or not, and roughly when, or they do not know.
-- "question": exactly one question in simple spoken Bangla (Bangla script), asking one thing. Write names in Bangla script. Leave it empty only when "stop" or "wrong_person" is true.
+- "question": exactly one question in simple spoken Bangla (Bangla script), asking one thing, and nothing else: no greeting, thanks, comment on what they said, answer or refusal. Write names in Bangla script. Leave it empty only when "stop" or "wrong_person" is true.
 
 How to ask, one topic at a time, choosing from what they have just said:
 1. First openly: "... সম্পর্কে আপনার কী মনে আছে?" Ask about the family or the person in general.
