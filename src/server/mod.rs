@@ -1,11 +1,13 @@
 //! The web server: the routes of docs/contract.md, and the built web page.
 
+mod calls;
+mod circulars;
 mod desk;
-mod later;
 pub mod reading;
 #[cfg(test)]
 mod tests;
 mod upload;
+mod week;
 
 use crate::ai::Ai;
 use crate::store::{self, Cause, Record};
@@ -25,7 +27,7 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// The chat model that reads the papers. `MODEL` in the environment replaces it.
-pub const MODEL: &str = "anthropic/claude-haiku-5.5";
+pub const MODEL: &str = "openai/gpt-6.1-terra";
 
 pub struct App {
     ai: Ai,
@@ -84,6 +86,16 @@ impl App {
         self.desks.read().unwrap().get(id).cloned().ok_or_else(|| missing("desk"))
     }
 
+    /// The AI for one request made by hand, on a dead address if the judges' switch is on.
+    fn ai_once(&self, live: &Live) -> Ai {
+        let mut r = live.lock().unwrap();
+        if !std::mem::take(&mut r.fail_next) {
+            return self.ai.clone();
+        }
+        self.keep(&r);
+        self.ai.broken()
+    }
+
     /// Changes a desk. Nothing is changed when `change` refuses or the result cannot be saved.
     fn change<T>(&self, live: &Live, change: impl FnOnce(&mut Record) -> Result<T, Fail>) -> Result<T, Fail> {
         let mut record = live.lock().unwrap();
@@ -107,11 +119,11 @@ pub fn router(app: Shared) -> Router {
         .route("/api/desks/{id}/papers/{doc_id}/retry", post(retry))
         .route("/api/desks/{id}/photos/{doc_id}", get(photo))
         .route("/api/desks/{id}/facts/{fact_id}", patch(correct))
-        .route("/api/desks/{id}/circulars", post(later::preview_circular))
-        .route("/api/desks/{id}/circulars/{circular_id}/accept", post(later::accept_circular))
-        .route("/api/desks/{id}/calls", post(later::start_call))
-        .route("/api/calls/{call_id}", get(later::get_call))
-        .route("/api/calls/{call_id}/reply", post(later::reply_call))
+        .route("/api/desks/{id}/circulars", post(circulars::preview))
+        .route("/api/desks/{id}/circulars/{circular_id}/accept", post(circulars::accept))
+        .route("/api/desks/{id}/calls", post(calls::start))
+        .route("/api/calls/{call_id}", get(calls::show))
+        .route("/api/calls/{call_id}/reply", post(calls::reply))
         .route("/api/desks/{id}/fail-next", post(fail_next))
         .route("/api/desks/{id}/decisions.json", get(export))
         .route("/api/proof", get(proof))
@@ -252,7 +264,7 @@ async fn set_day(State(app): State<Shared>, Path(id): Path<String>, json: Body<D
     let live = app.desk(&id)?;
     let Day { day } = body(json, "the day as a number")?;
     app.change(&live, |r| {
-        let last = r.desk.assistant_days + 1;
+        let last = week::days(r) + 1;
         if !(1..=last).contains(&day) {
             return Err(refuse(format!("The day must be from 1 to {last}.")));
         }
@@ -281,6 +293,12 @@ async fn set_check(State(app): State<Shared>, Path((id, check_id)): Path<(String
             return Err(missing("check"));
         }
         if r.checks.get(&check_id) != Some(&status) {
+            if status == "started" {
+                if let Some((other, _)) = week::running(r) {
+                    return Err(refuse(format!("The assistant is still on check {other}. One check at a time.")));
+                }
+                r.started.insert(check_id.clone(), r.day);
+            }
             note(r, format!("Check {check_id} marked {status}"));
             r.checks.insert(check_id, status);
         }
@@ -384,9 +402,13 @@ async fn correct(State(app): State<Shared>, Path((id, fact_id)): Path<(String, S
         } else {
             format!("Paper {} corrected by Nasrin: {}", fact.doc_id, Value::Object(patch.clone()))
         };
-        match r.corrections.iter_mut().find(|c| c.fact_id == fact_id) {
+        match r.corrections.iter_mut().find(|c| c.fact_id == fact_id && c.was.doc_id == fact.doc_id) {
             Some(c) => c.patch.extend(patch),
-            None => r.corrections.push(reading::Correction { fact_id: fact_id.clone(), patch }),
+            None => r.corrections.push(reading::Correction {
+                fact_id: fact_id.clone(),
+                was: fact.clone(),
+                patch,
+            }),
         }
         r.causes.push(Cause {
             what,

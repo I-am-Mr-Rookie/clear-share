@@ -38,6 +38,7 @@ function progress(s: State, update: Update): Child {
     { class: 'card' },
     el('h2', {}, `Reading papers: ${s.read} of ${s.total} read`),
     el('progress', { max: s.total || 1, value: s.read }),
+    s.read ? null : el('p', { class: 'muted' }, 'A new desk is read as a whole, which usually takes one to two minutes. You can leave this page and come back.'),
     el(
       'ul',
       { class: 'papers' },
@@ -163,7 +164,7 @@ function plan(s: State, update: Update): HTMLElement {
         }
       },
     },
-    Array.from({ length: s.assistant_days }, (_, i) => el('option', { value: i + 1, selected: i + 1 === s.day }, `Day ${i + 1}`)),
+    Array.from({ length: s.assistant_days + 1 }, (_, i) => el('option', { value: i + 1, selected: i + 1 === s.day }, `Day ${i + 1}`)),
   );
   return el(
     'section',
@@ -171,23 +172,26 @@ function plan(s: State, update: Update): HTMLElement {
     el('h2', {}, 'This week'),
     el('label', { class: 'inline' }, 'Today is ', day),
     calls,
-    s.plan.checks.map((c) =>
-      el(
+    s.plan.checks.map((c) => {
+      const description = s.files.flatMap((f) => f.checks).find((x) => x.check_id === c.check_id);
+      const started = s.check_status[c.check_id] === 'started';
+      return el(
         'div',
         { class: 'row' },
         el('b', {}, `${c.check_id} · day ${c.start_day}${c.back_day > c.start_day ? `–${c.back_day}` : ''}`),
+        description ? el('div', {}, `${description.what} · fee ${money(description.fee)}`) : null,
         el('div', { class: 'small' }, c.why),
         el(
           'div',
           {},
-          button('It has started', check(c.check_id, 'started')),
+          started ? null : button('It has started', check(c.check_id, 'started')),
           button('Answer is back', async () => {
             await check(c.check_id, 'back')();
             location.hash = `#/d/${enc(s.id)}/add?check=${enc(c.check_id)}`;
           }),
         ),
-      ),
-    ),
+      );
+    }),
     !calls.length && !s.plan.checks.length ? el('p', { class: 'muted' }, 'No call or check is planned.') : null,
     el(
       'details',
@@ -213,7 +217,7 @@ export function deskView(s: State, update: Update): Child {
   return [
     el('header', { class: 'split' }, el('h1', {}, 'Files'), el('a', { class: 'btn primary', href: `#/d/${enc(s.id)}/add` }, 'Add a paper')),
     stats(
-      ['Working day', `${s.day} of ${s.assistant_days}`],
+      ['Working day', s.day > s.assistant_days ? 'Week over' : `${s.day} of ${s.assistant_days}`],
       ['Papers read', `${s.read} of ${s.total}`],
       ['Calls used', `${s.calls_used} of ${s.calls_allowed}`],
     ),

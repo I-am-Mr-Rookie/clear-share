@@ -1,6 +1,8 @@
 //! What is kept for each desk: one JSON file and its photos under `DATA_DIR/<id>/`. Every file is
 //! written beside its target and renamed, so a crash leaves the old one or the new one.
 
+use crate::call::Call;
+use crate::circular::{AcceptedCircular, CircularProposal};
 use crate::model::{Desk, Fact, Paper};
 use crate::server::reading::Correction;
 use serde::{Deserialize, Serialize};
@@ -48,6 +50,17 @@ pub struct Record {
     pub day: u32,
     /// "started" or "back", by check_id.
     pub checks: BTreeMap<String, String>,
+    /// The day each check was started.
+    #[serde(default)]
+    pub started: BTreeMap<String, u32>,
+    /// Accepted circulars, in the order she accepted them.
+    #[serde(default)]
+    pub circulars: Vec<AcceptedCircular>,
+    /// The last circular shown to her and not yet accepted.
+    #[serde(default)]
+    pub proposal: Option<CircularProposal>,
+    #[serde(default)]
+    pub calls: Vec<Call>,
     pub causes: Vec<Cause>,
     /// Each file's figures the last time nothing was pending.
     pub settled: BTreeMap<String, Value>,
@@ -69,6 +82,10 @@ impl Record {
             corrections: vec![],
             day: 1,
             checks: BTreeMap::new(),
+            started: BTreeMap::new(),
+            circulars: vec![],
+            proposal: None,
+            calls: vec![],
             causes: vec![],
             settled: BTreeMap::new(),
             history: vec![],

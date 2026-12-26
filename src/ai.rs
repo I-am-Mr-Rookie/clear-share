@@ -21,6 +21,7 @@ pub struct Ai {
     pub model: String,
     pub effort: Option<String>,
     key: String,
+    openai_key: Option<String>,
     url: String,
     cache: PathBuf,
     pub usage: Arc<Mutex<Usage>>,
@@ -40,6 +41,10 @@ enum Failure {
 
 const ATTEMPTS: u32 = 3;
 const UNPLUGGED: &str = "http://127.0.0.1:9";
+const OPENROUTER: &str = "https://openrouter.ai/api/v1";
+const OPENAI: &str = "https://api.openai.com/v1";
+/// Dollars per million tokens in and out of GPT-6.1 Terra, the only model used straight from OpenAI.
+const TERRA_PRICE: (f64, f64) = (1.0, 5.0);
 
 impl Ai {
     pub fn new(model: &str, effort: Option<String>) -> Self {
@@ -48,7 +53,8 @@ impl Ai {
             model: model.into(),
             effort,
             key: std::env::var("OPENROUTER_API_KEY").unwrap_or_default(),
-            url: std::env::var("AI_URL").unwrap_or_else(|_| "https://openrouter.ai/api/v1".into()),
+            openai_key: std::env::var("OPENAI_API_KEY").ok().filter(|k| !k.is_empty()),
+            url: std::env::var("AI_URL").unwrap_or_else(|_| OPENROUTER.into()),
             cache: std::env::var("CACHE_DIR").unwrap_or_else(|_| "data/cache".into()).into(),
             usage: Arc::default(),
         }
@@ -159,11 +165,20 @@ impl Ai {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
             "response_format": {"type": "json_object"},
-            "max_tokens": 24_000,
-            "usage": {"include": true},
         });
-        if let Some(effort) = &self.effort {
-            body["reasoning"] = json!({"effort": effort});
+        let limit = 24_000;
+        if let Some((model, _)) = self.direct() {
+            body["model"] = json!(model);
+            body["max_completion_tokens"] = json!(limit);
+            if let Some(effort) = &self.effort {
+                body["reasoning_effort"] = json!(effort);
+            }
+        } else {
+            body["max_tokens"] = json!(limit);
+            body["usage"] = json!({"include": true});
+            if let Some(effort) = &self.effort {
+                body["reasoning"] = json!({"effort": effort});
+            }
         }
         let answer = self.send("chat/completions", &body).await?;
         let choice = &answer["choices"][0];
@@ -176,9 +191,19 @@ impl Ai {
             .ok_or_else(|| Failure::Passing("The answer was not valid JSON".into()))
     }
 
+    /// An OpenAI model goes straight to OpenAI when there is a key for it: its name there, and the key.
+    fn direct(&self) -> Option<(&str, &str)> {
+        let model = self.model.strip_prefix("openai/")?;
+        (self.url == OPENROUTER).then_some((model, self.openai_key.as_deref()?))
+    }
+
     async fn send(&self, path: &str, body: &Value) -> Result<Value, Failure> {
         let started = Instant::now();
-        let sent = self.http.post(format!("{}/{path}", self.url)).bearer_auth(&self.key).json(body).send().await;
+        let (url, key) = match self.direct() {
+            Some((_, key)) => (OPENAI, key),
+            None => (self.url.as_str(), self.key.as_str()),
+        };
+        let sent = self.http.post(format!("{url}/{path}")).bearer_auth(key).json(body).send().await;
         let response = sent.map_err(|e| {
             Failure::Passing(if e.is_timeout() {
                 "The AI service took too long".into()
@@ -191,7 +216,11 @@ impl Ai {
         {
             let mut usage = self.usage.lock().unwrap();
             usage.calls += 1;
-            usage.cost += answer["usage"]["cost"].as_f64().unwrap_or(0.0);
+            // OpenAI reports tokens, not money.
+            usage.cost += answer["usage"]["cost"].as_f64().unwrap_or_else(|| {
+                let tokens = |name: &str| answer["usage"][name].as_f64().unwrap_or(0.0);
+                (tokens("prompt_tokens") * TERRA_PRICE.0 + tokens("completion_tokens") * TERRA_PRICE.1) / 1e6
+            });
             usage.seconds += started.elapsed().as_secs_f64();
         }
         if !status.is_success() || !answer["error"].is_null() {

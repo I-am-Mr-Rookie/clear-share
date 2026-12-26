@@ -1,5 +1,5 @@
-//! Turns papers into quoted facts. Two ways are kept side by side for the benchmark:
-//! `read_each` reads every paper alone and then matches names; `read_whole` reads the desk at once.
+//! Turns papers into quoted facts. `read_whole` reads a desk's first papers in one request, so names
+//! and events match across them; `read_later` reads one paper that comes afterwards.
 
 use crate::ai::{Ai, Photo};
 use crate::model::{Desk, Fact, FactKind, Paper};
@@ -8,7 +8,6 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
 
 const FACTS: &str = include_str!("../prompts/facts.md");
-const LINK: &str = include_str!("../prompts/link.md");
 
 pub type Photos = HashMap<String, Vec<u8>>;
 
@@ -22,7 +21,7 @@ pub fn load_folder(folder: &Path) -> Result<(Desk, Photos), String> {
     Ok((desk, photos))
 }
 
-/// What the reader may know before reading: the files and the people list, never other papers.
+/// The files and the people list, which every request starts with.
 pub fn desk_header(desk: &Desk) -> String {
     let files: Vec<Value> = desk
         .files
@@ -58,92 +57,15 @@ pub fn photo_of(p: &Paper, photos: &Photos) -> Vec<Photo> {
     vec![Photo { mime, bytes: bytes.clone() }]
 }
 
-// ---------------------------------------------------------------- one paper at a time
-
-/// The facts in one paper, and its words when they come from a photo.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-pub struct Reading {
-    pub facts: Vec<Fact>,
-    pub transcript: Option<String>,
-}
-
-pub async fn read_paper(ai: &Ai, desk: &Desk, paper: &Paper, photos: &Photos) -> Result<Reading, String> {
-    let mut user = format!("{}\n\nRead only this paper.\n\n{}", desk_header(desk), paper_text(paper));
-    let images = photo_of(paper, photos);
-    if !images.is_empty() {
-        user += "\n\nAlso return \"transcript\": every word on the photo, line by line. Quote from the transcript.";
-    }
-    let accept = |v: &Value| {
-        let transcript = v["transcript"].as_str().map(String::from);
-        if !images.is_empty() && transcript.is_none() {
-            return Err("\"transcript\" is missing".into());
-        }
-        let source = transcript.as_deref().unwrap_or(&paper.typed_text);
-        let facts = parse_facts(v, desk, std::slice::from_ref(paper), |_| source)?;
-        Ok(Reading { facts, transcript })
-    };
-    ai.ask(FACTS, &user, &images, accept).await
-}
-
-/// The starting records are typed in the desk itself, so they are read as one more paper.
-pub async fn read_starts(ai: &Ai, desk: &Desk) -> Result<Vec<Fact>, String> {
-    let user = format!(
-        "{}\n\nThere is no paper here. Quote from the starting records. Give only the start_share facts from the starting records above. Skip a file whose starting record points to a paper.",
-        desk_header(desk)
-    );
-    ai.ask(FACTS, &user, &[], |v| parse_facts(v, desk, &[], |_| "")).await
-}
-
-/// Gives each person one name across papers and finds which papers a retraction takes back.
-pub async fn link(ai: &Ai, desk: &Desk, facts: &mut [Fact]) -> Result<(), String> {
-    facts.sort_by(|x, y| x.id.cmp(&y.id));
-    let list: Vec<Value> = facts
-        .iter()
-        .map(|f| json!({"id": f.id, "doc_id": f.doc_id, "file_id": f.file_id, "kind": f.kind, "speaker": f.speaker, "a": f.a, "b": f.b, "quote": f.quote}))
-        .collect();
-    let user = format!("{}\n\nFACTS\n{}", desk_header(desk), json!(list));
-    type Links = (BTreeMap<String, String>, BTreeMap<String, Vec<String>>);
-    let accept = |v: &Value| -> Result<Links, String> {
-        let names = serde_json::from_value(v["names"].clone()).map_err(|e| format!("\"names\": {e}"))?;
-        let back = if v["retractions"].is_null() {
-            BTreeMap::new()
-        } else {
-            serde_json::from_value(v["retractions"].clone()).map_err(|e| format!("\"retractions\": {e}"))?
-        };
-        Ok((names, back))
-    };
-    let (names, back) = ai.ask(LINK, &user, &[], accept).await?;
-    let rename = |s: &mut String| {
-        if let Some(to) = names.get(s.as_str()) {
-            *s = to.clone();
-        }
-    };
-    for f in facts {
-        rename(&mut f.speaker);
-        f.a.as_mut().map(rename);
-        f.b.as_mut().map(rename);
-        if let Some(docs) = back.get(&f.id) {
-            f.refers_to = docs.clone();
-        }
-    }
-    Ok(())
-}
-
-pub async fn read_each(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fact>, String> {
-    let papers = futures::future::join_all(desk.documents.iter().map(|p| read_paper(ai, desk, p, photos)));
-    let (starts, papers) = futures::join!(read_starts(ai, desk), papers);
-    let mut facts = starts?;
-    for (paper, reading) in desk.documents.iter().zip(papers) {
-        facts.extend(reading.map_err(|e| format!("{}: {e}", paper.doc_id))?.facts);
-    }
-    link(ai, desk, &mut facts).await?;
-    Ok(facts)
-}
-
 // ---------------------------------------------------------------- the whole desk at once
 
-/// Gives the facts, and the words on each photo by doc_id.
-pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<(Vec<Fact>, BTreeMap<String, String>), String> {
+/// The facts, and the words on each photo by doc_id.
+pub struct Reading {
+    pub facts: Vec<Fact>,
+    pub transcripts: BTreeMap<String, String>,
+}
+
+pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Reading, String> {
     let papers: Vec<String> = desk.documents.iter().map(paper_text).collect();
     let images: Vec<Photo> = desk.documents.iter().flat_map(|p| photo_of(p, photos)).collect();
     let mut user = format!(
@@ -174,8 +96,53 @@ pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<(Vec<Fa
             .find(|file| !facts.iter().any(|f| f.kind == FactKind::StartShare && f.file_id == file.file_id))
         {
             Some(file) => Err(format!("there is no start_share fact for file {}", file.file_id)),
-            None => Ok((facts, transcripts)),
+            None => Ok(Reading { facts, transcripts }),
         }
+    };
+    ai.ask(FACTS, &user, &images, accept).await
+}
+
+// ---------------------------------------------------------------- a paper that comes later
+
+/// Reads one later paper with every other paper beside it, so that it can tell who and what is meant.
+/// `first` is the reading of the desk's first papers. Other later papers are shown but not their
+/// readings, so the order they came in makes no difference.
+pub async fn read_later(ai: &Ai, desk: &Desk, paper: &Paper, others: &[&Paper], photos: &Photos, first: &Reading) -> Result<Reading, String> {
+    let others: Vec<String> = others
+        .iter()
+        .map(|p| match first.transcripts.get(&p.doc_id) {
+            Some(words) => format!("{}\nwords on the photo: {words}", paper_text(p)),
+            None => paper_text(p),
+        })
+        .collect();
+    let known: Vec<Value> = first
+        .facts
+        .iter()
+        .map(|f| json!({"doc_id": f.doc_id, "file_id": f.file_id, "kind": f.kind, "speaker": f.speaker, "a": f.a, "b": f.b, "date": f.date, "deed_no": f.deed_no, "loan_no": f.loan_no}))
+        .collect();
+    let mut user = format!(
+        "{}\n\nPAPERS ALREADY READ, only to show who and what is meant\n\n{}\n\nFACTS ALREADY TAKEN FROM THEM\n{}\n\nNEW PAPER\nRead only this one. Give facts from this paper alone, and spell each person as in the facts above.\n\n{}",
+        desk_header(desk),
+        others.join("\n\n"),
+        json!(known),
+        paper_text(paper)
+    );
+    let images = photo_of(paper, photos);
+    if !images.is_empty() {
+        user += "\n\nIts photo is attached. Before \"facts\", also return \"transcript\": every word on the photo, line by line. Quote from the transcript.";
+    }
+    let accept = |v: &Value| {
+        let transcript = v["transcript"].as_str().filter(|t| !images.is_empty() && !t.trim().is_empty());
+        if !images.is_empty() && transcript.is_none() {
+            return Err("\"transcript\" is missing".into());
+        }
+        let source = transcript.unwrap_or(&paper.typed_text);
+        let mut facts = parse_facts(v, desk, std::slice::from_ref(paper), |_| source)?;
+        facts.retain(|f| f.doc_id == paper.doc_id);
+        Ok(Reading {
+            facts,
+            transcripts: transcript.map(|t| (paper.doc_id.clone(), t.to_string())).into_iter().collect(),
+        })
     };
     ai.ask(FACTS, &user, &images, accept).await
 }
@@ -190,7 +157,9 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
     let mut not_found = vec![];
     for (i, item) in list.iter().enumerate() {
         let mut item = item.clone();
-        if let [only] = papers {
+        if let [only] = papers
+            && !item["doc_id"].as_str().is_some_and(|d| d.ends_with("-START"))
+        {
             item["doc_id"] = json!(only.doc_id);
         }
         let mut f: Fact = serde_json::from_value(item).map_err(|e| format!("fact {}: {e}", i + 1))?;

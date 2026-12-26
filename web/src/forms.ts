@@ -59,6 +59,9 @@ export function addPaperView(s: State, query: URLSearchParams, update: Update): 
         const photo = data.get('photo') as File;
         if (!String(data.get('text')).trim() && !photo.size) return alertUser('Type the text of the paper, or choose a photo.');
         if (!photo.size) data.delete('photo');
+        // Only a paper that never passed through anyone's hands counts as the office's own record.
+        if (data.has('office')) data.set('given_by', `${data.get('given_by')} (sent straight to the branch)`);
+        data.delete('office');
         for (const key of ['file_id', 'check_id']) if (!data.get(key)) data.delete(key);
         void busy(submit, async () => {
           update(await api<State>(`/api/desks/${enc(s.id)}/papers`, 'POST', data));
@@ -66,7 +69,13 @@ export function addPaperView(s: State, query: URLSearchParams, update: Update): 
         });
       },
     },
-    el('label', {}, 'Who gave it', el('input', { name: 'given_by', required: true })),
+    el('label', {}, 'Who gave it', el('input', { name: 'given_by', required: true, placeholder: 'A person, or an office' })),
+    el(
+      'label',
+      { class: 'inline' },
+      el('input', { name: 'office', type: 'checkbox' }),
+      ' An office sent it straight to the branch, not through anyone',
+    ),
     el('label', {}, 'Received on', el('input', { name: 'received_on', type: 'date', required: true, value: new Date().toLocaleDateString('en-CA') })),
     el('label', {}, 'What kind of paper', el('input', { name: 'kind', required: true, placeholder: 'Deed copy, phone note, search letter…' })),
     el('label', {}, 'The words on it', el('textarea', { name: 'text', rows: 8 })),

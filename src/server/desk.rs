@@ -1,7 +1,7 @@
 //! A desk as it stands: reading it again after a change, its history, and what the page is shown.
 
 use super::reading::{self, Outcome};
-use super::{App, Shared, later};
+use super::{App, Shared, week};
 use crate::engine::Status;
 use crate::model::Fact;
 use crate::reader::Photos;
@@ -34,10 +34,8 @@ pub async fn reread(app: &Shared, live: &Live) {
 }
 
 async fn read(app: &App, live: &Live) {
-    let (version, id, desk, corrections, policy, dead) = {
+    let (version, id, desk, later, corrections, circulars, dead) = {
         let mut r = live.lock().unwrap();
-        let mut desk = r.desk.clone();
-        desk.documents.extend(r.added.iter().cloned());
         // The failure switch is for the next real request, so it waits for a paper that has not
         // been read: the newest first.
         let dead = r
@@ -48,10 +46,10 @@ async fn read(app: &App, live: &Live) {
             r.fail_next = false;
             app.keep(&r);
         }
-        (r.version, r.id.clone(), desk, r.corrections.clone(), later::policy(&r), dead)
+        (r.version, r.id.clone(), r.desk.clone(), r.added.clone(), r.corrections.clone(), r.circulars.clone(), dead)
     };
     let mut photos = Photos::new();
-    for path in desk.documents.iter().filter_map(|d| d.photo.as_ref()) {
+    for path in desk.documents.iter().chain(&later).filter_map(|d| d.photo.as_ref()) {
         // A photo that cannot be opened leaves its paper unread.
         if let Ok(bytes) = tokio::fs::read(app.dir.join(&id).join(path)).await {
             photos.insert(path.clone(), bytes);
@@ -63,7 +61,7 @@ async fn read(app: &App, live: &Live) {
             r.done.insert(doc.to_string());
         }
     };
-    let work = reading::breaking(dead, reading::read_desk(&app.ai, &desk, &photos, &corrections, &policy, &progress));
+    let work = reading::breaking(dead, reading::read_desk(&app.ai, &desk, &later, &photos, &corrections, &circulars, &progress));
     let outcome = AssertUnwindSafe(work).catch_unwind().await;
     let mut r = live.lock().unwrap();
     if r.version != version {
@@ -71,7 +69,13 @@ async fn read(app: &App, live: &Live) {
     }
     match outcome {
         Ok(outcome) => {
-            let read = desk.documents.iter().map(|d| d.doc_id.clone()).filter(|d| !outcome.unread.contains_key(d)).collect();
+            let read = desk
+                .documents
+                .iter()
+                .chain(&later)
+                .map(|d| d.doc_id.clone())
+                .filter(|d| !outcome.unread.contains_key(d))
+                .collect();
             r.landed = landed(version, read, outcome);
         }
         // Such as a number too large to work with. The desk must not look as if it is still being read.
@@ -145,7 +149,7 @@ pub fn settle(r: &mut Record) {
     if r.is_reading() || !r.landed.unread.is_empty() {
         return;
     }
-    let plan = later::week_plan(r);
+    let plan = week::plan(r);
     let now: Vec<(String, Value)> = r
         .desk
         .files
@@ -201,7 +205,7 @@ fn because(r: &Record, file_id: &str) -> String {
     words.join(" / ")
 }
 
-fn timestamp() -> String {
+pub fn timestamp() -> String {
     let secs = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs() as i64);
     let (days, rest) = (secs / 86_400, secs % 86_400);
     let mut year = 1970 + days / 366;
@@ -233,7 +237,7 @@ fn has_been_read(r: &Record, doc_id: &str) -> bool {
 }
 
 pub fn state(r: &Record) -> Value {
-    let plan = later::week_plan(r);
+    let plan = week::plan(r);
     let files: Vec<Value> = r
         .desk
         .files
@@ -242,7 +246,7 @@ pub fn state(r: &Record) -> Value {
             let found = result(r, &f.file_id);
             let next = next_check(r, &plan, &f.file_id);
             json!({
-                "file_id": f.file_id, "borrower": f.borrower, "plot": f.plot, "requested": f.requested,
+                "file_id": f.file_id, "borrower": f.borrower, "plot": f.plot, "requested": f.requested, "checks": f.checks, "price_per_decimal": f.price_per_decimal,
                 "decision": figures(found.ok(), next.as_deref())["decision"], "result": found.ok(), "problem": found.err().flatten(), "next_check": next,
             })
         })
@@ -273,17 +277,17 @@ pub fn state(r: &Record) -> Value {
     }
     let read = r.papers().filter(|p| has_been_read(r, &p.doc_id)).count();
     json!({
-        "id": r.id, "desk_id": r.desk.desk_id, "day": r.day, "assistant_days": r.desk.assistant_days,
-        "calls_allowed": r.desk.calls_allowed, "calls_used": 0,
+        "id": r.id, "desk_id": r.desk.desk_id, "day": r.day, "assistant_days": week::days(r),
+        "calls_allowed": week::calls_allowed(r), "calls_used": r.calls.len(),
         "reading": reading, "read": read, "total": r.papers().count(),
         "unread": unread(r), "files": files, "plan": plan, "papers": papers, "people": r.desk.people,
-        "circulars": [], "history": r.history,
+        "circulars": r.circulars, "check_status": r.checks, "history": r.history,
     })
 }
 
 /// The export of section 5 of the brief.
 pub fn decisions(r: &Record) -> Value {
-    let plan = later::week_plan(r);
+    let plan = week::plan(r);
     let ids = |list: &Value, key: &str| list.as_array().into_iter().flatten().map(|x| x[key].clone()).collect::<Vec<_>>();
     let files: Vec<Value> = r
         .desk

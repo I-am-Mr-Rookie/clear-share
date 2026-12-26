@@ -68,11 +68,7 @@ pub fn decide_file(file: &LoanFile, result: Option<&FileResult>, pending: bool, 
     if let Some(planned) = plan.checks.iter().find(|c| file_checks.contains(c.check_id.as_str())) {
         return (Decision::Check, Some(planned.check_id.clone()));
     }
-    if res.safe_amount <= 0 {
-        (Decision::Decline, None)
-    } else {
-        (Decision::Lend, None)
-    }
+    if res.safe_amount <= 0 { (Decision::Decline, None) } else { (Decision::Lend, None) }
 }
 
 struct Candidate<'a> {
@@ -85,14 +81,7 @@ struct Candidate<'a> {
 }
 
 /// Plans remaining checks (trying every feasible order) and free calls starting on `day`.
-pub fn plan_week(
-    desk: &Desk,
-    day: u32,
-    results: &BTreeMap<String, FileResult>,
-    facts: &[Fact],
-    policy: &Policy,
-    state: &PlanState,
-) -> WeekPlan {
+pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, facts: &[Fact], policy: &Policy, state: &PlanState) -> WeekPlan {
     let assistant_days = policy.effective_assistant_days(desk.assistant_days);
     let calls_allowed = policy.effective_calls_allowed(desk.calls_allowed);
     let calls_used = state.calls_used.max(state.called_people.len() as u32);
@@ -145,7 +134,10 @@ pub fn plan_week(
             if extra_cap == 0 {
                 plan.not_worth_it.push(RejectedItem {
                     id: check.check_id.clone(),
-                    why: format!("File {} is already at its maximum safe amount (Tk {}); this check cannot raise it.", file.file_id, res.safe_amount),
+                    why: format!(
+                        "File {} is already at its maximum safe amount (Tk {}); this check cannot raise it.",
+                        file.file_id, res.safe_amount
+                    ),
                 });
                 continue;
             }
@@ -190,7 +182,10 @@ pub fn plan_week(
                     }
                 }
                 Err(reason) => {
-                    plan.not_worth_it.push(RejectedItem { id: check.check_id.clone(), why: reason });
+                    plan.not_worth_it.push(RejectedItem {
+                        id: check.check_id.clone(),
+                        why: reason,
+                    });
                 }
             }
         }
@@ -286,17 +281,7 @@ fn search_orders(
         if back_day <= assistant_days && back_day <= c.file.decide_by_day {
             used[i] = true;
             current.push(i);
-            search_orders(
-                candidates,
-                max_file_extra,
-                back_day + 1,
-                assistant_days,
-                used,
-                current,
-                best_order,
-                best_score,
-                best_days,
-            );
+            search_orders(candidates, max_file_extra, back_day + 1, assistant_days, used, current, best_order, best_score, best_days);
             current.pop();
             used[i] = false;
         }
@@ -313,22 +298,13 @@ fn schedule_value(candidates: &[Candidate], max_file_extra: &HashMap<&str, i64>,
         *entry += c.extra_safe;
         total_fees += c.effective_fee;
     }
-    let total_extra: i64 = extra_by_file
-        .into_iter()
-        .map(|(fid, sum)| sum.min(*max_file_extra.get(fid).unwrap_or(&sum)))
-        .sum();
+    let total_extra: i64 = extra_by_file.into_iter().map(|(fid, sum)| sum.min(*max_file_extra.get(fid).unwrap_or(&sum))).sum();
     (total_extra as f64) * 0.20 * 0.5 - (total_fees as f64)
 }
 
 /// Evaluates whether a check can settle at least one moving open claim on `file`,
 /// rejecting checks that target the wrong plot, survey, or years.
-fn evaluate_check(
-    file: &LoanFile,
-    check: &Check,
-    res: &FileResult,
-    file_facts: &[&Fact],
-    policy: &Policy,
-) -> Result<(i64, String), String> {
+fn evaluate_check(file: &LoanFile, check: &Check, res: &FileResult, file_facts: &[&Fact], policy: &Policy) -> Result<(i64, String), String> {
     let moving: Vec<&Claim> = res.claims.iter().filter(|c| c.status == Status::Open && c.moves).collect();
     if moving.is_empty() {
         return Err(format!("No open claim on {} moves the safe amount.", file.file_id));
@@ -348,7 +324,10 @@ fn evaluate_check(
             return Err(format!("RS survey started in {y}, so searching the RS index for {:?} answers nothing.", what_years));
         }
         if mentions_sa && !mentions_rs && what_years.iter().all(|&yr| yr >= y) {
-            return Err(format!("SA survey was replaced by RS in {y}, so searching the SA index for {:?} answers nothing.", what_years));
+            return Err(format!(
+                "SA survey was replaced by RS in {y}, so searching the SA index for {:?} answers nothing.",
+                what_years
+            ));
         }
     }
 
@@ -377,21 +356,14 @@ fn evaluate_check(
     let extra = if matched.len() == moving.len() {
         full_extra
     } else {
-        estimate_subset_extra(file, file_facts, policy, res.safe_amount, &matched)
-            .unwrap_or_else(|| full_extra / (moving.len() as i64).max(1))
+        estimate_subset_extra(file, file_facts, policy, res.safe_amount, &matched).unwrap_or_else(|| full_extra / (moving.len() as i64).max(1))
     };
 
     let summary = matched.iter().map(|c| c.text.as_str()).collect::<Vec<_>>().join("; ");
     Ok((extra.min(full_extra), summary))
 }
 
-fn check_matches_claim(
-    what_lower: &str,
-    what_years: &[i64],
-    what_refs: &HashSet<String>,
-    claim: &Claim,
-    file_facts: &[&Fact],
-) -> bool {
+fn check_matches_claim(what_lower: &str, what_years: &[i64], what_refs: &HashSet<String>, claim: &Claim, file_facts: &[&Fact]) -> bool {
     let claim_facts: Vec<&Fact> = claim
         .evidence
         .iter()
@@ -409,7 +381,9 @@ fn check_matches_claim(
 
     if !what_refs.is_empty() && !claim_refs.is_empty() {
         let exact_ref = what_refs.iter().any(|wr| {
-            claim_refs.iter().any(|cr| cr == wr || cr.starts_with(&format!("{wr}/")) || wr.starts_with(&format!("{cr}/")))
+            claim_refs
+                .iter()
+                .any(|cr| cr == wr || cr.starts_with(&format!("{wr}/")) || wr.starts_with(&format!("{cr}/")))
         });
         if exact_ref {
             return true;
@@ -434,8 +408,27 @@ fn check_matches_claim(
     let kind_match = match claim.kind {
         FactKind::Child | FactKind::Spouse => has_any(what_lower, &["birth", "child", "heir", "warish", "family", "marriage", "nikah", "daughter", "son"]),
         FactKind::Death | FactKind::DeathOrder => has_any(what_lower, &["death", "burial", "graveyard", "clinic", "hospital", "dates", "died", "funeral"]),
-        FactKind::Transfer => has_any(what_lower, &["sale", "gift", "heba", "deed", "transfer", "seller", "buyer", "endorsement", "index", "search", "register", "volume"]),
-        FactKind::Mortgage | FactKind::Release => has_any(what_lower, &["mortgage", "release", "discharge", "loan", "account", "bank", "repaid", "redemption", "charge"]),
+        FactKind::Transfer => has_any(
+            what_lower,
+            &[
+                "sale",
+                "gift",
+                "heba",
+                "deed",
+                "transfer",
+                "seller",
+                "buyer",
+                "endorsement",
+                "index",
+                "search",
+                "register",
+                "volume",
+            ],
+        ),
+        FactKind::Mortgage | FactKind::Release => has_any(
+            what_lower,
+            &["mortgage", "release", "discharge", "loan", "account", "bank", "repaid", "redemption", "charge"],
+        ),
         FactKind::CourtOrder | FactKind::CourtOrderLifted => has_any(what_lower, &["court", "injunction", "suit", "order", "stay", "restraint", "case", "lifted"]),
         _ => false,
     };
@@ -465,13 +458,7 @@ fn check_matches_claim(
 }
 
 /// Estimates how much safe_amount rises if `matched` claims are settled favorably by an office.
-fn estimate_subset_extra(
-    file: &LoanFile,
-    file_facts: &[&Fact],
-    policy: &Policy,
-    base_safe: i64,
-    matched: &[&Claim],
-) -> Option<i64> {
+fn estimate_subset_extra(file: &LoanFile, file_facts: &[&Fact], policy: &Policy, base_safe: i64, matched: &[&Claim]) -> Option<i64> {
     let base_facts: Vec<Fact> = file_facts.iter().map(|f| (*f).clone()).collect();
     // Try settling all matched claims as true and as false (for 1-2 claims, try all combinations).
     let n = matched.len().min(3);
@@ -501,14 +488,7 @@ fn estimate_subset_extra(
     (diff > 0).then_some(diff)
 }
 
-fn plan_calls(
-    desk: &Desk,
-    results: &BTreeMap<String, FileResult>,
-    facts: &[Fact],
-    state: &PlanState,
-    calls_remaining: u32,
-    plan: &mut WeekPlan,
-) {
+fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact], state: &PlanState, calls_remaining: u32, plan: &mut WeekPlan) {
     let mut eligible: Vec<(&Person, i64, String)> = vec![];
     let planned_files: HashSet<&str> = desk
         .files
@@ -569,11 +549,9 @@ fn plan_calls(
             });
             continue;
         }
-        let already_gains = moving.iter().all(|c| {
-            c.evidence
-                .iter()
-                .any(|e| e.speaker.eq_ignore_ascii_case(&person.name) && e.weight == Weight::Gains)
-        });
+        let already_gains = moving
+            .iter()
+            .all(|c| c.evidence.iter().any(|e| e.speaker.eq_ignore_ascii_case(&person.name) && e.weight == Weight::Gains));
         if already_gains {
             plan.not_worth_it.push(RejectedItem {
                 id: person.person_id.clone(),
@@ -599,7 +577,10 @@ fn plan_calls(
 
     for (i, (person, _, why)) in eligible.into_iter().enumerate() {
         if (i as u32) < calls_remaining {
-            plan.calls.push(PlannedCall { person_id: person.person_id.clone(), why });
+            plan.calls.push(PlannedCall {
+                person_id: person.person_id.clone(),
+                why,
+            });
         } else {
             plan.not_worth_it.push(RejectedItem {
                 id: person.person_id.clone(),
@@ -637,10 +618,7 @@ fn extract_plot_numbers(text: &str) -> Vec<String> {
     let mut out = vec![];
     for w in tokens.windows(2) {
         let prefix = w[0].to_lowercase();
-        if matches!(prefix.as_str(), "rs" | "sa" | "plot" | "dag")
-            && w[1].chars().all(|c| c.is_ascii_digit())
-            && !w[1].is_empty()
-        {
+        if matches!(prefix.as_str(), "rs" | "sa" | "plot" | "dag") && w[1].chars().all(|c| c.is_ascii_digit()) && !w[1].is_empty() {
             out.push(w[1].trim_start_matches('0').to_string());
         }
     }
@@ -745,6 +723,7 @@ mod tests {
             share: None,
             deed_no: None,
             loan_no: None,
+            plot: None,
             survey: None,
             from_year: None,
             to_year: None,
@@ -761,15 +740,30 @@ mod tests {
             800_000,
             2,
             vec![
-                Check { check_id: "F1-SA".into(), what: "Search the SA 493 sale index for Borrower F1 in 1997".into(), days: 2, fee: 350 },
-                Check { check_id: "F1-RS".into(), what: "Get the RS 1934 index for 1997".into(), days: 1, fee: 135 },
+                Check {
+                    check_id: "F1-SA".into(),
+                    what: "Search the SA 493 sale index for Borrower F1 in 1997".into(),
+                    days: 2,
+                    fee: 350,
+                },
+                Check {
+                    check_id: "F1-RS".into(),
+                    what: "Get the RS 1934 index for 1997".into(),
+                    days: 1,
+                    fee: 135,
+                },
             ],
         );
         let f2 = mk_file(
             "F2",
             900_000,
             5,
-            vec![Check { check_id: "F2-M".into(), what: "Ask bank about mortgage 111/2018".into(), days: 3, fee: 400 }],
+            vec![Check {
+                check_id: "F2-M".into(),
+                what: "Ask bank about mortgage 111/2018".into(),
+                days: 3,
+                fee: 400,
+            }],
         );
         let desk = Desk {
             desk_id: "T".into(),
@@ -779,8 +773,18 @@ mod tests {
             questions_per_call: 6,
             files: vec![f1.clone(), f2.clone()],
             people: vec![
-                Person { person_id: "P1".into(), name: "Borrower F1".into(), file_id: "F1".into(), known_as: "Borrower".into() },
-                Person { person_id: "P2".into(), name: "Neutral Witness".into(), file_id: "F1".into(), known_as: "Neighbour".into() },
+                Person {
+                    person_id: "P1".into(),
+                    name: "Borrower F1".into(),
+                    file_id: "F1".into(),
+                    known_as: "Borrower".into(),
+                },
+                Person {
+                    person_id: "P2".into(),
+                    name: "Neutral Witness".into(),
+                    file_id: "F1".into(),
+                    known_as: "Neighbour".into(),
+                },
             ],
             documents: vec![],
         };
@@ -828,8 +832,14 @@ mod tests {
 
         let policy = Policy::default();
         let mut results = BTreeMap::new();
-        results.insert("F1".into(), calculate(&f1, &facts.iter().filter(|f| f.file_id == "F1").cloned().collect::<Vec<_>>(), &policy).unwrap());
-        results.insert("F2".into(), calculate(&f2, &facts.iter().filter(|f| f.file_id == "F2").cloned().collect::<Vec<_>>(), &policy).unwrap());
+        results.insert(
+            "F1".into(),
+            calculate(&f1, &facts.iter().filter(|f| f.file_id == "F1").cloned().collect::<Vec<_>>(), &policy).unwrap(),
+        );
+        results.insert(
+            "F2".into(),
+            calculate(&f2, &facts.iter().filter(|f| f.file_id == "F2").cloned().collect::<Vec<_>>(), &policy).unwrap(),
+        );
 
         let plan = plan_week(&desk, 1, &results, &facts, &policy, &PlanState::default());
 
@@ -858,8 +868,18 @@ mod tests {
             800_000,
             5,
             vec![
-                Check { check_id: "F1-K1".into(), what: "Ask bank about mortgage 222/2020".into(), days: 3, fee: 200 },
-                Check { check_id: "F1-WRONG".into(), what: "Search RS 9999 for Borrower F1".into(), days: 1, fee: 100 },
+                Check {
+                    check_id: "F1-K1".into(),
+                    what: "Ask bank about mortgage 222/2020".into(),
+                    days: 3,
+                    fee: 200,
+                },
+                Check {
+                    check_id: "F1-WRONG".into(),
+                    what: "Search RS 9999 for Borrower F1".into(),
+                    days: 1,
+                    fee: 100,
+                },
             ],
         );
         f1.plot = "RS 739".into();
@@ -906,10 +926,19 @@ mod tests {
 
         let policy = Policy::default();
         let mut results = BTreeMap::new();
-        results.insert("F1".into(), calculate(&f1, &facts.iter().filter(|f| f.file_id == "F1").cloned().collect::<Vec<_>>(), &policy).unwrap());
-        results.insert("F2".into(), calculate(&f2, &facts.iter().filter(|f| f.file_id == "F2").cloned().collect::<Vec<_>>(), &policy).unwrap());
+        results.insert(
+            "F1".into(),
+            calculate(&f1, &facts.iter().filter(|f| f.file_id == "F1").cloned().collect::<Vec<_>>(), &policy).unwrap(),
+        );
+        results.insert(
+            "F2".into(),
+            calculate(&f2, &facts.iter().filter(|f| f.file_id == "F2").cloned().collect::<Vec<_>>(), &policy).unwrap(),
+        );
 
-        let state = PlanState { in_progress: Some(("F1-K1".into(), 1)), ..PlanState::default() };
+        let state = PlanState {
+            in_progress: Some(("F1-K1".into(), 1)),
+            ..PlanState::default()
+        };
         let plan = plan_week(&desk, 2, &results, &facts, &policy, &state);
         assert_eq!(plan.checks.len(), 1);
         assert_eq!((plan.checks[0].start_day, plan.checks[0].back_day), (1, 3));

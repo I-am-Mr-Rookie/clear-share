@@ -202,10 +202,7 @@ impl Policy {
     }
 
     pub fn witnesses_for(&self, kind: FactKind) -> usize {
-        self.witnesses_by_kind
-            .get(Self::fact_kind_key(kind))
-            .copied()
-            .unwrap_or(self.witnesses_needed)
+        self.witnesses_by_kind.get(Self::fact_kind_key(kind)).copied().unwrap_or(self.witnesses_needed)
     }
 
     pub fn is_office_only(&self, kind: FactKind) -> bool {

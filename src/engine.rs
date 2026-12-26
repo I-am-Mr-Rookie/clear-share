@@ -5,12 +5,12 @@
 use crate::dates::{ANY_TIME, Span, day};
 use crate::fraction::{Frac, ONE, ZERO};
 use crate::model::{Fact, FactKind, LoanFile, Policy};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 const MAX_WORLDS: usize = 20_000;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Status {
     True,
@@ -18,7 +18,7 @@ pub enum Status {
     Open,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Weight {
     Office,
@@ -27,7 +27,7 @@ pub enum Weight {
     Hearsay,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Evidence {
     pub doc_id: String,
     pub fact_id: String,
@@ -37,7 +37,7 @@ pub struct Evidence {
     pub weight: Weight,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Claim {
     pub key: String,
     pub kind: FactKind,
@@ -49,7 +49,7 @@ pub struct Claim {
     pub moves: bool,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Step {
     pub text: String,
     pub docs: Vec<String>,
@@ -57,7 +57,7 @@ pub struct Step {
     pub owners: BTreeMap<String, String>,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct FileResult {
     pub file_id: String,
     pub low_decimals: f64,
@@ -498,12 +498,8 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
         let opened = n.facts.iter().any(|f| !f.denies && f.firsthand);
         let needed = policy.witnesses_for(n.kind);
         let office_only = policy.is_office_only(n.kind);
-        let agree_ok = !office_only
-            && agree.len() >= needed
-            && if policy.contrary_witness_blocks { deny.is_empty() } else { agree.len() > deny.len() };
-        let deny_ok = !office_only
-            && deny.len() >= needed
-            && if policy.contrary_witness_blocks { agree.is_empty() } else { deny.len() > agree.len() };
+        let agree_ok = !office_only && agree.len() >= needed && if policy.contrary_witness_blocks { deny.is_empty() } else { agree.len() > deny.len() };
+        let deny_ok = !office_only && deny.len() >= needed && if policy.contrary_witness_blocks { agree.is_empty() } else { deny.len() > agree.len() };
         if agree_ok {
             decided.push((i, Status::True, format!("{} people who know it first-hand and gain nothing agree.", agree.len())));
         } else if deny_ok {

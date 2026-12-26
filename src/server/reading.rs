@@ -2,8 +2,9 @@
 //! calculates a file, so the way of reading can be changed here alone.
 
 use crate::ai::Ai;
+use crate::circular::{AcceptedCircular, policy_for_file};
 use crate::engine::{FileResult, calculate};
-use crate::model::{Desk, Fact, Policy};
+use crate::model::{Desk, Fact, Paper};
 use crate::reader::{self, Photos, facts_for};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -16,7 +17,16 @@ pub const START: &str = "START";
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Correction {
     pub fact_id: String,
+    /// The fact as it was first read. Its number may change when papers are read again; its words may not.
+    pub was: Fact,
     pub patch: Map<String, Value>,
+}
+
+impl Correction {
+    fn is_about(&self, f: &Fact) -> bool {
+        let w = &self.was;
+        (&f.doc_id, f.kind, &f.quote, &f.a, &f.b) == (&w.doc_id, w.kind, &w.quote, &w.a, &w.b)
+    }
 }
 
 pub struct Outcome {
@@ -33,7 +43,7 @@ tokio::task_local! {
     static DEAD: String;
 }
 
-/// Runs a read in which the one request for `doc_id` goes to a dead address.
+/// Runs a read in which the request that covers `doc_id` goes to a dead address.
 pub async fn breaking<F: Future>(doc_id: Option<String>, read: F) -> F::Output {
     match doc_id {
         Some(doc) => DEAD.scope(doc, read).await,
@@ -41,77 +51,109 @@ pub async fn breaking<F: Future>(doc_id: Option<String>, read: F) -> F::Output {
     }
 }
 
-/// Reads the desk and calculates every file. The same papers give the same answer in any order.
-pub async fn read_desk(ai: &Ai, desk: &Desk, photos: &Photos, corrections: &[Correction], policy: &Policy, progress: &(dyn Fn(&str) + Sync)) -> Outcome {
-    let mut desk = desk.clone();
-    desk.documents.sort_by(|a, b| a.doc_id.cmp(&b.doc_id));
-    let desk = &desk;
-    let dead = DEAD.try_with(Clone::clone).ok();
-    let ai_for = |doc: &str| if dead.as_deref() == Some(doc) { ai.broken() } else { ai.clone() };
-
-    let papers = futures::future::join_all(desk.documents.iter().map(|paper| {
-        let ai = ai_for(&paper.doc_id);
-        async move {
-            let read = if paper.photo.as_ref().is_some_and(|p| !photos.contains_key(p)) {
-                Err("The photo of this paper could not be opened".into())
-            } else {
-                reader::read_paper(&ai, desk, paper, photos).await
-            };
-            progress(&paper.doc_id);
-            (paper.doc_id.clone(), read)
-        }
-    }));
-    let start_ai = ai_for(START);
-    let (starts, papers) = futures::join!(reader::read_starts(&start_ai, desk), papers);
-
+/// Reads the desk's first papers together, then each later paper beside them, and calculates every
+/// file. The same papers give the same requests, and so the same answer, in any order.
+pub async fn read_desk(
+    ai: &Ai,
+    desk: &Desk,
+    later: &[Paper],
+    photos: &Photos,
+    corrections: &[Correction],
+    circulars: &[AcceptedCircular],
+    progress: &(dyn Fn(&str) + Sync),
+) -> Outcome {
     let mut out = Outcome {
         files: BTreeMap::new(),
         facts: vec![],
         transcripts: BTreeMap::new(),
         unread: BTreeMap::new(),
     };
-    match starts {
-        Ok(facts) => out.facts = facts,
+    let mut desk = desk.clone();
+    let mut later = later.to_vec();
+    for papers in [&mut desk.documents, &mut later] {
+        papers.sort_by(|a, b| a.doc_id.cmp(&b.doc_id));
+        papers.retain(|p| {
+            let missing = p.photo.as_ref().is_some_and(|path| !photos.contains_key(path));
+            if missing {
+                out.unread.insert(p.doc_id.clone(), "The photo of this paper could not be opened".into());
+            }
+            !missing
+        });
+    }
+    let desk = &desk;
+    let dead = DEAD.try_with(Clone::clone).ok();
+    let ai_for = |covers: &[Paper]| {
+        if covers.iter().any(|p| dead.as_ref() == Some(&p.doc_id)) {
+            ai.broken()
+        } else {
+            ai.clone()
+        }
+    };
+
+    match reader::read_whole(&ai_for(&desk.documents), desk, photos).await {
         Err(e) => {
-            out.unread.insert(START.into(), e);
-        }
-    }
-    for (doc_id, read) in papers {
-        match read {
-            Ok(reading) => {
-                out.facts.extend(reading.facts);
-                out.transcripts.extend(reading.transcript.map(|t| (doc_id, t)));
-            }
-            Err(e) => {
-                out.unread.insert(doc_id, e);
+            // One request covers them all, and later papers cannot be understood without them.
+            let all = desk.documents.iter().chain(&later).map(|p| p.doc_id.clone());
+            out.unread.extend(all.map(|doc| (doc, e.clone())));
+            if desk.documents.is_empty() {
+                out.unread.insert(START.into(), e);
             }
         }
+        Ok(first) => {
+            desk.documents.iter().for_each(|p| progress(&p.doc_id));
+            let readings = futures::future::join_all(later.iter().map(|paper| {
+                let ai = ai_for(std::slice::from_ref(paper));
+                let others: Vec<&Paper> = desk.documents.iter().chain(&later).filter(|p| p.doc_id != paper.doc_id).collect();
+                let first = &first;
+                async move {
+                    let read = reader::read_later(&ai, desk, paper, &others, photos, first).await;
+                    progress(&paper.doc_id);
+                    read
+                }
+            }))
+            .await;
+            out.facts = first.facts;
+            out.transcripts = first.transcripts;
+            for (paper, read) in later.iter().zip(readings) {
+                match read {
+                    Ok(reading) => {
+                        out.facts.extend(reading.facts);
+                        out.transcripts.extend(reading.transcripts);
+                    }
+                    Err(e) => {
+                        out.unread.insert(paper.doc_id.clone(), e);
+                    }
+                }
+            }
+        }
     }
-    // Names are matched over the whole set, so it waits until every paper is in. The request covers
-    // every paper, so when it fails they are all unread.
-    if out.unread.is_empty()
-        && !out.facts.is_empty()
-        && let Err(e) = reader::link(ai, desk, &mut out.facts).await
-    {
-        let reason = format!("Names could not be matched across the papers: {e}");
-        let every = desk.documents.iter().map(|p| p.doc_id.clone()).chain([START.to_string()]);
-        out.unread = every.map(|doc| (doc, reason.clone())).collect();
+
+    for c in corrections {
+        let removed = c.patch.get("removed") == Some(&Value::Bool(true));
+        let mut found = false;
+        out.facts.retain_mut(|f| {
+            if !c.is_about(f) {
+                return true;
+            }
+            found = true;
+            *f = correct(f, &c.patch).unwrap_or(f.clone());
+            !removed
+        });
+        // What she wrote stands even if the paper is read differently the next time.
+        if !found
+            && !removed
+            && !out.unread.contains_key(&c.was.doc_id)
+            && let Ok(f) = correct(&c.was, &c.patch)
+        {
+            out.facts.push(f);
+        }
     }
-    let facts = std::mem::take(&mut out.facts);
-    out.facts = facts
-        .into_iter()
-        .filter_map(|f| match corrections.iter().find(|c| c.fact_id == f.id) {
-            None => Some(f),
-            Some(c) if c.patch.get("removed") == Some(&Value::Bool(true)) => None,
-            Some(c) => Some(correct(&f, &c.patch).unwrap_or(f)),
-        })
-        .collect();
     out.files = desk
         .files
         .iter()
         .map(|file| {
             let result = if out.unread.is_empty() {
-                calculate(file, &facts_for(&file.file_id, &out.facts), policy)
+                calculate(file, &facts_for(&file.file_id, &out.facts), &policy_for_file(file, circulars))
             } else {
                 Err("Not every paper has been read, and an unread one could change this file.".into())
             };

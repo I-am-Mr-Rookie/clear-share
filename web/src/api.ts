@@ -46,6 +46,7 @@ export interface DeskFile {
   result: FileResult | null;
   problem: string | null;
   next_check: string | null;
+  checks: { check_id: string; what: string; days: number; fee: number }[];
 }
 
 export type Fact = Record<string, unknown> & { id: string; doc_id: string; file_id: string; quote: string };
@@ -104,6 +105,7 @@ export interface State {
   papers: Paper[];
   people: { person_id: string; name: string; file_id: string; known_as: string }[];
   circulars: { from?: string; text?: string; understood?: string }[];
+  check_status: Record<string, 'started' | 'back'>;
   history: { at: string; what: string; doc_id: string | null; changes: Change[] }[];
 }
 

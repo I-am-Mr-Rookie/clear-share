@@ -1,6 +1,6 @@
 //! The server over real HTTP, with a stand-in for the AI service that reads a tiny grammar:
-//! `SALE <decimals> <year>`, `MORTGAGE <decimals> <year>`, `NOTHING`, `SLOW`, `FAIL` (the first
-//! request for that paper is refused) and `NOLINK` (the first request to match names is refused).
+//! `SALE <decimals> <year>`, `MORTGAGE <decimals> <year>`, `NOTHING`, `SLOW`, and `FAIL` (the
+//! first request that covers that paper is refused).
 //! Each test uses its own plot, so no test meets another's stored answers.
 
 use super::{App, MODEL, router};
@@ -26,23 +26,24 @@ fn scratch(name: &str) -> PathBuf {
 
 async fn fake_answer(body: axum::Json<Value>) -> Response {
     static REFUSED: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(Default::default);
-    let system = body["messages"][0]["content"].as_str().unwrap();
     let content = body["messages"][1]["content"].as_array().unwrap();
     let user = content[0]["text"].as_str().unwrap();
     let fact = |kind: &str, quote: &str| json!({"doc_id": "x", "file_id": "F1", "kind": kind, "quote": quote, "speaker": "Office", "speaker_is_office": true});
     let refused = || (StatusCode::UNAUTHORIZED, axum::Json(json!({"error": {"message": "test refusal"}}))).into_response();
-    let answer = if system.starts_with("Several papers") {
-        if user.contains("NOLINK") && REFUSED.lock().unwrap().insert(user.to_string()) {
-            return refused();
-        }
-        json!({"names": {}})
-    } else if user.contains("There is no paper here") {
+    // Only the papers this request is for: all of the first ones, or the one after "NEW PAPER".
+    let asked = user.split_once("NEW PAPER").map_or(user, |(_, new)| new);
+    let mut facts = vec![];
+    if asked.len() == user.len() {
         let mut start = fact("start_share", "Karim owned it all");
+        start["doc_id"] = json!("F1-START");
         start["a"] = json!("Karim");
         start["share"] = json!("all");
-        json!({"facts": [start]})
-    } else {
-        let text = user.split_once("typed text: ").unwrap().1.lines().next().unwrap();
+        facts.push(start);
+    }
+    let mut transcripts = json!({});
+    for paper in asked.split("PAPER ").skip(1).filter(|p| p.contains("typed text: ")) {
+        let doc = paper.lines().next().unwrap();
+        let text = paper.split_once("typed text: ").unwrap().1.lines().next().unwrap();
         let words: Vec<&str> = text.split_whitespace().collect();
         if words.contains(&"FAIL") && REFUSED.lock().unwrap().insert(user.to_string()) {
             return refused();
@@ -50,25 +51,22 @@ async fn fake_answer(body: axum::Json<Value>) -> Response {
         if words.contains(&"SLOW") {
             tokio::time::sleep(Duration::from_millis(1800)).await;
         }
-        let facts: Vec<Value> = words
-            .windows(3)
-            .filter(|w| w[0] == "SALE" || w[0] == "MORTGAGE")
-            .map(|w| {
-                let mut f = fact(if w[0] == "SALE" { "transfer" } else { "mortgage" }, text);
-                f["a"] = json!("Karim");
-                f["b"] = json!(if w[0] == "SALE" { "Jamal" } else { "Padma Bank" });
-                f["decimals"] = json!(w[1].parse::<f64>().unwrap());
-                f["date"] = json!(w[2]);
-                f["registered"] = json!("yes");
-                f
-            })
-            .collect();
-        let mut answer = json!({"facts": facts});
-        if content.len() > 1 {
-            answer["transcript"] = json!(text);
+        facts.extend(words.windows(3).filter(|w| w[0] == "SALE" || w[0] == "MORTGAGE").map(|w| {
+            let mut f = fact(if w[0] == "SALE" { "transfer" } else { "mortgage" }, text);
+            f["doc_id"] = json!(doc);
+            f["a"] = json!("Karim");
+            f["b"] = json!(if w[0] == "SALE" { "Jamal" } else { "Padma Bank" });
+            f["decimals"] = json!(w[1].parse::<f64>().unwrap());
+            f["date"] = json!(w[2]);
+            f["registered"] = json!("yes");
+            f
+        }));
+        if paper.contains("photo: attached") {
+            transcripts[doc] = json!(text);
         }
-        answer
-    };
+    }
+    let transcript = transcripts.as_object().unwrap().values().next().cloned();
+    let answer = json!({"facts": facts, "transcripts": transcripts, "transcript": transcript});
     axum::Json(json!({"choices": [{"message": {"content": answer.to_string()}}]})).into_response()
 }
 
@@ -251,8 +249,8 @@ async fn upload_reads_the_desk_and_bad_requests_change_nothing() {
         (400, server.post(&format!("/api/desks/{id}/day"), json!({"day": "soon"})).await),
         (400, server.post(&format!("/api/desks/{id}/day"), json!({"day": 9})).await),
         (404, server.post(&format!("/api/desks/{id}/checks/no"), json!({"status": "back"})).await),
-        (501, server.post(&format!("/api/desks/{id}/circulars"), json!({"from": "x", "text": "y"})).await),
-        (501, server.post(&format!("/api/desks/{id}/calls"), json!({"person_id": "x"})).await),
+        (400, server.post(&format!("/api/desks/{id}/circulars"), json!({"from": "x", "text": " "})).await),
+        (404, server.post(&format!("/api/desks/{id}/calls"), json!({"person_id": "x"})).await),
     ] {
         assert!(got == status && answer["error"].is_string(), "{got} {answer}");
     }
@@ -265,32 +263,35 @@ async fn upload_reads_the_desk_and_bad_requests_change_nothing() {
 #[tokio::test]
 async fn an_unread_paper_leaves_files_pending_until_it_is_read() {
     let server = Server::start(&scratch("retry")).await;
-    let (id, state) = server.upload("retry", &["SALE 20 2010", "MORTGAGE 10 2012 FAIL"]).await;
+    let (id, _) = server.upload("retry", &["SALE 20 2010"]).await;
+    server.add(&id, "MORTGAGE 10 2012 FAIL").await;
+    let state = server.settled(&id).await;
+    let doc = state["papers"][1]["doc_id"].clone();
     assert_eq!(file(&state), ("PENDING", &Value::Null));
     assert_eq!(state["files"][0]["result"], Value::Null);
     assert_eq!((&state["read"], &state["total"]), (&json!(1), &json!(2)));
-    assert_eq!((&state["unread"][0]["doc_id"], &state["unread"][0]["may_affect"]), (&json!("P-2"), &json!(["F1"])));
+    assert_eq!((&state["unread"][0]["doc_id"], &state["unread"][0]["may_affect"]), (&doc, &json!(["F1"])));
     let (_, export) = server.get(&format!("/api/desks/{id}/decisions.json")).await;
-    assert_eq!((&export["unread_documents"], &export["files"][0]["safe_amount"]), (&json!(["P-2"]), &Value::Null));
+    assert_eq!((&export["unread_documents"], &export["files"][0]["safe_amount"]), (&json!([doc]), &Value::Null));
 
-    let (status, _) = server.post(&format!("/api/desks/{id}/papers/P-2/retry"), json!({})).await;
+    let (status, _) = server.post(&format!("/api/desks/{id}/papers/{}/retry", doc.as_str().unwrap()), json!({})).await;
     assert_eq!(status, 200);
     let state = server.settled(&id).await;
     assert_eq!(file(&state), ("LEND", &json!(35_000)));
     assert_eq!(state["unread"], json!([]));
     let change = &state["history"][0]["changes"][0];
-    assert_eq!((&change["from"]["decision"], &change["to"]["safe_amount"]), (&json!("PENDING"), &json!(35_000)));
+    assert_eq!((&change["from"]["safe_amount"], &change["to"]["safe_amount"]), (&json!(40_000), &json!(35_000)));
     assert_eq!(change["because"], "MORTGAGE 10 2012 FAIL");
 }
 
 #[tokio::test]
 async fn a_failed_request_over_every_paper_leaves_them_all_unread() {
-    let server = Server::start(&scratch("nolink")).await;
-    let (id, state) = server.upload("nolink", &["SALE 20 2010 NOLINK"]).await;
+    let server = Server::start(&scratch("all")).await;
+    let (id, state) = server.upload("all", &["SALE 20 2010", "NOTHING FAIL"]).await;
     assert_eq!(file(&state), ("PENDING", &Value::Null));
     let unread: Vec<&Value> = state["unread"].as_array().unwrap().iter().map(|u| &u["doc_id"]).collect();
-    assert_eq!(unread, [&json!("P-1"), &json!("START")]);
-    server.post(&format!("/api/desks/{id}/papers/START/retry"), json!({})).await;
+    assert_eq!(unread, [&json!("P-1"), &json!("P-2")]);
+    server.post(&format!("/api/desks/{id}/papers/P-2/retry"), json!({})).await;
     assert_eq!(file(&server.settled(&id).await), ("LEND", &json!(40_000)));
 }
 

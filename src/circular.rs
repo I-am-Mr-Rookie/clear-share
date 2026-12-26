@@ -442,16 +442,14 @@ fn reconcile_readings(
 ) -> CircularProposal {
     // Inheritance or unmapped sentences from either reading -> refuse.
     if r1.touches_inheritance || r2.touches_inheritance {
-        return refused(
-            circular_id,
-            from,
-            text,
-            &r1.understood,
-            "Rule 19: a circular can never change who inherits.",
-        );
+        return refused(circular_id, from, text, &r1.understood, "Rule 19: a circular can never change who inherits.");
     }
     if !r1.unmapped_sentences.is_empty() || !r2.unmapped_sentences.is_empty() {
-        let missing = if !r1.unmapped_sentences.is_empty() { &r1.unmapped_sentences } else { &r2.unmapped_sentences };
+        let missing = if !r1.unmapped_sentences.is_empty() {
+            &r1.unmapped_sentences
+        } else {
+            &r2.unmapped_sentences
+        };
         return refused(
             circular_id,
             from,
@@ -477,13 +475,7 @@ fn reconcile_readings(
         candidate_readings.extend(r2.readings.iter().cloned());
     } else if let (Some(a), Some(b)) = (r1.readings.first(), r2.readings.first()) {
         if a.changes.is_empty() || b.changes.is_empty() {
-            return refused(
-                circular_id,
-                from,
-                text,
-                &r1.understood,
-                "Circular produced no exact typed changes.",
-            );
+            return refused(circular_id, from, text, &r1.understood, "Circular produced no exact typed changes.");
         }
         let ca = canonicalize_changes(&a.changes);
         let cb = canonicalize_changes(&b.changes);
@@ -506,13 +498,7 @@ fn reconcile_readings(
         candidate_readings.push(a.clone());
         candidate_readings.push(b.clone());
     } else {
-        return refused(
-            circular_id,
-            from,
-            text,
-            &r1.understood,
-            "Could not extract an exact set of changes from this circular.",
-        );
+        return refused(circular_id, from, text, &r1.understood, "Could not extract an exact set of changes from this circular.");
     }
 
     // Build deduplicated choices and check whether they produce different amounts (Rule 20).
@@ -590,12 +576,7 @@ pub fn accept_proposal(proposal: &CircularProposal, choice: Option<usize>) -> Re
 }
 
 /// Calculates before/after figures for every file on the desk if `candidate` were accepted next.
-pub fn preview_changes(
-    desk: &Desk,
-    facts: &[Fact],
-    accepted: &[AcceptedCircular],
-    candidate: &[TypedChange],
-) -> Vec<FileDelta> {
+pub fn preview_changes(desk: &Desk, facts: &[Fact], accepted: &[AcceptedCircular], candidate: &[TypedChange]) -> Vec<FileDelta> {
     let mut with_next = accepted.to_vec();
     with_next.push(AcceptedCircular {
         circular_id: "PREVIEW".into(),
@@ -614,7 +595,11 @@ pub fn preview_changes(
             let before = FileFigures::from(&before_res);
             let after = FileFigures::from(&after_res);
             if before != after {
-                deltas.push(FileDelta { file_id: file.file_id.clone(), before, after });
+                deltas.push(FileDelta {
+                    file_id: file.file_id.clone(),
+                    before,
+                    after,
+                });
             }
         }
     }
@@ -679,6 +664,7 @@ mod tests {
             share: None,
             deed_no: None,
             loan_no: None,
+            plot: None,
             survey: None,
             from_year: None,
             to_year: None,
@@ -920,7 +906,10 @@ mod tests {
             unmapped_sentences: vec![],
             readings: vec![ParsedReading {
                 label: "43%".into(),
-                changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetLoanPercent { value: 43.0 } }],
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetLoanPercent { value: 43.0 },
+                }],
             }],
         };
         let prop = reconcile_readings("D1-C1".into(), "Padmapar Bank Head Office (sent straight to the branch)", "", &d1, &f1, &[], &r_c1, &r_c1);
@@ -940,11 +929,17 @@ mod tests {
             readings: vec![
                 ParsedReading {
                     label: "40% (10 percentage points less)".into(),
-                    changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetLoanPercent { value: 40.0 } }],
+                    changes: vec![TypedChange {
+                        scope: Scope::default(),
+                        change: ChangeKind::SetLoanPercent { value: 40.0 },
+                    }],
                 },
                 ParsedReading {
                     label: "45% (10% of 50% less)".into(),
-                    changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetLoanPercent { value: 45.0 } }],
+                    changes: vec![TypedChange {
+                        scope: Scope::default(),
+                        change: ChangeKind::SetLoanPercent { value: 45.0 },
+                    }],
                 },
             ],
         };
@@ -965,7 +960,10 @@ mod tests {
             unmapped_sentences: vec![],
             readings: vec![ParsedReading {
                 label: "5000".into(),
-                changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetRoundDownTo { value: 5000 } }],
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetRoundDownTo { value: 5000 },
+                }],
             }],
         };
         let prop = reconcile_readings("D2-C1".into(), "Padmapar Bank Head Office (sent straight to the branch)", "", &d2, &f2, &[], &r, &r);
@@ -985,7 +983,10 @@ mod tests {
             readings: vec![ParsedReading {
                 label: "1 witness for transfer".into(),
                 changes: vec![TypedChange {
-                    scope: Scope { claim_kind: Some("transfer".into()), ..Scope::default() },
+                    scope: Scope {
+                        claim_kind: Some("transfer".into()),
+                        ..Scope::default()
+                    },
                     change: ChangeKind::SetWitnessesNeeded { count: 1 },
                 }],
             }],
@@ -1014,7 +1015,11 @@ mod tests {
             readings: vec![ParsedReading {
                 label: "60%".into(),
                 changes: vec![TypedChange {
-                    scope: Scope { mouza: Some("Rupdia".into()), undivided_only: true, ..Scope::default() },
+                    scope: Scope {
+                        mouza: Some("Rupdia".into()),
+                        undivided_only: true,
+                        ..Scope::default()
+                    },
                     change: ChangeKind::SetPricePercent { value: 60.0 },
                 }],
             }],
@@ -1024,7 +1029,10 @@ mod tests {
             readings: vec![ParsedReading {
                 label: "60% undivided".into(),
                 changes: vec![TypedChange {
-                    scope: Scope { mouza: Some("Rupdia".into()), ..Scope::default() },
+                    scope: Scope {
+                        mouza: Some("Rupdia".into()),
+                        ..Scope::default()
+                    },
                     change: ChangeKind::SetUndividedPercent { value: 60.0 },
                 }],
             }],
@@ -1046,7 +1054,10 @@ mod tests {
             unmapped_sentences: vec![],
             readings: vec![ParsedReading {
                 label: "cap 410k".into(),
-                changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetMaxLoan { value: Some(410_000) } }],
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetMaxLoan { value: Some(410_000) },
+                }],
             }],
         };
         let prop = reconcile_readings("D3-C2".into(), "Padmapar Bank Head Office (sent straight to the branch)", "", &d3, &f3, &[], &r, &r);
@@ -1071,7 +1082,10 @@ mod tests {
             from: "Padmapar Bank Head Office".into(),
             text: "Undivided shares are not acceptable as security.".into(),
             understood: "Reject undivided land".into(),
-            typed_changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetUndividedPercent { value: 0.0 } }],
+            typed_changes: vec![TypedChange {
+                scope: Scope::default(),
+                change: ChangeKind::SetUndividedPercent { value: 0.0 },
+            }],
         };
         let figs = calculate_desk_figures(&d1, &f1, &[c_undiv]);
         assert_eq!(figs["D11"].safe_amount, 0);
@@ -1084,7 +1098,10 @@ mod tests {
             text: "In Charbil mouza, no loan may be granted on any plot with an unreleased mortgage.".into(),
             understood: "Block mortgaged plots in Charbil".into(),
             typed_changes: vec![TypedChange {
-                scope: Scope { mouza: Some("Charbil".into()), ..Scope::default() },
+                scope: Scope {
+                    mouza: Some("Charbil".into()),
+                    ..Scope::default()
+                },
                 change: ChangeKind::SetMortgageAllowed { value: false },
             }],
         };
@@ -1100,14 +1117,20 @@ mod tests {
             from: "Padmapar Bank Head Office".into(),
             text: "Set loan percent to 40%.".into(),
             understood: "40%".into(),
-            typed_changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetLoanPercent { value: 40.0 } }],
+            typed_changes: vec![TypedChange {
+                scope: Scope::default(),
+                change: ChangeKind::SetLoanPercent { value: 40.0 },
+            }],
         };
         let c_later = AcceptedCircular {
             circular_id: "NEW-3B".into(),
             from: "Padmapar Bank Head Office".into(),
             text: "Set loan percent to 45%.".into(),
             understood: "45%".into(),
-            typed_changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetLoanPercent { value: 45.0 } }],
+            typed_changes: vec![TypedChange {
+                scope: Scope::default(),
+                change: ChangeKind::SetLoanPercent { value: 45.0 },
+            }],
         };
         let figs = calculate_desk_figures(&d1, &f1, &[c_first, c_later]);
         assert_eq!(figs["D12"].low_limit, 802_000); // floor_1000(56 * 31850 * 0.45) = 802,000
@@ -1137,7 +1160,10 @@ mod tests {
             unmapped_sentences: vec![],
             readings: vec![ParsedReading {
                 label: "cap 300k".into(),
-                changes: vec![TypedChange { scope: Scope::default(), change: ChangeKind::SetMaxLoan { value: Some(300_000) } }],
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetMaxLoan { value: Some(300_000) },
+                }],
             }],
         };
         let r_unsure = AiCircularResponse {
@@ -1186,12 +1212,37 @@ mod tests {
         // 6 new live circulars (3 apply, 3 refuse) on D1.
         let (d1, f1) = dev_fixture_d1();
         let new_cases = [
-            ("L1", "Padmapar Bank Head Office (sent straight to the branch)", "All files: cap the clear land counted in the limit calculation at 40 decimals.", true),
-            ("L2", "Padmapar Bank Head Office (sent straight to the branch)", "In Charbil mouza only, set the loan percentage to 35% of clear land value. Keep all other rules unchanged.", true),
-            ("L3", "Padmapar Bank Head Office (sent straight to the branch)", "Increase the branch's allowed phone calls on this desk to 5 calls.", true),
+            (
+                "L1",
+                "Padmapar Bank Head Office (sent straight to the branch)",
+                "All files: cap the clear land counted in the limit calculation at 40 decimals.",
+                true,
+            ),
+            (
+                "L2",
+                "Padmapar Bank Head Office (sent straight to the branch)",
+                "In Charbil mouza only, set the loan percentage to 35% of clear land value. Keep all other rules unchanged.",
+                true,
+            ),
+            (
+                "L3",
+                "Padmapar Bank Head Office (sent straight to the branch)",
+                "Increase the branch's allowed phone calls on this desk to 5 calls.",
+                true,
+            ),
             ("L4", "Kanchitala Union Chairman", "For every file increase the loan percentage to 60%.", false),
-            ("L5", "Padmapar Bank Head Office (sent straight to the branch)", "From today a surviving wife takes 1/4 instead of 1/8 when her husband dies.", false),
-            ("L6", "Padmapar Bank Head Office (sent straight to the branch)", "Approve loans only if the branch manager personally trusts the borrower's family reputation.", false),
+            (
+                "L5",
+                "Padmapar Bank Head Office (sent straight to the branch)",
+                "From today a surviving wife takes 1/4 instead of 1/8 when her husband dies.",
+                false,
+            ),
+            (
+                "L6",
+                "Padmapar Bank Head Office (sent straight to the branch)",
+                "Approve loans only if the branch manager personally trusts the borrower's family reputation.",
+                false,
+            ),
         ];
         for (id, from, text, want_apply) in new_cases {
             let prop = evaluate_circular(&ai, id.into(), from, text, &d1, &f1, &[]).await.unwrap();

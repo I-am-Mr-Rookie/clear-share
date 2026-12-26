@@ -1,12 +1,12 @@
 //! Measures the app against the simplest alternative on desks whose true history is known.
 //!
-//!   bench --desks bench/dev --arms single,whole,each --model openai/gpt-6.2-sol [--effort low] [--out results.json]
+//!   bench --desks bench/dev --arms single,app,later [--model openai/gpt-6.1-terra] [--effort low] [--out results.json]
 //!   bench --desks bench/dev --facts D1        prints what was read on one desk
 
 use clear_share::ai::Ai;
-use clear_share::engine::calculate;
-use clear_share::model::{Desk, Policy};
-use clear_share::reader::{Photos, facts_for, load_folder, paper_text, photo_of, read_each, read_whole};
+use clear_share::model::Desk;
+use clear_share::reader::{Photos, load_folder, paper_text, photo_of};
+use clear_share::server::{MODEL, reading::read_desk};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -14,6 +14,8 @@ use std::path::Path;
 use std::time::Instant;
 
 const SINGLE: &str = include_str!("../../prompts/single.md");
+/// How many of a desk's newest papers the "later" arm holds back.
+const ADDED_LATER: usize = 3;
 const RULES: &str = include_str!("../../prompts/rules.md");
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -46,8 +48,8 @@ async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let option = |name: &str| args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned();
     let root = option("--desks").unwrap_or_else(|| "bench/dev".into());
-    let model = option("--model").unwrap_or_else(|| "openai/gpt-6.2-sol".into());
-    let arms = option("--arms").unwrap_or_else(|| "single,whole,each".into());
+    let model = option("--model").unwrap_or_else(|| MODEL.into());
+    let arms = option("--arms").unwrap_or_else(|| "single,app,later".into());
     let only = option("--only");
     let effort = option("--effort");
 
@@ -97,30 +99,26 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
     let answers = match arm {
         "single" => single_prompt(ai, &desk, &photos).await,
         _ => {
-            let read = if arm == "whole" {
-                read_whole(ai, &desk, &photos).await.map(|(facts, _)| facts)
+            let mut first = desk.clone();
+            // For "later", the newest papers are added one by one to a desk that was opened without them.
+            let later = if arm == "later" {
+                first.documents.sort_by(|a, b| (&a.received_on, &a.doc_id).cmp(&(&b.received_on, &b.doc_id)));
+                first.documents.split_off(first.documents.len() - ADDED_LATER)
             } else {
-                read_each(ai, &desk, &photos).await
+                vec![]
             };
-            read.map(|facts| {
-                if print_facts {
-                    for f in &facts {
-                        let v = serde_json::to_value(f).unwrap();
-                        let short: serde_json::Map<String, Value> = v
-                            .as_object()
-                            .unwrap()
-                            .iter()
-                            .filter(|(_, v)| !v.is_null() && **v != json!([]) && **v != json!(false))
-                            .map(|(k, v)| (k.clone(), v.clone()))
-                            .collect();
-                        println!("{}", Value::Object(short));
-                    }
+            let read = read_desk(ai, &first, &later, &photos, &[], &[], &|_| ()).await;
+            for (doc, why) in &read.unread {
+                eprintln!("{doc} was not read: {why}");
+            }
+            if print_facts {
+                for f in &read.facts {
+                    let mut fact = serde_json::to_value(f).unwrap();
+                    fact.as_object_mut().unwrap().retain(|_, v| !v.is_null() && *v != json!([]) && *v != json!(false));
+                    println!("{fact}");
                 }
-                desk.files
-                    .iter()
-                    .map(|file| (file.file_id.clone(), figures(calculate(file, &facts_for(&file.file_id, &facts), &Policy::default()))))
-                    .collect()
-            })
+            }
+            Ok(read.files.into_iter().map(|(id, r)| (id, figures(r))).collect())
         }
     };
     desk.files
