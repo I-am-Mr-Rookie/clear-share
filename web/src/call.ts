@@ -7,6 +7,7 @@ export function callView(callId: string): HTMLElement {
   document.documentElement.lang = 'bn';
   document.title = 'ব্যাংক থেকে কথা';
   const log = el('div', { class: 'chat', 'aria-live': 'polite' });
+  let drawnMessages = 0;
   const input = el('textarea', { rows: 2, required: true, placeholder: 'এখানে লিখুন', 'aria-label': 'আপনার উত্তর' });
   const send = el('button', { type: 'submit', class: 'primary' }, 'পাঠান');
   const form = el('form', { class: 'reply', hidden: true }, input, send);
@@ -14,7 +15,8 @@ export function callView(callId: string): HTMLElement {
   const retry = el('button', { type: 'button', hidden: true, onclick: () => void load() }, 'আবার চেষ্টা করুন');
 
   const draw = (call: Call) => {
-    log.replaceChildren(...call.messages.map((m) => el('p', { class: m.from === 'bank' ? 'bubble' : 'bubble mine' }, m.text)));
+    log.replaceChildren(...call.messages.map((m, i) => el('p', { class: `${m.from === 'bank' ? 'bubble' : 'bubble mine'}${i >= drawnMessages ? ' new' : ''}` }, m.text)));
+    drawnMessages = call.messages.length;
     form.hidden = call.ended;
     ended.hidden = !call.ended;
     log.lastElementChild?.scrollIntoView({ block: 'nearest' });
