@@ -445,10 +445,11 @@ pub async fn evaluate_circular(
     let in_force = if accepted.is_empty() {
         String::new()
     } else {
-        let files: BTreeMap<&str, Policy> = desk.files.iter().map(|f| (f.file_id.as_str(), policy_for_file(f, accepted))).collect();
+        let terms = |f: &LoanFile| json!({"file_id": f.file_id, "mouza": f.mouza, "terms": policy_for_file(f, accepted)});
+        let files: Vec<Value> = desk.files.iter().map(terms).collect();
         let whole = desk_policy(accepted);
         format!(
-            "\n- Terms in force now, after earlier circulars. A relative change (\"reduce the current rate by ...\") starts from these, not from the defaults: {}\n- In force now for the desk: assistant days {}, calls allowed {}, questions per call {}",
+            "\n- Terms in force now, after earlier circulars. A relative change (\"reduce the current rate by ...\") starts from these, not from the defaults: work out the new figure for the files or mouza meant and give it with the matching set_ type and scope, which counts as exact: {}\n- In force now for the desk: assistant days {}, calls allowed {}, questions per call {}",
             json!(files),
             whole.effective_assistant_days(desk.assistant_days),
             whole.effective_calls_allowed(desk.calls_allowed),

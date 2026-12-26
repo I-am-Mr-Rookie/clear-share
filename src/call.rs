@@ -324,9 +324,17 @@ pub fn topics(claims: &[Claim]) -> Vec<Topic> {
     }
     topics.truncate(3);
     if topics.is_empty() {
-        topics.push(Topic {
-            about: "The land of the person's own family and who has a share in it".into(),
-            safe: "আপনার পরিবারের জমিজমা সম্পর্কে আপনার কী মনে আছে?".into(),
+        // Nothing is open on this file, so ask about the earlier owner. The person may be no relative at all.
+        let owner = claims.iter().find(|c| c.kind == FactKind::Death).and_then(|c| c.key.split_once(':')?.1.split('>').next());
+        topics.push(match owner.filter(|o| !o.is_empty()) {
+            Some(o) => Topic {
+                about: format!("What the person knows first-hand about {o}, their family and their land"),
+                safe: format!("{o}-এর পরিবার আর জমিজমা সম্পর্কে আপনি নিজে কী জানেন?"),
+            },
+            None => Topic {
+                about: "What the person knows first-hand about who owned or sold land in this village".into(),
+                safe: "এই এলাকার জমির মালিকানা বা বেচাকেনা সম্পর্কে আপনি নিজে কী জানেন?".into(),
+            },
         });
     }
     topics
