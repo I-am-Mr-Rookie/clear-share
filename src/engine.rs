@@ -478,10 +478,15 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
             }
         }
         let opened = n.facts.iter().any(|f| !f.denies && f.firsthand);
-        let needed = match *policy.witnesses_by_kind.get(claim_kind(n)).unwrap_or(&policy.witnesses_needed) {
-            0 => usize::MAX,
-            count => count,
-        };
+        // When the words do not say which kind it is, the stricter count applies.
+        let needed = claim_kinds(n)
+            .iter()
+            .map(|kind| match *policy.witnesses_by_kind.get(*kind).unwrap_or(&policy.witnesses_needed) {
+                0 => usize::MAX,
+                count => count,
+            })
+            .max()
+            .unwrap_or(usize::MAX);
         if agree.len() >= needed && deny.is_empty() {
             decided.push((i, Status::True, format!("{} people who know it first-hand and gain nothing agree.", agree.len())));
         } else if deny.len() >= needed && agree.is_empty() {
@@ -499,20 +504,42 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
     Ok(())
 }
 
-/// The names a circular's witness rule uses. A sale and a gift are told apart by the words used.
-fn claim_kind(n: &Node) -> &'static str {
-    const GIFT: [&str; 8] = ["gift", "donat", "heba", "hiba", "হেবা", "দানপত্র", "দান কর", "গিফট"];
+/// The names a circular's witness rule uses. A transfer is a sale or a gift only when the words
+/// say one and not the other; otherwise it may be either.
+fn claim_kinds(n: &Node) -> &'static [&'static str] {
+    const SALE: [&str; 15] = [
+        "sale",
+        "sold",
+        "sell",
+        "bought",
+        "purchas",
+        "bikri",
+        "bikroy",
+        "becha",
+        "kobala",
+        "বিক্র",
+        "বেচ",
+        "কবলা",
+        "কিনে",
+        "কিনি",
+        "কিনছ",
+    ];
+    const GIFT: [&str; 10] = ["gift", "donat", "heba", "hiba", "হেবা", "দানপত্র", "দান কর", "দানকৃত", "দানসূত্র", "গিফট"];
+    let said = |words: &[&str]| n.facts.iter().any(|f| words.iter().any(|w| f.quote.to_lowercase().contains(w)));
     match n.kind {
-        FactKind::Transfer if n.facts.iter().any(|f| GIFT.iter().any(|g| f.quote.to_lowercase().contains(g))) => "gift",
-        FactKind::Transfer => "sale",
-        FactKind::Child => "child",
-        FactKind::Spouse => "spouse",
-        FactKind::DeathOrder => "death_order",
-        FactKind::Mortgage => "mortgage",
-        FactKind::Release => "release",
-        FactKind::CourtOrder => "court_order",
-        FactKind::CourtOrderLifted => "court_order_lifted",
-        _ => "death",
+        FactKind::Transfer => match (said(&SALE), said(&GIFT)) {
+            (true, false) => &["sale"],
+            (false, true) => &["gift"],
+            _ => &["sale", "gift"],
+        },
+        FactKind::Child => &["child"],
+        FactKind::Spouse => &["spouse"],
+        FactKind::DeathOrder => &["death_order"],
+        FactKind::Mortgage => &["mortgage"],
+        FactKind::Release => &["release"],
+        FactKind::CourtOrder => &["court_order"],
+        FactKind::CourtOrderLifted => &["court_order_lifted"],
+        _ => &["death"],
     }
 }
 

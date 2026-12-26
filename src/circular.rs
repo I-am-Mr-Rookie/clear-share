@@ -11,8 +11,9 @@ use std::collections::BTreeSet;
 
 const PROMPTS: &str = include_str!("../prompts/circular.md");
 /// The second reader. It must differ from the first, which is whatever model reads the desk.
-const SECOND_MODEL: &str = "openai/gpt-6.2-sol";
-const SECOND_IF_SAME: &str = "anthropic/claude-haiku-5.5";
+/// It comes from the other family: this one when the first is not from OpenAI.
+const SECOND_MODEL: &str = "openai/gpt-6.1-terra";
+const SECOND_FOR_OPENAI: &str = "anthropic/claude-haiku-5.5";
 
 const CLAIM_KINDS: [&str; 10] = [
     "death",
@@ -463,7 +464,7 @@ pub async fn read(ai: &Ai, desk: &Desk, facts: &[Fact], accepted: &[Vec<Change>]
         json!(in_force)
     );
     let (first, second) = PROMPTS.split_once("\n=====\n").ok_or("The circular prompt is broken")?;
-    let other = if ai.model == SECOND_MODEL { SECOND_IF_SAME } else { SECOND_MODEL };
+    let other = if ai.model.starts_with("openai/") { SECOND_FOR_OPENAI } else { SECOND_MODEL };
     let checker = ai.with_model(other, Some("low".into()));
     let ask_first = format!("{context}\n\nCIRCULAR, in numbered fragments\n{}", numbered.join("\n"));
     let ask_second = format!(
@@ -614,6 +615,26 @@ mod tests {
             "",
         ] {
             assert!(!from_head_office(no), "{no}");
+        }
+    }
+
+    #[test]
+    fn a_rule_about_sales_does_not_loosen_a_gift_or_an_unclear_transfer() {
+        let d = desk();
+        let one_for_sales = [vec![Change {
+            claims: vec!["sale".into()],
+            ..change(What::Witnesses, 1.0)
+        }]];
+        let high = |words: &str| {
+            let seen: Fact = serde_json::from_value(json!({"id": "T1-01.1", "doc_id": "T1-01", "file_id": "T1", "kind": "transfer", "quote": words,
+                "speaker": "W", "firsthand": true, "a": "X", "b": "Y", "decimals": 30}))
+            .unwrap();
+            calculate_under(&d, &d.files[0], &[start("T1", "X", 40.0), seen], &one_for_sales).unwrap().high_decimals
+        };
+        assert_eq!(high("X sold 30 to Y"), 10.0);
+        assert_eq!(high("৩০ শতক বিক্রি করলেন"), 10.0);
+        for unsettled in ["৩০ শতক হেবা করে দেয়", "দানকৃত ৩০ শতক", "gave 30 to Y", "sells back 30 from her gift"] {
+            assert_eq!(high(unsettled), 40.0, "{unsettled}");
         }
     }
 
