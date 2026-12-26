@@ -184,7 +184,7 @@ pub async fn read_later(ai: &Ai, desk: &Desk, paper: &Paper, others: &[&Paper], 
 
 /// Accepts the facts only if each one is complete and its quote really is in the paper.
 /// `source` gives a paper's words: its transcript if it has a photo, or else its typed text.
-fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(&'a Paper) -> &'a str) -> Result<Vec<Fact>, String> {
+pub fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(&'a Paper) -> &'a str) -> Result<Vec<Fact>, String> {
     let list = v["facts"].as_array().ok_or("\"facts\" is missing")?;
     let mut facts: Vec<Fact> = vec![];
     let mut not_found = vec![];

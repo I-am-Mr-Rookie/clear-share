@@ -26,6 +26,13 @@ fn scratch(name: &str) -> PathBuf {
 
 async fn fake_answer(body: axum::Json<Value>) -> Response {
     static REFUSED: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(Default::default);
+    // The second reading, which has nothing to say about these papers.
+    if body["messages"][0]["content"]
+        .as_str()
+        .is_some_and(|s| s.starts_with("You are a careful bank credit officer"))
+    {
+        return axum::Json(json!({"choices": [{"message": {"content": "{\"files\": []}"}}]})).into_response();
+    }
     let content = body["messages"][1]["content"].as_array().unwrap();
     let user = content[0]["text"].as_str().unwrap();
     if let Some((_, circular)) = user.split_once("Circular text:\n") {

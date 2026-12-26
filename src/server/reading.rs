@@ -3,9 +3,10 @@
 
 use crate::ai::Ai;
 use crate::circular::{AcceptedCircular, policy_for_file};
-use crate::engine::{FileResult, calculate};
-use crate::model::{Desk, Fact, Paper};
+use crate::engine::{FileResult, calculate, calculate_wider};
+use crate::model::{Desk, Fact, LoanFile, Paper, Policy};
 use crate::reader::{self, Photos, facts_for};
+use crate::second::{self, Figures};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use std::collections::BTreeMap;
@@ -90,7 +91,15 @@ pub async fn read_desk(
         }
     };
 
-    match reader::read_whole(&ai_for(&desk.documents), desk, photos).await {
+    // The whole desk again, straight to the figures, as a check on the facts.
+    let mut everything = desk.clone();
+    everything.documents.extend(later.iter().cloned());
+    everything.documents.sort_by(|a, b| a.doc_id.cmp(&b.doc_id));
+    let mut backing = Err(String::new());
+
+    let reader_ai = ai_for(&desk.documents);
+    let (first, direct) = tokio::join!(reader::read_whole(&reader_ai, desk, photos), second::direct(ai, desk, photos));
+    match first {
         Err(e) => {
             // One request covers them all, and later papers cannot be understood without them.
             let all = desk.documents.iter().chain(&later).map(|p| p.doc_id.clone());
@@ -99,9 +108,15 @@ pub async fn read_desk(
                 out.unread.insert(START.into(), e);
             }
         }
-        Ok(first) => {
+        Ok(mut first) => {
+            if let Ok(figures) = &direct
+                && first.unreadable.is_empty()
+            {
+                second::settle(ai, desk, photos, &mut first, figures).await;
+            }
             desk.documents.iter().for_each(|p| progress(&p.doc_id));
-            let readings = futures::future::join_all(later.iter().map(|paper| {
+            let all_papers = async { if later.is_empty() { direct } else { second::direct(ai, &everything, photos).await } };
+            let one_by_one = futures::future::join_all(later.iter().map(|paper| {
                 let ai = ai_for(std::slice::from_ref(paper));
                 let others: Vec<&Paper> = desk.documents.iter().chain(&later).filter(|p| p.doc_id != paper.doc_id).collect();
                 let first = &first;
@@ -110,8 +125,9 @@ pub async fn read_desk(
                     progress(&paper.doc_id);
                     read
                 }
-            }))
-            .await;
+            }));
+            let (readings, checked) = tokio::join!(one_by_one, all_papers);
+            backing = checked;
             out.facts = first.facts;
             out.transcripts = first.transcripts;
             let mut unreadable = first.unreadable;
@@ -135,6 +151,7 @@ pub async fn read_desk(
         }
     }
 
+    let as_read = out.facts.clone();
     for c in corrections {
         let removed = c.patch.get("removed") == Some(&Value::Bool(true));
         let mut found = false;
@@ -160,7 +177,15 @@ pub async fn read_desk(
         .iter()
         .map(|file| {
             let result = if out.unread.is_empty() {
-                calculate(file, &facts_for(&file.file_id, &out.facts), &policy_for_file(file, circulars))
+                let policy = policy_for_file(file, circulars);
+                let facts = facts_for(&file.file_id, &out.facts);
+                // Once Nasrin has corrected a file, her reading stands.
+                if corrections.iter().any(|c| c.was.file_id == file.file_id) {
+                    calculate(file, &facts, &policy)
+                } else {
+                    let direct = backing.as_ref().ok().and_then(|b| b.get(&file.file_id));
+                    beside(file, &facts, &facts_for(&file.file_id, &as_read), &policy, direct)
+                }
             } else {
                 Err("Not every paper has been read, and an unread one could change this file.".into())
             };
@@ -168,6 +193,28 @@ pub async fn read_desk(
         })
         .collect();
     out
+}
+
+/// The figures, widened to cover the direct reading where the two differ. That reading knows only the
+/// bank's usual rules, so the difference is measured under those.
+fn beside(file: &LoanFile, facts: &[Fact], as_read: &[Fact], policy: &Policy, direct: Option<&Figures>) -> Result<FileResult, String> {
+    let Some(direct) = direct else {
+        let mut result = calculate(file, facts, policy)?;
+        result.doubt = Some("The second reading of these papers did not answer, so these figures were not checked against it.".into());
+        return Ok(result);
+    };
+    let usual = calculate(file, as_read, &Policy::default())?;
+    if direct.agrees(usual.low_decimals, usual.high_decimals) {
+        return calculate(file, facts, policy);
+    }
+    let lower = (usual.low_decimals - direct.low_decimals).max(0.0);
+    let higher = (direct.high_decimals - usual.high_decimals).max(0.0);
+    let mut result = calculate_wider(file, facts, policy, lower, higher)?;
+    result.doubt = Some(format!(
+        "Two readings of these papers differ. The steps below give {} to {} decimals; the other reading gives {} to {}. The figures cover both, and the safe amount uses the lower one.",
+        usual.low_decimals, usual.high_decimals, direct.low_decimals, direct.high_decimals
+    ));
+    Ok(result)
 }
 
 /// The fact as Nasrin says it should read.

@@ -72,10 +72,14 @@ pub struct FileResult {
     pub low_path: Vec<Step>,
     pub high_path: Vec<Step>,
     pub documents_used: Vec<String>,
+    /// Why a second reading of the papers does not back these figures.
+    #[serde(default)]
+    pub doubt: Option<String>,
 }
 
 type Owners = BTreeMap<String, Frac>;
 
+#[derive(Clone)]
 struct World {
     clear: Frac,
     held: Frac,
@@ -130,6 +134,12 @@ impl Node<'_> {
 }
 
 pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<FileResult, String> {
+    calculate_wider(file, input, policy, 0.0, 0.0)
+}
+
+/// As `calculate`, with the lowest case this many decimals lower and the highest this many higher,
+/// because another reading of the papers went that far.
+pub fn calculate_wider(file: &LoanFile, input: &[Fact], policy: &Policy, lower: f64, higher: f64) -> Result<FileResult, String> {
     let facts: Vec<&Fact> = input.iter().filter(|f| !taken_back(f, input)).collect();
     let start = starting_owners(file, &facts)?;
     let mut nodes = build_claims(&facts);
@@ -141,10 +151,12 @@ pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<Fil
     }
 
     let worlds = enumerate(file, &nodes, &start)?;
-    let low = worlds.iter().min_by_key(|w| w.clear).ok_or("No possible history")?;
-    let high = worlds.iter().max_by_key(|w| w.clear).ok_or("No possible history")?;
-    let low_limit = limit_of(file, low, policy);
-    let high_limit = limit_of(file, high, policy);
+    let mut low = worlds.iter().min_by_key(|w| w.clear).ok_or("No possible history")?.clone();
+    let mut high = worlds.iter().max_by_key(|w| w.clear).ok_or("No possible history")?.clone();
+    low.clear = (low.clear - Frac::from_f64(lower)).max(Frac::from_f64(0.0));
+    high.clear = (high.clear + Frac::from_f64(higher)).min(Frac::from_f64(file.area_decimals));
+    let low_limit = limit_of(file, &low, policy);
+    let high_limit = limit_of(file, &high, policy);
 
     let claims: Vec<Claim> = (0..nodes.len()).map(|i| explain(i, &nodes, &worlds, &facts, file)).collect();
     let mut used: BTreeSet<&str> = low.steps.iter().chain(&high.steps).flat_map(|s| &s.docs).map(String::as_str).collect();
@@ -174,6 +186,7 @@ pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<Fil
         high_path: high.steps.clone(),
         claims,
         documents_used,
+        doubt: None,
     })
 }
 

@@ -100,7 +100,7 @@ function fileRow(s: State, f: DeskFile): HTMLElement {
   const note =
     f.problem ??
     (r
-      ? [open.length ? `Still open: ${open.join('; ')}` : '', f.next_check ? `Next check: ${f.next_check}` : ''].filter(Boolean).join(' · ')
+      ? [r.doubt ? 'Two readings are not in agreement, open the file' : '', open.length ? `Still open: ${open.join('; ')}` : '', f.next_check ? `Next check: ${f.next_check}` : ''].filter(Boolean).join(' · ')
       : waiting.length
         ? `Waiting for ${waiting.join(', ')}`
         : 'Waiting for papers to be read');

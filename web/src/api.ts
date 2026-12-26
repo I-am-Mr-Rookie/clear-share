@@ -35,6 +35,7 @@ export interface FileResult {
   claims: Claim[];
   low_path: Step[];
   high_path: Step[];
+  doubt: string | null;
 }
 
 export interface DeskFile {

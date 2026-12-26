@@ -4,29 +4,19 @@
 //!   bench --desks bench/dev --facts D1        prints what was read on one desk
 
 use clear_share::ai::Ai;
-use clear_share::model::{Desk, Policy};
+use clear_share::model::Policy;
 use clear_share::plan::{Decision, PlanState, decide_file, plan_week};
-use clear_share::reader::{Photos, load_folder, paper_text, photo_of};
+use clear_share::reader::load_folder;
+use clear_share::second::{Figures, direct};
 use clear_share::server::{MODEL, reading::read_desk};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::time::Instant;
 
-const SINGLE: &str = include_str!("../../prompts/single.md");
 /// How many of a desk's newest papers the "later" arm holds back.
 const ADDED_LATER: usize = 3;
-const RULES: &str = include_str!("../../prompts/rules.md");
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-struct Figures {
-    low_decimals: f64,
-    high_decimals: f64,
-    low_limit: i64,
-    high_limit: i64,
-    safe_amount: i64,
-}
 
 #[derive(Serialize)]
 struct Row {
@@ -111,7 +101,10 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
     let truth = truth(folder);
     let mut decisions = BTreeMap::new();
     let answers = match arm {
-        "single" => single_prompt(ai, &desk, &photos).await,
+        // The simplest alternative: the same model gets the whole desk and the rules in one prompt.
+        "single" => direct(ai, &desk, &photos)
+            .await
+            .map(|all| all.into_iter().map(|(id, f)| (id, Ok(f))).collect::<BTreeMap<_, _>>()),
         _ => {
             let mut first = desk.clone();
             // For "later", the newest papers are added one by one to a desk that was opened without them.
@@ -178,31 +171,8 @@ fn figures(r: Result<clear_share::engine::FileResult, String>) -> Result<Figures
         low_limit: r.low_limit,
         high_limit: r.high_limit,
         safe_amount: r.safe_amount,
+        open_claims: vec![],
     })
-}
-
-/// The simplest alternative: the same model gets the whole desk and the rules in one prompt.
-async fn single_prompt(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<BTreeMap<String, Result<Figures, String>>, String> {
-    let papers: Vec<String> = desk.documents.iter().map(paper_text).collect();
-    let images: Vec<_> = desk.documents.iter().flat_map(|p| photo_of(p, photos)).collect();
-    let user = format!(
-        "{}\n\nPAPERS (photos are attached in the order of the papers that have one)\n\n{}",
-        json!({"files": desk.files, "people": desk.people}),
-        papers.join("\n\n")
-    );
-    let accept = |v: &Value| -> Result<BTreeMap<String, Result<Figures, String>>, String> {
-        let files = v["files"].as_array().ok_or("\"files\" is missing")?;
-        files
-            .iter()
-            .map(|f| {
-                Ok((
-                    f["file_id"].as_str().unwrap_or("").to_string(),
-                    Ok(serde_json::from_value(f.clone()).map_err(|e| e.to_string())?),
-                ))
-            })
-            .collect()
-    };
-    ai.ask(&format!("{SINGLE}{RULES}"), &user, &images, accept).await
 }
 
 /// Reads truth.json, or the figures at the start from the supplied practice answers.

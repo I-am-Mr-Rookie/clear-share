@@ -77,6 +77,7 @@ export function fileView(s: State, fileId: string, update: Update): Child {
         )
       : el('p', {}, f.problem ?? 'Not decided: a paper that could change this file has not been read.'),
     r && f.problem ? el('p', { class: 'bad' }, f.problem) : null,
+    r?.doubt ? el('p', { class: 'card warn' }, r.doubt) : null,
   ];
   const changed = el('section', { class: 'card' }, el('h2', {}, 'What changed'), historyList(s, fileId, update));
   if (!r) return [back, head, changed];
