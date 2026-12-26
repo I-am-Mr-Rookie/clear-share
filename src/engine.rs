@@ -146,16 +146,27 @@ pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<Fil
 
 /// Rule 9, with whatever head office has changed.
 fn limit_of(file: &LoanFile, w: &World, p: &Policy) -> i64 {
+    if !p.mortgage_allowed && w.steps.iter().any(|s| s.text.contains("under a mortgage")) {
+        return 0;
+    }
+    if p.court_order_blocks_file && w.steps.iter().any(|s| s.text.contains("under a court order")) {
+        return 0;
+    }
     let mut land = w.clear;
     if w.held < Frac::from_f64(file.area_decimals) {
+        if p.undivided_percent <= 0.0 {
+            return 0;
+        }
         land = land * Frac::from_f64(p.undivided_percent) / Frac::new(100, 1);
     }
     if let Some(cap) = p.max_decimals {
         land = land.min(Frac::from_f64(cap));
     }
+    let price = p.fixed_price_per_decimal.unwrap_or(file.price_per_decimal);
     let percent = Frac::from_f64(p.loan_percent) * Frac::from_f64(p.price_percent) / Frac::new(10_000, 1);
-    let limit = (land * Frac::from_f64(file.price_per_decimal) * percent).floor_to(p.round_down_to);
-    p.max_loan.map_or(limit, |cap| limit.min(cap))
+    let unit = p.round_down_to.max(1);
+    let limit = (land * Frac::from_f64(price) * percent).floor_to(unit);
+    p.max_loan.map_or(limit, |cap| limit.min(cap)).max(0)
 }
 
 // ---------------------------------------------------------------- reading the facts into claims
@@ -485,12 +496,22 @@ fn settle_by_witnesses(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact], sta
             }
         }
         let opened = n.facts.iter().any(|f| !f.denies && f.firsthand);
-        if agree.len() >= policy.witnesses_needed && deny.is_empty() {
+        let needed = policy.witnesses_for(n.kind);
+        let office_only = policy.is_office_only(n.kind);
+        let agree_ok = !office_only
+            && agree.len() >= needed
+            && if policy.contrary_witness_blocks { deny.is_empty() } else { agree.len() > deny.len() };
+        let deny_ok = !office_only
+            && deny.len() >= needed
+            && if policy.contrary_witness_blocks { agree.is_empty() } else { deny.len() > agree.len() };
+        if agree_ok {
             decided.push((i, Status::True, format!("{} people who know it first-hand and gain nothing agree.", agree.len())));
-        } else if deny.len() >= policy.witnesses_needed && agree.is_empty() {
+        } else if deny_ok {
             decided.push((i, Status::False, format!("{} people who know it first-hand and gain nothing deny it.", deny.len())));
         } else if !opened {
             decided.push((i, Status::False, "Nobody who knows it first-hand has said this, so it opens nothing.".into()));
+        } else if office_only {
+            decided.push((i, Status::Open, "Policy requires an office record for this claim.".into()));
         } else {
             decided.push((i, Status::Open, "No office has settled it, and not enough people who gain nothing agree.".into()));
         }
