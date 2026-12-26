@@ -39,8 +39,11 @@ pub struct Cause {
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Record {
     pub id: String,
-    /// The desk as uploaded.
+    /// The desk as uploaded, except for photos she has replaced.
     pub desk: Desk,
+    /// The uploaded photo of each paper whose photo was replaced, by doc_id.
+    #[serde(default)]
+    pub first_photos: BTreeMap<String, Option<String>>,
     /// Papers added since, in the order they came.
     pub added: Vec<Paper>,
     /// Goes up with every change that needs the desk read again.
@@ -79,6 +82,7 @@ impl Record {
         Record {
             id,
             desk,
+            first_photos: BTreeMap::new(),
             added: vec![],
             version: 1,
             landed: Landed::default(),

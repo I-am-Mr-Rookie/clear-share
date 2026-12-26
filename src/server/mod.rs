@@ -228,10 +228,18 @@ async fn reset(State(app): State<Shared>, Path(id): Path<String>) -> Answer {
     let live = app.desk(&id)?;
     let photos = app.change(&live, |r| {
         let mut fresh = Record::new(r.id.clone(), r.desk.clone());
+        for p in &mut fresh.desk.documents {
+            if let Some(first) = r.first_photos.get(&p.doc_id) {
+                p.photo = first.clone();
+            }
+        }
         fresh.version = r.version + 1;
         // What was read of the uploaded papers still holds, so they do not show as being read.
         fresh.landed = r.landed.clone();
-        fresh.landed.read.retain(|d| r.desk.documents.iter().any(|p| p.doc_id == *d));
+        fresh
+            .landed
+            .read
+            .retain(|d| r.desk.documents.iter().any(|p| p.doc_id == *d) && !r.first_photos.contains_key(d));
         let photos: Vec<String> = r.added.iter().filter_map(|p| p.photo.clone()).collect();
         *r = fresh;
         Ok(photos)
@@ -421,7 +429,8 @@ async fn clearer_photo(State(app): State<Shared>, Path((id, doc_id)): Path<(Stri
             .find(|p| p.doc_id == doc_id)
             .ok_or_else(|| missing("paper"))?;
         store::write_atomic(&app.dir.join(&r.id).join(&path), &photo).map_err(not_saved)?;
-        paper.photo = Some(path);
+        let before = paper.photo.replace(path);
+        r.first_photos.entry(doc_id.clone()).or_insert(before);
         r.causes.push(Cause {
             what: format!("A clearer photo of paper {doc_id} added"),
             doc_id: Some(doc_id.clone()),

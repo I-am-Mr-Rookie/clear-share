@@ -346,6 +346,9 @@ async fn a_blurred_photo_keeps_files_pending_until_a_clearer_one_comes() {
     let photo: [(&str, &[u8]); 1] = [("photo", &[0xff, 0xd8, 0xff, 0x01])];
     assert_eq!(server.form(&format!("/api/desks/{id}/papers/P-1/photo"), &photo).await.0, 200);
     assert_eq!(file(&server.settled(&id).await), ("LEND", &json!(35_000)));
+
+    server.post(&format!("/api/desks/{id}/reset"), json!({})).await;
+    assert_eq!(file(&server.settled(&id).await), ("PENDING", &Value::Null));
 }
 
 #[tokio::test]
