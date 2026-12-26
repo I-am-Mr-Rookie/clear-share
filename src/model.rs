@@ -115,6 +115,8 @@ pub struct Fact {
     pub share: Option<String>,
     pub deed_no: Option<String>,
     pub loan_no: Option<String>,
+    /// For a search: the plot number that was searched.
+    pub plot: Option<String>,
     /// "SA" or "RS".
     pub survey: Option<String>,
     pub from_year: Option<i64>,

@@ -111,7 +111,7 @@ pub fn calculate(file: &LoanFile, input: &[Fact], policy: &Policy) -> Result<Fil
     let start = starting_owners(file, &facts)?;
     let mut nodes = build_claims(&facts);
 
-    settle_by_office(&mut nodes, &facts);
+    settle_by_office(file, &mut nodes, &facts);
     settle_by_witnesses(file, &mut nodes, &facts, &start, policy)?;
 
     let worlds = enumerate(file, &nodes, &start)?;
@@ -374,7 +374,11 @@ fn office_span(n: &Node) -> Option<Span> {
         .find_map(|f| f.span())
 }
 
-fn settle_by_office(nodes: &mut [Node], facts: &[&Fact]) {
+fn settle_by_office(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact]) {
+    // Every number this plot has had: today's, the starting record's, and those an office links to it.
+    let mut plots = numbers(&file.plot);
+    plots.extend(numbers(&file.starting_record));
+    plots.extend(facts.iter().filter(|f| f.kind == FactKind::PlotAlias).flat_map(|f| numbers(&f.quote)));
     let rs_starts = facts.iter().filter(|f| f.kind == FactKind::PlotAlias).filter_map(|f| f.from_year).min();
     let death_dates: HashMap<String, Span> = nodes
         .iter()
@@ -403,7 +407,11 @@ fn settle_by_office(nodes: &mut [Node], facts: &[&Fact]) {
                 .any(|f| f.kind == FactKind::ChildrenComplete && f.speaker_is_office && f.a.as_deref() == Some(&n.b))
         {
             Some((false, format!("The office's full list of {}'s children does not include this name.", n.b)))
-        } else if matches!(n.kind, FactKind::Transfer | FactKind::Mortgage) && facts.iter().any(|f| f.kind == FactKind::Search && f.speaker_is_office && covers(f, n, rs_starts)) {
+        } else if matches!(n.kind, FactKind::Transfer | FactKind::Mortgage)
+            && facts
+                .iter()
+                .any(|f| f.kind == FactKind::Search && f.speaker_is_office && f.plot.as_ref().is_some_and(|p| !numbers(p).is_disjoint(&plots)) && covers(f, n, rs_starts))
+        {
             Some((false, "The registry searched this plot for these years and found no such deed.".into()))
         } else {
             None
@@ -413,6 +421,20 @@ fn settle_by_office(nodes: &mut [Node], facts: &[&Fact]) {
             n.reason = reason;
         }
     }
+}
+
+fn numbers(text: &str) -> HashSet<String> {
+    let digits: String = text
+        .chars()
+        .map(|c| {
+            if ('০'..='৯').contains(&c) {
+                char::from(b'0' + (c as u32 - '০' as u32) as u8)
+            } else {
+                c
+            }
+        })
+        .collect();
+    digits.split(|c: char| !c.is_ascii_digit()).filter(|n| !n.is_empty()).map(String::from).collect()
 }
 
 /// A search settles only the plot number and years it covers. An RS number has no entries before
