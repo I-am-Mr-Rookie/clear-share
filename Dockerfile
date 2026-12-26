@@ -3,15 +3,13 @@ FROM rust:bookworm AS rust-build
 WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*
 COPY Cargo.toml Cargo.lock ./
-# Compile locked dependencies before copying any application source.
-RUN mkdir src && printf 'fn main() {}\n' > src/main.rs && touch src/lib.rs \
-    && cargo build --release --locked --bin clear-share \
-    && rm -rf src target/release/.fingerprint/clear-share-*
+# Use a different crate name so Cargo can reuse dependencies, never a stub application.
+RUN sed -i 's/^name = "clear-share"$/name = "clear-share-deps"/' Cargo.toml Cargo.lock \
+    && sed -i '/^default-run = /d' Cargo.toml \
+    && mkdir src && touch src/lib.rs \
+    && cargo build --release --locked --lib
 COPY . .
-ARG RAILWAY_GIT_COMMIT_SHA
-ARG GIT_COMMIT
-RUN GIT_COMMIT="${GIT_COMMIT:-${RAILWAY_GIT_COMMIT_SHA:-unknown}}" \
-    cargo build --release --locked --bin clear-share
+RUN cargo build --release --locked --bin clear-share
 
 FROM node:24-bookworm-slim AS web-build
 WORKDIR /build
@@ -43,7 +41,8 @@ exec "$@"
 EOF
 RUN sed -i 's/\r$//' /usr/local/bin/clear-share-entrypoint \
     && /bin/sh -n /usr/local/bin/clear-share-entrypoint
-ENV PORT=8080 DATA_DIR=/data/desks CACHE_DIR=/data/cache
+ARG COMMIT=unknown
+ENV PORT=8080 DATA_DIR=/data/desks CACHE_DIR=/data/cache COMMIT=$COMMIT
 EXPOSE 8080
 USER 10001:10001
 ENTRYPOINT ["/usr/local/bin/clear-share-entrypoint"]
