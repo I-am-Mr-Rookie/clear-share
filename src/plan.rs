@@ -105,7 +105,11 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
         active_id = Some(cid.as_str());
     }
 
-    // 2. Evaluate every remaining check against the file's open moving claims.
+    // 2. Calls come first: suggest up to `calls_allowed` free calls to neutral people who could
+    //    settle a witness-settleable moving claim for free, and record which files are covered.
+    let call_covered_files = plan_calls(desk, results, facts, policy, state, calls_allowed.saturating_sub(calls_used), &mut plan);
+
+    // 3. Evaluate every remaining paid check against the file's open moving claims.
     let mut candidates: Vec<Candidate> = vec![];
     let mut max_file_extra: HashMap<&str, i64> = HashMap::new();
 
@@ -156,7 +160,21 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
             }
 
             match evaluate_check(file, check, res, &file_facts, policy) {
-                Ok((extra_safe, claim_summary)) => {
+                Ok((extra_safe, claim_summary, matched_kinds)) => {
+                    // Calls come first: if a planned free call can settle every claim this paid check targets, defer the check.
+                    if let Some(caller_name) = call_covered_files.get(&file.file_id)
+                        && !matched_kinds.is_empty()
+                        && matched_kinds.iter().all(|&k| !policy.is_office_only(k) && claim_can_be_settled_by_call(res, k, policy))
+                    {
+                        plan.not_worth_it.push(RejectedItem {
+                            id: check.check_id.clone(),
+                            why: format!(
+                                "Free call to {} can settle this claim on {} first; do not pay Tk {} yet.",
+                                caller_name, file.file_id, effective_fee
+                            ),
+                        });
+                        continue;
+                    }
                     let expected_gain = (extra_safe as f64) * 0.20 * 0.5;
                     let value = expected_gain - (effective_fee as f64);
                     if value <= 0.0 {
@@ -191,12 +209,13 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
         }
     }
 
-    // 3. Exhaustively try every feasible order of candidate checks starting at `next_day`.
+    // 4. Exhaustively try feasible orders of candidate checks starting at `next_day` (with branch-and-bound pruning).
     let mut best_order: Vec<usize> = vec![];
     let mut best_score = 0.0f64;
     let mut best_days = u32::MAX;
     let mut current: Vec<usize> = vec![];
     let mut used = vec![false; candidates.len()];
+    let mut visited: usize = 0;
 
     search_orders(
         &candidates,
@@ -208,6 +227,7 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
         &mut best_order,
         &mut best_score,
         &mut best_days,
+        &mut visited,
     );
 
     let chosen_set: HashSet<usize> = best_order.iter().copied().collect();
@@ -237,9 +257,6 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
         }
     }
 
-    // 4. Suggest up to `calls_allowed` free calls to neutral people who could settle a moving claim.
-    plan_calls(desk, results, facts, state, calls_allowed.saturating_sub(calls_used), &mut plan);
-
     plan
 }
 
@@ -252,6 +269,8 @@ fn find_check<'a>(desk: &'a Desk, check_id: &str) -> Option<(&'a LoanFile, &'a C
     None
 }
 
+const MAX_SEARCH_NODES: usize = 200_000;
+
 #[allow(clippy::too_many_arguments)]
 fn search_orders(
     candidates: &[Candidate],
@@ -263,13 +282,32 @@ fn search_orders(
     best_order: &mut Vec<usize>,
     best_score: &mut f64,
     best_days: &mut u32,
+    visited: &mut usize,
 ) {
+    *visited += 1;
+    if *visited > MAX_SEARCH_NODES {
+        return;
+    }
+
     let score = schedule_value(candidates, max_file_extra, current);
     let total_days: u32 = current.iter().map(|&i| candidates[i].check.days).sum();
     if score > *best_score + 1e-6 || ((score - *best_score).abs() <= 1e-6 && score > 0.0 && total_days < *best_days) {
         *best_score = score;
         *best_days = total_days;
         *best_order = current.clone();
+    }
+
+    // Optimistic upper bound: sum of positive values of all remaining checks that still fit.
+    let remaining_bound: f64 = (0..candidates.len())
+        .filter(|&i| !used[i])
+        .filter(|&i| {
+            let back_day = cur_day + candidates[i].check.days.saturating_sub(1);
+            back_day <= assistant_days && back_day <= candidates[i].file.decide_by_day
+        })
+        .map(|i| candidates[i].value.max(0.0))
+        .sum();
+    if score + remaining_bound < *best_score - 1e-6 {
+        return;
     }
 
     for i in 0..candidates.len() {
@@ -281,7 +319,18 @@ fn search_orders(
         if back_day <= assistant_days && back_day <= c.file.decide_by_day {
             used[i] = true;
             current.push(i);
-            search_orders(candidates, max_file_extra, back_day + 1, assistant_days, used, current, best_order, best_score, best_days);
+            search_orders(
+                candidates,
+                max_file_extra,
+                back_day + 1,
+                assistant_days,
+                used,
+                current,
+                best_order,
+                best_score,
+                best_days,
+                visited,
+            );
             current.pop();
             used[i] = false;
         }
@@ -304,7 +353,7 @@ fn schedule_value(candidates: &[Candidate], max_file_extra: &HashMap<&str, i64>,
 
 /// Evaluates whether a check can settle at least one moving open claim on `file`,
 /// rejecting checks that target the wrong plot, survey, or years.
-fn evaluate_check(file: &LoanFile, check: &Check, res: &FileResult, file_facts: &[&Fact], policy: &Policy) -> Result<(i64, String), String> {
+fn evaluate_check(file: &LoanFile, check: &Check, res: &FileResult, file_facts: &[&Fact], policy: &Policy) -> Result<(i64, String, Vec<FactKind>), String> {
     let moving: Vec<&Claim> = res.claims.iter().filter(|c| c.status == Status::Open && c.moves).collect();
     if moving.is_empty() {
         return Err(format!("No open claim on {} moves the safe amount.", file.file_id));
@@ -360,7 +409,8 @@ fn evaluate_check(file: &LoanFile, check: &Check, res: &FileResult, file_facts: 
     };
 
     let summary = matched.iter().map(|c| c.text.as_str()).collect::<Vec<_>>().join("; ");
-    Ok((extra.min(full_extra), summary))
+    let matched_kinds: Vec<FactKind> = matched.iter().map(|c| c.kind).collect();
+    Ok((extra.min(full_extra), summary, matched_kinds))
 }
 
 fn check_matches_claim(what_lower: &str, what_years: &[i64], what_refs: &HashSet<String>, claim: &Claim, file_facts: &[&Fact]) -> bool {
@@ -488,14 +538,34 @@ fn estimate_subset_extra(file: &LoanFile, file_facts: &[&Fact], policy: &Policy,
     (diff > 0).then_some(diff)
 }
 
-fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact], state: &PlanState, calls_remaining: u32, plan: &mut WeekPlan) {
+/// Returns true if an open moving claim of `kind` on `res` can still be settled by a neutral witness call
+/// under `policy` (not office-only, and not already deadlocked by a contrary neutral witness).
+fn claim_can_be_settled_by_call(res: &FileResult, kind: FactKind, policy: &Policy) -> bool {
+    if policy.is_office_only(kind) {
+        return false;
+    }
+    res.claims.iter().filter(|c| c.status == Status::Open && c.moves && c.kind == kind).any(|c| {
+        if policy.contrary_witness_blocks {
+            let has_agree = c.evidence.iter().any(|e| e.weight == Weight::Witness && e.supports);
+            let has_deny = c.evidence.iter().any(|e| e.weight == Weight::Witness && !e.supports);
+            !(has_agree && has_deny)
+        } else {
+            true
+        }
+    })
+}
+
+fn plan_calls(
+    desk: &Desk,
+    results: &BTreeMap<String, FileResult>,
+    facts: &[Fact],
+    policy: &Policy,
+    state: &PlanState,
+    calls_remaining: u32,
+    plan: &mut WeekPlan,
+) -> HashMap<String, String> {
     let mut eligible: Vec<(&Person, i64, String)> = vec![];
-    let planned_files: HashSet<&str> = desk
-        .files
-        .iter()
-        .filter(|f| f.checks.iter().any(|c| plan.checks.iter().any(|p| p.check_id == c.check_id)))
-        .map(|f| f.file_id.as_str())
-        .collect();
+    let mut covered_files: HashMap<String, String> = HashMap::new();
 
     for person in &desk.people {
         if state.called_people.contains(&person.person_id) {
@@ -528,6 +598,19 @@ fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact
             continue;
         }
 
+        // Check whether at least one open moving claim on this file can actually be settled by a witness call.
+        let settleable: Vec<&Claim> = moving.iter().copied().filter(|c| claim_can_be_settled_by_call(res, c.kind, policy)).collect();
+        if settleable.is_empty() {
+            plan.not_worth_it.push(RejectedItem {
+                id: person.person_id.clone(),
+                why: format!(
+                    "Open claims on {} require an office record or already have conflicting neutral witnesses; a call cannot settle them.",
+                    file.file_id
+                ),
+            });
+            continue;
+        }
+
         // Rule 11: cannot settle if the person gains from the loan or outcome.
         if person.name.eq_ignore_ascii_case(&file.borrower) {
             plan.not_worth_it.push(RejectedItem {
@@ -549,7 +632,7 @@ fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact
             });
             continue;
         }
-        let already_gains = moving
+        let already_gains = settleable
             .iter()
             .all(|c| c.evidence.iter().any(|e| e.speaker.eq_ignore_ascii_case(&person.name) && e.weight == Weight::Gains));
         if already_gains {
@@ -560,14 +643,18 @@ fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact
             continue;
         }
 
-        let priority_bonus = if planned_files.contains(file.file_id.as_str()) { 1 } else { 0 };
-        let why = if priority_bonus > 0 {
+        let saves_paid_check = !file.checks.is_empty();
+        let priority_bonus = if saves_paid_check { 1 } else { 0 };
+        let why = if saves_paid_check {
             format!(
-                "Free call on {} (up to Tk {} at stake) could settle an open claim before paying for a check.",
-                file.file_id, extra
+                "Free call to {} ({}) on {} (up to Tk {} at stake) can settle an open claim before paying for a check.",
+                person.name, person.known_as, file.file_id, extra
             )
         } else {
-            format!("Free call on {} (up to Tk {} at stake) from a neutral first-hand contact.", file.file_id, extra)
+            format!(
+                "Free call to {} ({}) on {} (up to Tk {} at stake) from a neutral first-hand contact.",
+                person.name, person.known_as, file.file_id, extra
+            )
         };
         eligible.push((person, extra + priority_bonus * 1_000_000_000, why));
     }
@@ -577,6 +664,7 @@ fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact
 
     for (i, (person, _, why)) in eligible.into_iter().enumerate() {
         if (i as u32) < calls_remaining {
+            covered_files.entry(person.file_id.clone()).or_insert_with(|| person.name.clone());
             plan.calls.push(PlannedCall {
                 person_id: person.person_id.clone(),
                 why,
@@ -588,6 +676,7 @@ fn plan_calls(desk: &Desk, results: &BTreeMap<String, FileResult>, facts: &[Fact
             });
         }
     }
+    covered_files
 }
 
 // ---------------------------------------------------------------- text helpers
@@ -688,8 +777,8 @@ mod tests {
         LoanFile {
             file_id: id.into(),
             borrower: format!("Borrower {id}"),
-            mouza: "Pakhirchar".into(),
-            plot: "RS 1934".into(),
+            mouza: "SampleMouza".into(),
+            plot: "RS 1001".into(),
             area_decimals: 100.0,
             price_per_decimal: 20_000.0,
             requested,
@@ -742,13 +831,13 @@ mod tests {
             vec![
                 Check {
                     check_id: "F1-SA".into(),
-                    what: "Search the SA 493 sale index for Borrower F1 in 1997".into(),
+                    what: "Search the SA 202 sale index for Borrower F1 in 1997".into(),
                     days: 2,
                     fee: 350,
                 },
                 Check {
                     check_id: "F1-RS".into(),
-                    what: "Get the RS 1934 index for 1997".into(),
+                    what: "Get the RS 1001 index for 1997".into(),
                     days: 1,
                     fee: 135,
                 },
@@ -772,28 +861,20 @@ mod tests {
             calls_allowed: 1,
             questions_per_call: 6,
             files: vec![f1.clone(), f2.clone()],
-            people: vec![
-                Person {
-                    person_id: "P1".into(),
-                    name: "Borrower F1".into(),
-                    file_id: "F1".into(),
-                    known_as: "Borrower".into(),
-                },
-                Person {
-                    person_id: "P2".into(),
-                    name: "Neutral Witness".into(),
-                    file_id: "F1".into(),
-                    known_as: "Neighbour".into(),
-                },
-            ],
+            people: vec![Person {
+                person_id: "P1".into(),
+                name: "Borrower F1".into(),
+                file_id: "F1".into(),
+                known_as: "Borrower".into(),
+            }],
             documents: vec![],
         };
 
         let mut facts = vec![mk_start("F1"), mk_start("F2")];
-        // F1 has PlotAlias SA 493 -> RS 1934 from 2008, and an open 1997 transfer of 40 decimals.
+        // F1 has PlotAlias SA 202 -> RS 1001 from 2008, and an open 1997 transfer of 40 decimals.
         facts.push(Fact {
             kind: FactKind::PlotAlias,
-            quote: "SA 493 became RS 1934 in 2008".into(),
+            quote: "SA 202 became RS 1001 in 2008".into(),
             from_year: Some(2008),
             doc_id: "D1".into(),
             id: "A1".into(),
@@ -852,13 +933,87 @@ mod tests {
         assert_eq!(plan.checks[1].check_id, "F2-M");
         assert_eq!((plan.checks[1].start_day, plan.checks[1].back_day), (3, 5));
 
-        // P1 (borrower) rejected; P2 (neutral witness) suggested.
-        assert_eq!(plan.calls.len(), 1);
-        assert_eq!(plan.calls[0].person_id, "P2");
+        // P1 (borrower) rejected.
+        assert!(plan.calls.is_empty());
         assert!(plan.not_worth_it.iter().any(|r| r.id == "P1"));
 
         // Decisions: both have planned checks -> CHECK.
         assert_eq!(decide_file(&f1, results.get("F1"), false, &plan), (Decision::Check, Some("F1-SA".into())));
+    }
+
+    #[test]
+    fn calls_come_first_and_office_only_policy_blocks_calls() {
+        let f1 = mk_file(
+            "F1",
+            800_000,
+            5,
+            vec![Check {
+                check_id: "F1-SA".into(),
+                what: "Search the RS 1001 sale index for Borrower F1 in 2019".into(),
+                days: 2,
+                fee: 350,
+            }],
+        );
+        let desk = Desk {
+            desk_id: "T3".into(),
+            week_starts: "2026-12-27".into(),
+            assistant_days: 5,
+            calls_allowed: 1,
+            questions_per_call: 6,
+            files: vec![f1.clone()],
+            people: vec![
+                Person {
+                    person_id: "P1".into(),
+                    name: "Borrower F1".into(),
+                    file_id: "F1".into(),
+                    known_as: "Borrower".into(),
+                },
+                Person {
+                    person_id: "P2".into(),
+                    name: "Neutral Witness".into(),
+                    file_id: "F1".into(),
+                    known_as: "Neighbour".into(),
+                },
+            ],
+            documents: vec![],
+        };
+        let mut facts = vec![mk_start("F1")];
+        facts.push(Fact {
+            kind: FactKind::Transfer,
+            quote: "sold 40 decimals in 2019".into(),
+            speaker: "Witness A".into(),
+            speaker_is_office: false,
+            firsthand: true,
+            a: Some("Borrower F1".into()),
+            b: Some("Buyer X".into()),
+            date: Some("2019-06-01".into()),
+            registered: Some("yes".into()),
+            decimals: Some(40.0),
+            doc_id: "D2".into(),
+            id: "T1".into(),
+            ..mk_start("F1")
+        });
+
+        // Under default policy, free call to P2 comes first and defers paid check F1-SA.
+        let policy = Policy::default();
+        let mut results = BTreeMap::new();
+        results.insert("F1".into(), calculate(&f1, &facts, &policy).unwrap());
+        let plan = plan_week(&desk, 1, &results, &facts, &policy, &PlanState::default());
+        assert_eq!(plan.calls.len(), 1);
+        assert_eq!(plan.calls[0].person_id, "P2");
+        assert!(plan.checks.is_empty(), "Paid check should be deferred behind free call");
+        assert!(plan.not_worth_it.iter().any(|r| r.id == "F1-SA"));
+
+        // Under office-only policy for transfers, call P2 cannot settle it, so paid check F1-SA runs!
+        let mut office_policy = Policy::default();
+        office_policy.office_only_kinds.insert("transfer".into());
+        let mut results2 = BTreeMap::new();
+        results2.insert("F1".into(), calculate(&f1, &facts, &office_policy).unwrap());
+        let plan2 = plan_week(&desk, 1, &results2, &facts, &office_policy, &PlanState::default());
+        assert!(plan2.calls.is_empty());
+        assert!(plan2.not_worth_it.iter().any(|r| r.id == "P2"));
+        assert_eq!(plan2.checks.len(), 1);
+        assert_eq!(plan2.checks[0].check_id, "F1-SA");
     }
 
     #[test]

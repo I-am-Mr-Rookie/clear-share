@@ -196,12 +196,47 @@ pub fn is_from_head_office(from: &str) -> bool {
         return false;
     }
     let direct_phrase = lower.contains("sent straight") || lower.contains("direct") || lower.contains("সরাসরি");
-    let indirect_copy = lower.contains("photocopy")
-        || lower.contains("brought")
-        || lower.contains("handed")
-        || lower.contains("borrower")
-        || lower.contains("ফটোকপি")
-        || (!direct_phrase && (lower.contains("copy") || lower.contains("কপি")));
+    // Strip legitimate recipient phrasing like "sent straight to the branch" before checking for intermediaries.
+    let cleaned = lower
+        .replace("sent straight to the branch", "")
+        .replace("sent directly to the branch", "")
+        .replace("to the branch", "")
+        .replace("to branch", "")
+        .replace("শাখায়", "");
+    let indirect_or_spoofed = [
+        "photocopy",
+        "ফটোকপি",
+        "brought",
+        "handed",
+        "borrower",
+        "regional",
+        "আঞ্চলিক",
+        "zonal",
+        "জোনাল",
+        "branch manager",
+        "branch office",
+        "local branch",
+        "from branch",
+        "শাখা",
+        "manager",
+        "ম্যানেজার",
+        "chairman",
+        "চেয়ারম্যান",
+        "forwarded",
+        "ফরোয়ার্ড",
+        "whatsapp",
+        "হোয়াটসঅ্যাপ",
+        "quoting",
+        "claiming",
+        "clerk",
+        "agent",
+        "broker",
+        "via ",
+        "through ",
+    ]
+    .iter()
+    .any(|bad| cleaned.contains(bad));
+    let indirect_copy = indirect_or_spoofed || (!direct_phrase && (cleaned.contains("copy") || cleaned.contains("কপি")));
     !indirect_copy
 }
 
@@ -365,9 +400,9 @@ pub fn second_model_for(primary: &str) -> String {
     if primary.contains("anthropic") || primary.contains("claude") {
         "openai/gpt-5.2".into()
     } else if primary.contains("openai") || primary.contains("gpt") {
-        "anthropic/claude-sonnet-4.5".into()
+        "anthropic/claude-haiku-5.5".into()
     } else {
-        "openai/gpt-5.2".into()
+        "anthropic/claude-haiku-5.5".into()
     }
 }
 
@@ -467,12 +502,35 @@ fn reconcile_readings(
         return refused(circular_id, from, text, &r1.understood, why);
     }
 
-    // Collect distinct valid readings.
+    // Collect genuinely ambiguous readings only when ambiguity is explicitly identified and corroborated.
     let mut candidate_readings: Vec<ParsedReading> = vec![];
-    if r1.status == "ambiguous" && r1.readings.len() >= 2 {
-        candidate_readings.extend(r1.readings.iter().cloned());
+    if r1.status == "ambiguous" && r2.status == "ambiguous" && r1.readings.len() >= 2 && r2.readings.len() >= 2 {
+        let s1: Vec<Vec<TypedChange>> = r1.readings.iter().map(|r| canonicalize_changes(&r.changes)).collect();
+        let s2: Vec<Vec<TypedChange>> = r2.readings.iter().map(|r| canonicalize_changes(&r.changes)).collect();
+        // Keep only readings corroborated by both models so a hallucination is never offered as a choice.
+        for (reading, canon) in r1.readings.iter().zip(s1.iter()) {
+            if !canon.is_empty() && s2.contains(canon) {
+                candidate_readings.push(reading.clone());
+            }
+        }
+    } else if r1.status == "ambiguous" && r1.readings.len() >= 2 {
+        // r2 returned "exact": allow choices ONLY if r2's reading is one of r1's ambiguous interpretations.
+        if let Some(b) = r2.readings.first() {
+            let cb = canonicalize_changes(&b.changes);
+            let corroborated = !cb.is_empty() && r1.readings.iter().any(|r| canonicalize_changes(&r.changes) == cb);
+            if corroborated {
+                candidate_readings.extend(r1.readings.iter().cloned());
+            }
+        }
     } else if r2.status == "ambiguous" && r2.readings.len() >= 2 {
-        candidate_readings.extend(r2.readings.iter().cloned());
+        // r1 returned "exact": allow choices ONLY if r1's reading is one of r2's ambiguous interpretations.
+        if let Some(a) = r1.readings.first() {
+            let ca = canonicalize_changes(&a.changes);
+            let corroborated = !ca.is_empty() && r2.readings.iter().any(|r| canonicalize_changes(&r.changes) == ca);
+            if corroborated {
+                candidate_readings.extend(r2.readings.iter().cloned());
+            }
+        }
     } else if let (Some(a), Some(b)) = (r1.readings.first(), r2.readings.first()) {
         if a.changes.is_empty() || b.changes.is_empty() {
             return refused(circular_id, from, text, &r1.understood, "Circular produced no exact typed changes.");
@@ -494,9 +552,14 @@ fn reconcile_readings(
                 typed_changes: ca,
             };
         }
-        // Two different typed readings from two models -> check if they are sensible alternatives with different amounts.
-        candidate_readings.push(a.clone());
-        candidate_readings.push(b.clone());
+        // Two models disagreed on an unflagged "exact" circular -> refuse and change nothing!
+        return refused(
+            circular_id,
+            from,
+            text,
+            &r1.understood,
+            "A second independent reading gave different typed changes, so nothing was applied.",
+        );
     } else {
         return refused(circular_id, from, text, &r1.understood, "Could not extract an exact set of changes from this circular.");
     }
@@ -1135,8 +1198,12 @@ mod tests {
         let figs = calculate_desk_figures(&d1, &f1, &[c_first, c_later]);
         assert_eq!(figs["D12"].low_limit, 802_000); // floor_1000(56 * 31850 * 0.45) = 802,000
 
-        // 4. REFUSE: Sender is Regional Office, not Head Office.
+        // 4. REFUSE: Sender is Regional Office, or spoofed/forwarded Head Office.
         assert!(!is_from_head_office("Rajshahi Regional Office (sent straight to branch)"));
+        assert!(!is_from_head_office("Regional Office (forwarded from Head Office)"));
+        assert!(!is_from_head_office("Branch Manager quoting Head Office"));
+        assert!(!is_from_head_office("WhatsApp message claiming to be from Head Office"));
+        assert!(is_from_head_office("Padmapar Bank Head Office (sent straight to the branch)"));
 
         // 5. REFUSE: Unmappable subjective sentence ("approve only honest farmers with brick houses").
         let r_unmapped = AiCircularResponse {
@@ -1151,7 +1218,7 @@ mod tests {
         assert!(!prop.can_apply);
         assert!(prop.choices.is_empty());
 
-        // 6. REFUSE: Second reading disagrees with first reading (one refuses / unsure).
+        // 6. REFUSE: Second reading disagrees on an "exact" circular (must refuse, NOT offer choices).
         let r_ok = AiCircularResponse {
             status: "exact".into(),
             understood: "Cap at 300,000".into(),
@@ -1166,17 +1233,85 @@ mod tests {
                 }],
             }],
         };
-        let r_unsure = AiCircularResponse {
-            status: "refuse".into(),
-            understood: "Unclear".into(),
+        let r_disagree = AiCircularResponse {
+            status: "exact".into(),
+            understood: "Cap at 250,000".into(),
             touches_inheritance: false,
-            refusal_reason: Some("Wording is unsure".into()),
+            refusal_reason: None,
             unmapped_sentences: vec![],
-            readings: vec![],
+            readings: vec![ParsedReading {
+                label: "cap 250k".into(),
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetMaxLoan { value: Some(250_000) },
+                }],
+            }],
         };
-        let prop = reconcile_readings("NEW-6".into(), "Padmapar Bank Head Office", "", &d1, &f1, &[], &r_ok, &r_unsure);
+        let prop = reconcile_readings("NEW-6".into(), "Padmapar Bank Head Office", "", &d1, &f1, &[], &r_ok, &r_disagree);
         assert!(!prop.can_apply);
+        assert!(prop.choices.is_empty(), "Unflagged model disagreement must refuse, not produce choices");
         assert!(accept_proposal(&prop, None).is_err());
+
+        // 7. REFUSE: Ambiguous r1 [40%, 45%] vs unrelated exact r2 [30%] -> must refuse.
+        let r_amb = AiCircularResponse {
+            status: "ambiguous".into(),
+            understood: "40% or 45%".into(),
+            touches_inheritance: false,
+            refusal_reason: None,
+            unmapped_sentences: vec![],
+            readings: vec![
+                ParsedReading {
+                    label: "40%".into(),
+                    changes: vec![TypedChange {
+                        scope: Scope::default(),
+                        change: ChangeKind::SetLoanPercent { value: 40.0 },
+                    }],
+                },
+                ParsedReading {
+                    label: "45%".into(),
+                    changes: vec![TypedChange {
+                        scope: Scope::default(),
+                        change: ChangeKind::SetLoanPercent { value: 45.0 },
+                    }],
+                },
+            ],
+        };
+        let r_unrelated = AiCircularResponse {
+            status: "exact".into(),
+            understood: "30%".into(),
+            touches_inheritance: false,
+            refusal_reason: None,
+            unmapped_sentences: vec![],
+            readings: vec![ParsedReading {
+                label: "30%".into(),
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetLoanPercent { value: 30.0 },
+                }],
+            }],
+        };
+        let prop_unrel = reconcile_readings("NEW-7".into(), "Padmapar Bank Head Office", "", &d1, &f1, &[], &r_amb, &r_unrelated);
+        assert!(!prop_unrel.can_apply);
+        assert!(prop_unrel.choices.is_empty());
+
+        // 8. CHOICES: Ambiguous r1 [40%, 45%] corroborated by exact r2 [40%] -> 2 choices, can_apply=false.
+        let r_corrob = AiCircularResponse {
+            status: "exact".into(),
+            understood: "40%".into(),
+            touches_inheritance: false,
+            refusal_reason: None,
+            unmapped_sentences: vec![],
+            readings: vec![ParsedReading {
+                label: "40%".into(),
+                changes: vec![TypedChange {
+                    scope: Scope::default(),
+                    change: ChangeKind::SetLoanPercent { value: 40.0 },
+                }],
+            }],
+        };
+        let prop_choices = reconcile_readings("NEW-8".into(), "Padmapar Bank Head Office", "", &d1, &f1, &[], &r_amb, &r_corrob);
+        assert!(!prop_choices.can_apply);
+        assert_eq!(prop_choices.choices.len(), 2);
     }
 
     /// Live AI acceptance test: runs all 8 circular events in `bench/dev/*/truth.json`
