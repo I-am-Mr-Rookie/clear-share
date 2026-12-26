@@ -1,10 +1,11 @@
 {
   "id": "demo", "desk_id": "M", "day": 1, "assistant_days": 5, "calls_allowed": 3, "calls_used": 0,
-  "reading": [], "read": 3, "total": 4,
+  "reading": [], "read": 3, "total": 4, "check_status": {},
   "unread": [{ "doc_id": "M-04", "reason": "The AI service took too long.", "may_affect": ["M2"] }],
   "files": [
     {
       "file_id": "M1", "borrower": "Rahim Uddin", "plot": "RS 210", "requested": 500000, "decision": "CHECK", "problem": null, "next_check": "M1-K1",
+      "checks": [],
       "result": {
         "file_id": "M1", "low_decimals": 30, "high_decimals": 45, "low_limit": 300000, "high_limit": 450000, "safe_amount": 300000, "best_case_amount": 450000, "low_exact": "30", "high_exact": "45",
         "claims": [
@@ -26,7 +27,7 @@
         "documents_used": ["M-01", "M-02", "M-03"]
       }
     },
-    { "file_id": "M2", "borrower": "আমেনা বেগম", "plot": "RS 88", "requested": 200000, "decision": "PENDING", "result": null, "problem": null, "next_check": null }
+    { "file_id": "M2", "borrower": "আমেনা বেগম", "plot": "RS 88", "requested": 200000, "decision": "PENDING", "result": null, "problem": null, "next_check": null, "checks": [] }
   ],
   "plan": {
     "checks": [{ "check_id": "M1-K1", "start_day": 1, "back_day": 2, "why": "If Salma exists the limit falls; the register would settle it." }],

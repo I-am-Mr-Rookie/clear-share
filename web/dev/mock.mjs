@@ -11,7 +11,7 @@ let state = structuredClone(fixture);
 let failNext = false;
 const call = { call_id: 'c1', link: '/call/c1', questions_left: 3, ended: false, messages: [{ from: 'bank', text: 'আসসালামু আলাইকুম। ব্যাংক থেকে বলছি। করিম সাহেবের পরিবার সম্পর্কে আপনার কী মনে আছে?' }] };
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.zip': 'application/zip' };
 const send = (res, code, body) => res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(body));
 
 createServer(async (req, res) => {
