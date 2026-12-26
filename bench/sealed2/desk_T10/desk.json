@@ -1,0 +1,326 @@
+{
+  "desk_id": "T10",
+  "week_starts": "2026-12-20",
+  "assistant_days": 5,
+  "calls_allowed": 4,
+  "questions_per_call": 4,
+  "files": [
+    {
+      "file_id": "T101",
+      "borrower": "Sajeda Akter",
+      "mouza": "Chandipur",
+      "plot": "RS 702",
+      "area_decimals": 89,
+      "price_per_decimal": 31900,
+      "requested": 613000,
+      "decide_by_day": 5,
+      "starting_record": "Munir Hossain owned all 112 decimals in 1998.",
+      "checks": [
+        {
+          "check_id": "T101-K1",
+          "what": "Request certified sale deed 77/2001 from Munir Hossain to Chandipur school",
+          "days": 2,
+          "fee": 410
+        },
+        {
+          "check_id": "T101-K2",
+          "what": "Ask the Union Parishad to verify the death and surviving children of Munir Hossain",
+          "days": 2,
+          "fee": 390
+        }
+      ]
+    },
+    {
+      "file_id": "T102",
+      "borrower": "Dipali Sen",
+      "mouza": "Kashipur",
+      "plot": "RS 318",
+      "area_decimals": 54,
+      "price_per_decimal": 42800,
+      "requested": 702000,
+      "decide_by_day": 4,
+      "starting_record": "Gopal Sen held the whole 54 decimals in 2003.",
+      "checks": [
+        {
+          "check_id": "T102-K1",
+          "what": "Retrieve original survey-to-RS renumbering sheet for Kashipur 318",
+          "days": 1,
+          "fee": 180
+        },
+        {
+          "check_id": "T102-K2",
+          "what": "Search the 2007-2010 registration books under Gopal Sen and Dipali Sen",
+          "days": 3,
+          "fee": 575
+        }
+      ]
+    },
+    {
+      "file_id": "T103",
+      "borrower": "Rayhan Kabir",
+      "mouza": "Durgapur",
+      "plot": "RS 944",
+      "area_decimals": 79,
+      "price_per_decimal": 28600,
+      "requested": 988000,
+      "decide_by_day": 3,
+      "starting_record": "Rayhan Kabir owned all of the plot in 2017.",
+      "checks": [
+        {
+          "check_id": "T103-K1",
+          "what": "Check whether the machinery loan has a registered land mortgage on RS 944",
+          "days": 2,
+          "fee": 520
+        },
+        {
+          "check_id": "T103-K2",
+          "what": "Obtain the registry index for any deed by Rayhan Kabir to Zainab in 2022",
+          "days": 1,
+          "fee": 245
+        }
+      ]
+    },
+    {
+      "file_id": "T104",
+      "borrower": "Imran Hossain",
+      "mouza": "Bhelabari",
+      "plot": "RS 119",
+      "area_decimals": 88,
+      "price_per_decimal": 37400,
+      "requested": 741000,
+      "decide_by_day": 5,
+      "starting_record": "In 2010 Nigar Begum held 51, Niloy Hossain held 24 and Imran Hossain held 13 decimals.",
+      "checks": [
+        {
+          "check_id": "T104-K1",
+          "what": "Obtain the original execution page for Nigar Begum’s two 2014 instruments",
+          "days": 2,
+          "fee": 470
+        },
+        {
+          "check_id": "T104-K2",
+          "what": "Search the Srabon 2014 deed index for Niloy Hossain",
+          "days": 2,
+          "fee": 350
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T10-P1",
+      "name": "Shamsun Nahar",
+      "file_id": "T101",
+      "known_as": "Widow named in the school’s old transfer receipt"
+    },
+    {
+      "person_id": "T10-P2",
+      "name": "Rashedul Karim",
+      "file_id": "T101",
+      "known_as": "Neighbour who attended Munir Hossain’s funeral"
+    },
+    {
+      "person_id": "T10-P3",
+      "name": "Bimal Sen",
+      "file_id": "T102",
+      "known_as": "Registry deed writer listed on the old index"
+    },
+    {
+      "person_id": "T10-P4",
+      "name": "Taslima Roy",
+      "file_id": "T102",
+      "known_as": "Kashipur survey clerk, retired"
+    },
+    {
+      "person_id": "T10-P5",
+      "name": "Zainab Sultana",
+      "file_id": "T103",
+      "known_as": "Person named in Rayhan Kabir’s agreement"
+    },
+    {
+      "person_id": "T10-P6",
+      "name": "Nigar Begum",
+      "file_id": "T104",
+      "known_as": "Earlier co-owner named in the deed recital"
+    },
+    {
+      "person_id": "T10-P7",
+      "name": "Niloy Hossain",
+      "file_id": "T104",
+      "known_as": "Earlier co-owner, phone from the market committee"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T10-01",
+      "file_id": "T101",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale to school",
+      "typed_text": "চান্দিপুর আরএস ৭০২। বিক্রেতা মুনির হোসেন, ক্রেতা চান্দিপুর সরকারি প্রাথমিক বিদ্যালয় পরিচালনা কমিটি। ২৩ শতক বিক্রয়, দলিল ৭৭/২০০১, সম্পাদন ও নিবন্ধন ১৪ জুলাই ২০০১।",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-07",
+      "file_id": "T102",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale deed",
+      "typed_text": "কাঁশিপুর এসএ ৩১৮, গোপাল সেন ৩২ শতক দীপালী সেনকে বিক্রয় করিলেন। দলিল ১৪৪০/২০০৭। সম্পাদন ৪ সেপ্টেম্বর ২০০৭, নিবন্ধন ১৯ সেপ্টেম্বর ২০০৭।",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-12",
+      "file_id": "T103",
+      "received_on": "2026-12-13",
+      "given_by": "Zainab Sultana",
+      "kind": "Agreement to sell, borrower copy",
+      "typed_text": "Rayhan Kabir agreed to sell RS 944, 79 decimals, to Zainab Sultana on 10 May 2022. Advance returned 18 June 2022. This is not a registered deed.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-17",
+      "file_id": "T104",
+      "received_on": "2026-12-13",
+      "given_by": "Nigar Begum",
+      "kind": "Photocopy of Srabon instrument",
+      "typed_text": "Bhelabari RS 119. I, Nigar Begum, sell 27 decimals to Sayeed Ali. Signed 5 Ashar 2014, registered 18 Ashar 2014. Later I sell the remaining 24 of my share and Niloy’s 24 to Imran Hossain, 43 decimals, signed and registered 2 Srabon 2014.",
+      "photo": "photos/T10-17.jpg"
+    },
+    {
+      "doc_id": "T10-02",
+      "file_id": "T101",
+      "received_on": "2026-12-14",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and family register",
+      "typed_text": "মুনির হোসেন ১২ মে ২০১০ মৃত। স্ত্রী শামসুন নাহার জীবিত, পুত্র জাহাঙ্গীর হোসেন, কন্যা সাজেদা আক্তার ও কন্যা ফাহমিদা হোসেন জীবিত। ২৩ শতক স্কুলে যাওয়ার পর অবশিষ্ট ৮৯ শতক তাঁর নামে ছিল।",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-08",
+      "file_id": "T102",
+      "received_on": "2026-12-14",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Survey renumbering note",
+      "typed_text": "Kashipur SA 318 was renumbered RS 318 in the 2008 survey, with the same boundary and no subdivision. The 32 decimals continue as one parcel.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-13",
+      "file_id": "T103",
+      "received_on": "2026-12-14",
+      "given_by": "Padmapar Finance",
+      "kind": "Loan closure letter, photocopy",
+      "typed_text": "Machinery loan MF-29, Rayhan Kabir. Paid in full 11 November 2024. Our letter concerns equipment only and is not a land-security release.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-18",
+      "file_id": "T104",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale deed",
+      "typed_text": "Sale 2255/2014: Nigar Begum to Sayeed Ali, Bhelabari RS 119, 27 decimals. Signed and registered 18 Ashar 2014. The later 43-decimal promise is not registered as a sale.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-03",
+      "file_id": "T101",
+      "received_on": "2026-12-15",
+      "given_by": "Shamsun Nahar",
+      "kind": "Photocopy of family notebook",
+      "typed_text": "Munir-er por ami 1/8 peyechi. Jahangir dui ongsho, Sajeda ek, Fahmida ek. Amar mrityur kono kotha nai; ami ekhono achi. Sayedar loan e amar angsho niye apotti nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-14",
+      "file_id": "T103",
+      "received_on": "2026-12-15",
+      "given_by": "Rayhan Kabir",
+      "kind": "Borrower statement",
+      "typed_text": "Zainab-er shathe kotha shesh, taka ferot disi. Amar Durgapur jomi bondhok kori nai. Ei loan ta machine er chilo.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-19",
+      "file_id": "T104",
+      "received_on": "2026-12-15",
+      "given_by": "Niloy Hossain",
+      "kind": "Written denial",
+      "typed_text": "Ami 2 Srabon er kagoj e shoi kori nai. Amar 24 shotok Imran ke becha hoy nai. Nigar nijer 51 er moddhe ja chilo tai korte parto.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-04",
+      "file_id": "T101",
+      "received_on": "2026-12-16",
+      "given_by": "Rashedul Karim",
+      "kind": "Funeral recollection",
+      "typed_text": "Munir Hossain mara jawar por Shamsun Nahar chhilo, tin chele-meye chhilo bole jani. Ami kono jomi ba taka chai na. Fahmida-r jomi theke Sajeda 19 shotok 2022 te niyeche bole shunechi, registry dekhi nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-10",
+      "file_id": "T102",
+      "received_on": "2026-12-16",
+      "given_by": "Taslima Roy",
+      "kind": "Retired survey clerk memo",
+      "typed_text": "I entered the 2008 renumbering. It did not create a second piece. I did not see Gopal sign anything except the 2007 sale already in the index.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-15",
+      "file_id": "T103",
+      "received_on": "2026-12-16",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search reply for RS 944",
+      "typed_text": "Durgapur RS 944. Search 2017-2026 under Rayhan Kabir and Zainab Sultana: no registered sale, gift or mortgage. Agreement papers are not registry entries.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-20",
+      "file_id": "T104",
+      "received_on": "2026-12-16",
+      "given_by": "Market committee",
+      "kind": "Witness note",
+      "typed_text": "Niloy Hossain told me he did not sign the second leaf. Nigar had already sold 27 when the later paper was shown.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-05",
+      "file_id": "T101",
+      "received_on": "2026-12-17",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered transfer 2019",
+      "typed_text": "Chandipur RS 702, sale 19/2019: Sajeda Akter to a neighbour, 4 decimals. The deed does not mention the school tract. Search response: plot description is too vague to map it.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-11",
+      "file_id": "T102",
+      "received_on": "2026-12-17",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Partial search response",
+      "typed_text": "Kashipur RS 318. Books 2008, 2009 and 2010 searched for Dipali Sen: no onward sale. The 2007 SA book is in a damaged bundle and was not searched.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-21",
+      "file_id": "T104",
+      "received_on": "2026-12-17",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index search response",
+      "typed_text": "Bhelabari RS 119. 2014 Ashar book contains sale 2255 under Nigar Begum and Sayeed Ali. The Srabon 2014 book is awaiting rebinding; this search does not settle either vendor’s later instrument. The photocopy is not an office record.",
+      "photo": null
+    },
+    {
+      "doc_id": "T10-06",
+      "file_id": "T101",
+      "received_on": "2026-12-18",
+      "given_by": "Fahmida Hossain",
+      "kind": "Message",
+      "typed_text": "Fahmida Hossain to Sajeda Akter, 19 decimals from my inherited share, gift deed 1140/2022, signed and registered 2 August 2022. No restraint or mortgage.",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "desk_id": "T9",
+  "files": {
+    "T091": {
+      "true_history": "Arjumand Banu sold 30 to Nargis Akon in 2007. Nishi Akter died in 2010, before Arjumand in 2015. Of the remaining 96, Emdadul Karim took 24 and Reaz Karim 48. Nishi’s children Ovik and Una received 16 and 8; her husband Joynal received none of this estate. In 2020 Emdadul sold Ovik 29 on paper but passed only his 24. Ovik has 40 free.",
+      "true_clear_decimals": 40.0,
+      "true_limit": 675000,
+      "low_decimals": 16.0,
+      "high_decimals": 50.0,
+      "low_limit": 270000,
+      "high_limit": 843000,
+      "safe_amount": 270000,
+      "open_claims": [
+        "Did Arjumand register the 2007 sale of 30 decimals to Nargis?",
+        "Did Emdadul execute and register the 2020 sale of 29 decimals to Ovik?"
+      ],
+      "settled_by": [
+        "T9-01: The family register gives both deaths, the spouses and all the children.",
+        "T9-02: Nargis brought her own copy; the registry did not send it.",
+        "T9-03: The negative search was for a distinct plot under the older survey.",
+        "T9-04: Only one independent witness to the later conveyance.",
+        "T9-05: The teller repeats that same witness."
+      ],
+      "traps": [
+        "predeceased-daughter",
+        "husband-share",
+        "survey-scope",
+        "copied-sale",
+        "repeated-source",
+        "oversale"
+      ],
+      "derivation": "E = 126 less any 30 sold. Ovik takes (3E/4)/3 × 2/3 by representation, plus min(29,E/4) if his grandfather sold. Exact clear decimals (claims in order): NN=21; NY=50; YN=16; YY=40. Limit = 1000 × floor(clear × 33750 / 2000); cap safe at 754000."
+    },
+    "T092": {
+      "true_history": "Jeba Khatun retained all 64. Kheya Bank took 27 under mortgage R-52. The 18-decimal injunction covered 11 of those 27 and seven others. The court lifted the whole injunction in 2025. The purported bank clearance was not genuine; the mortgage still stands.",
+      "true_clear_decimals": 37.0,
+      "true_limit": 667000,
+      "low_decimals": 30.0,
+      "high_decimals": 64.0,
+      "low_limit": 541000,
+      "high_limit": 1155000,
+      "safe_amount": 541000,
+      "open_claims": [
+        "Did Kheya Bank release R-52 in 2024?",
+        "Did the court lift the restraint in suit 31/22 in 2025?"
+      ],
+      "settled_by": [
+        "T9-06: The bank recorded taking 27, not a later discharge.",
+        "T9-07: The court image sets the original restraint at 18 including 11 inside the security.",
+        "T9-08: The release slip comes from Jeba, not Kheya Bank.",
+        "T9-09: The supporting visitor is her son and stands to be paid.",
+        "T9-10: The later court page was brought in privately."
+      ],
+      "traps": [
+        "overlap",
+        "mortgage-release",
+        "lifting-order",
+        "personal-copy",
+        "family-gain",
+        "photo-number"
+      ],
+      "derivation": "Subtract 27 for a live mortgage and 18 for a live injunction, adding back 11 only if both are live. Exact clear decimals (claims in order): NN=30; NY=37; YN=46; YY=64. Limit = 1000 × floor(clear × 36100 / 2000); cap safe at 947000."
+    },
+    "T093": {
+      "true_history": "Nazmul Sardar held 84 and gave Tuli Sardar 1291/3840 of the whole in 2011. Tuli returned six decimals by registered gift in 2019, witnessed by Kamalendu Pal. The retired shopkeeper withdrew his objection. There was no later transfer or charge.",
+      "true_clear_decimals": 61.76,
+      "true_limit": 1080000,
+      "low_decimals": 61.76,
+      "high_decimals": 61.76,
+      "low_limit": 1080000,
+      "high_limit": 1080000,
+      "safe_amount": 488000,
+      "open_claims": [],
+      "settled_by": [
+        "T9-11: Registry photograph specifies five annas and the finer units of the entire plot.",
+        "T9-12: Tuli confirms giving up six herself; she loses that land.",
+        "T9-13: Kamalendu independently witnessed both signing and registration and gains nothing.",
+        "T9-14: The contrary statement was expressly withdrawn."
+      ],
+      "traps": [
+        "legacy-units",
+        "photo-number",
+        "giver-loses-land",
+        "two-firsthand",
+        "retraction",
+        "request-cap"
+      ],
+      "derivation": "84 − 84 × (5×240 + 7×12 + 2×3 + 1)/3840 + 6. Exact clear decimals (claims in order): fixed=19763/320. Limit = 1000 × floor(clear × 35000 / 2000); cap safe at 488000."
+    },
+    "T094": {
+      "true_history": "Nanda Deb and Pritam Nath both signed and registered the 2016 deed, passing 15 and 23 decimals respectively to Orpa Roy. In 2019 she sold 25 to Beni Saha, keeping 13 clear.",
+      "true_clear_decimals": 13.0,
+      "true_limit": 289000,
+      "low_decimals": 0.0,
+      "high_decimals": 13.0,
+      "low_limit": 0,
+      "high_limit": 289000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Nanda execute and register his 15-decimal line of sale 818/16 to Orpa?",
+        "Did Pritam execute and register his 23-decimal line of sale 818/16 to Orpa?"
+      ],
+      "settled_by": [
+        "T9-15: A borrower-supplied copy makes separate assertions about the two vendors.",
+        "T9-16: The registry establishes the onward sale of 25, not the vendor’s recital of prior title.",
+        "T9-17: The index gap includes the year of the incoming sale.",
+        "T9-18: The purchaser saw the later deed only."
+      ],
+      "traps": [
+        "two-sellers",
+        "single-deed",
+        "recital",
+        "downstream-cap",
+        "missing-year"
+      ],
+      "derivation": "X = 15 if Nanda sold plus 23 if Pritam sold, zero for absent lines. Orpa retains X − min(X,25). Exact clear decimals (claims in order): NN=0; NY=0; YN=0; YY=13. Limit = 1000 × floor(clear × 44600 / 2000); cap safe at 304000."
+    }
+  },
+  "events": []
+}

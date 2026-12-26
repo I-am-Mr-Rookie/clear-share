@@ -1,0 +1,305 @@
+{
+  "desk_id": "T9",
+  "week_starts": "2026-12-13",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T091",
+      "borrower": "Ovik Rahman",
+      "mouza": "Shaplabari",
+      "plot": "RS 515",
+      "area_decimals": 126,
+      "price_per_decimal": 33750,
+      "requested": 754000,
+      "decide_by_day": 5,
+      "starting_record": "On 1 July 2000 Arjumand Banu owned the entire plot.",
+      "checks": [
+        {
+          "check_id": "T091-K1",
+          "what": "Inspect the 2007 RS 515 sale book for Arjumand Banu and Nargis Akon",
+          "days": 2,
+          "fee": 460
+        },
+        {
+          "check_id": "T091-K2",
+          "what": "Verify the execution and registration of the 2020 conveyance from Emdadul Karim to Ovik Rahman",
+          "days": 2,
+          "fee": 620
+        }
+      ]
+    },
+    {
+      "file_id": "T092",
+      "borrower": "Jeba Khatun",
+      "mouza": "Bashghata",
+      "plot": "RS 880",
+      "area_decimals": 64,
+      "price_per_decimal": 36100,
+      "requested": 947000,
+      "decide_by_day": 3,
+      "starting_record": "Jeba Khatun was sole owner in January 2012.",
+      "checks": [
+        {
+          "check_id": "T092-K1",
+          "what": "Obtain the discharge ledger for Kheya Bank security R-52",
+          "days": 2,
+          "fee": 315
+        },
+        {
+          "check_id": "T092-K2",
+          "what": "Request the current order sheet in title suit 31/22",
+          "days": 1,
+          "fee": 340
+        }
+      ]
+    },
+    {
+      "file_id": "T093",
+      "borrower": "Nazmul Sardar",
+      "mouza": "Naharpur",
+      "plot": "RS 261",
+      "area_decimals": 84,
+      "price_per_decimal": 35000,
+      "requested": 488000,
+      "decide_by_day": 4,
+      "starting_record": "At the start of 1997 Nazmul Sardar held all sixteen annas.",
+      "checks": [
+        {
+          "check_id": "T093-K1",
+          "what": "Obtain a registry extract for the return gift of 2019",
+          "days": 2,
+          "fee": 490
+        }
+      ]
+    },
+    {
+      "file_id": "T094",
+      "borrower": "Orpa Roy",
+      "mouza": "Nayakandi",
+      "plot": "RS 410",
+      "area_decimals": 75,
+      "price_per_decimal": 44600,
+      "requested": 304000,
+      "decide_by_day": 4,
+      "starting_record": "In 2010 the only owners were Nanda Deb with 44 decimals and Pritam Nath with the other 31.",
+      "checks": [
+        {
+          "check_id": "T094-K1",
+          "what": "Read the execution endorsements for both vendors on the original deed 818/16",
+          "days": 3,
+          "fee": 575
+        },
+        {
+          "check_id": "T094-K2",
+          "what": "Seek the 2019 tax roll in Orpa Roy’s name",
+          "days": 1,
+          "fee": 125
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T9-P1",
+      "name": "Nasim Boral",
+      "file_id": "T091",
+      "known_as": "Former stamp vendor; left his phone number with the teller"
+    },
+    {
+      "person_id": "T9-P2",
+      "name": "Rohini Das",
+      "file_id": "T091",
+      "known_as": "Name in the witness margin of the paper Nargis brought"
+    },
+    {
+      "person_id": "T9-P3",
+      "name": "Arif Molla",
+      "file_id": "T092",
+      "known_as": "Visitor who brought a page from the court file"
+    },
+    {
+      "person_id": "T9-P4",
+      "name": "Liton Hossain",
+      "file_id": "T092",
+      "known_as": "Number on the seed merchant’s bill"
+    },
+    {
+      "person_id": "T9-P5",
+      "name": "Pritam Nath",
+      "file_id": "T094",
+      "known_as": "Found through the Nayakandi oil press"
+    },
+    {
+      "person_id": "T9-P6",
+      "name": "Kajal Dhar",
+      "file_id": "T094",
+      "known_as": "Deed writer named on the carbon copy"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T9-01",
+      "file_id": "T091",
+      "received_on": "2026-12-06",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Linked family entries, folios 71 and 114",
+      "typed_text": "শাপলাবাড়ি। আমাদের পরিবার নিবন্ধন বহি ও মৃত্যু বহির মিলিত তথ্য। আরজুমান্দ বানু ১১ জানুয়ারি ২০১৫ মারা যান। স্বামী এমদাদুল করিম জীবিত। তাঁদের সন্তান মোট দুইজন, ছেলে রিয়াজ করিম জীবিত, মেয়ে নিশি আক্তারের মৃত্যু ৯ মে ২০১০। নিশির স্বামী জয়নাল রহমান ও তাঁদের দুই সন্তান ছেলে অভীক রহমান (Ovik Rahman) এবং মেয়ে উনা রহমান জীবিত। নিশির আর সন্তান নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-06",
+      "file_id": "T092",
+      "received_on": "2026-12-06",
+      "given_by": "Kheya Bank (sent straight to the branch)",
+      "kind": "Security intake card, front only",
+      "typed_text": "R-52. Bashghata RS 880. Mortgagor Jeba Khatun. Taken by us on 23 September 2018 under registered mortgage 7271: 27 decimals inside the old mango boundary. This is the intake leaf; redemptions are kept in another book.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-11",
+      "file_id": "T093",
+      "received_on": "2026-12-06",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "নিবন্ধিত দানপত্র",
+      "typed_text": "মৌজা নাহারপুর, আরএস দাগ ২৬১। দাতা নাজমুল সরদার। গ্রহীতা তুলি সরদার। দান করিলাম ৩ আনা ৭ গণ্ডা ২ কড়া ১ ক্রান্তি। অংশের হিসাব সম্পূর্ণ দাগের ষোলো আনা ধরিয়া। সম্পাদন: ২ জুন ২০১১। নিবন্ধন: ৭ জুন ২০১১।",
+      "photo": "photos/T9-11.jpg"
+    },
+    {
+      "doc_id": "T9-15",
+      "file_id": "T094",
+      "received_on": "2026-12-06",
+      "given_by": "Orpa Roy",
+      "kind": "Carbon copy with a single registration endorsement",
+      "typed_text": "সাফ কবলা ৮১৮/১৬। নয়াকান্দি আরএস ৪১০। ক্রেতা অর্পা রায়। তফসিল ক: নন্দ দেব নিজ অংশ থেকে ১৫ শতক বিক্রয় করিলেন। তফসিল খ: প্রীতম নাথ নিজ অংশ থেকে ২৩ শতক বিক্রয় করিলেন। উভয় বিক্রেতার সম্পাদন ও রেজিস্ট্রি ৭ মার্চ ২০১৬। দলিল লেখক কাজল ধর।",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-02",
+      "file_id": "T091",
+      "received_on": "2026-12-07",
+      "given_by": "Nargis Akon",
+      "kind": "Photocopy folded inside the mill licence",
+      "typed_text": "Sale 2103/07, Shaplabari, RS 515. Arjumand Banu sells 30 decimals to Nargis Akon for the site of a flour mill. Signed 14 March 2007. Registered 19 March 2007. Witness: Rohini Das.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-07",
+      "file_id": "T092",
+      "received_on": "2026-12-07",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Order as entered in 2022, suit 31/22",
+      "typed_text": "বাঁশঘাটা, আরএস ৮৮০। জেবা খাতুন। খালের পাড়ের ১৬ শতক হস্তান্তর বা বন্ধক দেওয়া চলবে না। এই ১৬ শতকের মধ্যে ৯ শতক খেয়া ব্যাংকের আর-৫২ বন্ধকের সীমানার ভিতরে, বাকি ৭ শতক সেই সীমানার বাইরে। পরবর্তী আদেশ পর্যন্ত এই নিষেধাজ্ঞা বহাল থাকবে। তারিখ: ১৪ আগস্ট ২০২২।",
+      "photo": "photos/T9-07.jpg"
+    },
+    {
+      "doc_id": "T9-12",
+      "file_id": "T093",
+      "received_on": "2026-12-07",
+      "given_by": "Tuli Sardar",
+      "kind": "Voice message transcribed at branch",
+      "typed_text": "Nazmul Sardar amar bhai. Naharpur RS 261 e amar pawa jomi theke 6 shotok ami oke ferot dan korechi. 18 December 2019 shokale ami nije dolile shoi kori, oi dinei registry koriye ber hoi. Baki ta rakhlam.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-16",
+      "file_id": "T094",
+      "received_on": "2026-12-07",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale 4792/19",
+      "typed_text": "Nayakandi RS 410. Orpa Roy sells Beni Saha 25 decimals undivided. Signed 6 October 2019, registered 8 October 2019. Vendor’s own recital: “My title is under both schedules of 818/16.” Our certification is of entry 4792/19 only.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-04",
+      "file_id": "T091",
+      "received_on": "2026-12-08",
+      "given_by": "Nasim Boral",
+      "kind": "Statement on the back of a stamp requisition",
+      "typed_text": "Ovik Rahman amar keu hoy na. Ami tokhon stamp bechtam. Shaplabari RS 515, 29 shotok, nana Emdadul Karim theke Ovik er kache bikri. 6 February 2020, ami nije dujoner shoi dekhechi, registry shesh hole boi te number boshateo dekhechi oi din. Amar pawna ba labh kichhu nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-08",
+      "file_id": "T092",
+      "received_on": "2026-12-08",
+      "given_by": "Jeba Khatun",
+      "kind": "Customer’s photocopy, Kheya Bank slip",
+      "typed_text": "ঋণ হিসাব আর-৫২, বাঁশঘাটা আরএস ৮৮০। ২ ফেব্রুয়ারি ২০২৪। গ্রাহক জেবা খাতুনের দলিল ৭২৭১ মূলে গৃহীত ২৭ শতকের বন্ধক সম্পূর্ণ অবমুক্ত করা হলো।",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-03",
+      "file_id": "T091",
+      "received_on": "2026-12-09",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Reply to the plot search",
+      "typed_text": "শাপলাবাড়ি এসএ ৫১৫ দাগে ২০০৭ সালে আরজুমান্দ বানু থেকে নার্গিস আকনের নামে কোনো বিক্রয় নেই। সূচির পাশে নোট: এসএ ৫১৫ বর্তমানে আরএস ৭৮৪। আরএস ৫১৫ আলাদা দাগ; সে দাগে তল্লাশি দেওয়া হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-09",
+      "file_id": "T092",
+      "received_on": "2026-12-09",
+      "given_by": "Liton Hossain",
+      "kind": "Counter interview",
+      "typed_text": "Jeba Khatun amar ma. Ami banke sathe gechilam, 2 February 2024 manager R-52 er bondhok chhere diyechhen amar shamne. Ma ebar taka pele amar dokaner baki bijer dam ta dibe.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-13",
+      "file_id": "T093",
+      "received_on": "2026-12-09",
+      "given_by": "Kamalendu Pal",
+      "kind": "Signed statement",
+      "typed_text": "I was witness no. 2. At the registry on 18 December 2019 I saw Tuli Sardar sign the gift deed back to Nazmul Sardar for six decimals of Naharpur RS 261 and stayed through registration. Neither is my relative. I have no fee, debt or stake in their affairs.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-17",
+      "file_id": "T094",
+      "received_on": "2026-12-09",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Register index response",
+      "typed_text": "নয়াকান্দি আরএস ৪১০। নন্দ দেব ও প্রীতম নাথের নামে বিক্রয় সূচি ২০১৫ থেকে ২০১৮ চাওয়া হয়েছিল। ২০১৫, ২০১৭ ও ২০১৮ সালের বইয়ে এঁদের বিক্রয় নেই। ২০১৬ সালের বই বাঁধাইখানায়।",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-05",
+      "file_id": "T091",
+      "received_on": "2026-12-10",
+      "given_by": "Branch teller",
+      "kind": "Counter note",
+      "typed_text": "Twenty-nine in the sale, not twenty-nine thousand in cash. I am recording Nasim Boral’s explanation again because the desk phone cut out. I was not there at registration.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-10",
+      "file_id": "T092",
+      "received_on": "2026-12-10",
+      "given_by": "Arif Molla",
+      "kind": "Loose photocopy in a private envelope",
+      "typed_text": "Title suit 31/22. Order dated 8 July 2025. The interim restraint of 14 August 2022 against Jeba Khatun, Bashghata RS 880, is hereby vacated in its entirety. Costs reserved.",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-14",
+      "file_id": "T093",
+      "received_on": "2026-12-10",
+      "given_by": "Mofiz Uddin Talukder",
+      "kind": "Correction to counter conversation",
+      "typed_text": "দোকান ছেড়েছি পাঁচ বছর হলো। তুলি সেদিন দান রেজিস্ট্রি না করেই চলে গেছে, এই যে কথা আপনাদের বলেছিলাম, তা পুরো ফিরিয়ে নিলাম। অন্য দিনের ঘটনা মনে করছিলাম।",
+      "photo": null
+    },
+    {
+      "doc_id": "T9-18",
+      "file_id": "T094",
+      "received_on": "2026-12-10",
+      "given_by": "Beni Saha",
+      "kind": "Telephone note",
+      "typed_text": "Ami Orpa Roy er kachhe 2019 e kinechi. Amar doliler ager malikder kotha ami pore shunechi, 2016 te ami registry office e jai nai.",
+      "photo": null
+    }
+  ]
+}

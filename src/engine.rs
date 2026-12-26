@@ -125,7 +125,7 @@ impl Node<'_> {
     /// Is this the mortgage or order that a paper calls by this number or lender?
     fn is_called(&self, name: &str) -> bool {
         let key = ref_key(&Some(name.into()));
-        name == self.b || (!key.is_empty() && (key == ref_key(&self.deed_no) || key == ref_key(&self.loan_no)))
+        name == self.b || (!key.is_empty() && (same_ref(&key, &ref_key(&self.deed_no)) || same_ref(&key, &ref_key(&self.loan_no))))
     }
 }
 
@@ -288,6 +288,16 @@ fn ref_key(text: &Option<String>) -> String {
         .to_string()
 }
 
+/// The same number, where one paper may leave out the year or shorten it: 826, 826/19 and 826/2019.
+fn same_ref(x: &str, y: &str) -> bool {
+    match (x.split_once('/'), y.split_once('/')) {
+        (Some((a, year)), Some((b, other))) => a == b && (year == other || year.len() != other.len() && (year.ends_with(other) || other.ends_with(year))),
+        (Some((a, _)), None) => a == y,
+        (None, Some((b, _))) => x == b,
+        (None, None) => x == y,
+    }
+}
+
 fn build_claims<'a>(facts: &[&'a Fact]) -> Vec<Node<'a>> {
     let mut nodes: Vec<Node> = vec![];
     // Statements with a deed number go first, so vaguer accounts of the same deal can join them.
@@ -362,6 +372,19 @@ fn endings_of<'a>(burden: &Node, all: &[Node], facts: &[&'a Fact]) -> Vec<Node<'
     for f in facts.iter().filter(about_this) {
         groups.entry(part_of(f)).or_default().push(f);
     }
+    // "I signed the release in 2024" is about the part released in 2024, not a second release.
+    let parts: Vec<_> = groups.keys().filter(|k| **k != (None, None)).cloned().collect();
+    if let [part] = parts.as_slice() {
+        let vague = groups.remove(&(None, None)).unwrap_or_default();
+        let same_time = |f: &Fact, g: &Fact| f.span().zip(g.span()).is_some_and(|(x, y)| x.from <= y.to && y.from <= x.to);
+        let (about_part, rest): (Vec<&Fact>, Vec<&Fact>) = vague
+            .into_iter()
+            .partition(|f| !f.denies && f.decimals.is_none() && f.share.is_none() && groups[part].iter().any(|g| same_time(f, g)));
+        groups.entry(part.clone()).or_default().extend(about_part);
+        if !rest.is_empty() {
+            groups.insert((None, None), rest);
+        }
+    }
     groups
         .into_values()
         .map(|said| {
@@ -421,12 +444,12 @@ fn summarise(n: &mut Node) {
 fn same_deal(n: &Node, f: &Fact) -> bool {
     let (d1, d2) = (ref_key(&n.deed_no), ref_key(&f.deed_no));
     // A later notice of a court case or a loan need not name the owner again.
-    let same_case = f.kind != FactKind::Transfer && !d1.is_empty() && d1 == d2 && (n.a.is_empty() || f.a.is_none());
+    let same_case = f.kind != FactKind::Transfer && !d1.is_empty() && !d2.is_empty() && same_ref(&d1, &d2) && (n.a.is_empty() || f.a.is_none());
     if n.a != f.a.as_deref().unwrap_or("") && !same_case {
         return false;
     }
     if !d1.is_empty() && !d2.is_empty() {
-        return d1 == d2;
+        return same_ref(&d1, &d2);
     }
     if let Some(b) = &f.b
         && !n.b.is_empty()
@@ -450,7 +473,7 @@ fn same_deal(n: &Node, f: &Fact) -> bool {
 fn same_reference(n: &Node, deed: &Option<String>, loan: &Option<String>) -> bool {
     let (d1, d2) = (ref_key(&n.deed_no), ref_key(deed));
     if !d1.is_empty() && !d2.is_empty() {
-        return d1 == d2;
+        return same_ref(&d1, &d2);
     }
     let (l1, l2) = (ref_key(&n.loan_no), ref_key(loan));
     if !l1.is_empty() && !l2.is_empty() {
@@ -573,7 +596,7 @@ fn same_plot(searched: &HashSet<(String, String)>, plots: &HashSet<(String, Stri
 /// the RS survey came into use, whatever years the letter names.
 fn covers(search: &Fact, n: &Node, rs_starts: Option<i64>) -> bool {
     let deed = ref_key(&n.deed_no);
-    if n.span.from == i64::MIN || n.span.to == i64::MAX || (!deed.is_empty() && search.found_deeds.iter().any(|d| ref_key(&Some(d.clone())) == deed)) {
+    if n.span.from == i64::MIN || n.span.to == i64::MAX || (!deed.is_empty() && search.found_deeds.iter().any(|d| same_ref(&ref_key(&Some(d.clone())), &deed))) {
         return false;
     }
     let (Some(mut from), Some(mut to)) = (search.from_year, search.to_year) else {
@@ -1106,7 +1129,13 @@ mod tests {
         let part = json!({"kind": "release", "a": "Rahima", "b": "Bank", "deed_no": "7/2015", "decimals": 15});
         assert_eq!(clear(&whole(), &[mortgage.clone(), part.clone()]), (75.0, 75.0));
         let claimed = json!({"kind": "release", "a": "Rahima", "deed_no": "7/2015", "speaker": "Rahima", "speaker_is_office": false});
-        assert_eq!(clear(&whole(), &[mortgage, part, claimed]), (75.0, 100.0));
+        assert_eq!(clear(&whole(), &[mortgage.clone(), part.clone(), claimed]), (75.0, 100.0));
+        let on_the_day = |mut f: serde_json::Value| {
+            f["date"] = json!("2024-06-04");
+            f
+        };
+        let vague = json!({"kind": "release", "a": "Rahima", "deed_no": "7/2015", "speaker": "Rahima", "speaker_is_office": false});
+        assert_eq!(clear(&whole(), &[mortgage, on_the_day(part), on_the_day(vague)]), (75.0, 75.0));
     }
 
     #[test]
@@ -1122,6 +1151,9 @@ mod tests {
         let mortgage = json!({"kind": "mortgage", "a": "Rahima", "b": "Bank", "loan_no": "N-15", "decimals": 40});
         let order = json!({"kind": "court_order", "deed_no": "9/2020", "decimals": 10, "inside": "N-15"});
         assert_eq!(clear(&whole(), &[mortgage.clone(), order.clone()]), (60.0, 60.0));
+        let short = json!({"kind": "transfer", "a": "Rahima", "b": "Karim", "decimals": 30, "deed_no": "826", "speaker": "Karim", "speaker_is_office": false});
+        let full = json!({"kind": "transfer", "a": "Rahima", "b": "Karim", "decimals": 30, "deed_no": "826/2019"});
+        assert_eq!(clear(&whole(), &[full, short]), (70.0, 70.0));
         let partly = json!({"kind": "court_order", "deed_no": "9/2020", "decimals": 15, "inside": "N-15", "inside_decimals": 8});
         assert_eq!(clear(&whole(), &[mortgage.clone(), partly]), (53.0, 53.0));
         // Once the mortgage has ended, the order still holds its own land.

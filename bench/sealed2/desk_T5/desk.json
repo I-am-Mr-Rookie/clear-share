@@ -1,0 +1,239 @@
+{
+  "desk_id": "T5",
+  "week_starts": "2026-12-20",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T051",
+      "borrower": "Emran Haque",
+      "mouza": "Borokuthi",
+      "plot": "RS 615",
+      "area_decimals": 67,
+      "price_per_decimal": 29650,
+      "requested": 328000,
+      "decide_by_day": 3,
+      "starting_record": "জানুয়ারি ২০১০, বড়কুঠি। এমরান হকের ১৩ শতক, বাকি ৫৪ শতক তাঁর স্ত্রী মাসুমা আক্তারের।",
+      "checks": [
+        {"check_id": "T051-K1", "what": "Collect the registry page for gift 184/2017, Borokuthi", "days": 1, "fee": 280}
+      ]
+    },
+    {
+      "file_id": "T052",
+      "borrower": "Nupur Biswas",
+      "mouza": "Dhopapara",
+      "plot": "RS 1728",
+      "area_decimals": 79,
+      "price_per_decimal": 34550,
+      "requested": 419000,
+      "decide_by_day": 2,
+      "starting_record": "Bimal Roy owned the entire Dhopapara plot when the 2009 survey closed.",
+      "checks": [
+        {"check_id": "T052-K1", "what": "Obtain the security and discharge ledger for HB-62 directly from Halda Bank", "days": 2, "fee": 460},
+        {"check_id": "T052-K2", "what": "Request the mortgage registration entry of March 2018", "days": 1, "fee": 290}
+      ]
+    },
+    {
+      "file_id": "T053",
+      "borrower": "Anwar Naim",
+      "mouza": "Gachhtala",
+      "plot": "SA 482",
+      "area_decimals": 93,
+      "price_per_decimal": 42380,
+      "requested": 519000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 July 1995 Shahana Karim was the sole owner of all 93 decimals.",
+      "checks": [
+        {"check_id": "T053-K1", "what": "Have the sub-registrar check the October 2011 volume for the Shahana Karim to Zafar Mallik sale", "days": 2, "fee": 580}
+      ]
+    },
+    {
+      "file_id": "T054",
+      "borrower": "Arko Dhar",
+      "mouza": "Madhabkati",
+      "plot": "RS 944",
+      "area_decimals": 81,
+      "price_per_decimal": 36720,
+      "requested": 391000,
+      "decide_by_day": 5,
+      "starting_record": "At the start of 2012 Arko Dhar held 12 decimals, Sumon Barua 48 and Ratan Pal 21, all in RS 944.",
+      "checks": [
+        {"check_id": "T054-K1", "what": "Get the full entry for 826/2019 including the execution endorsements for each donor", "days": 3, "fee": 735},
+        {"check_id": "T054-K2", "what": "Check the 2019 index of gifts by Ratan Pal only, Madhabkati RS 944", "days": 1, "fee": 240}
+      ]
+    }
+  ],
+  "people": [
+    {"person_id": "T5-P1", "name": "Masuma Akter", "file_id": "T051", "known_as": "Emran’s wife, left a message about the gift"},
+    {"person_id": "T5-P2", "name": "Dipa Basak", "file_id": "T052", "known_as": "Former security desk clerk, number from the branch visitor book"},
+    {"person_id": "T5-P3", "name": "Tuhin Sarker", "file_id": "T052", "known_as": "The man who rang twice about the western strip"},
+    {"person_id": "T5-P4", "name": "Nargis Anam", "file_id": "T053", "known_as": "Retired deed searcher, Gachhtala"},
+    {"person_id": "T5-P5", "name": "Ratan Pal", "file_id": "T054", "known_as": "One of the co-owners on the old schedule"},
+    {"person_id": "T5-P6", "name": "Usha Dey", "file_id": "T054", "known_as": "Name from the old deed writers’ room"}
+  ],
+  "documents": [
+    {
+      "doc_id": "T5-01",
+      "file_id": "T051",
+      "received_on": "2026-12-13",
+      "given_by": "Masuma Akter",
+      "kind": "Voice message transcribed at branch",
+      "typed_text": "Ami Masuma Akter. Borokuthi RS 615 te amar nijer jomi theke unish shotok amar shami Emran Haque ke bina dam e dan korechi. 23 January 2017 ami nije shoi korechi, oi dinei amar shamne registration shesh hoy. Danpotro 184/2017.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-05",
+      "file_id": "T052",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Entries from two deed books",
+      "typed_text": "Dhopapara RS 1728. Sale 2146: Bimal Roy sold 37 decimals to Nupur Biswas, signed and registered 7 June 2015. Mortgage 749: Nupur Biswas mortgaged 26 of those 37 decimals to Halda Bank, account HB-62, signed and registered 1 March 2018. These are the two original entries requested; subsequent entries were not searched.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-11",
+      "file_id": "T053",
+      "received_on": "2026-12-13",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and family registers, house 36",
+      "typed_text": "শাহানা করিম, গাছতলা। মৃত্যু ২০ ফেব্রুয়ারি ২০১৪। মৃত্যুকালে জীবিত স্বামী আনোয়ার নাঈম। সন্তান মোট দুইজন, পুত্র সায়েম নাঈম ও কন্যা নাবিলা নাঈম। স্বামী ও দুই সন্তান অদ্যাবধি জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-15",
+      "file_id": "T054",
+      "received_on": "2026-12-13",
+      "given_by": "Arko Dhar",
+      "kind": "Photocopy brought in with application",
+      "typed_text": "নিবন্ধিত দানপত্র ৮২৬/২০১৯। মাধবকাটি আরএস ৯৪৪। গ্রহীতা অর্ক ধর। প্রথম দাতা সুমন বড়ুয়া নিজ অংশ হইতে ২০ শতক এবং দ্বিতীয় দাতা রতন পাল নিজ অংশ হইতে ৯ শতক বিনা মূল্যে দান করিলেন। উভয়ের সম্পাদন ও নিবন্ধন ১১ ফেব্রুয়ারি ২০১৯।",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-02",
+      "file_id": "T051",
+      "received_on": "2026-12-14",
+      "given_by": "Nizam Safi",
+      "kind": "Interview at the deed writers’ shed",
+      "typed_text": "I identified Masuma Akter at the counter. I watched her sign gift 184/2017 and stayed until the registrar completed it on 23 January 2017. The schedule I read aloud gave her husband Emran Haque 19 decimals of her own land in Borokuthi RS 615. I am unrelated and have no financial stake in the land or the financing.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-06",
+      "file_id": "T052",
+      "received_on": "2026-12-14",
+      "given_by": "Kiron Biswas",
+      "kind": "Customer copy brought to counter",
+      "typed_text": "হালদা ব্যাংক। হিসাব এইচবি-৬২, নূপুর বিশ্বাস। ধোপাপাড়া আরএস ১৭২৮, দলিল ৭৪৯। বন্ধকভুক্ত ২৬ শতকের একেবারে পশ্চিমের ১৪ শতক ২১ মে ২০২৩ তারিখে বন্ধকমুক্ত করা হলো। অবশিষ্ট অংশের জামানত বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-12",
+      "file_id": "T053",
+      "received_on": "2026-12-14",
+      "given_by": "Sohel Alam",
+      "kind": "Statement of attesting witness",
+      "typed_text": "I attested the deed on 17 October 2011. I saw Shahana Karim sign and register the sale of 17 decimals, Gachhtala SA 482, to Zafar Mallik that very day. I read the schedule before signing as witness. Neither household is related to mine and I have no money or land at stake.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-16",
+      "file_id": "T054",
+      "received_on": "2026-12-14",
+      "given_by": "Usha Dey",
+      "kind": "Personal note from a former deed writer",
+      "typed_text": "Madhabkati RS 944, 11 February 2019. Ami Sumon Barua ke 826/2019 e shoi korte ar tar dan registry hote nije dekhechi. O nijer 20 shotok Arko Dhar ke dilo. Ratan Pal er byapare ami kichhu bolte parbo na. Karo atiyo noi, jomi ba taka pawar kono kotha nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-03",
+      "file_id": "T051",
+      "received_on": "2026-12-15",
+      "given_by": "Civil Court, record room (sent straight to the branch)",
+      "kind": "Current injunction extract",
+      "typed_text": "দেওয়ানি মোকদ্দমা ৩১/২০২৪। বড়কুঠি আরএস ৬১৫। এমরান হকের আগের ১৩ শতকের মধ্যে উত্তরের ৯ শতক হস্তান্তর বা বন্ধক নিষিদ্ধ। ১৮ আগস্ট ২০২৪ এর আদেশ এখনও বহাল।",
+      "photo": "photos/T5-03.jpg"
+    },
+    {
+      "doc_id": "T5-07",
+      "file_id": "T052",
+      "received_on": "2026-12-15",
+      "given_by": "Kiron Biswas",
+      "kind": "Text message",
+      "typed_text": "Nupur Biswas amar meye. Kal Halda Bank er kagojer copy ami diye eshechi. HB-62 te oi poshchimer 14 shotok chharar shomoy ami meyer sathe chilam. Nijer chokhe officer ke release e shoi korte dekhechi, 21 May 2023.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-13",
+      "file_id": "T053",
+      "received_on": "2026-12-15",
+      "given_by": "Bela Das",
+      "kind": "Personal statement at field visit",
+      "typed_text": "গাছতলা এসএ ৪৮২ দাগের ১৭ শতকের বিক্রয় দলিলটা আমি টাইপ করেছিলাম। ১৭ অক্টোবর ২০১১ শাহানা করিম জাফর মল্লিকের কাছে ওই জমি বিক্রির জন্য আমার সামনে সই করেন। সেদিন রেজিস্ট্রি শেষ হওয়া পর্যন্ত ছিলাম। আমি কারও আত্মীয় নই, কোনো পাওনা বা স্বার্থ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-17",
+      "file_id": "T054",
+      "received_on": "2026-12-15",
+      "given_by": "Pavel Saha",
+      "kind": "Input dealer’s message",
+      "typed_text": "I was there on 11 February 2019 for deed 826. I watched both donors sign and register their gifts to Arko Dhar in Madhabkati RS 944, Sumon Barua for 20 decimals and Ratan Pal for nine. Arko agreed to pay me Tk 47,000 for seed from this very loan as soon as you disburse it. He has no other way of paying my bill.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-04",
+      "file_id": "T051",
+      "received_on": "2026-12-16",
+      "given_by": "Branch field assistant",
+      "kind": "Market notebook",
+      "typed_text": "Machher arote shudhu gujob, naki Emran ek machh byaparir kache jomi beche diyechhe. Keu nijer dekha bole ni, ke shuru korechhe tao keu jane na. Kono kagoj paini.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-08",
+      "file_id": "T052",
+      "received_on": "2026-12-16",
+      "given_by": "Dipa Basak",
+      "kind": "Personal account, not a bank reply",
+      "typed_text": "I handled the security counter in 2023. On 21 May I personally entered the completed release of the westernmost 14 decimals from the 26 held against Nupur Biswas, HB-62, Dhopapara RS 1728. I handed her the signed order. I have retired, am no relation and have nothing to gain from this loan or land.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-14",
+      "file_id": "T053",
+      "received_on": "2026-12-16",
+      "given_by": "Nargis Anam",
+      "kind": "Private deed searcher’s recollection, no office enclosure",
+      "typed_text": "Ami nijey 2011 shaler puro bikri boi, shob pata, pore dekhechi. Gachhtala SA 482 te Shahana Karim theke Zafar Mallik ke 17 shotok kono bikri registry hoyni, 17 October eo na. Ami shorkari lok na. Dui poribarer shonge amar atiyo ba taka poyshar shomporko nei, ei jomi ba rin theke amar kono labh nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-18",
+      "file_id": "T054",
+      "received_on": "2026-12-16",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale, schedule and endorsement",
+      "typed_text": "Sale 3958/2021. Arko Dhar to Nishi Sen. Madhabkati RS 944, 18 decimals. Signed and registered on 15 November 2021.",
+      "photo": "photos/T5-18.jpg"
+    },
+    {
+      "doc_id": "T5-09",
+      "file_id": "T052",
+      "received_on": "2026-12-17",
+      "given_by": "Tuhin Sarker",
+      "kind": "First telephone note",
+      "typed_text": "আমি নূপুরের সঙ্গে হালদা ব্যাংকে গিয়েছিলাম। ২১ মে ২০২৩ আমার সামনেই এইচবি-৬২ এর বন্ধক থেকে পশ্চিমের ১৪ শতক ছেড়ে দেন ম্যানেজার। নূপুর আমার আত্মীয় নয়, আমার কোনো দেনাপাওনা বা স্বার্থ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "T5-10",
+      "file_id": "T052",
+      "received_on": "2026-12-18",
+      "given_by": "Tuhin Sarker",
+      "kind": "Correction by telephone",
+      "typed_text": "Gotokal Nupur Biswas er HB-62 niye ja bolechi shob phiriye nilam. Din meliye dekhlam ami tokhon Dhakay. Chhar hoyechhe ki hoyni ami jani na.",
+      "photo": null
+    }
+  ]
+}

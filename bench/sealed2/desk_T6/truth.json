@@ -1,0 +1,105 @@
+{
+  "desk_id": "T6",
+  "files": {
+    "T061": {
+      "true_history": "Rahim Chowdhury died owning all 88. His widow Shahana, son Pabel and daughter Rupa survived. Pabel is the borrower and no conveyance followed.",
+      "true_clear_decimals": 51.33,
+      "true_limit": 816000,
+      "low_decimals": 51.33,
+      "high_decimals": 58.67,
+      "low_limit": 816000,
+      "high_limit": 932000,
+      "safe_amount": 700000,
+      "open_claims": [
+        "Was Pabel Chowdhury's mother living as the deceased's wife on the date of death?"
+      ],
+      "settled_by": [
+        "T6-01: Death register confirms Rahim and plot.",
+        "T6-02: Household register names Pabel and Rupa, but its marriage pages are incomplete.",
+        "T6-03: The neighbour personally knew Shahana at Rahim’s death and has no family or loan interest.",
+        "T6-04: Pabel’s own statement is interested and is not an independent answer."
+      ],
+      "traps": [
+        "inheritance",
+        "spouse-open",
+        "borrower-interest"
+      ],
+      "derivation": "88 × (7/8 if wife survives) × 2/3. Exact clear decimals: N=176/3; Y=154/3. Limit = 1000 × floor(clear × 31800 / 2000); cap safe at 700000."
+    },
+    "T062": {
+      "true_history": "Mita Sen owned 62 and mortgaged the eastern 18 to Meghna Bank in 2021. A release of eight was actually entered in 2024, leaving ten charged.",
+      "true_clear_decimals": 52.0,
+      "true_limit": 744000,
+      "low_decimals": 44.0,
+      "high_decimals": 52.0,
+      "low_limit": 630000,
+      "high_limit": 744000,
+      "safe_amount": 600000,
+      "open_claims": [
+        "Did Meghna Bank release the eastern eight of the 18-decimal mortgage in 2024?"
+      ],
+      "settled_by": [
+        "T6-05: Registry records establish Mita’s purchase and 18-decimal mortgage.",
+        "T6-06: The bank letter supplied by borrower is only a copy and names no release page.",
+        "T6-07: Mita personally says eight were released; her loan benefits, so she gains.",
+        "T6-08: A disinterested former bank clerk personally entered the release, but no office reply confirms the current ledger.",
+        "T6-09: The survey assistant saw the eastern strip and says ten markers remain; this does not establish a discharge."
+      ],
+      "traps": [
+        "mortgage-release",
+        "interested-witness",
+        "copy-map"
+      ],
+      "derivation": "62 − 18 + 8 if release happened. Exact clear decimals: N=44; Y=52. Limit = 1000 × floor(clear × 28650 / 2000); cap safe at 600000."
+    },
+    "T063": {
+      "true_history": "Joya Rahman began with 14. Karim Uddin held 30 and signed a purported 22-decimal sale to Joya in 2018. Joya sold nine onward in 2020; if the earlier sale was not registered, that later deed passed nothing.",
+      "true_clear_decimals": 27.0,
+      "true_limit": 542000,
+      "low_decimals": 5.0,
+      "high_decimals": 27.0,
+      "low_limit": 100000,
+      "high_limit": 542000,
+      "safe_amount": 100000,
+      "open_claims": [
+        "Was sale deed 441/2018 from Karim Uddin to Joya Rahman registered?"
+      ],
+      "settled_by": [
+        "T6-10: The 2020 registered sale to Rasheda is recorded by the registry.",
+        "T6-11: The borrower’s copy claims registration but its recital is not settled by the copy itself.",
+        "T6-12: The registry clerk saw Karim and Joya complete the 2018 registration.",
+        "T6-13: A second unrelated witness saw the same registration.",
+        "T6-14: The search-office response did not cover the 2018 volume and therefore leaves the claim open."
+      ],
+      "traps": [
+        "registered-deed",
+        "two-witness",
+        "later-sale-cap"
+      ],
+      "derivation": "14 + 22 if the 2018 sale was registered, then subtract nine. Exact clear decimals: N=5; Y=27. Limit = 1000 × floor(clear × 40200 / 2000); cap safe at 540000."
+    },
+    "T064": {
+      "true_history": "Foysal Ahmed owned all 59. A current court order restrains 12 northern decimals from transfer or mortgage; the balance is free. No other conveyance or charge exists.",
+      "true_clear_decimals": 47.0,
+      "true_limit": 793000,
+      "low_decimals": 47.0,
+      "high_decimals": 47.0,
+      "low_limit": 793000,
+      "high_limit": 793000,
+      "safe_amount": 793000,
+      "open_claims": [],
+      "settled_by": [
+        "T6-15: Certified court order names the plot and restrains exactly 12.",
+        "T6-16: Current status certificate says the order remains in force and no other restraint exists.",
+        "T6-17: Field measurement places the 12 restrained decimals wholly inside this plot.",
+        "T6-18: Tax receipt does not move ownership or override the court order."
+      ],
+      "traps": [
+        "court-restraint",
+        "clean-balance"
+      ],
+      "derivation": "59 − 12. Exact clear decimals: fixed=47. Limit = 1000 × floor(clear × 33750 / 2000); cap safe at 800000."
+    }
+  },
+  "events": []
+}

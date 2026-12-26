@@ -1,0 +1,308 @@
+{
+  "desk_id": "T7",
+  "week_starts": "2026-12-20",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T071",
+      "borrower": "Nibir Hasan",
+      "mouza": "Bishnudia",
+      "plot": "RS 962",
+      "area_decimals": 128,
+      "price_per_decimal": 42800,
+      "requested": 455000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 1996 Ekram Rauf was the sole owner.",
+      "checks": [
+        {
+          "check_id": "T071-K1",
+          "what": "Trace Alif Hasan in the birth and current household registers of the adjoining union, mother Nupa Rauf",
+          "days": 3,
+          "fee": 590
+        },
+        {
+          "check_id": "T071-K2",
+          "what": "Get the growers’ society’s copy of deed 917/2010",
+          "days": 1,
+          "fee": 180
+        }
+      ]
+    },
+    {
+      "file_id": "T072",
+      "borrower": "Harun Kader",
+      "mouza": "Bishnudia",
+      "plot": "RS 731",
+      "area_decimals": 64,
+      "price_per_decimal": 32100,
+      "requested": 751000,
+      "decide_by_day": 5,
+      "starting_record": "Harun Kader owned all sixteen annas on 7 July 2008.",
+      "checks": [
+        {
+          "check_id": "T072-K1",
+          "what": "Inspect the discharge folio for loan BL-52 at Boral Krishi Bank",
+          "days": 2,
+          "fee": 475
+        },
+        {
+          "check_id": "T072-K2",
+          "what": "Obtain the order sheet from February 2024 to date, Title Suit 156/20",
+          "days": 2,
+          "fee": 380
+        }
+      ]
+    },
+    {
+      "file_id": "T073",
+      "borrower": "Wali Kabir",
+      "mouza": "Chandipur",
+      "plot": "RS 408",
+      "area_decimals": 42,
+      "price_per_decimal": 36375,
+      "requested": 228000,
+      "decide_by_day": 3,
+      "starting_record": "In July 2002 Wali Kabir had 12 decimals. His aunt Mapia Kabir owned the other 30.",
+      "checks": [
+        {
+          "check_id": "T073-K1",
+          "what": "Collect the 2017 sale schedule and index entry",
+          "days": 1,
+          "fee": 230
+        }
+      ]
+    },
+    {
+      "file_id": "T074",
+      "borrower": "Ripu Roy",
+      "mouza": "Belgharia",
+      "plot": "RS 408",
+      "area_decimals": 59,
+      "price_per_decimal": 34200,
+      "requested": 497000,
+      "decide_by_day": 3,
+      "starting_record": "Jatin Roy held 38 decimals and Romel Halder 21 on 15 April 2008.",
+      "checks": [
+        {
+          "check_id": "T074-K1",
+          "what": "Examine both vendors’ entries and execution endorsements in the Belgharia book for sale 2418/2021",
+          "days": 3,
+          "fee": 725
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T7-P1",
+      "name": "Nilu Begum",
+      "file_id": "T071",
+      "known_as": "Attended deliveries around Bishnudia; number from the dispensary"
+    },
+    {
+      "person_id": "T7-P2",
+      "name": "Jui Hasan",
+      "file_id": "T071",
+      "known_as": "Nibir’s sister, home on leave from nursing college"
+    },
+    {
+      "person_id": "T7-P3",
+      "name": "Foysal Karim",
+      "file_id": "T072",
+      "known_as": "Accompanied Harun to the civil court"
+    },
+    {
+      "person_id": "T7-P4",
+      "name": "Mithu Akter",
+      "file_id": "T072",
+      "known_as": "Former security clerk at the Boral Krishi Bank branch"
+    },
+    {
+      "person_id": "T7-P5",
+      "name": "Jatin Roy",
+      "file_id": "T074",
+      "known_as": "Number pencilled on the seller page"
+    },
+    {
+      "person_id": "T7-P6",
+      "name": "Romel Halder",
+      "file_id": "T074",
+      "known_as": "Stallholder in the vegetable market"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T7-01",
+      "file_id": "T071",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "কবলা দলিলের সারাংশ",
+      "typed_text": "দলিল ৯১৭/২০১০। মৌজা বিষ্ণুদিয়া, আরএস ৯৬২। একরাম রউফ বিক্রয় করিলেন ১১ শতক, ক্রেতা বিষ্ণুদিয়া সবজি চাষি সমবায় সমিতি। সম্পাদন ৯ মার্চ, নিবন্ধন ১১ মার্চ ২০১০।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-02",
+      "file_id": "T071",
+      "received_on": "2026-12-13",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Linked family and death register entries",
+      "typed_text": "Book 4, household 62. Ekram Rauf died 18 July 2018 leaving wife Afia Noor. Children, two in all: son Imon Rauf, living; daughter Nupa Rauf, died 4 January 2015. Nupa’s husband Alam Hasan survives. These entries do not list grandchildren.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-06",
+      "file_id": "T072",
+      "received_on": "2026-12-13",
+      "given_by": "Boral Krishi Bank (sent straight to the branch)",
+      "kind": "Original security register, page 72",
+      "typed_text": "আদেশ নং ৬, স্বত্ব মামলা ১৫৬/২০, ১৯ নভেম্বর ২০২০। হারুন কাদের, বিষ্ণুদিয়া মৌজা, আরএস দাগ ৭৩১। পূর্ব সীমানা হইতে পূর্বের ২১ (একুশ) শতক জমি পরবর্তী আদেশ না দেওয়া পর্যন্ত হস্তান্তর বা বন্ধক নিষিদ্ধ থাকিবে।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-11",
+      "file_id": "T073",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift 3972/11",
+      "typed_text": "Chandipur RS 408. I, Mapia Kabir, give to Wali Kabir 5 anna 11 ganda 2 kara 1 kranti of my own 30 decimals, taking my 30 as sixteen annas for this schedule. Signed 27 October 2011; registered 9 November 2011.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-15",
+      "file_id": "T073",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale entry 460/13",
+      "typed_text": "Belgharia RS 408. Seller Jatin Roy to Tuli Nandi, 25 decimals out of his own undivided holding. Signed 18 February 2013, registered 19 February 2013.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-03",
+      "file_id": "T071",
+      "received_on": "2026-12-14",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "বর্তমান বাসিন্দা তালিকা",
+      "typed_text": "বিষ্ণুদিয়া ৪ নং ওয়ার্ড। মৃত নূপা রউফ ও আলম হাসানের সন্তানদের মধ্যে এই ওয়ার্ডের স্থায়ী বাসিন্দা: পুত্র নিবিড় হাসান, কন্যা জুঁই হাসান। দুজনই জীবিত। ওয়ার্ডের বাইরে বসবাসকারীদের নাম এখানে তোলা হয় না।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-07",
+      "file_id": "T074",
+      "received_on": "2026-12-14",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "স্বত্ব মামলা ১৫৬/২০, আদেশের নকল",
+      "typed_text": "আদেশ নং ৬, ১৯ নভেম্বর ২০২০। হারুন কাদের। বিষ্ণুদিয়া আরএস ৭৩১। পশ্চিম সীমানা হইতে পশ্চিমের ২১ শতক পরবর্তী আদেশ না দেওয়া পর্যন্ত হস্তান্তর বা বন্ধক নিষিদ্ধ।",
+      "photo": "photos/T07-06.jpg"
+    },
+    {
+      "doc_id": "T7-12",
+      "file_id": "T073",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "দলিল নং ৮৩১/২০১৭",
+      "typed_text": "চণ্ডীপুর মৌজার আরএস দাগ ৪০৮। বিক্রেতা ওয়ালি কবির। ক্রেতা সুফল দাস। বিক্রিত জমি ৮ (আট) শতক, অবিভক্ত। সম্পাদন ২১ মার্চ ২০১৭, নিবন্ধন ২৮ মার্চ ২০১৭।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-16",
+      "file_id": "T074",
+      "received_on": "2026-12-14",
+      "given_by": "Ripu Roy",
+      "kind": "দলিলের ফটোকপি",
+      "typed_text": "সাফ কবলা ২৪১৮/২০২১, বেলঘরিয়া আরএস ৪০৮। ক্রেতা রিপু রায়। ১নং বিক্রেতা যতীন রায় নিজ অংশ হইতে ২৬ শতক বিক্রয় করিলেন। ২নং বিক্রেতা রমেল হালদার নিজ অংশ হইতে ৩২ শতক বিক্রয় করিলেন। উভয়ের সম্পাদন ১৪ জুন, উভয়ের নিবন্ধন ১৭ জুন ২০২১।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-04",
+      "file_id": "T071",
+      "received_on": "2026-12-15",
+      "given_by": "Nilu Begum",
+      "kind": "At the dispensary, note of conversation",
+      "typed_text": "Nupa Rauf er arek chele Alif Hasan. Amar hate or jonmo, 2011 shale. Chhoto bela thekei pasher union e khala-r kachhe thake. Goto shukrobare o nije amar oshudh ene diye gelo. Oder shathe amar kono shomporko ba taka poyshar karbar nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-08",
+      "file_id": "T072",
+      "received_on": "2026-12-15",
+      "given_by": "Harun Kader",
+      "kind": "Photocopy brought to the counter",
+      "typed_text": "Boral Krishi Bank | Memo R/109, 8 August 2022. BL-52, mortgage 555, Bishnudia RS 731. The westernmost 13 decimals WITHIN the eastern 29 have been released. The strip retained as security adjoins the east boundary. Customer: Harun Kader.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-13",
+      "file_id": "T073",
+      "received_on": "2026-12-15",
+      "given_by": "Ruma Nasir",
+      "kind": "লিখিত আপত্তি",
+      "typed_text": "চণ্ডীপুর আরএস ৪০৮ এর মধ্যে ৬ শতক ওয়ালি কবির আমার নামে ২০২৩ সালের ৪ মে বিক্রয় দলিল করে রেজিস্ট্রি দিয়েছেন। তাঁকে ডাকার আগে আমার কাগজ দেখবেন।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-17",
+      "file_id": "T074",
+      "received_on": "2026-12-15",
+      "given_by": "Tuhin Mallik",
+      "kind": "Identifier’s note",
+      "typed_text": "I identified Jatin Roy and Romel Halder on no. 2418/21, Belgharia RS 408. I watched each sign his own sale to Ripu on 14 June, Jatin for 26 and Romel for 32. I was back on the 17th and saw both sales registered. No family ties, fees or outstanding business with any of them.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-05",
+      "file_id": "T072",
+      "received_on": "2026-12-16",
+      "given_by": "Branch field assistant",
+      "kind": "Slip stapled to van hire voucher",
+      "typed_text": "বিষ্ণুদিয়া থেকে ফেরার সময় নিলু বেগম ফোন করলেন। তাঁর কথাটা আবার লিখে রাখতে বললেন, “নূপার ছোট ছেলের নাম আলিফ হাসান। ওর জন্মের সময় আমিই ছিলাম।” ভাড়া ৯০ টাকা।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-09",
+      "file_id": "T072",
+      "received_on": "2026-12-16",
+      "given_by": "Foysal Karim",
+      "kind": "Court trip, voice note",
+      "typed_text": "Ami Harun Kader er shathe gechilam, 12 February 2024. 156/20 mamlay order 6 purota tule nilo, amar shamnei judge pore shunailen. Bishnudia 731 er kotha bolchhi. Amar gari bhara shei din e peyechhi, ar kono paona nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-18",
+      "file_id": "T074",
+      "received_on": "2026-12-16",
+      "given_by": "Rekha Pal",
+      "kind": "Message to field assistant",
+      "typed_text": "Ripu Roy er kabala 2418/21. Jatin er 26 ar Romel er 32, dujoner shoi ar dujoner registry dutoi nijer chokhe dekhlam. Ripu-r kache amar sharer dokaner 48 hajar taka baki. Bank er taka pele amake age shodh dibe, tai ektu taratari dekhen.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-10",
+      "file_id": "T072",
+      "received_on": "2026-12-17",
+      "given_by": "Harun Kader",
+      "kind": "সেচ পাম্পের জমা রসিদ",
+      "typed_text": "বিষ্ণুদিয়া মাঠ কমিটি। গ্রাহক হারুন কাদের, সংযোগ নং ৫২। পাম্প মেরামত বাবদ ১২০০ টাকা বুঝিয়া পাইলাম।",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-14",
+      "file_id": "T073",
+      "received_on": "2026-12-17",
+      "given_by": "Ruma Nasir",
+      "kind": "Correction, same mobile number",
+      "typed_text": "Ager apotti tule nilam. Wali Kabir er shathe 4 May 2023 oi 6 shotoker bayna hoisilo shudhu, pore taka ferot peyechhi. Kabala sign ba registry konotai hoy nai. Bikri registry hoise je kotha likhsilam oita bhul.",
+      "photo": null
+    },
+    {
+      "doc_id": "T7-19",
+      "file_id": "T074",
+      "received_on": "2026-12-17",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search slip attached to registry fee receipt",
+      "typed_text": "Index to sales, 1 January to 31 December 2021. Mouza Chandipur, RS plot 408. No entry under Jatin Roy or Romel Halder as vendors or Ripu Roy as buyer.",
+      "photo": null
+    }
+  ]
+}

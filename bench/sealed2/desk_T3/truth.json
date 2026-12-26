@@ -1,0 +1,114 @@
+{
+  "desk_id": "T3",
+  "files": {
+    "T031": {
+      "true_history": "Rukhsana Mali kept all 63. Her loan covered 15 blue and 12 yellow decimals. The bank released yellow in 2022, retaining blue. In 2025 the court barred six blue and five yellow decimals, and nothing else.",
+      "true_clear_decimals": 43.0,
+      "true_limit": 704000,
+      "low_decimals": 43.0,
+      "high_decimals": 43.0,
+      "low_limit": 704000,
+      "high_limit": 704000,
+      "safe_amount": 681500,
+      "open_claims": [],
+      "settled_by": [
+        "T3-01: The bank took two separate coloured strips in 2017.",
+        "T3-02: Its current security register releases all of yellow and keeps all of blue charged.",
+        "T3-03: The court image restricts six within blue and five within yellow, not eight within yellow."
+      ],
+      "traps": [
+        "partial-release",
+        "overlap",
+        "court",
+        "photo-number"
+      ],
+      "derivation": "The court and the bank block the same six blue decimals. Deduct the union: 63 − (27 − 12) − (6 + 5) + 6. Exact clear decimals (claims in order): fixed=43. Limit = 1000 × floor(clear × 32750 / 2000); cap safe at 681500."
+    },
+    "T032": {
+      "true_history": "Maliha Karim died holding 76. Her husband Atiq Haque received 19, her son Rameez Haque 38 and her daughter Amrita Haque 19. Atiq gave Rameez 12 by registered gift. The 2021 order initially blocked all 38 inherited by Rameez. In 2022 he mortgaged his separate gift and never redeemed it. In 2024 the court reduced its restraint to eight inherited decimals.",
+      "true_clear_decimals": 30.0,
+      "true_limit": 572000,
+      "low_decimals": 30.0,
+      "high_decimals": 50.0,
+      "low_limit": 572000,
+      "high_limit": 953000,
+      "safe_amount": 572000,
+      "open_claims": [
+        "Did the court reduce its restraint on Rameez’s inherited share to eight decimals in 2024?",
+        "Did Rameez mortgage the twelve decimals from Atiq to Atreyee Bank in 2022?"
+      ],
+      "settled_by": [
+        "T3-05: The death and complete family entry establish all three heirs.",
+        "T3-06: Registered gift of twelve from the husband’s own inheritance.",
+        "T3-07: The original order is limited to the son’s direct inheritance. The court supplied no subsequent orders.",
+        "T3-08: Rameez supplied this purported variation himself.",
+        "T3-09: The mortgage extract came through Amrita, not the lender."
+      ],
+      "traps": [
+        "husband",
+        "gift",
+        "court-variation",
+        "disjoint-charges",
+        "personal-copy",
+        "multi-claim"
+      ],
+      "derivation": "Rameez inherited 76 × 3/4 × 2/3 = 38 and received 12 from Atiq’s 19. The order blocks 38 or 8 of the former. The possible charge blocks 12 of the latter only. Exact clear decimals (claims in order): NN=50; NY=38; YN=42; YY=30. Limit = 1000 × floor(clear × 38150 / 2000); cap safe at 637000."
+    },
+    "T033": {
+      "true_history": "Hazira Pervin owned 5 annas 10 gandas of 88, the rest belonging to Bakul Mia. She sold him five decimals and pledged her entire remaining 25.25. The lender discharged 7.50 in 2021. The 2024 paper was a proposal, not a further discharge; 17.75 remain charged.",
+      "true_clear_decimals": 7.5,
+      "true_limit": 174000,
+      "low_decimals": 7.5,
+      "high_decimals": 16.5,
+      "low_limit": 174000,
+      "high_limit": 383000,
+      "safe_amount": 174000,
+      "open_claims": [
+        "Did Shaluk Bank release a further nine decimals of Hazira’s mortgage in 2024?"
+      ],
+      "settled_by": [
+        "T3-10: Registered transfer of five to Bakul before the security was taken.",
+        "T3-11: The mortgage covers all of Hazira’s then remaining interest.",
+        "T3-12: The lender released 7.50, but the supplied ledger stops in 2021.",
+        "T3-13: One disinterested witness says he saw the second discharge.",
+        "T3-14: The other witness expects payment from the loan and cannot supply independent confirmation."
+      ],
+      "traps": [
+        "legacy-units",
+        "partial-release",
+        "interested-witness",
+        "ledger-cutoff"
+      ],
+      "derivation": "Hazira’s 88 × 110/320 − 5 = 25.25 were all charged. Of these 7.50 were released, plus nine only if the second release occurred. Exact clear decimals (claims in order): N=15/2; Y=33/2. Limit = 1000 × floor(clear × 46500 / 2000); cap safe at 292000."
+    },
+    "T034": {
+      "true_history": "Mitali Dey owned 71. In 2012 she registered a sale of 56 to Tahira Nasim. She attempted a registered sale of 32 to Shishir Das in 2013, but could pass only her last 15. A 2025 order restrains four of Shishir’s decimals.",
+      "true_clear_decimals": 11.0,
+      "true_limit": 234000,
+      "low_decimals": 11.0,
+      "high_decimals": 28.0,
+      "low_limit": 234000,
+      "high_limit": 597000,
+      "safe_amount": 234000,
+      "open_claims": [
+        "Did Mitali sell 56 decimals to Tahira by registered deed 615/2012?"
+      ],
+      "settled_by": [
+        "T3-15: The earlier deed is only Tahira’s own copy.",
+        "T3-16: An unrelated attestor saw execution and registration of the later sale.",
+        "T3-17: Aruna saw the same execution and registration but says she is Tahira’s sister and benefits if Tahira’s purchase is upheld.",
+        "T3-18: The negative registry search ends in 2011, before the alleged sale.",
+        "T3-19: The court blocks exactly four decimals out of Shishir’s interest."
+      ],
+      "traps": [
+        "prior-sale",
+        "oversale",
+        "independent-witnesses",
+        "search-window",
+        "court"
+      ],
+      "derivation": "The registered 2013 conveyance passed min(32, 71 − earlier sale). Subtract the four restrained decimals from the share that actually passed. Exact clear decimals (claims in order): N=28; Y=11. Limit = 1000 × floor(clear × 42700 / 2000); cap safe at 522000."
+    }
+  },
+  "events": []
+}

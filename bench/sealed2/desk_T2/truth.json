@@ -1,0 +1,102 @@
+{
+  "desk_id": "T2",
+  "files": {
+    "T021": {
+      "true_history": "Bela Khatun held all 53. She registered a sale of 32 to Nayan in 2011, then a 29-decimal sale to Shaila in 2014; the second deed could pass only the remaining 21, leaving no land. A later paper promises another 15 but was never registered.",
+      "true_clear_decimals": 0.0,
+      "true_limit": 0,
+      "low_decimals": 0.0,
+      "high_decimals": 21.0,
+      "low_limit": 0,
+      "high_limit": 308000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Bela register the 29-decimal sale to Shaila in 2014?",
+        "Did Bela register the later 15-decimal deed?"
+      ],
+      "settled_by": [
+        "T2-01: Registry confirms the 32-decimal deed but not the later pages.",
+        "T2-05: Original deed register records 32 to Nayan.",
+        "T2-09: Borrower copy says 29 to Shaila but Sub-Registry search skipped 2014.",
+        "T2-16: Shaila’s copy is not a registered deed; the 15-decimal agreement is unregistered."
+      ],
+      "traps": [
+        "oversell-chain",
+        "skipped-year",
+        "unsigned-agreement"
+      ],
+      "derivation": "53 − 32 − (29 if claim) − (15 if claim), each sale capped by seller balance. Exact clear decimals (claims in order): NN=21; NY=21; YN=0; YY=0. Limit = 1000 × floor(clear × 29400 / 2000); cap safe at 430000."
+    },
+    "T022": {
+      "true_history": "Maksud Rahman bought 26 by registered deed in 2008 and later claimed another 17 from the same seller. A 2010 search checked only 2007 and 2009, so the second deed remains unresolved. A separate 12-decimal deed from 2006 is settled and lies outside this plot.",
+      "true_clear_decimals": 26.0,
+      "true_limit": 469000,
+      "low_decimals": 14.0,
+      "high_decimals": 43.0,
+      "low_limit": 252000,
+      "high_limit": 776000,
+      "safe_amount": 252000,
+      "open_claims": [
+        "Was the 17-decimal deed registered in 2010?",
+        "Did the 12-decimal deed affect this plot?"
+      ],
+      "settled_by": [
+        "T2-02: 2008 registry deed establishes 26.",
+        "T2-06: The 2010 index response explicitly omitted 2010.",
+        "T2-14: The 2006 certified deed is for RS 998, not this RS 405.",
+        "T2-10: A first-hand account claims 17 in 2010."
+      ],
+      "traps": [
+        "search-gap-wrong-plot-overlap"
+      ],
+      "derivation": "43 − 17 if the 2010 deed exists; the 12-decimal deed is unrelated. Exact clear decimals (claims in order): NN=43; NY=31; YN=26; YY=14. Limit = 1000 × floor(clear × 36100 / 2000); cap safe at 520000."
+    },
+    "T023": {
+      "true_history": "Rasheda Begum held all 46 until a 21-decimal mortgage in 2017. A purported 18-decimal sale to Jony in 2022 appears in a borrower copy, but the registry search covers 2021 and 2023 only. The true sale was never registered.",
+      "true_clear_decimals": 25.0,
+      "true_limit": 506000,
+      "low_decimals": 7.0,
+      "high_decimals": 25.0,
+      "low_limit": 141000,
+      "high_limit": 506000,
+      "safe_amount": 141000,
+      "open_claims": [
+        "Was the 18-decimal sale to Jony registered in 2022?"
+      ],
+      "settled_by": [
+        "T2-03: Mortgage deed and release ledger settle 21 still charged.",
+        "T2-07: Search response says calendar 2022 was not searched.",
+        "T2-11: Jony supplied only a copy of the purported deed."
+      ],
+      "traps": [
+        "partial-search-gap-unregistered-sale"
+      ],
+      "derivation": "46 − 21 − (18 if claim). Exact clear decimals (claims in order): N=25; Y=7. Limit = 1000 × floor(clear × 40500 / 2000); cap safe at 510000."
+    },
+    "T024": {
+      "true_history": "Sajid Hossain first registered 24 to Farhana in 2005 and then attempted to sell 31 to Masud in 2008; he retained only 1. A 2012 agreement says he sold a further 20, but it was never registered. The searches cover 2005 and 2008 but not 2012.",
+      "true_clear_decimals": 1.0,
+      "true_limit": 16000,
+      "low_decimals": 0.0,
+      "high_decimals": 32.0,
+      "low_limit": 0,
+      "high_limit": 531000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Was the 31-decimal sale to Masud registered in 2008?",
+        "Did Sajid register the 20-decimal 2012 sale?"
+      ],
+      "settled_by": [
+        "T2-04: Registry certified 24 to Farhana.",
+        "T2-12: Registry certified 31 to Masud, capped by the seller’s remaining 32.",
+        "T2-15: The 2012 agreement is unregistered and only a copy.",
+        "T2-17: Search return covers 2005 and 2008, not 2012."
+      ],
+      "traps": [
+        "serial-oversale-seller-cap-search-gap"
+      ],
+      "derivation": "56 − 24 − min(31,32) − (20 if registered). Exact clear decimals (claims in order): NN=32; NY=31; YN=1; YY=0. Limit = 1000 × floor(clear × 33200 / 2000); cap safe at 455000."
+    }
+  },
+  "events": []
+}

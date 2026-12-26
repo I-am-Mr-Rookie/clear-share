@@ -1,0 +1,308 @@
+{
+  "desk_id": "T8",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T081",
+      "borrower": "Arif Hossain",
+      "mouza": "Kashipur",
+      "plot": "RS 114",
+      "area_decimals": 73,
+      "price_per_decimal": 40750,
+      "requested": 515000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 1992 Firoz Hossain owned all 73 decimals.",
+      "checks": [
+        {
+          "check_id": "T081-K1",
+          "what": "Search the 1998 deed index for Firoz Hossain to Arif Hossain",
+          "days": 2,
+          "fee": 400
+        },
+        {
+          "check_id": "T081-K2",
+          "what": "Request the 2010 court restraint status in Suit 88/10",
+          "days": 1,
+          "fee": 240
+        }
+      ]
+    },
+    {
+      "file_id": "T082",
+      "borrower": "Momena Akter",
+      "mouza": "Haripur",
+      "plot": "RS 509",
+      "area_decimals": 98,
+      "price_per_decimal": 29750,
+      "requested": 700000,
+      "decide_by_day": 5,
+      "starting_record": "On 1 January 1989 Nashid Ali owned all 97 decimals.",
+      "checks": [
+        {
+          "check_id": "T082-K1",
+          "what": "Obtain the death and marriage ledger for Nashid Ali",
+          "days": 3,
+          "fee": 575
+        }
+      ]
+    },
+    {
+      "file_id": "T083",
+      "borrower": "Panna Sultana",
+      "mouza": "Kholabaria",
+      "plot": "RS 776",
+      "area_decimals": 40,
+      "price_per_decimal": 35600,
+      "requested": 395000,
+      "decide_by_day": 3,
+      "starting_record": "Panna Sultana owned 9 decimals and Jahura Begum owned 31 on 1 January 2004.",
+      "checks": [
+        {
+          "check_id": "T083-K1",
+          "what": "Request the 2007 gift deed register entry",
+          "days": 2,
+          "fee": 430
+        }
+      ]
+    },
+    {
+      "file_id": "T084",
+      "borrower": "Nigar Rahman",
+      "mouza": "Kashipur",
+      "plot": "RS 228",
+      "area_decimals": 88,
+      "price_per_decimal": 33400,
+      "requested": 620000,
+      "decide_by_day": 5,
+      "starting_record": "Nigar Rahman held 51, Niloy Rahman 24 and Imran Rahman 13 on 1 January 2015.",
+      "checks": [
+        {
+          "check_id": "T084-K1",
+          "what": "Retrieve the 2022 deed index for Nigar Rahman",
+          "days": 2,
+          "fee": 365
+        },
+        {
+          "check_id": "T084-K2",
+          "what": "Check the 2022 deed execution page with all named sellers",
+          "days": 2,
+          "fee": 390
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T8-P1",
+      "name": "Bina Hossain",
+      "file_id": "T081",
+      "known_as": "Neighbor named on the field slip"
+    },
+    {
+      "person_id": "T8-P2",
+      "name": "Sakina Begum",
+      "file_id": "T081",
+      "known_as": "Former registry copyist"
+    },
+    {
+      "person_id": "T8-P3",
+      "name": "Nayan Ali",
+      "file_id": "T082",
+      "known_as": "Son listed on a household card"
+    },
+    {
+      "person_id": "T8-P4",
+      "name": "Monai Karim",
+      "file_id": "T083",
+      "known_as": "Security clerk at the cooperative"
+    },
+    {
+      "person_id": "T8-P5",
+      "name": "Niloy Rahman",
+      "file_id": "T084",
+      "known_as": "Co-owner named in the starting record"
+    },
+    {
+      "person_id": "T8-P6",
+      "name": "Sayeed Mia",
+      "file_id": "T084",
+      "known_as": "Buyer named on the deed index"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T8-01",
+      "file_id": "T081",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale deed 402/03",
+      "typed_text": "Kashipur RS 114. Firoz Hossain sold 18 decimals to Dilara Begum, executed and registered 4 May 2003.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-06",
+      "file_id": "T082",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and heir ledger",
+      "typed_text": "Nashid Ali died 12 May 2018, wife Momena Akter surviving. Children: son Nayan Ali and daughter Shaila Ali, both living.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-11",
+      "file_id": "T083",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift 222/07",
+      "typed_text": "Kholabaria RS 776. Jahura Begum gifted 31 decimals to Panna Sultana, registered 2 April 2007.",
+      "photo": "photos/T08-11.jpg"
+    },
+    {
+      "doc_id": "T8-15",
+      "file_id": "T084",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale 12/22",
+      "typed_text": "Kashipur RS 228. Nigar Rahman sold 27 decimals to Sayeed Mia, signed and registered 6 Ashar 1429.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-02",
+      "file_id": "T081",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift deed 711/05",
+      "typed_text": "Kashipur RS 114. Firoz Hossain gave 21 decimals to Bina Hossain, executed and registered 9 August 2005.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-07",
+      "file_id": "T082",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift",
+      "typed_text": "Nayan Ali gifted 5 decimals from his own share to his mother Momena Akter, deed 901/19, registered 8 June 2019.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-12",
+      "file_id": "T083",
+      "received_on": "2026-12-21",
+      "given_by": "Monai Karim",
+      "kind": "Security memo",
+      "typed_text": "Panna deposited 12 decimals as security in 2014; cooperative ledger shows release in September 2019.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-16",
+      "file_id": "T084",
+      "received_on": "2026-12-21",
+      "given_by": "Imran Rahman",
+      "kind": "Phone note",
+      "typed_text": "Nigar promised me 43 decimals in Srabon, but no one signed the deed before she left town.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-03",
+      "file_id": "T081",
+      "received_on": "2026-12-22",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death register extract",
+      "typed_text": "Firoz Hossain died 2 February 2010, widower. One son, Arif Hossain, listed as surviving child.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-04",
+      "file_id": "T081",
+      "received_on": "2026-12-22",
+      "given_by": "Bina Hossain",
+      "kind": "Field note",
+      "typed_text": "Firoz amar kache 21 shotok dan korechhilo, registry dekhsi. Arif baki jomi niye chash kore. Amar kono taka ba poribarer upokar nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-08",
+      "file_id": "T082",
+      "received_on": "2026-12-22",
+      "given_by": "Nayan Ali",
+      "kind": "Message",
+      "typed_text": "Amar 5 shotok ma ke diyechi, registry hoyeche. Shaila-r bhag alada.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-13",
+      "file_id": "T083",
+      "received_on": "2026-12-22",
+      "given_by": "Panna Sultana",
+      "kind": "Handwritten declaration",
+      "typed_text": "I got 31 by gift and held my original 9. The 2014 security was paid and released.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-17",
+      "file_id": "T084",
+      "received_on": "2026-12-22",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale 66/22",
+      "typed_text": "Kashipur RS 228. Nigar Rahman sold her remaining interest, 24 decimals, to Imran Rahman, registered 21 Srabon 1429.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-05",
+      "file_id": "T081",
+      "received_on": "2026-12-23",
+      "given_by": "Sakina Begum",
+      "kind": "Registry copyist recollection",
+      "typed_text": "আমি সাকিনা বেগম, ২০১০ সালের দাফনের সময় ফিরোজ হোসেনের আরেক কন্যা সেলিনা হোসেনকে দেখেছি। নামটি পুরনো জন্মখাতায় ছিল বলে মনে আছে। সেলিনা জীবিত ছিল, কিন্তু আমার কোনো পারিবারিক বা টাকার স্বার্থ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-09",
+      "file_id": "T082",
+      "received_on": "2026-12-23",
+      "given_by": "Momena Akter",
+      "kind": "Tax receipt",
+      "typed_text": "Haripur RS 509, all 98 decimals, tax paid by Momena.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-14",
+      "file_id": "T083",
+      "received_on": "2026-12-23",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Plot inspection",
+      "typed_text": "Panna cultivates all 40; no court order or fresh deed was found in this visit.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-18",
+      "file_id": "T084",
+      "received_on": "2026-12-23",
+      "given_by": "Sayeed Mia",
+      "kind": "Buyer note",
+      "typed_text": "I paid Nigar and have the registry return for 27; no charge on it.",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-10",
+      "file_id": "T082",
+      "received_on": "2026-12-24",
+      "given_by": "Basir Uddin",
+      "kind": "Neighbour account",
+      "typed_text": "আমি বাসির উদ্দিন। ২০১৭ সালে মোমেনা আক্তার মহাজনের কাছে নিজের ছয় শতক বন্ধক দিয়েছেন—দলিলে সই করার সময় আমি পাশে ছিলাম। এই কথায় আমার কোনো টাকা বা পারিবারিক লাভ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "T8-19",
+      "file_id": "T084",
+      "received_on": "2026-12-24",
+      "given_by": "Kader Ali",
+      "kind": "Lender messenger statement",
+      "typed_text": "আমি কাদের আলী, ২০২৩ সালে ইমরান রহমানের আট শতক বন্ধকের টাকা নিতে গিয়েছিলাম। নিজের চোখে বন্ধকনামায় সই দেখেছি; এই ঋণ শোধ হয়নি। ইমরানের সঙ্গে আমার আত্মীয়তা নেই এবং লোন হলে আমার কোনো লাভ নেই।",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "desk_id": "T7",
+  "files": {
+    "T071": {
+      "true_history": "Ekram Rauf sold 11 of 128 to the growers’ society in 2010 and died in 2018. His wife Afia Noor survived him. Son Imon and the branch of his late daughter Nupa shared the residue 2:1. Nupa died in 2015 leaving her husband and three children: Nibir, Jui and Alif. Alif lived outside the ward. Only the children took her branch, in weights 2:1:2. Nibir retained his interest free.",
+      "true_clear_decimals": 13.65,
+      "true_limit": 292000,
+      "low_decimals": 13.65,
+      "high_decimals": 22.75,
+      "low_limit": 292000,
+      "high_limit": 486000,
+      "safe_amount": 292000,
+      "open_claims": [
+        "Was Alif Hasan a second son of Nupa who survived Ekram?"
+      ],
+      "settled_by": [
+        "T7-01: The society bought 11 before the death.",
+        "T7-02: Death dates, surviving wife, two child branches and Nupa’s husband.",
+        "T7-03: Nibir and Jui recorded; only children resident in this ward are covered.",
+        "T7-04: One delivery attendant knows Alif firsthand.",
+        "T7-05: The message repeats that same attendant, not a new witness."
+      ],
+      "traps": [
+        "predeceased-daughter",
+        "representation",
+        "local-register",
+        "repeated-source",
+        "prior-sale"
+      ],
+      "derivation": "The widow takes 1/8 of 117. Nupa’s branch receives 117 × 7/8 × 1/3, with no share for her husband. Nibir receives 2/3 or 2/5 of that branch. Exact clear decimals (claims in order): N=91/4; Y=273/20. Limit = 1000 × floor(clear × 42800 / 2000); cap safe at 455000."
+    },
+    "T072": {
+      "true_history": "Harun Kader retained the whole 64. The bank mortgaged the eastern 29 in 2016 and discharged the inner 13 in 2022, retaining the outer 16. The court’s 2020 restraint on the eastern 21 was never lifted; the 2024 application failed. The restrained land includes all the remaining security.",
+      "true_clear_decimals": 43.0,
+      "true_limit": 690000,
+      "low_decimals": 35.0,
+      "high_decimals": 48.0,
+      "low_limit": 561000,
+      "high_limit": 770000,
+      "safe_amount": 561000,
+      "open_claims": [
+        "Did the bank release the westernmost 13 of its 29 in August 2022?",
+        "Did the court vacate its order in February 2024?"
+      ],
+      "settled_by": [
+        "T7-06: The bank’s entry covers the original 29 only.",
+        "T7-07: The photographed court schedule says eastern 21; the transcript reverses the direction.",
+        "T7-08: Only Harun supplies the release copy.",
+        "T7-09: One visitor asserts that the order was lifted."
+      ],
+      "traps": [
+        "overlap",
+        "partial-release",
+        "court",
+        "photo-direction",
+        "personal-copy"
+      ],
+      "derivation": "Subtract the union of the two eastern strips from 64. The bank strip is 29 or 16; the court strip is 21 or zero. The longer strip contains the shorter. Exact clear decimals (claims in order): NN=35; NY=35; YN=43; YY=48. Limit = 1000 × floor(clear × 32100 / 2000); cap safe at 751000."
+    },
+    "T073": {
+      "true_history": "Mapia Kabir held 30 and her nephew Wali Kabir 12. In 2011 she gave him 1339/3840 of her own interest by registered gift. Wali sold eight by registered deed in 2017. His later agreement with Ruma never became a sale. Nothing restricts his remaining share.",
+      "true_clear_decimals": 14.46,
+      "true_limit": 263000,
+      "low_decimals": 14.46,
+      "high_decimals": 14.46,
+      "low_limit": 263000,
+      "high_limit": 263000,
+      "safe_amount": 228000,
+      "open_claims": [],
+      "settled_by": [
+        "T7-11: The deed measures the fraction against Mapia’s own 30.",
+        "T7-12: Wali then sold eight.",
+        "T7-13: Ruma’s initial sale account was withdrawn.",
+        "T7-14: Ruma retracts it and identifies an agreement only."
+      ],
+      "traps": [
+        "legacy-units",
+        "personal-denominator",
+        "rounding-boundary",
+        "retraction",
+        "agreement"
+      ],
+      "derivation": "12 + 30 × (5×240 + 11×12 + 2×3 + 1)/3840 − 8. Use the exact fraction, not 14.46, for the limit. Exact clear decimals (claims in order): fixed=1851/128. Limit = 1000 × floor(clear × 36375 / 2000); cap safe at 228000."
+    },
+    "T074": {
+      "true_history": "Jatin Roy sold 25 of his 38 to Tuli in 2013. In 2021 he and Romel Halder both signed and registered their respective sales to Ripu Roy on one instrument. Jatin could pass only 13 of the stated 26, Romel only 21 of the stated 32. Ripu kept both undivided interests free.",
+      "true_clear_decimals": 34.0,
+      "true_limit": 581000,
+      "low_decimals": 0.0,
+      "high_decimals": 34.0,
+      "low_limit": 0,
+      "high_limit": 581000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Jatin execute and register his 26-decimal sale to Ripu?",
+        "Did Romel execute and register his 32-decimal sale to Ripu?"
+      ],
+      "settled_by": [
+        "T7-15: Jatin had already sold 25.",
+        "T7-16: The purchaser’s copy is not a registry return; each seller’s line is separate.",
+        "T7-17: One disinterested witness saw both transactions.",
+        "T7-18: The other witness stands to collect a debt out of the loan.",
+        "T7-19: The search covers a different mouza."
+      ],
+      "traps": [
+        "joint-deed",
+        "two-sellers",
+        "oversale",
+        "financial-gain",
+        "wrong-mouza",
+        "misfiled"
+      ],
+      "derivation": "Add min(26,38−25) for Jatin if his sale holds and min(32,59−38) for Romel if his sale holds. Neither can supply the other’s deficit. Exact clear decimals (claims in order): NN=0; NY=21; YN=13; YY=34. Limit = 1000 × floor(clear × 34200 / 2000); cap safe at 497000."
+    }
+  },
+  "events": []
+}

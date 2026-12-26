@@ -1,0 +1,302 @@
+{
+  "desk_id": "T3",
+  "week_starts": "2026-12-13",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T031",
+      "borrower": "Rukhsana Mali",
+      "mouza": "Khejurbari",
+      "plot": "RS 582",
+      "area_decimals": 63,
+      "price_per_decimal": 32750,
+      "requested": 681500,
+      "decide_by_day": 3,
+      "starting_record": "At the beginning of 2009 Rukhsana Mali was the sole owner of RS 582. The field map marks separate blue and yellow strips inside the plot.",
+      "checks": [
+        {
+          "check_id": "T031-K1",
+          "what": "Collect another certified print of the operative order in partition case 39/25",
+          "days": 1,
+          "fee": 290
+        }
+      ]
+    },
+    {
+      "file_id": "T032",
+      "borrower": "Rameez Haque",
+      "mouza": "Chandipur",
+      "plot": "RS 293",
+      "area_decimals": 76,
+      "price_per_decimal": 38150,
+      "requested": 637000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 March 1993 the entire holding belonged to Maliha Karim.",
+      "checks": [
+        {
+          "check_id": "T032-K1",
+          "what": "Get the order sheet in 104/21 from January 2024 to date, including the schedule to order 18",
+          "days": 2,
+          "fee": 610
+        },
+        {
+          "check_id": "T032-K2",
+          "what": "Have Atreyee Bank check its security and release books under Rameez Haque, AB-930",
+          "days": 1,
+          "fee": 325
+        }
+      ]
+    },
+    {
+      "file_id": "T033",
+      "borrower": "Hazira Pervin",
+      "mouza": "Khejurbari",
+      "plot": "RS 627",
+      "area_decimals": 88,
+      "price_per_decimal": 46500,
+      "requested": 292000,
+      "decide_by_day": 5,
+      "starting_record": "In March 2004 Hazira Pervin held 5 annas 10 gandas of this whole plot; Bakul Mia held the balance.",
+      "checks": [
+        {
+          "check_id": "T033-K1",
+          "what": "Obtain the Shaluk Bank discharge file for security 42/G from 2022 onwards",
+          "days": 2,
+          "fee": 415
+        }
+      ]
+    },
+    {
+      "file_id": "T034",
+      "borrower": "Shishir Das",
+      "mouza": "Baro Beel",
+      "plot": "RS 804",
+      "area_decimals": 71,
+      "price_per_decimal": 42700,
+      "requested": 522000,
+      "decide_by_day": 4,
+      "starting_record": "Mitali Dey held all sixteen annas of Baro Beel RS 804 in April 2000.",
+      "checks": [
+        {
+          "check_id": "T034-K1",
+          "what": "Read the registry volume for Baro Beel deed 615 of 2012 and its execution page",
+          "days": 2,
+          "fee": 560
+        },
+        {
+          "check_id": "T034-K2",
+          "what": "Requisition the signed sale book for Mitali Dey and Shishir Das, April 2013",
+          "days": 1,
+          "fee": 275
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T3-P1",
+      "name": "Amrita Haque",
+      "file_id": "T032",
+      "known_as": "Brought a printout from the family papers"
+    },
+    {
+      "person_id": "T3-P2",
+      "name": "Rejul Islam",
+      "file_id": "T032",
+      "known_as": "Former clerk to the lawyer handling 104/21"
+    },
+    {
+      "person_id": "T3-P3",
+      "name": "Nipa Khatun",
+      "file_id": "T033",
+      "known_as": "Retired Shaluk Bank messenger, number from the local pensioners’ association"
+    },
+    {
+      "person_id": "T3-P4",
+      "name": "Tahira Nasim",
+      "file_id": "T034",
+      "known_as": "Left a deed at the enquiry desk"
+    },
+    {
+      "person_id": "T3-P5",
+      "name": "Jiten Barua",
+      "file_id": "T034",
+      "known_as": "Old deed writer from the Baro Beel registry lane"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T3-01",
+      "file_id": "T031",
+      "received_on": "2026-12-06",
+      "given_by": "Kheya Bank, security section (sent straight to the branch)",
+      "kind": "বন্ধক গ্রহণের খাতা",
+      "typed_text": "হিসাব ৮৩/এফ। রুখসানা মালী, খেজুরবাড়ি আরএস ৫৮২। নিবন্ধিত বন্ধক ১৯৭১, তারিখ ২০ মার্চ ২০১৭। মাঠ নকশার নীল রঙের সম্পূর্ণ ১৫ শতক ও আলাদা হলুদ রঙের সম্পূর্ণ ১২ শতক জামানত নিলাম।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-05",
+      "file_id": "T032",
+      "received_on": "2026-12-06",
+      "given_by": "Union Parishad, Chandipur (sent straight to the branch)",
+      "kind": "Death register and linked family roll",
+      "typed_text": "Register 31, household 411. Maliha Karim died 19 May 2017. Survived by husband Atiq Haque and both her children: son Rameez Haque and daughter Amrita Haque. This is the complete child list in our register.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-10",
+      "file_id": "T033",
+      "received_on": "2026-12-06",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale book entry 4417",
+      "typed_text": "খেজুরবাড়ি মৌজা, আরএস ৬২৭। হাজিরা পারভীন নিজ অংশ হতে ৫ শতক বকুল মিয়ার নিকট বিক্রয় করিলেন। সম্পাদন ৮ পৌষ ১৪২২, রেজিস্ট্রি ২৭ ডিসেম্বর ২০১৫।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-15",
+      "file_id": "T034",
+      "received_on": "2026-12-06",
+      "given_by": "Tahira Nasim",
+      "kind": "Photocopy of deed and endorsement",
+      "typed_text": "সাফ কবলা ৬১৫/২০১২। বড় বিল, আরএস ৮০৪। বিক্রেতা মিতালী দে। ক্রেতা তাহিরা নাসিম। বিক্রিত জমি ছাপ্পান্ন (৫৬) শতক। সম্পাদন ৮ ফেব্রুয়ারি ২০১২; নিবন্ধন ১২ ফেব্রুয়ারি ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-02",
+      "file_id": "T031",
+      "received_on": "2026-12-07",
+      "given_by": "Kheya Bank, security section (sent straight to the branch)",
+      "kind": "Security register, current extract",
+      "typed_text": "83/F, Rukhsana Mali. Against mortgage 1971/2017 over Khejurbari RS 582 we released the entire yellow strip on 11 July 2022. The blue strip is still held in full under the same mortgage. Colours refer to the field map.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-06",
+      "file_id": "T032",
+      "received_on": "2026-12-07",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "দানপত্রের নিবন্ধন পৃষ্ঠা",
+      "typed_text": "দলিল ৮৬১/২০১৯। চান্দিপুর আরএস ২৯৩। আতিক হক মৃত স্ত্রী মালিহা করিমের নিকট হইতে উত্তরাধিকারসূত্রে প্রাপ্ত নিজ অংশের ১২ শতক পুত্র রমিজ হককে দান করিলেন। সম্পাদন ১৪ ফেব্রুয়ারি ২০১৯, নিবন্ধন ১৮ ফেব্রুয়ারি ২০১৯।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-11",
+      "file_id": "T033",
+      "received_on": "2026-12-07",
+      "given_by": "Shaluk Bank (sent straight to the branch)",
+      "kind": "Security intake form",
+      "typed_text": "42/G. On 4 January 2018 Hazira Pervin mortgaged to us her entire interest as it then stood in Khejurbari RS 627. Registered deed 57/2018. Bakul Mia did not join as a mortgagor.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-16",
+      "file_id": "T034",
+      "received_on": "2026-12-07",
+      "given_by": "Kalyan Mondal",
+      "kind": "Statement taken at the market",
+      "typed_text": "Ami shakkhi chilam. 21 April 2013 Mitali Dey Baro Beel RS 804 theke 32 shotok Shishir Das ke bikrir dolile amar shamne shoi koren. Oi din amar shamnei registry hoy. Ami karo atiyo na, eder jomi ba taka theke amar kono paona nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-03",
+      "file_id": "T031",
+      "received_on": "2026-12-08",
+      "given_by": "Assistant Judge Court, copying section (sent straight to the branch)",
+      "kind": "Order in force, partition case 39/25",
+      "typed_text": "বাঁটোয়ারা ৩৯/২৫। খেজুরবাড়ি, আরএস ৫৮২। রুখসানা মালী। মাঠ নকশার নীল অংশের মধ্যে ৬ শতক ও হলুদ অংশের মধ্যে ৫ শতক হস্তান্তর বা বন্ধক দেওয়া নিষিদ্ধ। আদেশ ১৬ নভেম্বর ২০২৫। উক্ত নিষেধাজ্ঞা বহাল আছে।",
+      "photo": "photos/T3-03.jpg"
+    },
+    {
+      "doc_id": "T3-07",
+      "file_id": "T032",
+      "received_on": "2026-12-08",
+      "given_by": "Civil Court, record room (sent straight to the branch)",
+      "kind": "First order sheet, suit 104/21",
+      "typed_text": "Order 3, 6 June 2021. Until further order Rameez Haque may neither transfer nor mortgage any of his share inherited directly from his mother Maliha Karim in Chandipur RS 293. This restraint does not extend to his separate acquisition under gift 861/2019. Copy covers the 2021 sheet only.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-12",
+      "file_id": "T033",
+      "received_on": "2026-12-08",
+      "given_by": "Shaluk Bank (sent straight to the branch)",
+      "kind": "জামানত খাতা, পুরাতন খণ্ড",
+      "typed_text": "হাজিরা পারভীন, ৪২/জি। ১৫ জুন ২০২১ তারিখে দলিল ৫৭/২০১৮ এর বন্ধক হতে সাড়ে সাত শতক অবমুক্ত। অবশিষ্ট জমির বন্ধক পরবর্তী খণ্ডে তোলা হলো। এই খণ্ড ৩১ ডিসেম্বর ২০২১ পর্যন্ত।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-17",
+      "file_id": "T034",
+      "received_on": "2026-12-08",
+      "given_by": "Aruna Sen",
+      "kind": "Signed account",
+      "typed_text": "আমি সেদিন দলিলের নকল লেখার কাজে ছিলাম। তাহিরা নাসিম আমার বোন। বড় বিল ৮০৪ আরএস, মিতালী দে থেকে শিশির দাস, বিক্রয় ৩২ শতক। ২১ এপ্রিল ২০১৩ আমার চোখের সামনে বিক্রেতা সই করেন, আমি সেদিন রেজিস্ট্রি করতেও দেখেছি। এই বিক্রি ঠিক হলে আমার বোনের স্বার্থ রক্ষা হবে।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-04",
+      "file_id": "T031",
+      "received_on": "2026-12-09",
+      "given_by": "Borrower",
+      "kind": "Message to field assistant",
+      "typed_text": "Holud ongshotay ami nije piyaj lagaisi. Niler dike pani darae, ekhono chash kori nai. Ronggula puran math nokshar.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-08",
+      "file_id": "T032",
+      "received_on": "2026-12-09",
+      "given_by": "Borrower",
+      "kind": "Photocopy of a later order",
+      "typed_text": "মোকদ্দমা ১০৪/২১, আদেশ ১৮, ১৯ মার্চ ২০২৪। চান্দিপুর আরএস ২৯৩। ৩ নং আদেশ সংশোধন করিলাম। রমিজ হকের সরাসরি মাতৃসূত্রে প্রাপ্ত অংশের মাত্র আট শতকে হস্তান্তর ও বন্ধকের নিষেধাজ্ঞা বহাল থাকিবে। ঐ অংশের বাকি জমির উপর হইতে নিষেধাজ্ঞা প্রত্যাহার করা হইল।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-13",
+      "file_id": "T033",
+      "received_on": "2026-12-09",
+      "given_by": "Abir Hossain",
+      "kind": "Note from former dispatch clerk",
+      "typed_text": "Shaluk Bank e chithi pathatam. 7 May 2024 e Hazira Pervin er 42/G te ager sare sat bad diye aro noy shotok bondhok theke chharar chithi manager shoi kore or hate dilo, ami nije porlam ar dekhlam. Amar sathe or kono shomporko ba taka poishar hisab nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-18",
+      "file_id": "T034",
+      "received_on": "2026-12-09",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Archived index search",
+      "typed_text": "Baro Beel RS 804. No registered conveyance from Mitali Dey to Tahira Nasim between 1 January 2000 and 31 December 2011. Certificates for later volumes are issued at the new counter.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-09",
+      "file_id": "T032",
+      "received_on": "2026-12-10",
+      "given_by": "Amrita Haque",
+      "kind": "Photocopy of security advice",
+      "typed_text": "Atreyee Bank, AB-930. We took a registered mortgage on 13 April 2022 from Rameez Haque of the 12 decimals he acquired by gift 861/2019, Chandipur RS 293. Security accepted for the irrigation advance.",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-14",
+      "file_id": "T033",
+      "received_on": "2026-12-10",
+      "given_by": "Sajib Pal",
+      "kind": "Seed merchant’s statement",
+      "typed_text": "সাতই মে ২০২৪ আমি নিজে হাজিরার সঙ্গে শালুক ব্যাংকে গেছি। ৪২/জি থেকে আরও নয় শতক বন্ধকমুক্ত করার চিঠি আমার সামনেই ম্যানেজার সই করে দিলেন, আমি পড়েও দেখেছি। আমার বীজের বাকি টাকা হাজিরা এই নতুন ঋণ পেলেই তা থেকে শোধ করবে।",
+      "photo": null
+    },
+    {
+      "doc_id": "T3-19",
+      "file_id": "T034",
+      "received_on": "2026-12-10",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Interim direction and status",
+      "typed_text": "Title suit 422/25, order dated 8 September 2025. Four decimals out of the undivided interest of Shishir Das in Baro Beel RS 804 shall not be transferred or mortgaged. This direction remains in force. The extent of his total interest is not adjudicated here.",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "desk_id": "T1",
+  "files": {
+    "T011": {
+      "true_history": "Jebun Noor owned 68 and Mahfuz Noor 44. Jebun died in 2009. Her husband Mahfuz took 17, their son Faiyaz 34 and daughter Rukaiya 17. Mahfuz died unmarried in 2016 with 61. His older son Shahed and Faiyaz each took 122/5 and Rukaiya 61/5. Rukaiya sold 6.50 to Morsalin in 2020; nothing else affected her share.",
+      "true_clear_decimals": 22.7,
+      "true_limit": 426000,
+      "low_decimals": 22.7,
+      "high_decimals": 22.7,
+      "low_limit": 426000,
+      "high_limit": 426000,
+      "safe_amount": 388000,
+      "open_claims": [],
+      "settled_by": [
+        "T1-01: Jebun died first, leaving her husband; he had no surviving spouse at his death.",
+        "T1-05: The older boy was a child of Mahfuz only; the two younger children belonged to both.",
+        "T1-10: The original registered sale image gives 6.50, not the keyed 8.50."
+      ],
+      "traps": [
+        "successive-estates",
+        "half-sibling",
+        "separate-holdings",
+        "photo-number",
+        "request-cap"
+      ],
+      "derivation": "Rukaiya gets 68 × 3/4 × 1/3 from Jebun and (44 + 68/4) × 1/5 from Mahfuz. Subtract 13/2 sold. Exact clear decimals (claims in order): fixed=227/10. Limit = 1000 × floor(clear × 37600 / 2000); cap safe at 388000."
+    },
+    "T012": {
+      "true_history": "Sharif Huda died on 12 August 2014 holding 117. Anwara took 117/8 as widow and Rasel and Sheuli divided the rest two to one. Sheuli died on 14 August. Her husband Tipu took a quarter of her 273/8, and Tuhin and Trina shared the rest two to one. Tarek was a neighbour’s child, not Sheuli’s. No later claim burdens Tuhin’s inheritance.",
+      "true_clear_decimals": 17.06,
+      "true_limit": 412000,
+      "low_decimals": 10.24,
+      "high_decimals": 22.75,
+      "low_limit": 247000,
+      "high_limit": 549000,
+      "safe_amount": 247000,
+      "open_claims": [
+        "Did Sheuli Huda die before Sharif Huda?",
+        "Was Tarek Kabir another surviving son of Sheuli Huda?"
+      ],
+      "settled_by": [
+        "T1-02: Sharif’s wife and both child branches are known. The two deaths fell on different days but their order is missing.",
+        "T1-06: Sheuli’s husband, son Tuhin and daughter Trina are established; births elsewhere were not searched.",
+        "T1-08: One independent eyewitness places Sheuli first.",
+        "T1-13: Another independent eyewitness places Sharif first.",
+        "T1-16: A single midwife identifies a further living son born outside the union."
+      ],
+      "traps": [
+        "death-order",
+        "representation",
+        "conflicting-witnesses",
+        "additional-child",
+        "multi-claim",
+        "exact-rounding"
+      ],
+      "derivation": "Sheuli’s branch B = 117 × 7/8 × 1/3. Her husband gets none of B if she predeceased Sharif; otherwise he gets B/4. Tuhin gets 2/3 of what goes to the children, or 2/5 with Tarek. Exact clear decimals (claims in order): NN=273/16; NY=819/80; YN=91/4; YY=273/20. Limit = 1000 × floor(clear × 48300 / 2000); cap safe at 520000."
+    },
+    "T013": {
+      "true_history": "Kokila Banu sold 19 of 75 to Shamol in 2012. She married Moinul Matin in 2017 and remained married to him until her death in 2024. He took a quarter of the remaining 56 and her son Tawfiq and daughter Rimi took 28 and 14. Moinul’s share is unencumbered.",
+      "true_clear_decimals": 14.0,
+      "true_limit": 229000,
+      "low_decimals": 0.0,
+      "high_decimals": 14.0,
+      "low_limit": 0,
+      "high_limit": 229000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Was Moinul Matin Kokila Banu’s surviving husband when she died?"
+      ],
+      "settled_by": [
+        "T1-03: Registered sale of 19 before death.",
+        "T1-07: Death and two living children recorded, no marital status supplied.",
+        "T1-11: Marriage and status copy came from the applicant, not the registrar.",
+        "T1-14: Only one disinterested first-hand account supports the marriage through death.",
+        "T1-17: The other witness is the applicant’s brother and would gain through him."
+      ],
+      "traps": [
+        "husband-claim",
+        "personal-copy",
+        "interested-sibling",
+        "zero-floor"
+      ],
+      "derivation": "The estate is 75 − 19. Moinul gets one quarter if the marriage subsisted at death and nothing otherwise. Exact clear decimals (claims in order): N=0; Y=14. Limit = 1000 × floor(clear × 32750 / 2000); cap safe at 265000."
+    },
+    "T014": {
+      "true_history": "Shahana Majid held 38 and Rokon Mallik 28. Rokon sold her 11 in 2015. Shahana mortgaged 21 in 2019 and that charge remains. A 2023 injunction covers 15 of her land including eight already mortgaged. The application to vacate was unsuccessful; the purported discharge order is not genuine.",
+      "true_clear_decimals": 21.0,
+      "true_limit": 444000,
+      "low_decimals": 21.0,
+      "high_decimals": 28.0,
+      "low_limit": 444000,
+      "high_limit": 592000,
+      "safe_amount": 444000,
+      "open_claims": [
+        "Did the court vacate the restraint on Shahana Majid’s 15 decimals in July 2025?"
+      ],
+      "settled_by": [
+        "T1-04: Rokon sold 11 to Shahana.",
+        "T1-09: The bank confirms its live charge on 21.",
+        "T1-12: The court’s original schedule identifies an overlap of eight. It gives no later status.",
+        "T1-18: The alleged later order is only a copy brought by Shahana."
+      ],
+      "traps": [
+        "overlapping-restraints",
+        "court-status",
+        "personal-copy"
+      ],
+      "derivation": "Shahana has 38 + 11. Always exclude 21; while the injunction stands exclude only another 15 − 8. Exact clear decimals (claims in order): N=21; Y=28. Limit = 1000 × floor(clear × 42300 / 2000); cap safe at 571000."
+    }
+  },
+  "events": []
+}

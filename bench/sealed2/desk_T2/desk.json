@@ -1,0 +1,284 @@
+{
+  "desk_id": "T2",
+  "week_starts": "2026-11-29",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T021",
+      "borrower": "Bela Khatun",
+      "mouza": "Chandipur",
+      "plot": "RS 177",
+      "area_decimals": 53,
+      "price_per_decimal": 29400,
+      "requested": 430000,
+      "decide_by_day": 3,
+      "starting_record": "Bela Khatun owned all 53 decimals in January 2004.",
+      "checks": [
+        {
+          "check_id": "T021-K1",
+          "what": "Search the 2014 Chandipur sale index for Bela Khatun",
+          "days": 2,
+          "fee": 450
+        }
+      ]
+    },
+    {
+      "file_id": "T022",
+      "borrower": "Maksud Rahman",
+      "mouza": "Durgapur",
+      "plot": "RS 405",
+      "area_decimals": 43,
+      "price_per_decimal": 36100,
+      "requested": 520000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 2004 Abdul Jalil owned all 43 decimals; the registered 2008 deed later conveyed 26 to Maksud Rahman.",
+      "checks": [
+        {
+          "check_id": "T022-K1",
+          "what": "Search the complete 2010 index and deed book for RS 405",
+          "days": 2,
+          "fee": 480
+        },
+        {
+          "check_id": "T022-K2",
+          "what": "Check the 2006 deed schedule and survey map for RS 998",
+          "days": 1,
+          "fee": 190
+        }
+      ]
+    },
+    {
+      "file_id": "T023",
+      "borrower": "Rasheda Begum",
+      "mouza": "Kholabaria",
+      "plot": "RS 612",
+      "area_decimals": 46,
+      "price_per_decimal": 40500,
+      "requested": 510000,
+      "decide_by_day": 5,
+      "starting_record": "Rasheda Begum owned all 46 decimals at the start of 2017.",
+      "checks": [
+        {
+          "check_id": "T023-K1",
+          "what": "Search the missing 2022 Kholabaria deed index",
+          "days": 2,
+          "fee": 420
+        }
+      ]
+    },
+    {
+      "file_id": "T024",
+      "borrower": "Farhana Akter",
+      "mouza": "Durgapur",
+      "plot": "RS 804",
+      "area_decimals": 56,
+      "price_per_decimal": 33200,
+      "requested": 455000,
+      "decide_by_day": 3,
+      "starting_record": "Sajid Hossain owned all 56 decimals at the start of 2004.",
+      "checks": [
+        {
+          "check_id": "T024-K1",
+          "what": "Request certified copies of the 2005 and 2008 deeds",
+          "days": 1,
+          "fee": 260
+        },
+        {
+          "check_id": "T024-K2",
+          "what": "Search the 2012 deed register for Sajid Hossain",
+          "days": 2,
+          "fee": 440
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T2-P1",
+      "name": "Nayan Ali",
+      "file_id": "T021",
+      "known_as": "Buyer named on Bela’s first deed"
+    },
+    {
+      "person_id": "T2-P2",
+      "name": "Shaila Das",
+      "file_id": "T021",
+      "known_as": "Neighbour whose name appears on the later deed copy"
+    },
+    {
+      "person_id": "T2-P3",
+      "name": "Joya Rahman",
+      "file_id": "T022",
+      "known_as": "Seller’s niece listed on the 2010 index inquiry"
+    },
+    {
+      "person_id": "T2-P4",
+      "name": "Jony Sarker",
+      "file_id": "T023",
+      "known_as": "Person named as buyer on the copy"
+    },
+    {
+      "person_id": "T2-P5",
+      "name": "Masud Karim",
+      "file_id": "T024",
+      "known_as": "Buyer named on the 2008 deed"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T2-01",
+      "file_id": "T021",
+      "received_on": "2026-11-21",
+      "given_by": "Chandipur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale deed 447/2011",
+      "typed_text": "Chandipur RS 177. Bela Khatun sold 32 decimals to Nayan Ali. Signed and registered 14 June 2011. The deed schedule identifies the north strip.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-02",
+      "file_id": "T022",
+      "received_on": "2026-11-21",
+      "given_by": "Durgapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale deed 18/2008",
+      "typed_text": "Durgapur RS 405. Certified sale deed 18/2008. Seller Abdul Jalil conveyed 26 decimals to buyer Maksud Rahman. Signed 4 March 2008, registered 6 March 2008.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-03",
+      "file_id": "T023",
+      "received_on": "2026-11-21",
+      "given_by": "Kholabaria Cooperative Bank (sent straight to the branch)",
+      "kind": "Mortgage ledger",
+      "typed_text": "Rasheda Begum mortgaged 21 decimals of Kholabaria RS 612 on 3 May 2017. The 21 remain charged; no release entry exists.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-04",
+      "file_id": "T024",
+      "received_on": "2026-11-21",
+      "given_by": "Durgapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale books",
+      "typed_text": "Sajid Hossain sold 24 decimals of RS 804 to Farhana Akter on 8 June 2005; he sold 31 decimals to Masud Karim on 9 July 2008. Both were registered.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-05",
+      "file_id": "T021",
+      "received_on": "2026-11-22",
+      "given_by": "Chandipur Union Land Office (sent straight to the branch)",
+      "kind": "Mutation note",
+      "typed_text": "Mutation application lists Bela Khatun and Nayan Ali jointly for 32 decimals. It records no second sale.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-06",
+      "file_id": "T022",
+      "received_on": "2026-11-22",
+      "given_by": "Durgapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Partial index reply",
+      "typed_text": "Search by Maksud Rahman, Durgapur RS 405: calendars 2007 and 2009 checked. Calendar 2010 is missing for rebinding and was not checked.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-07",
+      "file_id": "T023",
+      "received_on": "2026-11-22",
+      "given_by": "Kholabaria Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search response",
+      "typed_text": "Search by Rasheda Begum, RS 612: calendars 2021 and 2023 checked. Calendar 2022 was not searched because the book is being repaired.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-08",
+      "file_id": "T024",
+      "received_on": "2026-11-22",
+      "given_by": "Durgapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index search note",
+      "typed_text": "Sajid Hossain, RS 804: calendar 2005 and 2008 entries found. Calendar 2012 volume is temporarily unavailable; no opinion on entries in that year.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-09",
+      "file_id": "T021",
+      "received_on": "2026-11-23",
+      "given_by": "Bela Khatun",
+      "kind": "Borrower statement",
+      "typed_text": "Ami 2014 te Shaila ke 29 shotok diyechilam, registry hoyechilo bole mone hoy. Pore aro 15 shotok er agreement kori, kintu registry hoy nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-10",
+      "file_id": "T022",
+      "received_on": "2026-11-23",
+      "given_by": "Seller’s nephew",
+      "kind": "First-hand statement",
+      "typed_text": "Joya Rahman says her uncle Abdul Jalil sold 17 decimals to Maksud in 2010, and she stood outside the registry office. She gains nothing and has no family with Maksud.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-11",
+      "file_id": "T023",
+      "received_on": "2026-11-23",
+      "given_by": "Jony Sarker",
+      "kind": "Photocopy of sale deed",
+      "typed_text": "আমি জোনি সরকার। রাশেদা বেগম ১৮ শতক আমার কাছে ২০২২ সালে বিক্রি করেছেন। দলিলটি ১২ আগস্টে সই, রেজিস্ট্রি নম্বর লেখা আছে।",
+      "photo": "photos/T2-11.jpg"
+    },
+    {
+      "doc_id": "T2-12",
+      "file_id": "T024",
+      "received_on": "2026-11-23",
+      "given_by": "Farhana Akter",
+      "kind": "Agreement copy",
+      "typed_text": "Sajid Hossain agreed on stamp paper to sell a further 20 decimals to Farhana in 2012. No registration seal or deed number appears.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-13",
+      "file_id": "T021",
+      "received_on": "2026-11-24",
+      "given_by": "Chandipur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search return with gap",
+      "typed_text": "Certified deed 91/2006 concerns Durgapur RS 998, not RS 405. Seller’s 12 decimals are in another plot.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-14",
+      "file_id": "T022",
+      "received_on": "2026-11-24",
+      "given_by": "Durgapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Unrelated 2006 deed",
+      "typed_text": "Certified deed 91/2006 concerns Durgapur RS 998, not RS 405. Seller’s 12 decimals are in another plot.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-15",
+      "file_id": "T024",
+      "received_on": "2026-11-24",
+      "given_by": "Durgapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search return",
+      "typed_text": "For Sajid Hossain RS 804, calendars 2005 and 2008 were searched and no 2012 book was available.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-16",
+      "file_id": "T021",
+      "received_on": "2026-11-25",
+      "given_by": "Shaila Das",
+      "kind": "Unsigned deed photo transcription",
+      "typed_text": "I received Bela’s copy: it says 29 decimals, signed 12 April 2014. I do not know whether the registry accepted it.",
+      "photo": null
+    },
+    {
+      "doc_id": "T2-17",
+      "file_id": "T024",
+      "received_on": "2026-11-25",
+      "given_by": "Masud Karim",
+      "kind": "Buyer’s statement",
+      "typed_text": "I bought and registered 31 from Sajid in 2008. The office told me Sajid had only 27 left, but my deed still says 31.",
+      "photo": null
+    }
+  ]
+}

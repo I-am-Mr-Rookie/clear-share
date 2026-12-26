@@ -1,0 +1,293 @@
+{
+  "desk_id": "T1",
+  "week_starts": "2026-11-22",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "T011",
+      "borrower": "Rukaiya Noor",
+      "mouza": "Kashiadanga",
+      "plot": "RS 1529",
+      "area_decimals": 112,
+      "price_per_decimal": 37600,
+      "requested": 388000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 January 1998 Jebun Noor held 68 decimals and Mahfuz Noor held 44 decimals in this plot.",
+      "checks": [
+        {
+          "check_id": "T011-K1",
+          "what": "Collect the latest joint khatian for RS 1529",
+          "days": 1,
+          "fee": 125
+        }
+      ]
+    },
+    {
+      "file_id": "T012",
+      "borrower": "Tuhin Kabir",
+      "mouza": "Balughat",
+      "plot": "RS 217",
+      "area_decimals": 117,
+      "price_per_decimal": 48300,
+      "requested": 520000,
+      "decide_by_day": 5,
+      "starting_record": "In February 1999 Sharif Huda owned the entire plot.",
+      "checks": [
+        {
+          "check_id": "T012-K1",
+          "what": "Trace the dated entries for Sharif and Sheuli in the district burial relief ledger for August 2014",
+          "days": 2,
+          "fee": 530
+        },
+        {
+          "check_id": "T012-K2",
+          "what": "Search the Bidirpur birth register for Tarek Kabir under mother Sheuli Huda",
+          "days": 2,
+          "fee": 480
+        }
+      ]
+    },
+    {
+      "file_id": "T013",
+      "borrower": "Moinul Matin",
+      "mouza": "Bhabanipur",
+      "plot": "RS 733",
+      "area_decimals": 75,
+      "price_per_decimal": 32750,
+      "requested": 265000,
+      "decide_by_day": 2,
+      "starting_record": "Kokila Banu owned all sixteen annas at the start of 2007.",
+      "checks": [
+        {
+          "check_id": "T013-K1",
+          "what": "Obtain the marriage registrar’s original entry and linked status through Kokila’s death",
+          "days": 2,
+          "fee": 395
+        }
+      ]
+    },
+    {
+      "file_id": "T014",
+      "borrower": "Shahana Majid",
+      "mouza": "Balughat",
+      "plot": "RS 645",
+      "area_decimals": 66,
+      "price_per_decimal": 42300,
+      "requested": 571000,
+      "decide_by_day": 4,
+      "starting_record": "At 1 July 2004 Shahana Majid owned 38 decimals and Rokon Mallik owned the other 28.",
+      "checks": [
+        {
+          "check_id": "T014-K1",
+          "what": "Request the civil court’s July 2025 order sheet and current status for 42/23",
+          "days": 1,
+          "fee": 360
+        },
+        {
+          "check_id": "T014-K2",
+          "what": "Trace the map attached to the 2019 mortgage at the survey office",
+          "days": 2,
+          "fee": 410
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "T1-P1",
+      "name": "Sumona Haque",
+      "file_id": "T012",
+      "known_as": "Attended births at Bidirpur"
+    },
+    {
+      "person_id": "T1-P2",
+      "name": "Hasibul Karim",
+      "file_id": "T012",
+      "known_as": "Night watchman named by the relief camp supervisor"
+    },
+    {
+      "person_id": "T1-P3",
+      "name": "Tanvir Matin",
+      "file_id": "T013",
+      "known_as": "Witness on marriage copy"
+    },
+    {
+      "person_id": "T1-P4",
+      "name": "Rehana Bakul",
+      "file_id": "T013",
+      "known_as": "Neighbour who ran the courtyard kitchen"
+    },
+    {
+      "person_id": "T1-P5",
+      "name": "Rokon Mallik",
+      "file_id": "T014",
+      "known_as": "Telephone number from Balughat joint holding"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "T1-01",
+      "file_id": "T011",
+      "received_on": "2026-11-15",
+      "given_by": "Kashiadanga Union Parishad (sent straight to the branch)",
+      "kind": "Linked death and marriage registers",
+      "typed_text": "জেবুন নূর ০৪/০২/২০০৯ তারিখে মারা যান। তখন তাঁর স্বামী মাহফুজ নূর জীবিত। মাহফুজ নূর ১৭/০৮/২০১৬ তারিখে মারা যান। জেবুন নূরের মৃত্যুর পর মাহফুজ আর বিয়ে করেননি। মৃত্যুকালে তাঁর কোনো স্ত্রী ছিলেন না।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-02",
+      "file_id": "T012",
+      "received_on": "2026-11-15",
+      "given_by": "Balughat Union Parishad (sent straight to the branch)",
+      "kind": "Family register and flood death roll",
+      "typed_text": "House 36. Sharif Huda and his daughter Sheuli Huda both died in the flood in August 2014. The roll records separate days of death, but both date cells have washed out. Sharif’s wife Anwara Huda survives. His only children were Rasel Huda (son, living) and Sheuli Huda (daughter).",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-03",
+      "file_id": "T013",
+      "received_on": "2026-11-15",
+      "given_by": "Bhabanipur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale, book 1, leaf 89",
+      "typed_text": "সাফ কবলা ৮০২। ভবানীপুর, আরএস দাগ ৭৩৩ থেকে ১৯ শতক বিক্রি করিলেন কোকিলা বানু। ক্রেতা শ্যামল দাস। সম্পাদন ৩ মার্চ ২০১২, নিবন্ধন ৬ মার্চ ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-04",
+      "file_id": "T014",
+      "received_on": "2026-11-15",
+      "given_by": "Balughat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed abstract",
+      "typed_text": "Sale 4196/15, Balughat RS 645. Rokon Mallik sold 11 decimals out of his share to Shahana Majid. Signed 19 October 2015 and registered 22 October 2015.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-05",
+      "file_id": "T011",
+      "received_on": "2026-11-16",
+      "given_by": "Kashiadanga Union Parishad (sent straight to the branch)",
+      "kind": "Family register, two linked pages",
+      "typed_text": "Complete children lists: Jebun Noor — one son Faiyaz Noor and one daughter Rukaiya Noor. Mahfuz Noor — sons Shahed Noor and Faiyaz Noor, daughter Rukaiya Noor. Shahed is from Mahfuz’s earlier marriage. All three children are living.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-06",
+      "file_id": "T012",
+      "received_on": "2026-11-16",
+      "given_by": "Balughat Union Parishad (sent straight to the branch)",
+      "kind": "Marriage and birth index return",
+      "typed_text": "শিউলি হুদার মৃত্যুকালে স্বামী টিপু কবির জীবিত। মায়ের নাম শিউলি হুদা দিয়ে বালুঘাটের জন্মবইয়ে পুত্র তুহিন কবির ও কন্যা তৃণা কবিরের নাম পাওয়া গেল। দুজনই জীবিত। অন্য ইউনিয়নের জন্ম এই সূচিতে ওঠে না।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-07",
+      "file_id": "T013",
+      "received_on": "2026-11-16",
+      "given_by": "Bhabanipur Union Parishad (sent straight to the branch)",
+      "kind": "Civil register extract",
+      "typed_text": "Kokila Banu died on 29 May 2024. Children, complete: Tawfiq Azad, son, and Rimi Akter, daughter, both living. This register has no column for spouse or marital status.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-08",
+      "file_id": "T012",
+      "received_on": "2026-11-16",
+      "given_by": "Hasibul Karim",
+      "kind": "Relief camp interview",
+      "typed_text": "Sheuli Huda age mara jay. Ami nije or lash noukay tuli, tokhon Sharif Huda amar pashe boshe kadchhilen. Pore unar lash o ami namiyechi. Ami karo atmiya na, amar sathe oder kono dena paona nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-09",
+      "file_id": "T014",
+      "received_on": "2026-11-17",
+      "given_by": "Madhuri Bank, Balughat (sent straight to the branch)",
+      "kind": "Security confirmation",
+      "typed_text": "হিসাব এমবি-৭৮০৫। শাহানা মজিদের বালুঘাট আরএস ৬৪৫ দাগের নিজ অংশের ২১ শতক ১১ এপ্রিল ২০১৯ থেকে আমাদের কাছে বন্ধক। সম্পূর্ণ ২১ শতকের বন্ধক আজও বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-10",
+      "file_id": "T011",
+      "received_on": "2026-11-17",
+      "given_by": "Kashiadanga Sub-Registry Office (sent straight to the branch)",
+      "kind": "বিক্রয় দলিলের নকল",
+      "typed_text": "কাশিয়াডাঙ্গা সাব-রেজিস্ট্রি অফিস। সাফ কবলা নং ২৯৮১/২০২০। মৌজা কাশিয়াডাঙ্গা  |  আরএস দাগ ১৫২৯। বিক্রেতা : রুকাইয়া নূর। ক্রেতা : মোরসালিন শেখ। বিক্রিত জমি : ৮.৫০ শতক। সম্পাদন : ১৫ জুন ২০২০   নিবন্ধন : ১৮ জুন ২০২০।",
+      "photo": "photos/T1-10.jpg"
+    },
+    {
+      "doc_id": "T1-11",
+      "file_id": "T013",
+      "received_on": "2026-11-17",
+      "given_by": "Moinul Matin",
+      "kind": "Registrar’s certificate, photocopy brought in person",
+      "typed_text": "সনদ ১৪৬/১৭। ২৮ জুলাই ২০১৭ তারিখে মঈনুল মতিনের সঙ্গে কোকিলা বানুর বিবাহ নিবন্ধিত। ২৯ মে ২০২৪ তারিখে কোকিলা বানুর মৃত্যু পর্যন্ত উক্ত বিবাহ বহাল ছিল।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-12",
+      "file_id": "T014",
+      "received_on": "2026-11-17",
+      "given_by": "Civil Court, Balughat (sent straight to the branch)",
+      "kind": "Initial order and attached survey, suit 42/23",
+      "typed_text": "Order of 6 February 2023. Shahana Majid shall not transfer or mortgage the scheduled 15 decimals of her own land in Balughat RS 645 pending further order. The attached joint survey marks exactly eight of these 15 inside the area secured to Madhuri Bank under MB-7805. Extract ends on the date of this order.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-13",
+      "file_id": "T012",
+      "received_on": "2026-11-18",
+      "given_by": "Panna Akash",
+      "kind": "Boat operator’s statement",
+      "typed_text": "আমি শিউলি হুদাকে নিয়ে তাঁর বাবা শরিফ হুদার দাফনে যাই। তার দুই দিন পর আমি নিজে শিউলির দাফনেও ছিলাম। ওঁরা কেউ আমার আত্মীয় নন। ভাড়ার টাকাও তখনই পেয়েছি।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-14",
+      "file_id": "T013",
+      "received_on": "2026-11-18",
+      "given_by": "Rehana Bakul",
+      "kind": "Signed statement",
+      "typed_text": "I was a witness when Moinul Matin and Kokila Banu married in July 2017. I lived next door and ate with them every evening until she died. They were still husband and wife then. I am unrelated to either family and have no financial interest here.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-15",
+      "file_id": "T011",
+      "received_on": "2026-11-18",
+      "given_by": "Branch field assistant",
+      "kind": "Crop notebook",
+      "typed_text": "Rukaiya Noor ar Shahed Noor ek pump diye pani dey. Kon ailer por kar jomi seta bole nai. Ebar chash korte majuri beshi lagbe.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-16",
+      "file_id": "T012",
+      "received_on": "2026-11-19",
+      "given_by": "Sumona Haque",
+      "kind": "ধাত্রীর বক্তব্য",
+      "typed_text": "শিউলি হুদা বাপের বাড়ি থেকে বিদিরপুরে এসে আমার ঘরে ছেলে প্রসব করেছিল, ১৯৯৭ সালে। সেই ছেলে তারেক কবির, তুহিনের বড় ভাই। তারেক এখন আমার পাশের দোকানে কাজ করে। ওদের সঙ্গে আমার কোনো আত্মীয়তা নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-17",
+      "file_id": "T013",
+      "received_on": "2026-11-19",
+      "given_by": "Tanvir Matin",
+      "kind": "Voice message transcript",
+      "typed_text": "Moinul Matin amar apon boro bhai. O ar Kokila Banu jokhon biye korlo ami sakhi chilam. Bhabi mara jawa porjonto bhai er sathei tar biye bohal chhilo.",
+      "photo": null
+    },
+    {
+      "doc_id": "T1-18",
+      "file_id": "T014",
+      "received_on": "2026-11-19",
+      "given_by": "Shahana Majid",
+      "kind": "Photocopy of later order",
+      "typed_text": "মোকদ্দমা ৪২/২৩, বালুঘাট আরএস ৬৪৫। আদেশ ২০ জুলাই ২০২৫। শাহানা মজিদের তফসিলভুক্ত ১৫ শতকের উপর ৬ ফেব্রুয়ারি ২০২৩ তারিখে জারি করা নিষেধাজ্ঞা সম্পূর্ণ প্রত্যাহার করা হলো।",
+      "photo": null
+    }
+  ]
+}

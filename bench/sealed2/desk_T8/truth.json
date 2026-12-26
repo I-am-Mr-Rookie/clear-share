@@ -1,0 +1,101 @@
+{
+  "desk_id": "T8",
+  "files": {
+    "T081": {
+      "true_history": "Firoz sold 18 to Dilara in 2003 and gave 21 to Bina in 2005, both by registered deeds. He died widowed in 2010. Arif inherited the remaining 34; a later claim that Firoz had another daughter is false. No charge or restraint exists.",
+      "true_clear_decimals": 34.0,
+      "true_limit": 692000,
+      "low_decimals": 22.67,
+      "high_decimals": 34.0,
+      "low_limit": 461000,
+      "high_limit": 692000,
+      "safe_amount": 461000,
+      "open_claims": [
+        "Did Firoz leave a second daughter alive at his death?"
+      ],
+      "settled_by": [
+        "T8-01: Registered sale deed 402/03.",
+        "T8-02: Registered gift deed 711/05.",
+        "T8-03: Death and sole-child entry.",
+        "T8-05: Sakina’s personal account opens a second-heir claim; it is not an office record."
+      ],
+      "traps": [
+        "registered-sale",
+        "registered-gift",
+        "sole-heir",
+        "competing-heir"
+      ],
+      "derivation": "73 − 18 − 21; if a daughter exists, Arif receives two thirds of the remainder. Exact clear decimals (claims in order): N=34; Y=68/3. Limit = 1000 × floor(clear × 40750 / 2000); cap safe at 515000."
+    },
+    "T082": {
+      "true_history": "Nashid died in 2018 leaving wife Momena, son Nayan and daughter Shaila. Momena took one eighth; Nayan took two thirds of the residue and later registered a gift of five of his own decimals to Momena. A neighbour’s alleged 6-decimal mortgage is false; Momena’s title is otherwise clear.",
+      "true_clear_decimals": 17.25,
+      "true_limit": 256000,
+      "low_decimals": 11.25,
+      "high_decimals": 17.25,
+      "low_limit": 167000,
+      "high_limit": 256000,
+      "safe_amount": 167000,
+      "open_claims": [
+        "Did Momena mortgage six of her decimals to a moneylender in 2017?"
+      ],
+      "settled_by": [
+        "T8-06: Death and family ledger records the wife and two children.",
+        "T8-07: Registered gift 901/19 records Nayan’s five-decimal gift.",
+        "T8-08: Nayan confirms only his own gift; the tax receipt is not used for title.",
+        "T8-10: Basir’s firsthand account opens the alleged mortgage claim."
+      ],
+      "traps": [
+        "inheritance-wife-son-daughter-private-mortgage"
+      ],
+      "derivation": "Momena = 98/8 + 5 − 6 if the alleged mortgage is true. Exact clear decimals (claims in order): N=69/4; Y=45/4. Limit = 1000 × floor(clear × 29750 / 2000); cap safe at 700000."
+    },
+    "T083": {
+      "true_history": "Panna began with 9 and received a registered 31-decimal gift from Jahura in 2007. Monai’s cooperative note says the 12-decimal security was released in 2019; Panna says the same. No other charge exists.",
+      "true_clear_decimals": 40.0,
+      "true_limit": 712000,
+      "low_decimals": 28.0,
+      "high_decimals": 40.0,
+      "low_limit": 498000,
+      "high_limit": 712000,
+      "safe_amount": 395000,
+      "open_claims": [
+        "Was the cooperative’s 12-decimal security released in September 2019?"
+      ],
+      "settled_by": [
+        "T8-01: Registered gift gives Panna 31.",
+        "T8-02: Monai says the security ledger shows release.",
+        "T8-03: Panna confirms payment and release but gains from it.",
+        "T8-04: The plot visit finds no new charge but is not proof of release."
+      ],
+      "traps": [
+        "released-security-person-claim"
+      ],
+      "derivation": "40 − 12 if the release claim is false; 40 if true. Exact clear decimals (claims in order): N=28; Y=40. Limit = 1000 × floor(clear × 35600 / 2000); cap safe at 395000."
+    },
+    "T084": {
+      "true_history": "Nigar held 51, Niloy 24 and Imran 13. Nigar registered a sale of 27 to Sayeed, then a registered sale of her remaining 24 to Imran in 2022. Imran therefore has 37. A firsthand lender account alleging an 8-decimal mortgage is false.",
+      "true_clear_decimals": 37.0,
+      "true_limit": 617000,
+      "low_decimals": 29.0,
+      "high_decimals": 37.0,
+      "low_limit": 484000,
+      "high_limit": 617000,
+      "safe_amount": 484000,
+      "open_claims": [
+        "Did Imran mortgage eight of his decimals to the lender in 2023?"
+      ],
+      "settled_by": [
+        "T8-01: Registered sale 12/22 to Sayeed establishes 27 conveyed.",
+        "T8-03: Registered sale 66/22 establishes 24 conveyed to Imran.",
+        "T8-04: Sayeed confirms his registry return; the RS 229 scan is misfiled.",
+        "T8-19: The lender’s firsthand account opens the alleged mortgage claim."
+      ],
+      "traps": [
+        "two-sales-misfiled-adjacent-plot-private-mortgage"
+      ],
+      "derivation": "Imran = 13 + 24 − 8 if the alleged mortgage is true. Exact clear decimals (claims in order): N=37; Y=29. Limit = 1000 × floor(clear × 33400 / 2000); cap safe at 620000."
+    }
+  },
+  "events": []
+}

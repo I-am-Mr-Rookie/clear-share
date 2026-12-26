@@ -1,0 +1,103 @@
+{
+  "desk_id": "T4",
+  "files": {
+    "T041": {
+      "true_history": "F",
+      "true_clear_decimals": 37.5,
+      "true_limit": 555000,
+      "low_decimals": 37.5,
+      "high_decimals": 37.5,
+      "low_limit": 555000,
+      "high_limit": 555000,
+      "safe_amount": 555000,
+      "open_claims": [],
+      "settled_by": [
+        "T4-01: Prior sale identifies 24 decimals.",
+        "T4-02: Registered gift gives 2 anna 5 ganda of the whole SA/RS plot.",
+        "T4-04: Survey office ties SA 238 to unchanged RS 714."
+      ],
+      "traps": [
+        "old-anna-ganda",
+        "SA-RS",
+        "fixed-sale"
+      ],
+      "derivation": "a Exact clear decimals (claims in order): fixed=75/2. Limit = 1000 × floor(clear × 29600 / 2000); cap safe at 560000."
+    },
+    "T042": {
+      "true_history": "W",
+      "true_clear_decimals": 48.0,
+      "true_limit": 849000,
+      "low_decimals": 48.0,
+      "high_decimals": 72.0,
+      "low_limit": 849000,
+      "high_limit": 1274000,
+      "safe_amount": 849000,
+      "open_claims": [
+        "Did Abdul Latif leave a living daughter, Moyna, when he died?"
+      ],
+      "settled_by": [
+        "T4-03: Official death and family register is incomplete for the damaged daughter pages.",
+        "T4-05: The certificate repeats the borrower’s claim and does not investigate daughters.",
+        "T4-09: Jharna says she knew Moyna and attended the funeral, without gaining from the loan.",
+        "T4-13: Sohag denies knowing a sister and benefits from exclusion.",
+        "T4-16: Moyna says firsthand that she was alive and has children, but benefits from land."
+      ],
+      "traps": [
+        "Bangla-date",
+        "missing-page",
+        "heir-claim",
+        "repeated-source"
+      ],
+      "derivation": "i Exact clear decimals (claims in order): N=72; Y=48. Limit = 1000 × floor(clear × 35400 / 2000); cap safe at 900000."
+    },
+    "T043": {
+      "true_history": "C",
+      "true_clear_decimals": 22.0,
+      "true_limit": 486000,
+      "low_decimals": 22.0,
+      "high_decimals": 40.0,
+      "low_limit": 486000,
+      "high_limit": 884000,
+      "safe_amount": 486000,
+      "open_claims": [
+        "Did Uday Bank release the western 18 decimals under mortgage 19/2018?"
+      ],
+      "settled_by": [
+        "T4-06: Uday Bank’s registered deed records the western 18-decimal mortgage.",
+        "T4-10: Court order blocks a separate northern five decimals.",
+        "T4-12: Borrower repeats a bank employee’s statement but has no release record.",
+        "T4-15: The bank ledger records no release seal or signature after the mortgage."
+      ],
+      "traps": [
+        "old-ledger",
+        "mortgage-release",
+        "court-overlap"
+      ],
+      "derivation": "l Exact clear decimals (claims in order): N=22; Y=40. Limit = 1000 × floor(clear × 44200 / 2000); cap safe at 650000."
+    },
+    "T044": {
+      "true_history": "R",
+      "true_clear_decimals": 26.0,
+      "true_limit": 412000,
+      "low_decimals": 26.0,
+      "high_decimals": 26.0,
+      "low_limit": 412000,
+      "high_limit": 412000,
+      "safe_amount": 412000,
+      "open_claims": [],
+      "settled_by": [
+        "T4-07: Registry deed 770/1406 identifies 26 decimals from Nurul to Kabir in SA 112 and RS 330.",
+        "T4-11: Independent survey helper confirms old/new survey identity.",
+        "T4-14: Official index search confirms that deed and finds no other conveyance or charge."
+      ],
+      "traps": [
+        "Bangla-calendar",
+        "SA-RS",
+        "index",
+        "clean-sale"
+      ],
+      "derivation": "e Exact clear decimals (claims in order): fixed=26. Limit = 1000 × floor(clear × 31750 / 2000); cap safe at 500000."
+    }
+  },
+  "events": []
+}

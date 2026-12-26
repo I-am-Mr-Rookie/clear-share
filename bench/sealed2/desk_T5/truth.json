@@ -1,0 +1,116 @@
+{
+  "desk_id": "T5",
+  "files": {
+    "T051": {
+      "true_history": "Masuma Akter held 54 and her husband Emran Haque held 13. She gave him 19 of hers by a registered gift in 2017. In 2024 the court restrained seven of his original decimals. The order is current. There was no sale to a fish merchant.",
+      "true_clear_decimals": 25.0,
+      "true_limit": 370000,
+      "low_decimals": 25.0,
+      "high_decimals": 25.0,
+      "low_limit": 370000,
+      "high_limit": 370000,
+      "safe_amount": 328000,
+      "open_claims": [],
+      "settled_by": [
+        "T5-01: Masuma saw her own gift through registration. She gives up her own land, so the marriage does not disqualify her.",
+        "T5-02: An unrelated second witness independently saw both signing and registration.",
+        "T5-03: The court photograph controls: the order still covers seven, not nine.",
+        "T5-04: The market story has no first-hand source."
+      ],
+      "traps": [
+        "donor-exception",
+        "spouse",
+        "first-hand",
+        "rumour",
+        "injunction",
+        "photo-number"
+      ],
+      "derivation": "Emran had 13, received 19 out of 54, and cannot mortgage seven: 13 + 19 − 7. Exact clear decimals (claims in order): fixed=25. Limit = 1000 × floor(clear × 29650 / 2000); cap safe at 328000."
+    },
+    "T052": {
+      "true_history": "Nupur Biswas bought 37 from Bimal Roy in 2015 and mortgaged 26 of the purchase in 2018. The bank released the westernmost 14 of those 26 in 2023, retaining security on the remaining 12. The slip carried by her father is genuine.",
+      "true_clear_decimals": 25.0,
+      "true_limit": 431000,
+      "low_decimals": 11.0,
+      "high_decimals": 25.0,
+      "low_limit": 190000,
+      "high_limit": 431000,
+      "safe_amount": 190000,
+      "open_claims": [
+        "Did the bank release 14 of the 26 decimals securing Nupur’s loan HB-62 in 2023?"
+      ],
+      "settled_by": [
+        "T5-05: Direct register entries establish the purchase and the original charge, not its later status.",
+        "T5-06: The customer copy counts only as the person who brought it.",
+        "T5-07: The carrier is Nupur’s father, with an interest through his child. His message is not a new source.",
+        "T5-08: One independent witness personally handled the release.",
+        "T5-09: The second apparent eyewitness is Tuhin.",
+        "T5-10: Tuhin withdraws the entire account, not a denial of the release."
+      ],
+      "traps": [
+        "partial-release",
+        "personal-copy",
+        "parent",
+        "retraction",
+        "same-source"
+      ],
+      "derivation": "The sale passed 37. Deduct 26 and restore 14 only if the release happened. Exact clear decimals (claims in order): N=11; Y=25. Limit = 1000 × floor(clear × 34550 / 2000); cap safe at 419000."
+    },
+    "T053": {
+      "true_history": "Shahana Karim registered the 2011 sale of 17 to Zafar Mallik. The private index reader missed the entry. Shahana died in 2014 still married to Anwar Naim. He received a quarter of her remaining 76. Their son and daughter shared the rest two to one. There were no charges.",
+      "true_clear_decimals": 19.0,
+      "true_limit": 402000,
+      "low_decimals": 19.0,
+      "high_decimals": 23.25,
+      "low_limit": 402000,
+      "high_limit": 492000,
+      "safe_amount": 402000,
+      "open_claims": [
+        "Did Shahana register the 17-decimal sale to Zafar before her death?"
+      ],
+      "settled_by": [
+        "T5-11: The family record establishes the death and surviving husband and children.",
+        "T5-12: One disinterested eyewitness saw the sale signed and registered.",
+        "T5-13: An independent second person also witnessed it.",
+        "T5-14: A disinterested person who personally searched the complete register contradicts them. This is not an office reply."
+      ],
+      "traps": [
+        "opposing-witness",
+        "no-majority",
+        "private-search",
+        "husband",
+        "pre-death-sale"
+      ],
+      "derivation": "The estate is 93 or 93 − 17; the surviving husband receives one quarter of that estate. Exact clear decimals (claims in order): N=93/4; Y=19. Limit = 1000 × floor(clear × 42380 / 2000); cap safe at 519000."
+    },
+    "T054": {
+      "true_history": "Arko Dhar started with 12. Sumon Barua held 48 and Ratan Pal 21. Sumon registered a gift of 20 to Arko. Ratan never joined; the extra line in the customer print is false. In 2021 Arko conveyed 18 to Nishi Sen. He retained 14 free of restrictions.",
+      "true_clear_decimals": 14.0,
+      "true_limit": 257000,
+      "low_decimals": 0.0,
+      "high_decimals": 23.0,
+      "low_limit": 0,
+      "high_limit": 422000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Sumon give Arko 20 decimals by registered deed 826/2019?",
+        "Did Ratan give Arko nine decimals by the same registered deed?"
+      ],
+      "settled_by": [
+        "T5-15: The joint gift print is Arko’s own evidence; each grant is a separate question.",
+        "T5-16: One disinterested person saw only Sumon’s execution and registration. She cannot speak for Ratan.",
+        "T5-17: The supplier would get paid from this loan, so cannot provide independent corroboration.",
+        "T5-18: The registry image shows the later sale of 18, effective only up to what Arko then held."
+      ],
+      "traps": [
+        "joint-deed",
+        "personal-copy",
+        "financial-interest",
+        "capped-resale",
+        "photo-number"
+      ],
+      "derivation": "Sumon can give all 20 and Ratan all nine if their respective grants are real. From 12 plus valid grants, subtract the lesser of 18 and the resulting holding. Exact clear decimals (claims in order): NN=0; NY=3; YN=14; YY=23. Limit = 1000 × floor(clear × 36720 / 2000); cap safe at 391000."
+    }
+  },
+  "events": []
+}
