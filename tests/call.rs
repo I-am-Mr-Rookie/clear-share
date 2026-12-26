@@ -101,8 +101,10 @@ async fn decisions(Json(body): Json<Value>) -> Json<Value> {
 async fn a_call_counts_stops_and_fails_closed() {
     let seen: Arc<Mutex<Vec<String>>> = Arc::default();
     let log = seen.clone();
-    let app = Router::new().route("/chat/completions", post(chat)).route("/decisions", post(decisions)).layer(axum::middleware::from_fn(
-        move |req: axum::extract::Request, next: axum::middleware::Next| {
+    let app = Router::new()
+        .route("/chat/completions", post(chat))
+        .route("/decisions", post(decisions))
+        .layer(axum::middleware::from_fn(move |req: axum::extract::Request, next: axum::middleware::Next| {
             let log = log.clone();
             async move {
                 let (parts, body) = req.into_parts();
@@ -110,8 +112,7 @@ async fn a_call_counts_stops_and_fails_closed() {
                 log.lock().unwrap().push(String::from_utf8_lossy(&bytes).into_owned());
                 next.run(axum::extract::Request::from_parts(parts, bytes.into())).await
             }
-        },
-    ));
+        }));
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });

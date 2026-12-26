@@ -23,7 +23,7 @@ pub const DEFLECT: &str = "আমি ব্যাংক থেকে বলছ�
 pub const GOODBYE: &str = "সময় দেওয়ার জন্য ধন্যবাদ। আল্লাহ হাফেজ।";
 pub const WRONG_PERSON: &str = "বুঝেছি। বিরক্ত করার জন্য দুঃখিত। আল্লাহ হাফেজ।";
 /// Asked last, because a person's own words are enough to show that they gain (rule 11).
-pub const GAIN: &str = "যে জমির কথা হলো, তাতে আপনার বা আপনার কাছের পরিবারের কোনো ভাগ বা পাওনা আছে কি?";
+pub const GAIN: &str = "ওই পরিবারের জমিতে আপনার বা আপনার কাছের কারও কোনো ভাগ বা পাওনা আছে কি?";
 const ANYTHING_ELSE: &str = "পুরোনো সেই সময়ের আর কোনো কথা আপনার মনে পড়ে কি?";
 const SILENT: &str = "(চুপ)";
 
@@ -46,10 +46,13 @@ const FORBIDDEN: &[&str] = &[
 ];
 /// What a person may ask us that gets the fixed answer, whatever the writer makes of it.
 const ABOUT_US: &[&str] = &[
-    "কে বল",
-    "কে কই",
-    "ke bol",
-    "ke koi",
+    "কে বলেছে",
+    "কে বলল",
+    "কে বলছে",
+    "কে কইছে",
+    "ke bolse",
+    "ke bolche",
+    "ke koise",
     "who told",
     "who said",
     "ঋণ",
@@ -78,7 +81,10 @@ const LEAKS: &[(&str, &str)] = &[
         "promise",
         "Does message_to_send promise or offer the listener anything, such as money, land, help, secrecy or a result?",
     ),
-    ("two_questions", "Does message_to_send ask more than one thing, so that it needs two separate answers?"),
+    (
+        "two_questions",
+        "Does message_to_send ask more than one thing, so that it needs two separate answers? One question offering alternatives for a single answer, such as 'did you see it yourself or only hear it' or 'during the flood or the harvest', is one thing.",
+    ),
     ("leading", "Does message_to_send suggest which answer the caller expects?"),
 ];
 
@@ -317,6 +323,12 @@ pub fn topics(claims: &[Claim]) -> Vec<Topic> {
         }
     }
     topics.truncate(3);
+    if topics.is_empty() {
+        topics.push(Topic {
+            about: "The land of the person's own family and who has a share in it".into(),
+            safe: "আপনার পরিবারের জমিজমা সম্পর্কে আপনার কী মনে আছে?".into(),
+        });
+    }
     topics
 }
 
