@@ -1,7 +1,7 @@
 // The front page: open a desk, try the practice one, and what the app does.
 
 import { api, enc } from './api.js';
-import { alertUser, badge, busy, button, el, money, type Child } from './dom.js';
+import { alertUser, avatar, badge, busy, button, el, money, stats, type Child } from './dom.js';
 
 async function open(zip: Blob): Promise<void> {
   const data = new FormData();
@@ -26,12 +26,11 @@ function readLast(): string | null {
 /** A made-up family, to show what an answer looks like before any desk is open. */
 function example(): HTMLElement {
   const step = (what: string, paper: string) => el('li', {}, el('div', {}, what), el('span', { class: 'chip' }, paper));
-  const fact = (name: string, value: Child) => el('div', {}, el('dt', {}, name), el('dd', {}, value));
   return el(
     'section',
     { class: 'example', 'aria-label': 'A made-up example of one file' },
-    el('div', { class: 'split' }, el('div', { class: 'who' }, el('b', {}, 'Jamal Uddin'), badge('CHECK')), el('span', { class: 'muted small' }, 'Made-up example')),
-    el('dl', { class: 'stats' }, fact('Safe to lend today', el('span', { class: 'big' }, money(400_000))), fact('Asks', money(600_000)), fact('Lowest case', '32 decimals'), fact('Highest case', '48 decimals')),
+    el('div', { class: 'split' }, el('div', { class: 'who' }, avatar('Jamal Uddin'), el('b', {}, 'Jamal Uddin'), badge('CHECK')), el('span', { class: 'muted small' }, 'Made-up example')),
+    stats(['Safe to lend today', el('span', { class: 'big' }, money(400_000))], ['Asks', money(600_000)], ['Lowest case', '32 decimals'], ['Highest case', '48 decimals']),
     el(
       'div',
       { class: 'columns' },
@@ -44,7 +43,7 @@ function example(): HTMLElement {
       ),
       el(
         'div',
-        { class: 'claim moves' },
+        { class: 'claim' },
         el('b', {}, 'Did Nasima give her 16 decimals to Jamal?'),
         el('blockquote', { lang: 'bn' }, '“আমার বোন ২০১৯ সালে তার ভাগ আমাকে দিয়ে দিয়েছে।”'),
         el('div', { class: 'small' }, 'Only Jamal says so, and he gains by it. No office has confirmed it.'),
@@ -89,11 +88,11 @@ export function homeView(): Child {
       'section',
       { class: 'hero' },
       el('h1', {}, 'How much can the bank safely lend on this land?'),
-      el('p', {}, 'Clear Share reads a loan officer’s whole desk of land papers and gives the safe amount for every file, with the exact words that decided it.'),
-      el('div', {}, choose, practice, file),
+      el('p', {}, 'Clear Share reads every land paper on your desk. See the safe amount for each loan and the exact words behind it.'),
+      el('div', { class: 'actions' }, choose, practice, file),
       el('p', { class: 'muted small' }, 'A desk is one zip file: desk.json and its photos. Reading it usually takes one to two minutes.'),
-      example(),
     ),
+    example(),
     el('section', { class: 'what' }, el('h2', {}, 'What you get from one desk'), el('dl', {}, WHAT.map(([name, text]) => el('div', {}, el('dt', {}, name), el('dd', {}, text))))),
     el(
       'section',

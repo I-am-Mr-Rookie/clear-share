@@ -1,7 +1,7 @@
 // The desk: files and their decisions, the week plan, papers, history and the failure switch.
 
 import { api, enc, type Call, type DeskFile, type State } from './api.js';
-import { alertUser, avatar, badge, beforeAfter, busy, button, el, money, stats, type Child } from './dom.js';
+import { alertUser, avatar, badge, beforeAfter, busy, button, el, icon, money, stats, type Child } from './dom.js';
 import { openPaper } from './paper.js';
 
 export type Update = (next: State) => void;
@@ -35,16 +35,17 @@ function progress(s: State, update: Update): Child {
   const ids = [...new Set([...s.papers.map((p) => p.doc_id), ...s.reading, ...unread.keys()])].sort();
   return el(
     'section',
-    { class: 'card' },
-    el('h2', {}, `Reading papers: ${s.read} of ${s.total} read`),
-    el('progress', { max: s.total || 1, value: s.read }),
-    s.read ? null : el('p', { class: 'muted' }, 'A new desk is read as a whole, which usually takes one to two minutes. You can leave this page and come back.'),
+    { class: 'card reading' },
+    el('h2', { id: 'reading', role: 'status' }, `Reading papers: ${s.read} of ${s.total} read`),
+    el('progress', { max: s.total || 1, value: s.read, 'aria-labelledby': 'reading' }),
+    el('p', { class: 'muted small' }, 'A new desk is read as a whole, which usually takes one to two minutes. You can leave this page and come back.'),
     el(
       'ul',
       { class: 'papers' },
       ids.map((id) => {
         const state = s.reading.includes(id) ? 'reading…' : unread.has(id) ? 'not read' : 'read';
-        return el('li', {}, paperLink(s, id, null, update), el('span', { class: state === 'not read' ? 'bad' : 'muted' }, ` ${state}`));
+        const status = state === 'read' ? 'done' : state === 'not read' ? 'bad' : 'muted';
+        return el('li', { 'data-paper': id }, paperLink(s, id, null, update), el('span', { class: status }, ` ${state}`));
       }),
     ),
   );
@@ -69,7 +70,7 @@ function unreadBox(s: State, update: Update): Child {
   if (!s.unread.length) return null;
   return el(
     'section',
-    { class: 'card warn' },
+    { class: 'card warn unread' },
     el('h2', {}, `${s.unread.length} paper${s.unread.length > 1 ? 's' : ''} not read`),
     el('p', {}, 'Nothing is lost. Files these papers could change are not decided yet.'),
     s.unread.map((u) =>
@@ -101,7 +102,7 @@ function fileRow(s: State, f: DeskFile): HTMLElement {
     { class: 'file', href: `#/d/${enc(s.id)}/f/${enc(f.file_id)}` },
     el('span', { class: 'who' }, avatar(f.borrower), el('span', {}, el('b', {}, f.borrower), el('span', { class: 'muted small' }, ` ${f.file_id} · plot ${f.plot}`))),
     el('span', {}, badge(f.decision)),
-    el('span', { class: 'num' }, el('span', { class: 'label' }, 'Safe '), el('b', {}, money(r?.safe_amount))),
+    el('span', { class: 'num' }, el('span', { class: 'label' }, 'Safe '), el('b', { 'data-amount': f.file_id }, money(r?.safe_amount))),
     el('span', { class: 'num muted' }, el('span', { class: 'label' }, 'Asks '), money(f.requested)),
     el('span', { class: 'num muted' }, el('span', { class: 'label' }, 'Clear land '), r ? `${r.low_decimals}–${r.high_decimals}` : '—'),
     note ? el('span', { class: `note small ${f.problem ? 'bad' : 'muted'}` }, note) : null,
@@ -110,23 +111,24 @@ function fileRow(s: State, f: DeskFile): HTMLElement {
 
 export function shell(s: State, page: string, content: Child): HTMLElement {
   const base = `#/d/${enc(s.id)}`;
-  const link = (label: string, href: string, here = false) => el('a', { href, 'aria-current': here ? 'page' : null }, label);
+  const link = (name: Parameters<typeof icon>[0], label: string, href: string, here = false) =>
+    el('a', { href, 'aria-current': here ? 'page' : null }, icon(name), label);
   return el(
     'div',
     { class: 'shell' },
     el(
       'aside',
       {},
-      el('div', { class: 'org' }, avatar(s.desk_id), `Desk ${s.desk_id}`),
+      el('div', { class: 'org' }, el('img', { src: '/plots.svg', width: 28, height: 28, alt: '' }), `Desk ${s.desk_id}`),
       el(
         'nav',
         {},
-        link('Files', base, page === '' || page === 'f'),
-        link('Add a paper', `${base}/add`, page === 'add'),
-        link('Circular', `${base}/circular`, page === 'circular'),
-        link('How accurate?', '/proof'),
-        el('a', { href: `/api/desks/${enc(s.id)}/decisions.json`, download: 'decisions.json' }, 'decisions.json'),
-        link('Another desk', '#/'),
+        link('files', 'Files', base, page === '' || page === 'f'),
+        link('add', 'Add a paper', `${base}/add`, page === 'add'),
+        link('circular', 'Circular', `${base}/circular`, page === 'circular'),
+        link('proof', 'How accurate?', '/proof'),
+        el('a', { href: `/api/desks/${enc(s.id)}/decisions.json`, download: 'decisions.json' }, icon('download'), 'decisions.json'),
+        link('desk', 'Another desk', '#/'),
       ),
     ),
     el('div', { class: 'page' }, content),
@@ -184,9 +186,8 @@ function plan(s: State, update: Update): HTMLElement {
   );
   return el(
     'section',
-    { class: 'card' },
-    el('h2', {}, 'This week'),
-    el('label', { class: 'inline' }, 'Today is ', day),
+    { class: 'card week' },
+    el('div', { class: 'split' }, el('h2', {}, 'This week'), el('label', { class: 'inline' }, 'Today is ', day)),
     calls,
     s.plan.checks.map((c) => {
       const description = s.files.flatMap((f) => f.checks).find((x) => x.check_id === c.check_id);
@@ -231,7 +232,7 @@ function plan(s: State, update: Update): HTMLElement {
 export function deskView(s: State, update: Update): Child {
   const failState = el('p', { class: 'small' });
   return [
-    el('header', { class: 'split' }, el('h1', {}, 'Files'), el('a', { class: 'btn primary', href: `#/d/${enc(s.id)}/add` }, 'Add a paper')),
+    el('header', { class: 'split' }, el('h1', {}, 'Files'), el('a', { class: 'btn primary', href: `#/d/${enc(s.id)}/add` }, icon('add'), 'Add a paper')),
     stats(
       ['Working day', s.day > s.assistant_days ? 'Week over' : `${s.day} of ${s.assistant_days}`],
       ['Papers read', `${s.read} of ${s.total}`],
@@ -247,6 +248,7 @@ export function deskView(s: State, update: Update): Child {
         { class: 'files' },
         el('div', { class: 'file head', 'aria-hidden': 'true' }, ['Borrower', 'Decision', 'Safe amount', 'Asks', 'Clear land (dec.)'].map((h) => el('span', {}, h))),
         s.files.map((f) => fileRow(s, f)),
+        s.files.length ? null : el('p', { class: 'empty' }, 'No files on this desk.'),
       ),
       plan(s, update),
     ),

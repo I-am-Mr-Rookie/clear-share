@@ -32,7 +32,28 @@ const WORDS: Record<Decision, string> = { LEND: 'Lend', CHECK: 'Check first', DE
 export const badge = (d: Decision): HTMLElement => el('span', { class: `badge ${d}` }, WORDS[d] ?? d);
 
 export const avatar = (name: string): HTMLElement =>
-  el('span', { class: 'avatar', 'aria-hidden': 'true' }, name.split(/\s+/).slice(0, 2).map((w) => [...w][0]).join(''));
+  el('span', { class: 'avatar', 'aria-hidden': 'true' }, name.trim().split(/\s+/).slice(0, 2).map((w) => [...w][0]).join(''));
+
+const paths = {
+  files: 'M3 6h6l2 2h10v11H3z M3 11h18',
+  add: 'M13 3H5v18h14V9z M13 3v6h6 M9 14h6m-3-3v6',
+  circular: 'M4 10v5h4l11 4V5L8 10z M8 10v5l1 5H6l-1-5',
+  proof: 'M4 4v16h16 M8 16v-3m5 3V7m5 9v-6',
+  download: 'M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4',
+  desk: 'M3 8h17l-4-4m4 12H3l4 4',
+  call: 'M6 4h12q3 0 3 3v8q0 3-3 3h-7l-6 3v-3q-2-1-2-3V7q0-3 3-3z M8 9h8m-8 4h5',
+};
+
+export function icon(name: keyof typeof paths): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', paths[name]);
+  svg.append(path);
+  return svg;
+}
 
 /** A strip of label and value pairs under a page title. */
 export const stats = (...pairs: [string, Child][]): HTMLElement =>
@@ -78,7 +99,7 @@ export async function busy(button: HTMLButtonElement | HTMLInputElement | null, 
   const label = button?.textContent ?? '';
   if (button) {
     button.disabled = true;
-    button.textContent = 'Working…';
+    button.textContent = button.lang === 'bn' ? 'পাঠানো হচ্ছে…' : 'Working…';
   }
   try {
     await work();
