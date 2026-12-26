@@ -315,7 +315,11 @@ async fn set_check(State(app): State<Shared>, Path((id, check_id)): Path<(String
                 r.started.insert(check_id.clone(), r.day);
             }
             let what = format!("Check {check_id} marked {status}");
-            r.checks.insert(check_id, status);
+            if status == "back" {
+                week::came_back(r, &check_id);
+            } else {
+                r.checks.insert(check_id, status);
+            }
             note(r, what);
         }
         Ok(())
@@ -351,7 +355,7 @@ async fn add_paper(State(app): State<Shared>, Path(id): Path<String>, parts: Mul
             store::write_atomic(&app.dir.join(&r.id).join(path), &photo).map_err(not_saved)?;
         }
         if !check_id.is_empty() {
-            r.checks.insert(check_id, "back".into());
+            week::came_back(r, &check_id);
         }
         r.causes.push(Cause {
             what: format!("Paper {} added, from {}", paper.doc_id, paper.given_by),

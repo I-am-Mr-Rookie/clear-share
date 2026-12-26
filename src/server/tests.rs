@@ -301,11 +301,21 @@ async fn an_unread_paper_leaves_files_pending_until_it_is_read() {
 async fn the_assistant_is_busy_until_a_check_is_over() {
     let server = Server::start(&scratch("busy")).await;
     let (id, _) = server.upload("busy", &["SALE 20 2010"]).await;
+    let state = server.post(&format!("/api/desks/{id}/day"), json!({"day": 1})).await.1;
+    let days = state["files"][0]["checks"][0]["days"].as_u64().unwrap();
     let check = async |status: &str| server.post(&format!("/api/desks/{id}/checks/F1-K1"), json!({"status": status})).await;
     server.post(&format!("/api/desks/{id}/day"), json!({"day": 6})).await;
     assert_eq!(check("started").await.0, 400);
     server.post(&format!("/api/desks/{id}/day"), json!({"day": 5})).await;
     assert_eq!(check("started").await.0, 200);
+
+    // Back without anyone saying it had started: its days are still gone.
+    server.post(&format!("/api/desks/{id}/reset"), json!({})).await;
+    server.settled(&id).await;
+    assert_eq!(check("back").await.0, 200);
+    let (status, refusal) = check("started").await;
+    assert_eq!(status, 400);
+    assert!(refusal["error"].as_str().unwrap().contains(&format!("start on day {}", days + 1)), "{refusal}");
 }
 
 #[tokio::test]

@@ -33,6 +33,13 @@ pub fn free_from(r: &Record) -> u32 {
     done.filter_map(|c| Some(r.started.get(&c.check_id)? + c.days)).max().unwrap_or(1)
 }
 
+/// Marks a check as back. If nobody said when it started, it started as early as it could have.
+pub fn came_back(r: &mut Record, check_id: &str) {
+    let earliest = free_from(r);
+    r.started.entry(check_id.into()).or_insert(earliest);
+    r.checks.insert(check_id.into(), "back".into());
+}
+
 /// What is still to be done. Files that are still pending count as unknown.
 pub fn plan(r: &Record) -> Value {
     let results: BTreeMap<String, FileResult> = if r.is_reading() {
