@@ -39,12 +39,12 @@ Output ONLY one JSON object:
 
 Strict checks:
 - Inheritance (Rule 19): circulars may NEVER alter who inherits or heir fractions. If it mentions changing inheritance/heir shares, set touches_inheritance=true, status="refuse", readings=[].
-- Ambiguity (Rule 20): if phrasing has two reasonable numeric/rule meanings that yield different loan limits (for example, cutting a 50% rate by 10% could mean 40% or 45%), set status="ambiguous" and provide both readings.
+- Ambiguity (Rule 20): if phrasing has two reasonable numeric/rule meanings that yield different loan limits (for example, lowering a percentage "by N%" can mean N percentage points off it, or N percent of it), set status="ambiguous" and provide both readings.
 - Unmappable rules: if any operative requirement does not map cleanly to the allowed change types below, list it in unmapped_sentences and set status="refuse". When uncertain, refuse.
 - Match mouza names to the exact English names provided in the desk context.
 
-claim_kind values (or null): "death", "death_order", "child", "spouse", "transfer", "mortgage", "release", "court_order", "court_order_lifted". "Sales", "registered sales" and "gifts" map to "transfer": that mapping counts as exact and is never a reason to refuse.
-The app already lets witnesses settle only what no office record settles, so words such as "where the office does not settle it" add no condition and are never a reason to refuse.
+claim_kind values (or null): "death", "death_order", "child", "spouse", "transfer", "mortgage", "release", "court_order", "court_order_lifted". Sales and gifts, registered or not, map to "transfer": that mapping counts as exact and is never a reason to refuse.
+The app already lets witnesses settle only what no office record settles, so a phrase saying a witness rule is only for claims that no record already proves restates how the app always works: it needs no scope or change, never goes in unmapped_sentences and is never a reason to refuse.
 
 Allowed change types:
 - {"type": "set_loan_percent", "value": <number>}
