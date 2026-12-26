@@ -79,7 +79,7 @@ pub async fn read_paper(ai: &Ai, desk: &Desk, paper: &Paper, photos: &Photos) ->
             return Err("\"transcript\" is missing".into());
         }
         let source = transcript.as_deref().unwrap_or(&paper.typed_text);
-        let facts = parse_facts(v, desk, std::slice::from_ref(paper), |_| source.to_string())?;
+        let facts = parse_facts(v, desk, std::slice::from_ref(paper), |_| source)?;
         Ok(Reading { facts, transcript })
     };
     ai.ask(FACTS, &user, &images, accept).await
@@ -88,10 +88,10 @@ pub async fn read_paper(ai: &Ai, desk: &Desk, paper: &Paper, photos: &Photos) ->
 /// The starting records are typed in the desk itself, so they are read as one more paper.
 pub async fn read_starts(ai: &Ai, desk: &Desk) -> Result<Vec<Fact>, String> {
     let user = format!(
-        "{}\n\nThere is no paper here. Give only the start_share facts from the starting records above. Skip a file whose starting record points to a paper.",
+        "{}\n\nThere is no paper here. Quote from the starting records. Give only the start_share facts from the starting records above. Skip a file whose starting record points to a paper.",
         desk_header(desk)
     );
-    ai.ask(FACTS, &user, &[], |v| parse_facts(v, desk, &[], |_| String::new())).await
+    ai.ask(FACTS, &user, &[], |v| parse_facts(v, desk, &[], |_| "")).await
 }
 
 /// Gives each person one name across papers and finds which papers a retraction takes back.
@@ -142,23 +142,39 @@ pub async fn read_each(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fact
 
 // ---------------------------------------------------------------- the whole desk at once
 
-pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fact>, String> {
+/// Gives the facts, and the words on each photo by doc_id.
+pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<(Vec<Fact>, BTreeMap<String, String>), String> {
     let papers: Vec<String> = desk.documents.iter().map(paper_text).collect();
     let images: Vec<Photo> = desk.documents.iter().flat_map(|p| photo_of(p, photos)).collect();
-    let user = format!(
+    let mut user = format!(
         "{}\n\nRead all these papers. Photos are attached in the order of the papers that have one.\n\n{}",
         desk_header(desk),
         papers.join("\n\n")
     );
+    let with_photo: Vec<&str> = desk.documents.iter().filter(|p| !photo_of(p, photos).is_empty()).map(|p| p.doc_id.as_str()).collect();
+    if !with_photo.is_empty() {
+        user += &format!(
+            "\n\nBefore \"facts\", also return \"transcripts\": {{doc_id: every word on that photo, line by line}} for {}. Quote those papers from their transcripts, and every other paper from its typed text.",
+            with_photo.join(", ")
+        );
+    }
     let accept = |v: &Value| {
-        let facts = parse_facts(v, desk, &desk.documents, |_| String::new())?;
+        let mut transcripts: BTreeMap<String, String> = match &v["transcripts"] {
+            Value::Null => BTreeMap::new(),
+            given => serde_json::from_value(given.clone()).map_err(|e| format!("\"transcripts\": {e}"))?,
+        };
+        transcripts.retain(|doc, words| with_photo.contains(&doc.as_str()) && !words.trim().is_empty());
+        if let Some(doc) = with_photo.iter().find(|doc| !transcripts.contains_key(**doc)) {
+            return Err(format!("the transcript of {doc} is missing"));
+        }
+        let facts = parse_facts(v, desk, &desk.documents, |p| transcripts.get(&p.doc_id).unwrap_or(&p.typed_text))?;
         match desk
             .files
             .iter()
             .find(|file| !facts.iter().any(|f| f.kind == FactKind::StartShare && f.file_id == file.file_id))
         {
             Some(file) => Err(format!("there is no start_share fact for file {}", file.file_id)),
-            None => Ok(facts),
+            None => Ok((facts, transcripts)),
         }
     };
     ai.ask(FACTS, &user, &images, accept).await
@@ -167,10 +183,11 @@ pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fac
 // ---------------------------------------------------------------- checking what came back
 
 /// Accepts the facts only if each one is complete and its quote really is in the paper.
-/// `source` gives a paper's words, or nothing when they cannot be checked.
-fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper) -> String) -> Result<Vec<Fact>, String> {
+/// `source` gives a paper's words: its transcript if it has a photo, or else its typed text.
+fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(&'a Paper) -> &'a str) -> Result<Vec<Fact>, String> {
     let list = v["facts"].as_array().ok_or("\"facts\" is missing")?;
     let mut facts: Vec<Fact> = vec![];
+    let mut not_found = vec![];
     for (i, item) in list.iter().enumerate() {
         let mut item = item.clone();
         if let [only] = papers {
@@ -181,9 +198,8 @@ fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper)
             continue;
         }
         if let Some(paper) = papers.iter().find(|p| p.doc_id == f.doc_id) {
-            let words = source(paper);
-            if !words.is_empty() && !contains_quote(&words, &f.quote) {
-                return Err(format!("the quote \"{}\" is not in {}", f.quote, f.doc_id));
+            if !contains_quote(source(paper), &f.quote) {
+                not_found.push(format!("the quote \"{}\" is not in {}", f.quote, f.doc_id));
             }
             // Only what an office sent itself can count as an office's record (rules 10 and 12).
             // It always settles the deed it registered or the search it made, but not a story told inside the deed.
@@ -194,6 +210,10 @@ fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper)
             continue;
         } else {
             f.doc_id = format!("{}-START", f.file_id);
+            let record = desk.files.iter().find(|x| x.file_id == f.file_id).map_or("", |x| &x.starting_record);
+            if !contains_quote(record, &f.quote) {
+                not_found.push(format!("the quote \"{}\" is not in the starting record of {}", f.quote, f.file_id));
+            }
         }
         f.id = format!("{}.{}", f.doc_id, facts.iter().filter(|x| x.doc_id == f.doc_id).count() + 1);
         for name in [&mut f.a, &mut f.b] {
@@ -203,7 +223,7 @@ fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper)
         }
         facts.push(f);
     }
-    Ok(facts)
+    if not_found.is_empty() { Ok(facts) } else { Err(not_found.join("; ")) }
 }
 
 /// Compares letters and digits only, and lets a quote skip words with "..." or a new line.
@@ -221,6 +241,9 @@ pub fn contains_quote(text: &str, quote: &str) -> bool {
             .flat_map(char::to_lowercase)
             .collect::<String>()
     };
+    if plain(quote).is_empty() {
+        return false;
+    }
     let mut rest = plain(text);
     for part in quote.replace(['…', '\n'], "...").split("...").map(plain).filter(|p| !p.is_empty()) {
         match rest.find(&part) {

@@ -4,7 +4,7 @@ Return one JSON object: {"facts": [ ... ]}. When you are asked for a transcript,
 - "doc_id": the paper it comes from
 - "file_id": the loan file it matters to. Decide by plot, mouza and people, not by where the paper was put. If it matters to no file, leave the fact out.
 - "kind": one of the kinds below
-- "quote": the exact words that say it, copied character for character from the paper (from the photo if there is one). Short, but enough to prove the fact.
+- "quote": the exact words that say it, copied character for character from the paper (from the photo if there is one), or from the starting record. Short, but enough to prove the fact. Never translate or reword it. Put "..." where you skip words.
 - "speaker": whose word it is. For a note, call or letter, the person quoted. For a copy or photocopy of any document (deed, court order, certificate, bank letter) that an office did not send straight to the branch, it is the person who handed it in, never the people or office named inside it, because a copy counts only as that person's word.
 - "speaker_is_office": true only when a government body, bank, court or committee sent its own record straight to the branch ("sent straight to the branch"). A copy handed in by anyone else is false, whatever stamp it has.
 - "firsthand": true when a person says they did it, saw it, were there, or know the person themselves, and always true for a document or copy a person hands in or signs. False for "I heard", "people say".
@@ -13,7 +13,7 @@ Return one JSON object: {"facts": [ ... ]}. When you are asked for a transcript,
 Dates: "date" is "YYYY", "YYYY-MM" or "YYYY-MM-DD" for Gregorian dates. For Bangla calendar dates (বঙ্গাব্দ, সন ১৩৯৪, Boishakh ... Choitro) do NOT convert: give "bn_year", "bn_month" (Boishakh=1, Joishtho=2, Asharh=3, Srabon=4, Bhadro=5, Ashwin=6, Kartik=7, Ogrohayon=8, Poush=9, Magh=10, Falgun=11, Choitro=12) and "bn_day" as numbers. Dates such as 11/08/2021 are day/month/year. If a paper only says "before 2000", give "date_before": "1999".
 
 Kinds:
-- start_share: an owner in the file's starting record. "a" = owner, and "share" ("all" for the whole plot, or anna-ganda-kara-kranti as "5-6-2-2") or "decimals". Take these from the starting record itself, with doc_id "<file_id>-START". If the starting record points to a paper, take them from that paper instead, with that paper's doc_id. No other paper gives start_share, whatever shares it lists.
+- start_share: an owner in the file's starting record. "a" = owner, and "share" ("all" for the whole plot, or anna-ganda-kara-kranti as "5-6-2-2") or "decimals". Take these from the starting record itself, with doc_id "<file_id>-START". "plot" = the plot number the record names, if it names one. If the starting record points to a paper, take them from that paper instead, with that paper's doc_id. No other paper gives start_share, whatever shares it lists.
 - death: "a" died. Give the date if there is one. Not for a mere "late" in front of a father's name when it adds nothing.
 - death_order: "a" died before "b". Use it whenever someone says who died first, or says someone was alive at, or did something after, another's death.
 - child: "a" is a child of "b". Give "sex" of a ("m" or "f"). One fact for each child, and one for each known parent who matters. When someone says the borrower or an heir has a brother or sister, that is a child fact with the parent whose land it is as "b", not a kin fact.
@@ -25,7 +25,7 @@ Kinds:
 - court_order: a court has ordered land not to be transferred or mortgaged. "a" = whose land if stated, "decimals" if stated, "deed_no" = the case number.
 - court_order_lifted: that order has ended. "deed_no" = the case number.
 - search: an office searched its index. "plot" = the plot number it searched, exactly as the letter gives it, even if it looks wrong. "survey" ("SA" or "RS"), "from_year", "to_year", "date" = last day covered if stated, "found_deeds" = the deed numbers it found. Give this for any search, even one that found something.
-- plot_alias: the same land has an old SA number and a new RS number. "from_year" = the year the RS number came into use.
+- plot_alias: the same land has an old SA number and a new RS number. "plot" = both numbers, such as "SA 12 / RS 345". "from_year" = the year the RS number came into use.
 - kin: "a" is a close relative of "b" (husband, wife, parent, child, brother, sister) and no child or spouse fact shows it.
 - money_interest: "a" will get money, or keep money, if "b" gets the loan. For example a shopkeeper whom the borrower has promised to repay from the loan. "file_id" is b's file.
 - retraction: the speaker takes back something they said earlier. "refers_to" = the doc_ids of the papers holding the earlier statement if you can see them; otherwise leave it empty and quote the words.

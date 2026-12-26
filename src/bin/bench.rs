@@ -98,7 +98,7 @@ async fn run_desk(ai: &Ai, arm: &str, folder: &Path, print_facts: bool) -> Vec<R
         "single" => single_prompt(ai, &desk, &photos).await,
         _ => {
             let read = if arm == "whole" {
-                read_whole(ai, &desk, &photos).await
+                read_whole(ai, &desk, &photos).await.map(|(facts, _)| facts)
             } else {
                 read_each(ai, &desk, &photos).await
             };

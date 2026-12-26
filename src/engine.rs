@@ -377,10 +377,16 @@ fn office_span(n: &Node) -> Option<Span> {
 
 fn settle_by_office(file: &LoanFile, nodes: &mut [Node], facts: &[&Fact]) {
     // Every number this plot has had: today's, the starting record's, and those an office links to it.
+    let settled_alias = |f: &Fact| f.kind == FactKind::PlotAlias && (f.speaker_is_office || f.corrected_by.is_some()) && !f.denies;
     let mut plots = numbers(&file.plot);
-    plots.extend(numbers(&file.starting_record));
-    plots.extend(facts.iter().filter(|f| f.kind == FactKind::PlotAlias).flat_map(|f| numbers(&f.quote)));
-    let rs_starts = facts.iter().filter(|f| f.kind == FactKind::PlotAlias).filter_map(|f| f.from_year).min();
+    plots.extend(
+        facts
+            .iter()
+            .filter(|f| f.kind == FactKind::StartShare || settled_alias(f))
+            .filter_map(|f| f.plot.as_deref())
+            .flat_map(numbers),
+    );
+    let rs_starts = facts.iter().filter(|f| settled_alias(f)).filter_map(|f| f.from_year).min();
     let death_dates: HashMap<String, Span> = nodes
         .iter()
         .filter(|n| n.kind == FactKind::Death)
