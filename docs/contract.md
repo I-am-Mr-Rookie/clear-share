@@ -15,14 +15,14 @@ A desk belongs to a random `id` in the page address. There is no login.
 | `POST /api/desks/{id}/papers/{doc_id}/retry` | | State |
 | `PATCH /api/desks/{id}/facts/{fact_id}` | any of the fact's fields, or `{"removed": true}` | State; the record says "corrected by Nasrin" |
 | `POST /api/desks/{id}/papers/{doc_id}/photo` | form with `photo` | State; replaces the photo of a paper that could not be read |
-| `POST /api/desks/{id}/circulars` | `{"from": "...", "text": "..."}` | `{"circular_id", "understood": "...", "can_apply": true, "refusal": null, "choices": [], "changes": [{"file_id", "before", "after"}]}`; nothing is applied yet |
-| `POST /api/desks/{id}/circulars/{circular_id}/accept` | `{"choice": 0}` when there are choices | State |
+| `POST /api/desks/{id}/circulars` | `{"from": "...", "text": "..."}` | `{"circular_id", "understood": "...", "can_apply": true, "refusal": null, "choices": [{"label", "changes", "week"}], "changes": [{"file_id", "before", "after"}], "week": null}`; nothing is applied yet. `week` holds the planned checks and calls before and after, or null if the plan stays the same |
+| `POST /api/desks/{id}/circulars/{circular_id}/accept` | `{"choice": 0}` when there are choices | State; 409 if the desk changed after the circular was shown |
 | `POST /api/desks/{id}/calls` | `{"person_id": "..."}` | `{"call_id", "link", "messages": [{"from": "bank", "text"}], "questions_left", "ended"}` |
 | `GET /api/calls/{call_id}` | | the same call |
 | `POST /api/calls/{call_id}/reply` | `{"text": "..."}` | the same call with the next message; when `ended`, the talk is a paper on the desk |
 | `POST /api/desks/{id}/fail-next` | | `{"armed": true}`; the next AI request of this desk really goes to a dead address |
 | `GET /api/desks/{id}/decisions.json` | | the export in section 5 of the brief |
-| `GET /api/proof` | | the measured results shown on the public proof page |
+| `GET /api/proof` | | `{"results": bench/results/proof.json, "notes": bench/results/notes.json}`, shown on the public proof page |
 
 ## State
 
@@ -32,7 +32,7 @@ A desk belongs to a random `id` in the page address. There is no login.
   "reading": ["B-04"], "read": 20, "total": 21,
   "unread": [{"doc_id": "B-04", "reason": "The AI service took too long", "may_affect": ["B1"]}],
   "files": [{
-    "file_id": "B1", "borrower": "...", "plot": "...", "requested": 0, "decision": "LEND|CHECK|DECLINE|PENDING",
+    "file_id": "B1", "borrower": "...", "plot": "...", "price_per_decimal": 0, "requested": 0, "checks": [], "decision": "LEND|CHECK|DECLINE|PENDING",
     "result": "FileResult from src/engine.rs, or null while PENDING", "problem": null, "next_check": null
   }],
   "plan": {
@@ -41,7 +41,7 @@ A desk belongs to a random `id` in the page address. There is no login.
     "not_worth_it": [{"id": "...", "why": "..."}]
   },
   "papers": [{"doc_id": "...", "file_ids": [], "received_on": "...", "given_by": "...", "kind": "...", "text": "...", "transcript": null, "photo_url": null, "facts": []}],
-  "people": [], "circulars": [],
+  "people": [], "circulars": [], "check_status": {"B1-K1": "started"},
   "history": [{"at": "...", "what": "...", "doc_id": null, "changes": [{"file_id": "B1", "from": {}, "to": {}, "because": "exact words"}]}]
 }
 ```

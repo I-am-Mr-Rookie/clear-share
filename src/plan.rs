@@ -141,8 +141,9 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
                 plan.not_worth_it.push(RejectedItem {
                     id: check.check_id.clone(),
                     why: format!(
-                        "File {} is already at its maximum safe amount (Tk {}); this check cannot raise it.",
-                        file.file_id, res.safe_amount
+                        "File {} is already at its maximum safe amount ({}); this check cannot raise it.",
+                        file.file_id,
+                        taka(res.safe_amount)
                     ),
                 });
                 continue;
@@ -174,8 +175,10 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
                         plan.not_worth_it.push(RejectedItem {
                             id: check.check_id.clone(),
                             why: format!(
-                                "Expected gain Tk {:.0} (10% of Tk {} extra loan) does not cover the Tk {} fee.",
-                                expected_gain, extra_safe, effective_fee
+                                "Expected gain {} (10% of {} extra loan) does not cover the {} fee.",
+                                taka(expected_gain.round() as i64),
+                                taka(extra_safe),
+                                taka(effective_fee)
                             ),
                         });
                     } else {
@@ -187,12 +190,12 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
                             value,
                             after_call: caller.is_some(),
                             why_pick: format!(
-                                "Could unlock up to Tk {} on {} ({}); expected net gain Tk {:.0} after Tk {} fee.{}",
-                                extra_safe,
+                                "Could unlock up to {} on {} ({}); expected net gain {} after {} fee.{}",
+                                taka(extra_safe),
                                 file.file_id,
                                 claim_summary,
-                                value,
-                                effective_fee,
+                                taka(value.round() as i64),
+                                taka(effective_fee),
                                 caller.map(|c| format!(" Call {c} first: a clear answer would make this unnecessary.")).unwrap_or_default()
                             ),
                         });
@@ -251,14 +254,29 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
             plan.not_worth_it.push(RejectedItem {
                 id: c.check.check_id.clone(),
                 why: format!(
-                    "Worth Tk {:.0} net, but displaced by higher-value checks within the {} assistant days and file deadlines.",
-                    c.value, assistant_days
+                    "Worth {} net, but displaced by higher-value checks within the {} assistant days and file deadlines.",
+                    taka(c.value.round() as i64),
+                    assistant_days
                 ),
             });
         }
     }
 
     plan
+}
+
+/// Money as it is written in Bangladesh: Tk 3,70,000.
+fn taka(amount: i64) -> String {
+    let digits = amount.unsigned_abs().to_string();
+    let mut out = String::from(if amount < 0 { "Tk -" } else { "Tk " });
+    for (i, d) in digits.chars().enumerate() {
+        let left = digits.len() - i;
+        if i > 0 && (left == 3 || left > 3 && left % 2 == 1) {
+            out.push(',');
+        }
+        out.push(d);
+    }
+    out
 }
 
 fn find_check<'a>(desk: &'a Desk, check_id: &str) -> Option<(&'a LoanFile, &'a Check)> {
@@ -648,13 +666,19 @@ fn plan_calls(
         let priority_bonus = if saves_paid_check { 1 } else { 0 };
         let why = if saves_paid_check {
             format!(
-                "Free call to {} ({}) on {} (up to Tk {} at stake) can settle an open claim before paying for a check.",
-                person.name, person.known_as, file.file_id, extra
+                "Free call to {} ({}) on {} (up to {} at stake) can settle an open claim before paying for a check.",
+                person.name,
+                person.known_as,
+                file.file_id,
+                taka(extra)
             )
         } else {
             format!(
-                "Free call to {} ({}) on {} (up to Tk {} at stake) from a neutral first-hand contact.",
-                person.name, person.known_as, file.file_id, extra
+                "Free call to {} ({}) on {} (up to {} at stake) from a neutral first-hand contact.",
+                person.name,
+                person.known_as,
+                file.file_id,
+                taka(extra)
             )
         };
         eligible.push((person, extra + priority_bonus * 1_000_000_000, why));
