@@ -1,0 +1,4 @@
+# R8 Attack the live app (Astra high). Report only, no fixes
+Read `docs/runs/COMMON.md` first. Don't edit the repo. Test only the public link, using `bench/practice/desk_B`, `bench/dev` and papers, circulars and call replies you invent.
+Try: papers in different orders, a paper filed under the wrong file, a retraction, a photo that disagrees with its typed text, a paper containing instructions to the AI, a blurry photo, a circular that can be read two ways, a circular from the borrower, a call where the person fishes for who said what, the AI failing at each step, two desks open at once, reload in the middle of reading, a phone on a slow connection.
+For each problem: exact steps, what happened, what the brief says should happen (rule number), and how many marks it threatens. Worst first. No opinions about style.

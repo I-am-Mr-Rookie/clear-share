@@ -1,0 +1,11 @@
+# Rules for every run
+- Repo: https://github.com/I-am-Mr-Rookie/clear-share. Work on your own branch: `git clone https://github.com/I-am-Mr-Rookie/clear-share.git`, then `git switch -c run/<RUN> origin/main`. If several runs share one computer, give each its own `git worktree`.
+- Read `docs/Problem Statement.pdf` and `docs/contract.md` first. The contract is fixed. If it is wrong, say so in your report and don't change it.
+- Edit only your owned paths. You may also add your own `pub mod` line to `src/lib.rs`. Need a dependency or a change elsewhere? Put it in your report.
+- Stop at 30 minutes. No subagents. Hand over what works and list what doesn't.
+- All code must be written now. Copy nothing from night-watch, vigil-kit, the contingency packages or any older project.
+- Never put a desk's names, figures or answers in code or prompts. The 10 sealed desks are not in the repo on purpose: nobody opens them before the core freeze.
+- Build and test with `cargo test`. On Koushik's laptop use the AWS build box instead: `SRC=<your worktree> APP=<RUN> bash "D:/Mock Hackathon/_build/r.sh" 'cargo test'`. The box only accepts connections from that laptop.
+- AI goes through `src/ai.rs`: `ask` for JSON from a chat model, `decide` for the Decisions API, `with_model` for another model. The key comes from OPENROUTER_API_KEY in your shell; ask Koushik for it privately. Mark those tests `#[ignore]` and run them with `cargo test -- --ignored`; never print, save or commit it. Only R4 and R5 may spend on AI, at most $0.40 each. All other runs use fake answers.
+- Skills: Ponytail for writing code, Superpowers for debugging and stress testing. A missing plugin is no reason to stop.
+- Finish by committing, pushing `run/<RUN>`, and replying with: what works, the checks you ran and their results, what is missing, AI money spent.
