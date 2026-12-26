@@ -179,6 +179,8 @@ async fn cards() {
             "You are {}, a villager in Bangladesh on a phone chat. You know only this: {} Your manner: {} Answer the caller's last message the way you would, in simple spoken Bangla. Never add facts you were not told here; say you do not know. Return {{\"reply\": \"...\"}}.",
             person.name, card["knows"], card["manner"]
         );
+        let before = figures(&desk, &facts, &person.file_id);
+        println!("\n{} as read: {}/{} safe {}", person.file_id, before.low_decimals, before.high_decimals, before.safe_amount);
         let mut call = start(&ai, &desk, &claims(&desk, &facts, p), person).await.unwrap();
         while !call.ended {
             let talk = json!(call.messages).to_string();
