@@ -1,7 +1,7 @@
 // One file: the figure, what is still open, and the path from the starting owner with its papers.
 
 import { enc, type Claim, type State, type Step } from './api.js';
-import { badge, el, money, type Child } from './dom.js';
+import { avatar, badge, el, money, stats, type Child } from './dom.js';
 import { historyList, paperLink, type Update } from './desk.js';
 import { correctFact } from './paper.js';
 
@@ -56,28 +56,28 @@ function claim(s: State, fileId: string, c: Claim, update: Update): HTMLElement 
 }
 
 export function fileView(s: State, fileId: string, update: Update): Child {
-  const back = el('a', { href: `#/d/${enc(s.id)}` }, '← All files');
+  const back = el('a', { class: 'small', href: `#/d/${enc(s.id)}` }, '← All files');
   const f = s.files.find((x) => x.file_id === fileId);
   if (!f) return [back, el('p', {}, 'This file is not on the desk.')];
   const r = f.result;
-  const head = el(
-    'section',
-    { class: 'card' },
-    el('div', { class: 'split' }, el('h1', {}, `${f.borrower} · ${f.file_id}`), badge(f.decision)),
-    el('p', { class: 'muted' }, `Plot ${f.plot} · asks ${money(f.requested)}`),
+  const head = [
+    el(
+      'header',
+      { class: 'split' },
+      el('div', { class: 'who' }, avatar(f.borrower), el('h1', {}, f.borrower), badge(f.decision)),
+      el('a', { class: 'btn', href: `#/d/${enc(s.id)}/add?file=${enc(f.file_id)}` }, 'Add a paper'),
+    ),
+    el('p', { class: 'muted small' }, `File ${f.file_id} · plot ${f.plot}${f.next_check ? ` · next check ${f.next_check}` : ''}`),
     r
-      ? el(
-          'dl',
-          { class: 'figures' },
-          el('div', {}, el('dt', {}, 'Safe to lend today'), el('dd', { class: 'big' }, money(r.safe_amount))),
-          el('div', {}, el('dt', {}, 'Lowest case'), el('dd', {}, `${r.low_decimals} decimals · limit ${money(r.low_limit)}`)),
-          el('div', {}, el('dt', {}, 'Highest case'), el('dd', {}, `${r.high_decimals} decimals · limit ${money(r.high_limit)}`)),
+      ? stats(
+          ['Safe to lend today', el('span', { class: 'big' }, money(r.safe_amount))],
+          ['Asks', money(f.requested)],
+          ['Lowest case', `${r.low_decimals} dec. · ${money(r.low_limit)}`],
+          ['Highest case', `${r.high_decimals} dec. · ${money(r.high_limit)}`],
         )
       : el('p', {}, f.problem ?? 'Not decided: a paper that could change this file has not been read.'),
     r && f.problem ? el('p', { class: 'bad' }, f.problem) : null,
-    f.next_check ? el('p', {}, `Next check: ${f.next_check}`) : null,
-    el('a', { class: 'btn', href: `#/d/${enc(s.id)}/add?file=${enc(f.file_id)}` }, 'Add a paper'),
-  );
+  ];
   const changed = el('section', { class: 'card' }, el('h2', {}, 'What changed'), historyList(s, fileId, update));
   if (!r) return [back, head, changed];
 
@@ -88,21 +88,33 @@ export function fileView(s: State, fileId: string, update: Update): Child {
     back,
     head,
     el(
-      'section',
-      { class: 'card' },
-      el('h2', {}, 'Still open'),
-      open.length ? open.map((c) => claim(s, fileId, c, update)) : el('p', { class: 'muted' }, 'Nothing is open.'),
+      'div',
+      { class: 'columns case' },
+      el(
+        'div',
+        {},
+        el(
+          'section',
+          { class: 'card' },
+          el('h2', {}, same ? 'From the starting owner to the figure' : 'Lowest case, from the starting owner'),
+          path(s, fileId, r.low_path, update),
+          same ? null : el('details', { 'data-key': 'high' }, el('summary', {}, 'Highest case'), path(s, fileId, r.high_path, update)),
+        ),
+        changed,
+      ),
+      el(
+        'div',
+        {},
+        el(
+          'section',
+          { class: 'card' },
+          el('h2', {}, 'Still open'),
+          open.length ? open.map((c) => claim(s, fileId, c, update)) : el('p', { class: 'muted' }, 'Nothing is open.'),
+        ),
+        settled.length
+          ? el('details', { class: 'card', 'data-key': 'settled' }, el('summary', {}, `Settled points (${settled.length})`), settled.map((c) => claim(s, fileId, c, update)))
+          : null,
+      ),
     ),
-    el(
-      'section',
-      { class: 'card' },
-      el('h2', {}, same ? 'From the starting owner to the figure' : 'Lowest case, from the starting owner'),
-      path(s, fileId, r.low_path, update),
-      same ? null : el('details', { 'data-key': 'high' }, el('summary', {}, 'Highest case'), path(s, fileId, r.high_path, update)),
-    ),
-    settled.length
-      ? el('details', { class: 'card', 'data-key': 'settled' }, el('summary', {}, `Settled points (${settled.length})`), settled.map((c) => claim(s, fileId, c, update)))
-      : null,
-    changed,
   ];
 }

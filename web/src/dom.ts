@@ -31,6 +31,13 @@ const WORDS: Record<Decision, string> = { LEND: 'Lend', CHECK: 'Check first', DE
 
 export const badge = (d: Decision): HTMLElement => el('span', { class: `badge ${d}` }, WORDS[d] ?? d);
 
+export const avatar = (name: string): HTMLElement =>
+  el('span', { class: 'avatar', 'aria-hidden': 'true' }, name.split(/\s+/).slice(0, 2).map((w) => [...w][0]).join(''));
+
+/** A strip of label and value pairs under a page title. */
+export const stats = (...pairs: [string, Child][]): HTMLElement =>
+  el('dl', { class: 'stats' }, pairs.map(([label, content]) => el('div', {}, el('dt', {}, label), el('dd', {}, content))));
+
 /** One line for the figures before or after a change. */
 export function figures(f: Figures | null | undefined): string {
   if (!f) return 'no figure';

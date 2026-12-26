@@ -1,7 +1,7 @@
 // The desk: files and their decisions, the week plan, papers, history and the failure switch.
 
 import { api, enc, type Call, type DeskFile, type State } from './api.js';
-import { alertUser, badge, beforeAfter, button, el, money, type Child } from './dom.js';
+import { alertUser, avatar, badge, beforeAfter, button, el, money, stats, type Child } from './dom.js';
 import { openPaper } from './paper.js';
 
 export type Update = (next: State) => void;
@@ -72,21 +72,47 @@ function fileRow(s: State, f: DeskFile): HTMLElement {
   const r = f.result;
   const open = r?.claims.filter((c) => c.moves).map((c) => c.text) ?? [];
   const waiting = s.unread.filter((u) => u.may_affect.includes(f.file_id)).map((u) => u.doc_id);
+  const note =
+    f.problem ??
+    (r
+      ? [open.length ? `Still open: ${open.join('; ')}` : '', f.next_check ? `Next check: ${f.next_check}` : ''].filter(Boolean).join(' · ')
+      : waiting.length
+        ? `Waiting for ${waiting.join(', ')}`
+        : 'Waiting for papers to be read');
   return el(
     'a',
-    { class: 'row file', href: `#/d/${enc(s.id)}/f/${enc(f.file_id)}` },
-    el('div', { class: 'split' }, el('b', {}, `${f.borrower} · ${f.file_id}`), badge(f.decision)),
+    { class: 'file', href: `#/d/${enc(s.id)}/f/${enc(f.file_id)}` },
+    el('span', { class: 'who' }, avatar(f.borrower), el('span', {}, el('b', {}, f.borrower), el('span', { class: 'muted small' }, ` ${f.file_id} · plot ${f.plot}`))),
+    el('span', {}, badge(f.decision)),
+    el('span', { class: 'num' }, el('span', { class: 'label' }, 'Safe '), el('b', {}, money(r?.safe_amount))),
+    el('span', { class: 'num muted' }, el('span', { class: 'label' }, 'Asks '), money(f.requested)),
+    el('span', { class: 'num muted' }, el('span', { class: 'label' }, 'Clear land '), r ? `${r.low_decimals}–${r.high_decimals}` : '—'),
+    note ? el('span', { class: `note small ${f.problem ? 'bad' : 'muted'}` }, note) : null,
+  );
+}
+
+export function shell(s: State, page: string, content: Child): HTMLElement {
+  const base = `#/d/${enc(s.id)}`;
+  const link = (label: string, href: string, here = false) => el('a', { href, 'aria-current': here ? 'page' : null }, label);
+  return el(
+    'div',
+    { class: 'shell' },
     el(
-      'div',
-      { class: 'split' },
-      el('span', { class: 'muted' }, `Plot ${f.plot} · asks ${money(f.requested)}`),
-      el('span', {}, el('span', { class: 'muted small' }, 'safe '), el('b', { class: 'big' }, money(r?.safe_amount))),
+      'aside',
+      {},
+      el('div', { class: 'org' }, avatar(s.desk_id), `Desk ${s.desk_id}`),
+      el(
+        'nav',
+        {},
+        link('Files', base, page === '' || page === 'f'),
+        link('Add a paper', `${base}/add`, page === 'add'),
+        link('Circular', `${base}/circular`, page === 'circular'),
+        link('How accurate?', '/proof'),
+        el('a', { href: `/api/desks/${enc(s.id)}/decisions.json`, download: 'decisions.json' }, 'decisions.json'),
+        link('Another desk', '#/'),
+      ),
     ),
-    r ? el('div', { class: 'small' }, `Clear land ${r.low_decimals}–${r.high_decimals} decimals`) : null,
-    f.problem ? el('div', { class: 'bad small' }, f.problem) : null,
-    !r && !f.problem ? el('div', { class: 'small' }, waiting.length ? `Waiting for ${waiting.join(', ')}` : 'Waiting for papers to be read') : null,
-    open.length ? el('div', { class: 'small' }, `Still open: ${open.join('; ')}`) : null,
-    f.next_check ? el('div', { class: 'small' }, `Next check: ${f.next_check}`) : null,
+    el('div', { class: 'page' }, content),
   );
 }
 
@@ -144,7 +170,6 @@ function plan(s: State, update: Update): HTMLElement {
     { class: 'card' },
     el('h2', {}, 'This week'),
     el('label', { class: 'inline' }, 'Today is ', day),
-    el('p', { class: 'muted small' }, `Calls used: ${s.calls_used} of ${s.calls_allowed}`),
     calls,
     s.plan.checks.map((c) =>
       el(
@@ -184,28 +209,25 @@ function plan(s: State, update: Update): HTMLElement {
 }
 
 export function deskView(s: State, update: Update): Child {
-  const base = `#/d/${enc(s.id)}`;
   const failState = el('p', { class: 'small' });
   return [
-    el(
-      'header',
-      {},
-      el('h1', {}, `Desk ${s.desk_id}`),
-      el(
-        'nav',
-        {},
-        el('a', { class: 'btn primary', href: `${base}/add` }, 'Add a paper'),
-        el('a', { class: 'btn', href: `${base}/circular` }, 'Head office circular'),
-        el('a', { class: 'btn', href: `/api/desks/${enc(s.id)}/decisions.json`, download: 'decisions.json' }, 'decisions.json'),
-        el('a', { class: 'btn', href: '/proof' }, 'How accurate?'),
-      ),
+    el('header', { class: 'split' }, el('h1', {}, 'Files'), el('a', { class: 'btn primary', href: `#/d/${enc(s.id)}/add` }, 'Add a paper')),
+    stats(
+      ['Working day', `${s.day} of ${s.assistant_days}`],
+      ['Papers read', `${s.read} of ${s.total}`],
+      ['Calls used', `${s.calls_used} of ${s.calls_allowed}`],
     ),
     s.reading.length ? progress(s, update) : null,
     unreadBox(s, update),
     el(
       'div',
       { class: 'columns' },
-      el('section', { class: 'card' }, el('h2', {}, 'Files'), s.files.map((f) => fileRow(s, f))),
+      el(
+        'section',
+        { class: 'files' },
+        el('div', { class: 'file head', 'aria-hidden': 'true' }, ['Borrower', 'Decision', 'Safe amount', 'Asks', 'Clear land (dec.)'].map((h) => el('span', {}, h))),
+        s.files.map((f) => fileRow(s, f)),
+      ),
       plan(s, update),
     ),
     el(

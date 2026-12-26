@@ -29,11 +29,22 @@ createServer(async (req, res) => {
     call.ended = --call.questions_left <= 1;
     return send(res, 200, call);
   }
-  if (path === '/api/desks') return send(res, 200, { id: 'demo' });
+  if (path === '/api/desks') {
+    // Two papers are still being read; each poll finishes one.
+    state = { ...structuredClone(fixture), reading: ['M-02', 'M-03'], read: 1 };
+    return send(res, 200, { id: 'demo' });
+  }
   const m = path.match(/^\/api\/desks\/[^/]+(?:\/(.*))?$/);
   if (m) {
     const rest = m[1] ?? '';
-    if (req.method === 'GET') return send(res, 200, state);
+    if (req.method === 'GET') {
+      send(res, 200, state);
+      if (state.reading.length) {
+        state.reading.shift();
+        state.read++;
+      }
+      return;
+    }
     if (rest === 'fail-next') return send(res, 200, { armed: (failNext = true) });
     if (rest === 'reset') return send(res, 200, (state = structuredClone(fixture)));
     if (rest.endsWith('retry')) {
@@ -62,4 +73,6 @@ createServer(async (req, res) => {
   } catch {
     send(res, 404, { error: 'Not found. Run npm run build first.' });
   }
-}).listen(8787, () => console.log('mock on http://localhost:8787/#/d/demo'));
+}).listen(Number(process.env.PORT ?? 8787), '127.0.0.1', function () {
+  console.log(`mock on http://localhost:${this.address().port}/#/d/demo`);
+});

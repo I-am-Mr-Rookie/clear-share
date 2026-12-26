@@ -80,7 +80,7 @@ export function addPaperView(s: State, query: URLSearchParams, update: Update): 
     el('label', {}, 'Answer to check (optional)', el('input', { name: 'check_id', value: query.get('check') ?? '' })),
     submit,
   );
-  return [el('a', { href: `#/d/${enc(s.id)}` }, '← Desk'), el('section', { class: 'card narrow' }, el('h1', {}, 'Add a paper'), form)];
+  return el('section', { class: 'narrow' }, el('h1', {}, 'Add a paper'), form);
 }
 
 const changes = (list: PreviewChange[]): Child =>
@@ -154,13 +154,12 @@ export function circularView(s: State, update: Update): Child {
     submit,
   );
   return [
-    el('a', { href: `#/d/${enc(s.id)}` }, '← Desk'),
-    el('section', { class: 'card narrow' }, el('h1', {}, 'Head office circular'), form),
-    result,
+    el('section', { class: 'narrow' }, el('h1', {}, 'Head office circular'), form),
+    el('div', { class: 'narrow' }, result),
     s.circulars.length
       ? el(
           'section',
-          { class: 'card' },
+          { class: 'card narrow' },
           el('h2', {}, 'Already applied'),
           s.circulars.map((c) => el('div', { class: 'row' }, el('b', {}, c.from ?? 'Circular'), el('p', { class: 'papertext' }, c.understood ?? c.text ?? ''))),
         )

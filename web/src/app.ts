@@ -2,7 +2,7 @@
 
 import { api, enc, type State } from './api.js';
 import { callView } from './call.js';
-import { deskView } from './desk.js';
+import { deskView, shell } from './desk.js';
 import { alertUser, button, clearAlert, el, type Child } from './dom.js';
 import { fileView } from './file.js';
 import { addPaperView, circularView, openView } from './forms.js';
@@ -25,10 +25,15 @@ async function desk(mine: number, id: string, rest: string[], query: URLSearchPa
   const draw = (s: State): void => {
     if (mine !== route) return;
     shown = JSON.stringify(s);
-    if (rest[0] === 'add') put(addPaperView(s, query, update));
-    else if (rest[0] === 'circular') put(circularView(s, update));
-    else if (rest[0] === 'f') put(fileView(s, rest[1] ?? '', update));
-    else put(deskView(s, update));
+    const content =
+      rest[0] === 'add'
+        ? addPaperView(s, query, update)
+        : rest[0] === 'circular'
+          ? circularView(s, update)
+          : rest[0] === 'f'
+            ? fileView(s, rest[1] ?? '', update)
+            : deskView(s, update);
+    put(shell(s, rest[0] ?? '', content));
     poll(s);
   };
   const poll = (s: State): void => {

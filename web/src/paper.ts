@@ -1,15 +1,30 @@
 // A paper with the exact words marked, and the form that corrects what the AI read from it.
 
-import { api, enc, type Fact, type State } from './api.js';
+import { api, enc, type Fact, type Paper, type State } from './api.js';
 import { button, busy, el, type Child } from './dom.js';
 
 const dialog = (): HTMLDialogElement => document.getElementById('paper') as HTMLDialogElement;
 
-function show(...content: Child[]): void {
+/** The paper on the left, what is known about it on the right. */
+function show(sheet: Child, title: string, ...details: Child[]): void {
   const d = dialog();
-  d.replaceChildren(el('button', { type: 'button', class: 'close', onclick: () => d.close() }, 'Close'), el('div', {}, content));
+  d.replaceChildren(
+    el('header', {}, el('h2', {}, title), el('button', { type: 'button', onclick: () => d.close() }, 'Close')),
+    el('div', { class: 'sheet' }, el('div', {}, sheet)),
+    el('div', { class: 'details' }, details),
+  );
   if (!d.open) d.showModal();
   d.scrollTop = 0;
+}
+
+function sheetOf(p: Paper, quotes: string[]): Child {
+  const missing = quotes.filter((q) => !p.text.includes(q) && !p.transcript?.includes(q));
+  return [
+    p.photo_url ? el('img', { src: p.photo_url, alt: `Photo of paper ${p.doc_id}` }) : null,
+    el('p', { class: 'papertext' }, marked(p.text, quotes)),
+    p.transcript ? [el('h3', {}, 'Read from the photo'), el('p', { class: 'papertext' }, marked(p.transcript, quotes))] : null,
+    missing.length ? [el('h3', {}, 'Words taken from this paper'), missing.map((q) => el('blockquote', {}, q))] : null,
+  ];
 }
 
 /** The text with every quote wrapped in <mark>, built from text nodes only. */
@@ -39,14 +54,10 @@ export function openPaper(s: State, docId: string, fileId: string | null, update
     .flatMap((f) => f.result?.claims.flatMap((c) => c.evidence) ?? [])
     .filter((e) => e.doc_id === docId);
   const quotes = [...new Set([...facts, ...claimed].map((x) => x.quote))];
-  const missing = quotes.filter((q) => !p.text.includes(q) && !p.transcript?.includes(q));
   show(
-    el('h2', {}, `${p.doc_id} · ${p.kind}`),
-    el('p', { class: 'muted' }, `From ${p.given_by}, received ${p.received_on}`),
-    p.photo_url ? el('img', { src: p.photo_url, alt: `Photo of paper ${p.doc_id}` }) : null,
-    el('p', { class: 'papertext' }, marked(p.text, quotes)),
-    p.transcript ? [el('h3', {}, 'Read from the photo'), el('p', { class: 'papertext' }, marked(p.transcript, quotes))] : null,
-    missing.length ? [el('h3', {}, 'Words taken from this paper'), missing.map((q) => el('blockquote', {}, q))] : null,
+    sheetOf(p, quotes),
+    `${p.doc_id} · ${p.kind}`,
+    el('p', { class: 'muted small' }, `From ${p.given_by}, received ${p.received_on}`),
     facts.length ? el('h3', {}, 'What was understood') : null,
     facts.map((f) =>
       el(
@@ -85,8 +96,9 @@ const summary = (f: Fact): string =>
     .join(' · ');
 
 export function correctFact(s: State, factId: string, update: (n: State) => void): void {
-  const fact = s.papers.flatMap((p) => p.facts).find((f) => f.id === factId);
-  if (!fact) return;
+  const paper = s.papers.find((p) => p.facts.some((f) => f.id === factId));
+  const fact = paper?.facts.find((f) => f.id === factId);
+  if (!paper || !fact) return;
   const error = el('p', { class: 'bad', role: 'alert' });
   const send = async (body: Record<string, unknown>) => {
     try {
@@ -127,5 +139,5 @@ export function correctFact(s: State, factId: string, update: (n: State) => void
     save,
     button('This reading is wrong, remove it', () => send({ removed: true })),
   );
-  show(el('h2', {}, `Correct a reading from ${fact.doc_id}`), el('blockquote', {}, fact.quote), el('p', { class: 'muted small' }, 'The record will say you changed it.'), form);
+  show(sheetOf(paper, [fact.quote]), `Correct a reading from ${fact.doc_id}`, el('p', { class: 'muted small' }, 'The record will say you changed it.'), form);
 }
