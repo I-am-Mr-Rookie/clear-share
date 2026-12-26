@@ -14,6 +14,7 @@ const PRIMARY_PROMPT: &str = include_str!("../prompts/circular.md");
 
 /// Differently worded second-opinion prompt so `Ai::ask` does not hit the first reading's cache
 /// and the second model independently verifies every clause.
+const BOTH: &str = include_str!("../prompts/circular_both.md");
 const SECOND_PROMPT: &str = r#"You are an independent compliance reviewer for Padmapar Bank.
 A credit officer received a circular (Bangla, English, or Banglish). Convert its operative rules into strict JSON typed changes, or refuse if anything is outside Rules 8-18 or cannot be represented exactly.
 
@@ -472,10 +473,28 @@ pub async fn evaluate_circular(
     // Two readings, asked together: the primary model with prompts/circular.md, and a different
     // model with a differently worded prompt.
     let second_ai = ai.with_model(&second_model_for(&ai.model), ai.effort.clone());
-    let (r1, r2) = futures::join!(ai.ask(PRIMARY_PROMPT, &user_msg, &[], accept), second_ai.ask(SECOND_PROMPT, &user_msg, &[], accept));
+    let (first, second) = (format!("{PRIMARY_PROMPT}{BOTH}"), format!("{SECOND_PROMPT}{BOTH}"));
+    let (r1, r2) = futures::join!(ai.ask(&first, &user_msg, &[], accept), second_ai.ask(&second, &user_msg, &[], accept));
     let (r1, r2) = (r1?, r2?);
+    let proposal = reconcile_readings(circular_id.clone(), from, text, desk, facts, accepted, &r1, &r2);
+    let settled = proposal.can_apply || !proposal.choices.is_empty() || (r1.status == "refuse" && r2.status == "refuse");
+    if settled || r1.touches_inheritance || r2.touches_inheritance {
+        return Ok(proposal);
+    }
 
-    Ok(reconcile_readings(circular_id, from, text, desk, facts, accepted, &r1, &r2))
+    // The two readers differ. Each looks once more with the other's answer in view.
+    let with_other = |other: &AiCircularResponse| {
+        format!(
+            "Another reader of this circular answered as below. One of you may be wrong. Read the circular again and give your own answer; do not agree only to agree.\n{}\n\n{user_msg}",
+            json!(other)
+        )
+    };
+    let (for_first, for_second) = (with_other(&r2), with_other(&r1));
+    let (a1, a2) = futures::join!(ai.ask(&first, &for_first, &[], accept), second_ai.ask(&second, &for_second, &[], accept));
+    Ok(match (a1, a2) {
+        (Ok(a1), Ok(a2)) => reconcile_readings(circular_id, from, text, desk, facts, accepted, &a1, &a2),
+        _ => proposal,
+    })
 }
 
 /// Pure reconciliation of two AI readings in code (also used directly in unit tests).
