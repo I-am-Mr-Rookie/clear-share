@@ -150,7 +150,18 @@ pub async fn read_whole(ai: &Ai, desk: &Desk, photos: &Photos) -> Result<Vec<Fac
         desk_header(desk),
         papers.join("\n\n")
     );
-    ai.ask(FACTS, &user, &images, |v| parse_facts(v, desk, &desk.documents, |_| String::new())).await
+    let accept = |v: &Value| {
+        let facts = parse_facts(v, desk, &desk.documents, |_| String::new())?;
+        match desk
+            .files
+            .iter()
+            .find(|file| !facts.iter().any(|f| f.kind == FactKind::StartShare && f.file_id == file.file_id))
+        {
+            Some(file) => Err(format!("there is no start_share fact for file {}", file.file_id)),
+            None => Ok(facts),
+        }
+    };
+    ai.ask(FACTS, &user, &images, accept).await
 }
 
 // ---------------------------------------------------------------- checking what came back
@@ -175,7 +186,10 @@ fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper)
                 return Err(format!("the quote \"{}\" is not in {}", f.quote, f.doc_id));
             }
             // Only what an office sent itself can count as an office's record (rules 10 and 12).
-            f.speaker_is_office &= paper.given_by.to_lowercase().contains("sent straight to the branch");
+            // It always settles the deed it registered or the search it made, but not a story told inside the deed.
+            let from_office = paper.given_by.to_lowercase().contains("sent straight to the branch");
+            let own_record = matches!(f.kind, FactKind::Transfer | FactKind::Mortgage | FactKind::Search | FactKind::PlotAlias) && !f.denies;
+            f.speaker_is_office = from_office && (f.speaker_is_office || own_record);
         } else if f.kind != FactKind::StartShare {
             continue;
         } else {
@@ -192,16 +206,23 @@ fn parse_facts(v: &Value, desk: &Desk, papers: &[Paper], source: impl Fn(&Paper)
     Ok(facts)
 }
 
-/// Compares letters and digits only, and lets a quote skip words with "...".
+/// Compares letters and digits only, and lets a quote skip words with "..." or a new line.
+/// Bangla letters such as য় can be typed as one character or two, so both are brought to one form.
 pub fn contains_quote(text: &str, quote: &str) -> bool {
     let plain = |s: &str| {
-        s.chars()
+        s.replace('\u{9df}', "\u{9af}")
+            .replace('\u{9dc}', "\u{9a1}")
+            .replace('\u{9dd}', "\u{9a2}")
+            .replace('\u{9cb}', "\u{9c7}\u{9be}")
+            .replace('\u{9cc}', "\u{9c7}\u{9d7}")
+            .replace('\u{9bc}', "")
+            .chars()
             .filter(|c| !c.is_whitespace() && !c.is_ascii_punctuation() && !"।‘’“”–—\u{200c}\u{200d}".contains(*c))
             .flat_map(char::to_lowercase)
             .collect::<String>()
     };
     let mut rest = plain(text);
-    for part in quote.replace('…', "...").split("...").map(plain).filter(|p| !p.is_empty()) {
+    for part in quote.replace(['…', '\n'], "...").split("...").map(plain).filter(|p| !p.is_empty()) {
         match rest.find(&part) {
             Some(at) => rest = rest[at + part.len()..].to_string(),
             None => return false,
