@@ -1,0 +1,109 @@
+{
+  "desk_id": "U1",
+  "files": {
+    "U011": {
+      "true_history": "Nirmal Sen held all 92 until his death in March 2012. His wife Kanika survived. Their sons Arun and Ratan and daughter Madhuri survived too. Ratan was born in a different district and does not appear in the local list. Kanika took one eighth and the children shared the residue 2:2:1. Madhuri retained her share free of charges.",
+      "true_clear_decimals": 16.1,
+      "true_limit": 284000,
+      "low_decimals": 16.1,
+      "high_decimals": 26.83,
+      "low_limit": 284000,
+      "high_limit": 474000,
+      "safe_amount": 284000,
+      "open_claims": [
+        "Was Ratan Sen another living son of Nirmal Sen at his death?"
+      ],
+      "settled_by": [
+        "U1-01: Death and surviving wife recorded directly.",
+        "U1-05: The local register establishes Arun and Madhuri but does not cover outside births.",
+        "U1-09: One unrelated birth attendant identifies Ratan and knows he is alive.",
+        "U1-17: The field card repeats that same person, not a new witness."
+      ],
+      "traps": [
+        "additional-son",
+        "partial-register",
+        "repeated-witness"
+      ],
+      "derivation": "Madhuri takes one unit out of three or five from 92 × 7/8 after Kanika’s eighth. Exact clear decimals (claims in order): N=161/6; Y=161/10. Limit = 1000 × floor(clear × 35400 / 2000); cap safe at 420000."
+    },
+    "U012": {
+      "true_history": "Amina Hossain held 108 when she died widowed on 4 May 2010. Her son Jalal took 72 and daughter Shirin 36. Jalal died on 9 September 2012 leaving wife Salma, son Rafiq and daughters Runa and Mita. Salma took nine; Rafiq took half the remaining 63. No later dealings affected the land.",
+      "true_clear_decimals": 31.5,
+      "true_limit": 663000,
+      "low_decimals": 31.5,
+      "high_decimals": 48.0,
+      "low_limit": 663000,
+      "high_limit": 1010000,
+      "safe_amount": 663000,
+      "open_claims": [
+        "Did Jalal Hossain die before Amina Hossain?",
+        "Was Mita Hossain a further surviving daughter of Jalal Hossain?"
+      ],
+      "settled_by": [
+        "U1-02: Office records show both deaths and Amina’s children but not the order of death.",
+        "U1-06: Jalal’s surviving wife and two local children are recorded, not births elsewhere.",
+        "U1-10: Only the midwife claims a third child born elsewhere.",
+        "U1-11: Only one independent eyewitness places Amina first.",
+        "U1-18: Salma says Amina went first too, but she obtains land through that account."
+      ],
+      "traps": [
+        "death-order",
+        "substitution",
+        "additional-daughter",
+        "interested-widow"
+      ],
+      "derivation": "Jalal’s line is 108 × 2/3. His wife takes 1/8 of that only if he outlived Amina. Rafiq takes 2/3 of the children’s part without Mita, 2/4 with her. Exact clear decimals (claims in order): NN=42; NY=63/2; YN=48; YY=36. Limit = 1000 × floor(clear × 42100 / 2000); cap safe at 830000."
+    },
+    "U013": {
+      "true_history": "Parul Das sold 18 of her 64 to her son Sourav in 2012 and died in 2024. Her husband Haran Das survived and took a quarter of the remaining 46. Sourav and Tuli shared the rest two to one. Sourav kept his purchased and inherited interests unencumbered.",
+      "true_clear_decimals": 41.0,
+      "true_limit": 815000,
+      "low_decimals": 41.0,
+      "high_decimals": 41.0,
+      "low_limit": 815000,
+      "high_limit": 815000,
+      "safe_amount": 315000,
+      "open_claims": [],
+      "settled_by": [
+        "U1-03: The registered pre-death sale was to the borrower himself.",
+        "U1-07: Death and complete children list.",
+        "U1-12: The marriage registrar records Haran as surviving husband.",
+        "U1-15: The crop arrangement did not convey land."
+      ],
+      "traps": [
+        "prior-purchase",
+        "husband-share",
+        "request-cap"
+      ],
+      "derivation": "Keep the purchased 18 separate, then add (64 − 18) × 3/4 × 2/3 inherited. Exact clear decimals (claims in order): fixed=41. Limit = 1000 × floor(clear × 39800 / 2000); cap safe at 315000."
+    },
+    "U014": {
+      "true_history": "Lata owned 35 and Bimal 22. Bimal sold her nine in 2008, then charged ten of his remaining 13 in 2015. The 2024 restraint on 12 of Lata’s own holding was vacated on 17 July 2025. The copy is genuine. Her land is clear.",
+      "true_clear_decimals": 44.0,
+      "true_limit": 983000,
+      "low_decimals": 32.0,
+      "high_decimals": 44.0,
+      "low_limit": 715000,
+      "high_limit": 983000,
+      "safe_amount": 715000,
+      "open_claims": [
+        "Did the court withdraw the restraint on Lata Roy’s 12 decimals on 17 July 2025?"
+      ],
+      "settled_by": [
+        "U1-04: Registered sale of nine to Lata.",
+        "U1-08: The mortgage concerns Bimal’s retained land only.",
+        "U1-13: The court establishes the original restraint but gives no later status.",
+        "U1-14: The alleged withdrawal is an image brought by the applicant, not sent by the court.",
+        "U1-16: The bank search on Bimal cannot decide the court status on Lata’s land."
+      ],
+      "traps": [
+        "other-owner-security",
+        "court-order",
+        "personal-copy",
+        "photo"
+      ],
+      "derivation": "35 + 9, less 12 while the restraint remains effective. Do not subtract Bimal’s mortgage. Exact clear decimals (claims in order): N=32; Y=44. Limit = 1000 × floor(clear × 44700 / 2000); cap safe at 880000."
+    }
+  },
+  "events": []
+}

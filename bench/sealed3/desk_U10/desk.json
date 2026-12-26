@@ -1,0 +1,308 @@
+{
+  "desk_id": "U10",
+  "week_starts": "2027-01-03",
+  "assistant_days": 5,
+  "calls_allowed": 4,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U101",
+      "borrower": "Sohana Das",
+      "mouza": "Panchgaon",
+      "plot": "RS 730",
+      "area_decimals": 82,
+      "price_per_decimal": 34700,
+      "requested": 690000,
+      "decide_by_day": 5,
+      "starting_record": "Bimal Das owned the entire plot in 2008.",
+      "checks": [
+        {
+          "check_id": "U101-K1",
+          "what": "Search the 2015 Panchgaon gift register for Bimal Das to Sohana Das",
+          "days": 2,
+          "fee": 460
+        },
+        {
+          "check_id": "U101-K2",
+          "what": "Check the 2018 gift index for Nil Das to Sohana Das",
+          "days": 2,
+          "fee": 435
+        }
+      ]
+    },
+    {
+      "file_id": "U102",
+      "borrower": "Kamal Hossain",
+      "mouza": "Boroitala",
+      "plot": "RS 144",
+      "area_decimals": 62,
+      "price_per_decimal": 39200,
+      "requested": 1125000,
+      "decide_by_day": 4,
+      "starting_record": "Kamal Hossain owned all 62 decimals in 2015.",
+      "checks": [
+        {
+          "check_id": "U102-K1",
+          "what": "Obtain the court map and current status for case 9/23",
+          "days": 2,
+          "fee": 415
+        }
+      ]
+    },
+    {
+      "file_id": "U103",
+      "borrower": "Lopa Chowdhury",
+      "mouza": "Khetlal",
+      "plot": "RS 905",
+      "area_decimals": 74,
+      "price_per_decimal": 31500,
+      "requested": 601000,
+      "decide_by_day": 3,
+      "starting_record": "Lopa Chowdhury owned the complete plot on 1 January 2020.",
+      "checks": [
+        {
+          "check_id": "U103-K1",
+          "what": "Ask Sonali Bank for the closing ledger of mortgage N-17",
+          "days": 1,
+          "fee": 230
+        }
+      ]
+    },
+    {
+      "file_id": "U104",
+      "borrower": "Tarek Mahmud",
+      "mouza": "Dariapur",
+      "plot": "RS 512",
+      "area_decimals": 101,
+      "price_per_decimal": 28300,
+      "requested": 770000,
+      "decide_by_day": 5,
+      "starting_record": "Tarek Mahmud owned the full 101 decimals in 2006, before the resurvey.",
+      "checks": [
+        {
+          "check_id": "U104-K1",
+          "what": "Obtain the missing sale volume for 2012 under the old Dariapur survey number",
+          "days": 3,
+          "fee": 600
+        },
+        {
+          "check_id": "U104-K2",
+          "what": "Verify the current security ledger for mortgage H-77",
+          "days": 1,
+          "fee": 275
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U10-P1",
+      "name": "Maya Das",
+      "file_id": "U101",
+      "known_as": "Delivered a copy of the older gift"
+    },
+    {
+      "person_id": "U10-P2",
+      "name": "Sajib Roy",
+      "file_id": "U101",
+      "known_as": "Neighbour who took a message from Maya"
+    },
+    {
+      "person_id": "U10-P3",
+      "name": "Rupa Akter",
+      "file_id": "U102",
+      "known_as": "Shopkeeper opposite the court"
+    },
+    {
+      "person_id": "U10-P4",
+      "name": "Faridul Islam",
+      "file_id": "U104",
+      "known_as": "Name on the old deed copy"
+    },
+    {
+      "person_id": "U10-P5",
+      "name": "Nadia Sultana",
+      "file_id": "U104",
+      "known_as": "Person named in the borrower’s ledger"
+    },
+    {
+      "person_id": "U10-P6",
+      "name": "Tuhin Barman",
+      "file_id": "U102",
+      "known_as": "Interpreter present at the July hearing"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U10-01",
+      "file_id": "U101",
+      "received_on": "2026-12-27",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family ledger and death entry",
+      "typed_text": "পঞ্চগাঁও, পরিবার ৩৮। বিমল দাসের মৃত্যু ১২ জানুয়ারি ২০১৬। জীবিত স্ত্রী কল্পনা দাস। সন্তান মোট দুইজন, পুত্র নীল দাস ও কন্যা সোহানা দাস। উভয়েই জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-05",
+      "file_id": "U102",
+      "received_on": "2026-12-27",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Restraining order",
+      "typed_text": "Boroitala RS 144, case 9/23. Kamal Hossain shall not transfer or mortgage the western 19 decimals until further order. Dated 2 February 2023.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-08",
+      "file_id": "U103",
+      "received_on": "2026-12-27",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage deed",
+      "typed_text": "Khetlal RS 905. Lopa Chowdhury mortgages the southern 16 decimals to Sonali Bank for account N-17. Signed and registered 11 November 2020.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-10",
+      "file_id": "U104",
+      "received_on": "2026-12-27",
+      "given_by": "Faridul Islam",
+      "kind": "Private copy of sale 673/12",
+      "typed_text": "দারিয়াপুর এসএ দাগ ৩৯১। তারেক মাহমুদ পূর্ব প্রান্তের ৪৭ শতক ফরিদুল ইসলামের কাছে বিক্রয় করিলেন। সম্পাদন ২ এপ্রিল ২০১২। রেজিস্ট্রি ৫ এপ্রিল ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-02",
+      "file_id": "U101",
+      "received_on": "2026-12-28",
+      "given_by": "Maya Das",
+      "kind": "Photocopy from a private file",
+      "typed_text": "পঞ্চগাঁও, আরএস দাগ ৭৩০। দাতা বিমল দাস। গ্রহীতা সোহানা দাস। আমার নিজ জমি হইতে চৌদ্দ (১৪) শতক দান করিলাম। দলিল সম্পাদন ৮ জুন ২০১৬। নিবন্ধন ১১ জুন ২০১৬।",
+      "photo": "photos/U10-02.jpg"
+    },
+    {
+      "doc_id": "U10-06",
+      "file_id": "U102",
+      "received_on": "2026-12-28",
+      "given_by": "Rupa Akter",
+      "kind": "Shopkeeper’s signed note",
+      "typed_text": "১৬ জুলাই ২০২৫ তারিখে ৯/২৩ মামলার শুনানি আমি সামনের বেঞ্চে বসে দেখেছি। বড়ইতলা আরএস ১৪৪ এর বাকি অংশটুকুর নিষেধাজ্ঞাও সেদিন বিচারক তুলে দেন। আমি কোনো পক্ষের আত্মীয় নই, কোনো লাভ বা পাওনা নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-09",
+      "file_id": "U103",
+      "received_on": "2026-12-28",
+      "given_by": "Sonali Bank (sent straight to the branch)",
+      "kind": "Release ledger",
+      "typed_text": "Account N-17, Lopa Chowdhury, southern 16 decimals of Khetlal RS 905. Mortgage discharged in full on 19 August 2024. No further charge under this account.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-11",
+      "file_id": "U104",
+      "received_on": "2026-12-28",
+      "given_by": "Nadia Sultana",
+      "kind": "Photocopy with a handwritten cover",
+      "typed_text": "Sonali Bank, H-77. We release the western 22 decimals of Dariapur RS 512 mortgaged by Tarek Mahmud, 5 May 2023. Cover: My brother Tarek will repay me once he gets his money. — Nadia Sultana",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-03",
+      "file_id": "U101",
+      "received_on": "2026-12-29",
+      "given_by": "Sajib Roy",
+      "kind": "Telephone log",
+      "typed_text": "Maya Das er copy dekhe ami bolechhi baba meyeke choddo shotok diyechhen. Dolil korar shomoy ami chhilam na. Amar ar kono khobor nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-07",
+      "file_id": "U102",
+      "received_on": "2026-12-29",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Certified extract through December 2024",
+      "typed_text": "Case 9/23, Boroitala RS 144, order of 19 September 2024. Seven decimals along the road are removed from the western 19 restrained on 2 February 2023. The residue of that schedule remains restrained. No later change through 31 December 2024. Our copy covers nothing after that date.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-12",
+      "file_id": "U104",
+      "received_on": "2026-12-29",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Partial index search",
+      "typed_text": "Dariapur SA 391. No transfers from Tarek Mahmud to Faridul Islam indexed in 2011 or 2013. The volume for 2012 is at the binder’s and was not searched.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-18",
+      "file_id": "U103",
+      "received_on": "2026-12-29",
+      "given_by": "Lopa Chowdhury",
+      "kind": "Statement on the reverse of the field sketch",
+      "typed_text": "ক্ষেতলাল আরএস ৯০৫ থেকে উত্তরের ১৮ শতক আমার মেয়ে নিতু চৌধুরীকে দান করেছি। ২৭ ফেব্রুয়ারি ২০২২ আমি নিজে দানপত্রে সই করে সেদিনই রেজিস্ট্রি করেছি। দক্ষিণের ব্যাংকের জমি এর মধ্যে একটুও নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-04",
+      "file_id": "U101",
+      "received_on": "2026-12-30",
+      "given_by": "Sohana Das",
+      "kind": "Counter interview",
+      "typed_text": "Babar kagoj ta na, onnota bolchhi. Amar bhai Nil Das Panchgaon RS 730 theke amake 11 shotok dan korechhe. Ami nije giyechhilam, 2018 er 22 March shoi ar registry duitoi hoyechhe.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-13",
+      "file_id": "U104",
+      "received_on": "2026-12-30",
+      "given_by": "District Survey Office (sent straight to the branch)",
+      "kind": "Old and new plot correspondence",
+      "typed_text": "দারিয়াপুর, ২০১৫ সালের জরিপ। পুরাতন এসএ দাগ ৩৯১ সম্পূর্ণটাই নতুন আরএস দাগ ৫১২। সীমানা ও আয়তন অপরিবর্তিত। কোনো ভাগ বা একত্রীকরণ হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-14",
+      "file_id": "U104",
+      "received_on": "2026-12-30",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage entry",
+      "typed_text": "Dariapur RS 512, H-77. Tarek Mahmud mortgages to Sonali Bank the western 22 decimals, wholly outside the eastern 47. Signed and registered 18 March 2019.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-17",
+      "file_id": "U102",
+      "received_on": "2026-12-30",
+      "given_by": "Tuhin Barman",
+      "kind": "Interpreter’s note",
+      "typed_text": "Ami 16 July 2025 case 9/23 er shunani shuru theke shesh porjonto court e chilam. Boroitala RS 144 niye oi din baki nishedhajna tolar abedon judge nakach korlen. Ami kono pokkher attiyo na, taka ba jomir kono shartho nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-19",
+      "file_id": "U103",
+      "received_on": "2026-12-30",
+      "given_by": "Hemanta Pal",
+      "kind": "Witness no. 1",
+      "typed_text": "I signed as a witness to the gift from Lopa Chowdhury to Nitu Chowdhury on 27 February 2022, northern 18 decimals of Khetlal RS 905. I saw Lopa sign and watched registration finish that day. I am not related to either and neither the deed nor any borrowing can benefit me or my family.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-15",
+      "file_id": "U104",
+      "received_on": "2026-12-31",
+      "given_by": "Tarek Mahmud",
+      "kind": "Borrower’s telephone statement",
+      "typed_text": "Faridul Islam ke purber jomi kokhono bechi nai. Ar H-77 er mukti hoyeche, 5 May 2023 ami nije bank theke kagoj enechhi. Otar copy amar bon Nadia diyeche.",
+      "photo": null
+    },
+    {
+      "doc_id": "U10-16",
+      "file_id": "U101",
+      "received_on": "2026-12-31",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale 2724/2016",
+      "typed_text": "Panchgaon RS 730. Nil Das conveys 41 undivided decimals to Utpal Rakshit by sale. Signed 22 June 2016. Registered 26 June 2016. The seller declares he has sufficient title by inheritance. No heir register is attached.",
+      "photo": null
+    }
+  ]
+}

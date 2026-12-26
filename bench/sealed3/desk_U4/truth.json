@@ -1,0 +1,92 @@
+{
+  "desk_id": "U4",
+  "files": {
+    "U041": {
+      "true_history": "Lamia owns 18 + 92 × 27/320 = 2061/80 decimals.",
+      "true_clear_decimals": 25.76,
+      "true_limit": 387000,
+      "low_decimals": 25.76,
+      "high_decimals": 25.76,
+      "low_limit": 387000,
+      "high_limit": 387000,
+      "safe_amount": 387000,
+      "open_claims": [],
+      "settled_by": [
+        "U4-01: Registered sale gives 18.",
+        "U4-02: Registered gift states 1 anna 7 ganda of whole SA/RS plot.",
+        "U4-06: Land office confirms SA 144 is RS 620."
+      ],
+      "traps": [
+        "old-anna-ganda-SA-RS"
+      ],
+      "derivation": "18 + 92 × (1 anna 7 ganda)/16 anna. Exact clear decimals (claims in order): fixed=2061/80. Limit = 1000 × floor(clear × 30100 / 2000); cap safe at 500000."
+    },
+    "U042": {
+      "true_history": "With a daughter, Tuhin takes 2/3 × 68 = 136/3; without, 68.",
+      "true_clear_decimals": 45.33,
+      "true_limit": 786000,
+      "low_decimals": 45.33,
+      "high_decimals": 68.0,
+      "low_limit": 786000,
+      "high_limit": 1179000,
+      "safe_amount": 700000,
+      "open_claims": [
+        "Did Suresh leave a living daughter, Mita, at death?"
+      ],
+      "settled_by": [
+        "U4-03: Official register proves death and son but damaged daughter pages.",
+        "U4-07: Borrower heir certificate benefits from excluding a sister.",
+        "U4-11: Neighbour says Mita lived and gains nothing.",
+        "U4-13: Mita identifies herself and claims a share."
+      ],
+      "traps": [
+        "Bangla-date-missing-register-heir"
+      ],
+      "derivation": "68 × 2/3 if daughter exists. Exact clear decimals (claims in order): N=68; Y=136/3. Limit = 1000 × floor(clear × 34700 / 2000); cap safe at 700000."
+    },
+    "U043": {
+      "true_history": "Nusrat has 57; seven are court-barred and sixteen remain mortgage-blocked unless released.",
+      "true_clear_decimals": 34.0,
+      "true_limit": 676000,
+      "low_decimals": 34.0,
+      "high_decimals": 50.0,
+      "low_limit": 676000,
+      "high_limit": 995000,
+      "safe_amount": 676000,
+      "open_claims": [
+        "Did Nodi Bank release the western 16 decimals?"
+      ],
+      "settled_by": [
+        "U4-04: Bank mortgage records western 16.",
+        "U4-08: Court office blocks a separate southern seven.",
+        "U4-12: Borrower reports seeing the release stamp and having a copy, not a direct bank letter.",
+        "U4-14: Bank old ledger covers through 1429 but later volume is unavailable."
+      ],
+      "traps": [
+        "mortgage-release-court-Bangla-calendar"
+      ],
+      "derivation": "57 − 7 − 16 if live; 57 − 7 if released. Exact clear decimals (claims in order): N=34; Y=50. Limit = 1000 × floor(clear × 39800 / 2000); cap safe at 800000."
+    },
+    "U044": {
+      "true_history": "Registered deed passes 27; official index confirms no other transfer or charge.",
+      "true_clear_decimals": 27.0,
+      "true_limit": 440000,
+      "low_decimals": 27.0,
+      "high_decimals": 27.0,
+      "low_limit": 440000,
+      "high_limit": 440000,
+      "safe_amount": 420000,
+      "open_claims": [],
+      "settled_by": [
+        "U4-05: Registry records registered sale of 27.",
+        "U4-09: Official SA/RS index search finds the deed and no other claim.",
+        "U4-15: Survey helper independently confirms identity and has no gain."
+      ],
+      "traps": [
+        "Bangla-calendar-SA-RS-clean-sale"
+      ],
+      "derivation": "min(64,27). Exact clear decimals (claims in order): fixed=27. Limit = 1000 × floor(clear × 32600 / 2000); cap safe at 420000."
+    }
+  },
+  "events": []
+}

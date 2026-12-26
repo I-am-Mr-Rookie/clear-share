@@ -1,0 +1,96 @@
+{
+  "desk_id": "U7",
+  "files": {
+    "U071": {
+      "true_history": "Jalal sold 8, died widowed, and his son Imran inherited the balance. A daughter Saira also survived him and therefore shares the residue; her husband takes nothing. No charge exists.",
+      "true_clear_decimals": 36.0,
+      "true_limit": 693000,
+      "low_decimals": 36.0,
+      "high_decimals": 54.0,
+      "low_limit": 693000,
+      "high_limit": 1039000,
+      "safe_amount": 500000,
+      "open_claims": [
+        "Was Saira a living daughter of Jalal when he died?"
+      ],
+      "settled_by": [
+        "U7-01: Registered sale deed covers 8.",
+        "U7-02: Death ledger records widower status and Imran.",
+        "U7-03: Ruma claims firsthand knowledge of Saira; no gain.",
+        "U7-04: Repeated note has the same source and adds no witness."
+      ],
+      "traps": [
+        "death-daughter-open",
+        "repeated-source"
+      ],
+      "derivation": "(62−8)×(2/3 if daughter else 1). Exact clear decimals: N=54; Y=36. Limit=1000 × floor(clear × 38500/2000); cap safe at 500000."
+    },
+    "U072": {
+      "true_history": "Koli held 48. Only 6 of the southern 14 mortgaged decimals were released, so 8 stay mortgaged; a separate western 9 court restraint remains live. One cashier cannot settle this.",
+      "true_clear_decimals": 31.0,
+      "true_limit": 483000,
+      "low_decimals": 25.0,
+      "high_decimals": 39.0,
+      "low_limit": 390000,
+      "high_limit": 608000,
+      "safe_amount": 390000,
+      "open_claims": [
+        "How much of the southern 14-decimal mortgage was released: all 14, only 6, or none?"
+      ],
+      "settled_by": [
+        "U7-05: Registered mortgage covers southern 14.",
+        "U7-06: Court order covers western 9.",
+        "U7-07: Koli supplies the all-release copy.",
+        "U7-08: Cashier has firsthand ledger knowledge and no gain."
+      ],
+      "traps": [
+        "mortgage-partial-release-court-disjoint"
+      ],
+      "derivation": "48−9−14 if nothing was released; 48−9 if all was released; the true history is 48−9−8. Exact clear decimals: N=25; Y=39. Limit=1000 × floor(clear × 31200/2000); cap safe at 420000."
+    },
+    "U073": {
+      "true_history": "Tania held 31, received a registered 19-decimal gift from Mina, then registered an 8-decimal sale. The balance is unencumbered.",
+      "true_clear_decimals": 42.0,
+      "true_limit": 770000,
+      "low_decimals": 42.0,
+      "high_decimals": 42.0,
+      "low_limit": 770000,
+      "high_limit": 770000,
+      "safe_amount": 410000,
+      "open_claims": [],
+      "settled_by": [
+        "U7-09: Registered gift deed.",
+        "U7-11: Registered sale deed."
+      ],
+      "traps": [
+        "registered-gift-sale-clean"
+      ],
+      "derivation": "31+19−8 on a plot of 50. Exact clear decimals: fixed=42. Limit=1000 × floor(clear × 36700/2000); cap safe at 410000."
+    },
+    "U074": {
+      "true_history": "Murad began with no land. Rafiq registered 12 to him and Sami registered 9 to him; each sale was witnessed. The second witness has a debt interest, so both deeds remain open claims.",
+      "true_clear_decimals": 21.0,
+      "true_limit": 313000,
+      "low_decimals": 0.0,
+      "high_decimals": 21.0,
+      "low_limit": 0,
+      "high_limit": 313000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Rafiq register the 12-decimal sale to Murad?",
+        "Did Sami register the 9-decimal sale to Murad?"
+      ],
+      "settled_by": [
+        "U7-13: Borrower photocopy states Rafiq sale.",
+        "U7-14: Borrower photocopy states Sami sale.",
+        "U7-15: Mokbul witnessed Rafiq without gain.",
+        "U7-16: Shila witnessed Sami but gains through her brother."
+      ],
+      "traps": [
+        "two-sales-independent-gain"
+      ],
+      "derivation": "12 if Rafiq deed holds plus 9 if Sami deed holds. Exact clear decimals: NN=0; NY=9; YN=12; YY=21. Limit=1000 × floor(clear × 29900/2000); cap safe at 390000."
+    }
+  },
+  "events": []
+}

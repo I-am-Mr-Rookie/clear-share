@@ -1,0 +1,302 @@
+{
+  "desk_id": "U5",
+  "week_starts": "2026-12-20",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U051",
+      "borrower": "Sajib Rahman",
+      "mouza": "Kanchanpur",
+      "plot": "RS 440",
+      "area_decimals": 60,
+      "price_per_decimal": 31200,
+      "requested": 650000,
+      "decide_by_day": 2,
+      "starting_record": "At the beginning of 2004 Harun Rahman owned all 60 decimals in Kanchanpur RS 440.",
+      "checks": [
+        {
+          "check_id": "U051-K1",
+          "what": "Collect the endorsement page for gift 254/2018 from Sajib Rahman",
+          "days": 1,
+          "fee": 270
+        }
+      ]
+    },
+    {
+      "file_id": "U052",
+      "borrower": "Rima Das",
+      "mouza": "Khalishpur",
+      "plot": "SA 772",
+      "area_decimals": 74,
+      "price_per_decimal": 29800,
+      "requested": 877000,
+      "decide_by_day": 3,
+      "starting_record": "২০১৬ সালের শেষ দিনে খালিশপুর এসএ ৭৭২ দাগের সম্পূর্ণ ৭৪ শতক রিমা দাসের ছিল।",
+      "checks": [
+        {
+          "check_id": "U052-K1",
+          "what": "Request Purbasha Bank’s security ledger for PB-19 including the July 2024 release book",
+          "days": 2,
+          "fee": 490
+        }
+      ]
+    },
+    {
+      "file_id": "U053",
+      "borrower": "Lopa Ahmed",
+      "mouza": "Durgapur",
+      "plot": "RS 861",
+      "area_decimals": 55,
+      "price_per_decimal": 36500,
+      "requested": 520000,
+      "decide_by_day": 5,
+      "starting_record": "In 2012 Lopa Ahmed held 12 and Farid Hossain held the remaining 43 decimals in Durgapur RS 861.",
+      "checks": [
+        {
+          "check_id": "U053-K1",
+          "what": "Obtain the registry page for sale 771/2016 from Farid Hossain",
+          "days": 2,
+          "fee": 460
+        },
+        {
+          "check_id": "U053-K2",
+          "what": "Search the 2020 gifts by Mina Khatun in Durgapur RS 861",
+          "days": 1,
+          "fee": 345
+        }
+      ]
+    },
+    {
+      "file_id": "U054",
+      "borrower": "Abir Taleb",
+      "mouza": "Sultanganj",
+      "plot": "RS 209",
+      "area_decimals": 97,
+      "price_per_decimal": 33400,
+      "requested": 345000,
+      "decide_by_day": 4,
+      "starting_record": "At the start of 2000 Habib Miah owned all 97 decimals of Sultanganj RS 209.",
+      "checks": [
+        {
+          "check_id": "U054-K1",
+          "what": "Ask the marriage registrar to trace Habib and Farzana through March 2011, including any divorce",
+          "days": 2,
+          "fee": 420
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U5-P1",
+      "name": "Renu Akhter",
+      "file_id": "U051",
+      "known_as": "Attesting witness who spoke to our assistant"
+    },
+    {
+      "person_id": "U5-P2",
+      "name": "Bimal Pal",
+      "file_id": "U052",
+      "known_as": "Former Purbasha Bank clerk"
+    },
+    {
+      "person_id": "U5-P3",
+      "name": "Tapan Das",
+      "file_id": "U052",
+      "known_as": "Present at the security counter in July"
+    },
+    {
+      "person_id": "U5-P4",
+      "name": "Mina Khatun",
+      "file_id": "U053",
+      "known_as": "Buyer on the 2019 sale"
+    },
+    {
+      "person_id": "U5-P5",
+      "name": "Jamal Uddin",
+      "file_id": "U054",
+      "known_as": "Retired clerk who visited the branch"
+    },
+    {
+      "person_id": "U5-P6",
+      "name": "Borna Saha",
+      "file_id": "U054",
+      "known_as": "Neighbour of Habib and Farzana"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U5-01",
+      "file_id": "U051",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale book, schedule and endorsement",
+      "typed_text": "কাঞ্চনপুর আরএস ৪৪০। কবলা ১৪৪০/২০০৪। হারুন রহমান দাগের পশ্চিম দিকের ৪৯ শতক সজীব রহমানের কাছে বিক্রয় করিলেন। সম্পাদন ও নিবন্ধন ৪ এপ্রিল ২০০৪।",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-05",
+      "file_id": "U052",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage register extract",
+      "typed_text": "Khalishpur SA 772. Mortgage 331/2020 signed and registered 18 October 2020. Rima Das charged the westernmost 20 decimals to Purbasha Bank for PB-19. Original entry only, no search of later volumes.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-10",
+      "file_id": "U053",
+      "received_on": "2026-12-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale 220/2019",
+      "typed_text": "Seller Lopa Ahmed to purchaser Mina Khatun. Durgapur RS 861. Sale of 17 decimals out of the seller’s undivided interest. Signed and registered 9 September 2019.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-16",
+      "file_id": "U054",
+      "received_on": "2026-12-13",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family and death registers, house 44",
+      "typed_text": "সুলতানগঞ্জ। হাবিব মিয়ার মৃত্যু ৯ মার্চ ২০১১। তাঁর সন্তান মোট দুইজন: জীবিত পুত্র নাঈম মিয়া ও কন্যা তোমা মিয়া। তোমার মৃত্যু ৮ এপ্রিল ২০০৮। তোমার স্বামী তালেব রশিদ এবং তাঁর দুই সন্তান পুত্র আবির তালেব ও কন্যা নিশি তালেব জীবিত। হাবিব ও ফারজানা মিয়ার বিবাহ ১৯৭৪ সালে। পরবর্তী বিবাহবিচ্ছেদ বা বৈবাহিক অবস্থা এই বহিতে রাখা হয় না।",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-02",
+      "file_id": "U051",
+      "received_on": "2026-12-14",
+      "given_by": "Sajib Rahman",
+      "kind": "Message taken at counter",
+      "typed_text": "Kanchanpur RS 440 e amar kena jomi theke 6 shotok meye Tuli Rahman ke dan korechi. Dolil 254/2018, 22 January 2018. Ami nije shoi korechi, oi din amar shamnei registry shesh hoy.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-06",
+      "file_id": "U052",
+      "received_on": "2026-12-14",
+      "given_by": "Rima Das",
+      "kind": "Photocopy brought with application",
+      "typed_text": "পূর্বাশা ব্যাংক। পিবি-১৯, রিমা দাস, খালিশপুর এসএ ৭৭২। ৩৩১/২০২০ দলিলের বন্ধকী ২০ শতকের একেবারে পশ্চিমের আট শতক ১৮ জুলাই ২০২৪ তারিখে বন্ধকমুক্ত করা হলো। অবশিষ্ট অংশে বন্ধক বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-11",
+      "file_id": "U053",
+      "received_on": "2026-12-14",
+      "given_by": "Lopa Ahmed",
+      "kind": "Customer photocopy of sale deed",
+      "typed_text": "দুর্গাপুর আরএস ৮৬১, সাফ কবলা ৭৭১/২০১৬। ফরিদ হোসেন নিজ অংশের ১৮ শতক লোপা আহমেদের কাছে বিক্রয় করিলেন। সম্পাদন ৮ জুন, নিবন্ধন ১২ জুন ২০১৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-17",
+      "file_id": "U054",
+      "received_on": "2026-12-14",
+      "given_by": "Jamal Uddin",
+      "kind": "Retired clerk, personal account",
+      "typed_text": "I handled the final entry ending Habib Miah and Farzana Miah’s marriage on 10 January 2010. I saw both collect their divorce certificates. They were divorced when Habib died. I’m not speaking for the office. Neither is a relative and I have no interest in their land or the loan.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-03",
+      "file_id": "U051",
+      "received_on": "2026-12-15",
+      "given_by": "Survey Office (sent straight to the branch)",
+      "kind": "Boundary schedule",
+      "typed_text": "Deed 1440/2004, Kanchanpur RS 440: western 49 decimals on the annexed schedule. Harun’s 11 decimals lie to the east.",
+      "photo": "photos/U5-03.jpg"
+    },
+    {
+      "doc_id": "U5-07",
+      "file_id": "U052",
+      "received_on": "2026-12-15",
+      "given_by": "Bimal Pal",
+      "kind": "Retired clerk’s personal account",
+      "typed_text": "I watched the manager sign the discharge on 18 July 2024 and entered it myself: PB-19, Rima Das, the westernmost eight of the twenty in Khalishpur SA 772. I have retired. I am no relation and have no financial interest in this land or loan.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-12",
+      "file_id": "U053",
+      "received_on": "2026-12-15",
+      "given_by": "Mintu Islam",
+      "kind": "Deed writer’s recollection",
+      "typed_text": "I drew up 771/2016, Farid Hossain to Lopa Ahmed for 18 decimals of Durgapur RS 861. I saw Farid sign on 8 June and was at the counter when registration was completed on 12 June 2016. No kinship or financial interest on my side.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-18",
+      "file_id": "U054",
+      "received_on": "2026-12-15",
+      "given_by": "Borna Saha",
+      "kind": "Neighbour interview",
+      "typed_text": "Ami pasher barir Borna. Habib Miah ar Farzana Miah ke chollish bochhor dhore chini. Ami nije dujonke shami-stri hishebe ek ghore thakte dekhechi Habib er mrityur din porjonto. Talak hoyni. Karo shathe atiyota, taka ba jomir shomporko nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-04",
+      "file_id": "U051",
+      "received_on": "2026-12-16",
+      "given_by": "Renu Akhter",
+      "kind": "Attesting witness interview",
+      "typed_text": "I read the schedule aloud, then saw Sajib Rahman sign gift 254/2018 to his daughter Tuli Rahman for six decimals out of his purchase in Kanchanpur RS 440. I stayed until registration was completed that afternoon, 22 January 2018. Neither family is related to me and I have no money or property at stake.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-08",
+      "file_id": "U052",
+      "received_on": "2026-12-16",
+      "given_by": "Tapan Das",
+      "kind": "Text message",
+      "typed_text": "Rima Das amar chhoto bon. 18 July 2024 ami or sathe Purbasha Bank e gechilam. PB-19 er poshchim pranter 8 shotok manager amar shamne chhere dilen. Bon ekhon shar kinar jonno dhar korbe.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-13",
+      "file_id": "U053",
+      "received_on": "2026-12-16",
+      "given_by": "Sahana Begum",
+      "kind": "First telephone account",
+      "typed_text": "Farid Hossain ke 8 June 2016 shoi korte dekhechi. Durgapur RS 861 er 18 shotok Lopa Ahmed ke bikri, dolil 771. Baro June registry o amar chokher shamne hoy. Karo atiyo na ami, kono labh nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-09",
+      "file_id": "U052",
+      "received_on": "2026-12-17",
+      "given_by": "Civil Court, record room (sent straight to the branch)",
+      "kind": "Order and current status, suit 48/2025",
+      "typed_text": "খালিশপুর এসএ ৭৭২, রিমা দাস। দাগের একেবারে পশ্চিম প্রান্তের ৩ শতক জমি হস্তান্তর বা বন্ধক নিষিদ্ধ। এই ৩ শতকের পুরোটাই দাগের পশ্চিম প্রান্তের ৮ শতকের ভেতর। ৭ মে ২০২৫ তারিখের আদেশ এখনও বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-15",
+      "file_id": "U053",
+      "received_on": "2026-12-17",
+      "given_by": "Lopa Ahmed",
+      "kind": "Photocopy of gift deed",
+      "typed_text": "Gift 519/2020. I, Mina Khatun, give Lopa Ahmed 15 decimals out of the land I bought under sale 220/2019, Durgapur RS 861. Signed and registered 10 February 2020.",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-19",
+      "file_id": "U054",
+      "received_on": "2026-12-17",
+      "given_by": "Branch field assistant",
+      "kind": "Return visit note",
+      "typed_text": "জামাল উদ্দিনের সঙ্গে আজ বাজারে দেখা। তাঁর কথা আবার লিখলাম: হাবিব আর ফারজানার তালাক চূড়ান্ত হয় ১০ জানুয়ারি ২০১০। আর কারও সঙ্গে দেখা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U5-14",
+      "file_id": "U053",
+      "received_on": "2026-12-18",
+      "given_by": "Sahana Begum",
+      "kind": "Second telephone account",
+      "typed_text": "দুর্গাপুরের ৭৭১/২০১৬ দলিল নিয়ে আগের দিন যা বলেছি সব ফিরিয়ে নিচ্ছি। নিজের ডায়রি মেলালাম। ওই মাসে আমি দুর্গাপুরেই ছিলাম না। ফরিদ সই করেছেন কি না, রেজিস্ট্রি হয়েছে কি না, কিছুই জানি না।",
+      "photo": null
+    }
+  ]
+}

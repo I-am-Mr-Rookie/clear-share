@@ -1,0 +1,116 @@
+{
+  "desk_id": "U10",
+  "files": {
+    "U101": {
+      "true_history": "Bimal gave 14 to Sohana by registered gift in 2015 and died with 68 in 2016. His widow Kalpana took 8.5. Nil and Sohana took two thirds and one third of the rest. Nil’s 2016 registered sale to Utpal passed his entire 119/3, less than the 41 written. The alleged 2018 gift from Nil was never made. Sohana’s direct and inherited holdings are unencumbered.",
+      "true_clear_decimals": 33.83,
+      "true_limit": 587000,
+      "low_decimals": 23.92,
+      "high_decimals": 33.83,
+      "low_limit": 414000,
+      "high_limit": 587000,
+      "safe_amount": 414000,
+      "open_claims": [
+        "Did Bimal execute and register the 14-decimal gift to Sohana in 2015?",
+        "Did Nil execute and register the 11-decimal gift to Sohana in 2018?"
+      ],
+      "settled_by": [
+        "U10-01: The direct family register fixes the death and all survivors.",
+        "U10-02: The image names the father as donor before death. Maya supplied this privately.",
+        "U10-03: Sajib only repeated Maya about the first gift.",
+        "U10-04: Sohana, who would gain, alone reports a later gift from her brother.",
+        "U10-16: The registry establishes Nil’s intervening sale of 41, not his recital of sufficient title."
+      ],
+      "traps": [
+        "pre-death-gift",
+        "photo-date",
+        "widow-share",
+        "competing-sales",
+        "conditional-cap",
+        "exact-limit"
+      ],
+      "derivation": "Let G be 14 if Bimal gave, else zero. C = (82 − G) × 7/8. Sohana takes G + C/3; if Nil gave later, add min(11,max(0,2C/3 − 41)). Exact clear decimals (claims in order): NN=287/12; NY=123/4; YN=203/6; YY=203/6. Limit = 1000 × floor(clear × 34700 / 2000); cap safe at 690000."
+    },
+    "U102": {
+      "true_history": "Kamal owned all 62. The court restrained the western 19 in 2023, removed seven in 2024 and left the other 12 restrained. There was no further lifting order in July 2025.",
+      "true_clear_decimals": 50.0,
+      "true_limit": 980000,
+      "low_decimals": 50.0,
+      "high_decimals": 62.0,
+      "low_limit": 980000,
+      "high_limit": 1215000,
+      "safe_amount": 980000,
+      "open_claims": [
+        "Did the court lift the remaining restraint in case 9/23 on 16 July 2025?"
+      ],
+      "settled_by": [
+        "U10-05: Direct court order over the original western 19.",
+        "U10-06: Rupa reports the judge lifting the balance firsthand; she has no stake.",
+        "U10-07: Direct 2024 court amendment excludes seven. The return expressly stops before 2025.",
+        "U10-17: Tuhin independently attended the same hearing, gains nothing and contradicts Rupa."
+      ],
+      "traps": [
+        "part-lifted",
+        "opposite-accounts",
+        "temporal-scope"
+      ],
+      "derivation": "The 2024 variation reduces 19 to 12. Subtract those 12 from 62 unless the claimed later lifting occurred. Exact clear decimals (claims in order): N=50; Y=62. Limit = 1000 × floor(clear × 39200 / 2000); cap safe at 1125000."
+    },
+    "U103": {
+      "true_history": "Lopa mortgaged the southern 16 to Sonali Bank in 2020. In 2022 she registered a gift of a separate northern 18 to her daughter Nitu. The bank discharged the southern security in 2024. Lopa retained 56 free.",
+      "true_clear_decimals": 56.0,
+      "true_limit": 882000,
+      "low_decimals": 56.0,
+      "high_decimals": 56.0,
+      "low_limit": 882000,
+      "high_limit": 882000,
+      "safe_amount": 601000,
+      "open_claims": [],
+      "settled_by": [
+        "U10-08: Registry establishes the original security on the southern 16.",
+        "U10-09: The bank directly confirms discharge of that same security.",
+        "U10-18: Lopa surrenders her own land under the gift, so her firsthand account counts despite kinship and the loan.",
+        "U10-19: A second disinterested firsthand witness confirms the signature and registration."
+      ],
+      "traps": [
+        "giver-loses-land",
+        "two-firsthand",
+        "bank-release",
+        "disjoint",
+        "request-cap"
+      ],
+      "derivation": "74 − 18 gifted − 16 mortgaged + 16 discharged. Exact clear decimals (claims in order): fixed=56. Limit = 1000 × floor(clear × 31500 / 2000); cap safe at 601000."
+    },
+    "U104": {
+      "true_history": "Tarek sold the eastern 47 of SA 391 to Faridul in 2012. That whole survey plot was renumbered RS 512 without division in 2015. Tarek mortgaged a separate western 22 to Sonali Bank in 2019. The H-77 release was spurious; 32 decimals remain clear.",
+      "true_clear_decimals": 32.0,
+      "true_limit": 452000,
+      "low_decimals": 32.0,
+      "high_decimals": 101.0,
+      "low_limit": 452000,
+      "high_limit": 1429000,
+      "safe_amount": 452000,
+      "open_claims": [
+        "Did Tarek register the 2012 sale of the eastern 47 to Faridul?",
+        "Did Sonali Bank release H-77 in May 2023?"
+      ],
+      "settled_by": [
+        "U10-10: The purported purchaser, who gains land, supplied the sale copy.",
+        "U10-11: Nadia supplied a release privately. She is the borrower’s sister and expects repayment.",
+        "U10-12: Direct search of the correct old survey omits 2012.",
+        "U10-13: The survey office establishes the one-to-one renumbering.",
+        "U10-14: The direct mortgage entry covers western land separate from the claimed sale.",
+        "U10-15: Tarek denies selling and supports release; both positions benefit him."
+      ],
+      "traps": [
+        "survey-bridge",
+        "missing-year",
+        "interested-buyer",
+        "family-gain",
+        "private-release"
+      ],
+      "derivation": "101 less 47 if the eastern sale registered, less a separate 22 while H-77 remains live. Exact clear decimals (claims in order): NN=79; NY=101; YN=32; YY=54. Limit = 1000 × floor(clear × 28300 / 2000); cap safe at 770000."
+    }
+  },
+  "events": []
+}

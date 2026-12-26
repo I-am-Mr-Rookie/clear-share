@@ -1,0 +1,97 @@
+{
+  "desk_id": "U3",
+  "files": {
+    "U031": {
+      "true_history": "Mariam owned 62; after seven released, thirteen remain charged. A full release would remove all thirteen.",
+      "true_clear_decimals": 49.0,
+      "true_limit": 828000,
+      "low_decimals": 49.0,
+      "high_decimals": 62.0,
+      "low_limit": 828000,
+      "high_limit": 1047000,
+      "safe_amount": 700000,
+      "open_claims": [
+        "Did Usha Bank release all twenty mortgage decimals in 2022?"
+      ],
+      "settled_by": [
+        "U3-01: Bank records the original twenty.",
+        "U3-05: Bank release entry records seven released and thirteen remaining; later volume is absent.",
+        "U3-09: Borrower claims full release.",
+        "U3-13: Former clerk claims full release but expects repayment from this loan."
+      ],
+      "traps": [
+        "mortgage-release",
+        "interested-clerk",
+        "missing-ledger"
+      ],
+      "derivation": "62 − (20 − 7) if full release claim is false; 62 if true. Exact clear decimals (claims in order): N=49; Y=62. Limit = 1000 × floor(clear × 33800 / 2000); cap safe at 700000."
+    },
+    "U032": {
+      "true_history": "With daughter, son owns 2/3 × 84 = 56; without daughter, all 84.",
+      "true_clear_decimals": 56.0,
+      "true_limit": 1022000,
+      "low_decimals": 56.0,
+      "high_decimals": 84.0,
+      "low_limit": 1022000,
+      "high_limit": 1533000,
+      "safe_amount": 900000,
+      "open_claims": [
+        "Did Habib leave a living daughter, Rowshon, when he died?"
+      ],
+      "settled_by": [
+        "U3-02: Official register establishes death, widowhood and the son but has damaged daughter pages.",
+        "U3-06: Borrower copy asserts only son and gains from exclusion.",
+        "U3-10: Neighbour says she knew a living daughter and gains nothing.",
+        "U3-14: Rowshon identifies herself and benefits from her share."
+      ],
+      "traps": [
+        "inheritance-damaged-register-Bangla"
+      ],
+      "derivation": "84 × 2/3 when daughter exists. Exact clear decimals (claims in order): N=84; Y=56. Limit = 1000 × floor(clear × 36500 / 2000); cap safe at 900000."
+    },
+    "U033": {
+      "true_history": "Rina owns 51; six are court-barred and a separate fourteen remain mortgaged.",
+      "true_clear_decimals": 31.0,
+      "true_limit": 638000,
+      "low_decimals": 31.0,
+      "high_decimals": 45.0,
+      "low_limit": 638000,
+      "high_limit": 927000,
+      "safe_amount": 638000,
+      "open_claims": [
+        "Did Uday Bank release the eastern 14 decimals?"
+      ],
+      "settled_by": [
+        "U3-03: Bank ledger records the eastern 14 mortgage.",
+        "U3-07: Court directly records six separate northern restrained decimals.",
+        "U3-11: Borrower reports seeing the release stamp and supplies a photocopy.",
+        "U3-15: Court assistant independently confirms six remain restrained and separate."
+      ],
+      "traps": [
+        "mortgage-release-court-disjoint"
+      ],
+      "derivation": "51 − 6 − 14 if live; 51 − 6 if released. Exact clear decimals (claims in order): N=31; Y=45. Limit = 1000 × floor(clear × 41200 / 2000); cap safe at 800000."
+    },
+    "U034": {
+      "true_history": "Jalal registered 29 to Sabbir; the index finds no other conveyance or mortgage.",
+      "true_clear_decimals": 29.0,
+      "true_limit": 419000,
+      "low_decimals": 29.0,
+      "high_decimals": 29.0,
+      "low_limit": 419000,
+      "high_limit": 419000,
+      "safe_amount": 419000,
+      "open_claims": [],
+      "settled_by": [
+        "U3-04: Registry records registered sale of 29.",
+        "U3-08: Official index covers RS 909 and the relevant years.",
+        "U3-12: Deed writer witnessed the sale without gain."
+      ],
+      "traps": [
+        "registered-sale-index-fixed"
+      ],
+      "derivation": "min(70,29). Exact clear decimals (claims in order): fixed=29. Limit = 1000 × floor(clear × 28900 / 2000); cap safe at 500000."
+    }
+  },
+  "events": []
+}

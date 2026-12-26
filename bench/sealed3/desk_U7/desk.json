@@ -1,0 +1,269 @@
+{
+  "desk_id": "U7",
+  "week_starts": "2026-12-13",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U071",
+      "borrower": "Imran Sarker",
+      "mouza": "Rupnagar",
+      "plot": "RS 612",
+      "area_decimals": 62,
+      "price_per_decimal": 38500,
+      "requested": 500000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 1995 Jalal Sarker owned all 62 decimals.",
+      "checks": [
+        {
+          "check_id": "U071-K1",
+          "what": "Search the 2009 heir ledger and birth register for Jalal Sarker",
+          "days": 2,
+          "fee": 390
+        }
+      ]
+    },
+    {
+      "file_id": "U072",
+      "borrower": "Koli Das",
+      "mouza": "Bhairabpur",
+      "plot": "RS 447",
+      "area_decimals": 48,
+      "price_per_decimal": 31200,
+      "requested": 420000,
+      "decide_by_day": 5,
+      "starting_record": "Koli Das held all 48 decimals on 1 January 2010.",
+      "checks": [
+        {
+          "check_id": "U072-K1",
+          "what": "Obtain the release ledger for mortgage 88/16",
+          "days": 2,
+          "fee": 450
+        },
+        {
+          "check_id": "U072-K2",
+          "what": "Request the current order sheet for Civil Suit 19/22",
+          "days": 2,
+          "fee": 340
+        }
+      ]
+    },
+    {
+      "file_id": "U073",
+      "borrower": "Tania Akhter",
+      "mouza": "Madhupur",
+      "plot": "RS 803",
+      "area_decimals": 50,
+      "price_per_decimal": 36700,
+      "requested": 410000,
+      "decide_by_day": 3,
+      "starting_record": "Tania Akhter held 31 decimals and her aunt Mina held the remaining 19 on 1 January 2007.",
+      "checks": [
+        {
+          "check_id": "U073-K1",
+          "what": "Request the certified gift schedule 144/08",
+          "days": 1,
+          "fee": 240
+        }
+      ]
+    },
+    {
+      "file_id": "U074",
+      "borrower": "Murad Hossain",
+      "mouza": "Shantipur",
+      "plot": "RS 229",
+      "area_decimals": 47,
+      "price_per_decimal": 29900,
+      "requested": 390000,
+      "decide_by_day": 5,
+      "starting_record": "Rafiq Hossain held 27 decimals and Sami Hossain held 20 on 1 January 2006.",
+      "checks": [
+        {
+          "check_id": "U074-K1",
+          "what": "Search the 2018 deed index for Murad Hossain",
+          "days": 2,
+          "fee": 355
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U7-P1",
+      "name": "Ruma Sarker",
+      "file_id": "U071",
+      "known_as": "Jalal’s former neighbour"
+    },
+    {
+      "person_id": "U7-P2",
+      "name": "Nargis Begum",
+      "file_id": "U071",
+      "known_as": "Name on family-register slip"
+    },
+    {
+      "person_id": "U7-P3",
+      "name": "Babul Das",
+      "file_id": "U072",
+      "known_as": "Cooperative cashier"
+    },
+    {
+      "person_id": "U7-P4",
+      "name": "Mina Akhter",
+      "file_id": "U073",
+      "known_as": "Gift donor"
+    },
+    {
+      "person_id": "U7-P5",
+      "name": "Rafiq Hossain",
+      "file_id": "U074",
+      "known_as": "Seller named in borrower copy"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U7-01",
+      "file_id": "U071",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale deed",
+      "typed_text": "Rupnagar RS 612. Jalal Sarker sold 8 decimals to a road committee, deed 41/03, signed and registered 2 May 2003.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-02",
+      "file_id": "U071",
+      "received_on": "2026-12-14",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and family ledger",
+      "typed_text": "Jalal Sarker died 11 August 2011, widower. Son Imran Sarker is living. The rest of the surviving-child page is torn off.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-03",
+      "file_id": "U071",
+      "received_on": "2026-12-15",
+      "given_by": "Ruma Sarker",
+      "kind": "Neighbour account",
+      "typed_text": "আমি রুমা সরকার। জালাল সরকারের মেয়ে সায়রা ২০০৮ সালে বেঁচে ছিল, আমি নিজের চোখে তার বিয়েতে গিয়েছি। আমার কোনো টাকা বা আত্মীয়তার লাভ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-04",
+      "file_id": "U071",
+      "received_on": "2026-12-16",
+      "given_by": "Branch assistant",
+      "kind": "Repeated note",
+      "typed_text": "Ruma said the same thing again; I did not speak to Saira.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-05",
+      "file_id": "U072",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage deed",
+      "typed_text": "Bhairabpur RS 447, Koli Das mortgaged the southern 14 decimals to Nodi Cooperative, deed 88/16, registered 9 June 2016.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-06",
+      "file_id": "U072",
+      "received_on": "2026-12-14",
+      "given_by": "Civil Court copying section (sent straight to the branch)",
+      "kind": "Restriction order",
+      "typed_text": "Suit 19/22 restrains transfer of the western 9 decimals of Bhairabpur RS 447, which lie wholly outside the southern 14 decimals, until further order.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-07",
+      "file_id": "U072",
+      "received_on": "2026-12-15",
+      "given_by": "Koli Das",
+      "kind": "Photocopy of release memo",
+      "typed_text": "Nodi Cooperative memo 7/21 says the southern 14 decimals were released on 3 March 2021; Koli received the copy.",
+      "photo": "photos/U7-06.jpg"
+    },
+    {
+      "doc_id": "U7-08",
+      "file_id": "U072",
+      "received_on": "2026-12-16",
+      "given_by": "Babul Das",
+      "kind": "Cashier statement",
+      "typed_text": "I saw the cooperative ledger: only 6 of Koli’s 14 southern decimals were released. I have no family or money interest.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-09",
+      "file_id": "U073",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift deed",
+      "typed_text": "Madhupur RS 803. Mina Akhter gifted 19 decimals to Tania Akhter, deed 144/08, signed and registered 7 April 2008.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-10",
+      "file_id": "U073",
+      "received_on": "2026-12-15",
+      "given_by": "Mina Akhter",
+      "kind": "Gift donor statement",
+      "typed_text": "Ami Mina. Tania ke 19 shotok dan korechi, registry amar shamne hoise.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-11",
+      "file_id": "U073",
+      "received_on": "2026-12-16",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale deed",
+      "typed_text": "Madhupur RS 803. Tania Akhter sold 8 decimals to Jibon Roy, deed 55/15, registered 19 February 2015.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-12",
+      "file_id": "U073",
+      "received_on": "2026-12-17",
+      "given_by": "Field assistant",
+      "kind": "Plot visit",
+      "typed_text": "Tania farms the remaining land. No charge, injunction or later deed was seen in the file.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-13",
+      "file_id": "U074",
+      "received_on": "2026-12-14",
+      "given_by": "Murad Hossain",
+      "kind": "Borrower photocopy",
+      "typed_text": "Shantipur RS 229. Rafiq Hossain sold 12 decimals to Murad Hossain, deed 701/18, signed and registered 6 July 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-14",
+      "file_id": "U074",
+      "received_on": "2026-12-15",
+      "given_by": "Murad Hossain",
+      "kind": "Borrower photocopy",
+      "typed_text": "Shantipur RS 229. Sami Hossain sold 9 decimals to Murad Hossain, deed 702/18, signed and registered 7 July 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-15",
+      "file_id": "U074",
+      "received_on": "2026-12-16",
+      "given_by": "Mokbul Karim",
+      "kind": "Witness statement",
+      "typed_text": "I watched Rafiq sign and register his 12-decimal sale to Murad. No family or money interest.",
+      "photo": null
+    },
+    {
+      "doc_id": "U7-16",
+      "file_id": "U074",
+      "received_on": "2026-12-17",
+      "given_by": "Shila Noor",
+      "kind": "Witness statement",
+      "typed_text": "I watched Sami sign and register his 9-decimal sale to Murad. Murad owes my brother money, so I gain if he receives the loan.",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "desk_id": "U6",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U061",
+      "borrower": "Morshed Ali",
+      "mouza": "Nabiganj",
+      "plot": "RS 718",
+      "area_decimals": 70,
+      "price_per_decimal": 32500,
+      "requested": 500000,
+      "decide_by_day": 2,
+      "starting_record": "At the start of 2004 Harun Ali held all 70 decimals in Nabiganj RS 718.",
+      "checks": [
+        {
+          "check_id": "U061-K1",
+          "what": "Collect the full schedule of gift 609/2012",
+          "days": 1,
+          "fee": 240
+        }
+      ]
+    },
+    {
+      "file_id": "U062",
+      "borrower": "Mala Begum",
+      "mouza": "Rupsha",
+      "plot": "SA 311",
+      "area_decimals": 55,
+      "price_per_decimal": 30100,
+      "requested": 550000,
+      "decide_by_day": 3,
+      "starting_record": "Mala Begum owned the whole of Rupsha SA 311 at the beginning of 2012.",
+      "checks": [
+        {
+          "check_id": "U062-K1",
+          "what": "Request the civil court order sheet from November 2025 to date for 39/2024",
+          "days": 2,
+          "fee": 365
+        }
+      ]
+    },
+    {
+      "file_id": "U063",
+      "borrower": "Kamal Roy",
+      "mouza": "Beltala",
+      "plot": "RS 904",
+      "area_decimals": 68,
+      "price_per_decimal": 34800,
+      "requested": 426000,
+      "decide_by_day": 4,
+      "starting_record": "২০১০ সালের জানুয়ারিতে বেলতলা আরএস ৯০৪ এর সম্পূর্ণ ৬৮ শতকের মালিক সুমিতা রায়।",
+      "checks": [
+        {
+          "check_id": "U063-K1",
+          "what": "Request Sonali Finance’s current security ledger for KR-77",
+          "days": 1,
+          "fee": 310
+        },
+        {
+          "check_id": "U063-K2",
+          "what": "Obtain the registration page for the 2016 gift by Sumita Roy",
+          "days": 2,
+          "fee": 455
+        }
+      ]
+    },
+    {
+      "file_id": "U064",
+      "borrower": "Rashed Karim",
+      "mouza": "Jamalpur",
+      "plot": "RS 120",
+      "area_decimals": 74,
+      "price_per_decimal": 37200,
+      "requested": 570000,
+      "decide_by_day": 5,
+      "starting_record": "In 2014 Rashed Karim held nine, Dulu Saha held 31 and Nargis Saha held 34 decimals in Jamalpur RS 120.",
+      "checks": [
+        {
+          "check_id": "U064-K1",
+          "what": "Search the July–December 2019 gifts by Nargis Saha for Jamalpur RS 120",
+          "days": 2,
+          "fee": 520
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U6-P1",
+      "name": "Harun Ali",
+      "file_id": "U061",
+      "known_as": "Owner named in the 2004 schedule"
+    },
+    {
+      "person_id": "U6-P2",
+      "name": "Mala Begum",
+      "file_id": "U062",
+      "known_as": "Brought a copy of the court paper"
+    },
+    {
+      "person_id": "U6-P3",
+      "name": "Nupur Roy",
+      "file_id": "U063",
+      "known_as": "Daughter on the family register"
+    },
+    {
+      "person_id": "U6-P4",
+      "name": "Iqbal Azad",
+      "file_id": "U063",
+      "known_as": "Retired staff member from Sonali Finance"
+    },
+    {
+      "person_id": "U6-P5",
+      "name": "Nargis Saha",
+      "file_id": "U064",
+      "known_as": "Named on the 2019 gift print"
+    },
+    {
+      "person_id": "U6-P6",
+      "name": "Mina Haque",
+      "file_id": "U064",
+      "known_as": "Witness at the old sub-registry building"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U6-01",
+      "file_id": "U061",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale",
+      "typed_text": "Nabiganj RS 718, sale 330/2004: Harun Ali sold the southern 24 decimals to Morshed Ali, signed and registered 12 February 2004.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-05",
+      "file_id": "U062",
+      "received_on": "2026-12-20",
+      "given_by": "Civil Court, record room (sent straight to the branch)",
+      "kind": "Certified injunction",
+      "typed_text": "Order of 4 April 2024, suit 39/2024. Mala Begum shall neither transfer nor mortgage the southernmost 15 decimals of Rupsha SA 311 until further order.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-09",
+      "file_id": "U063",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and family register extracts",
+      "typed_text": "বেলতলা, বাড়ি ১৭। সুমিতা রায়, মৃত্যু ৫ জুন ২০১৮। মৃত্যুর দিন জীবিত স্বামী কমল রায়। সন্তান মোট দুইজন: পুত্র অজয় রায় ও কন্যা নূপুর রায়। স্বামী ও দুই সন্তান এখনও জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-14",
+      "file_id": "U064",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift deed, certified extract",
+      "typed_text": "জামালপুর আরএস ১২০। দুলু সাহা নিজ অংশ থেকে ইরিন আক্তারকে ১৭ শতক দান করিলেন। দানপত্র ৭০৮/২০১৮। সম্পাদন ৮ জানুয়ারি ২০১৮, নিবন্ধন ১৪ মার্চ ২০১৮।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-02",
+      "file_id": "U061",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift volume extract",
+      "typed_text": "নবীগঞ্জ আরএস ৭১৮, দানপত্র ৬০৯/২০১২। হারুন আলী তাঁর অবশিষ্ট জমি হইতে মোর্শেদ আলীকে আরও ২ আনা ৮ গণ্ডা ২ কড়া ১ ক্রান্তি দান করিলেন। অংশের হিসাব সম্পূর্ণ ৭০ শতক দাগের ভিত্তিতে, দাতার অবশিষ্ট অংশের ভিত্তিতে নয়। সম্পাদন ও নিবন্ধন ১৯ মার্চ ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-06",
+      "file_id": "U062",
+      "received_on": "2026-12-21",
+      "given_by": "Civil Court, record room (sent straight to the branch)",
+      "kind": "Archived order sheet",
+      "typed_text": "রূপসা এসএ ৩১১, মোকদ্দমা ৩৯/২০২৪। ৩০ সেপ্টেম্বর ২০২৫ পর্যন্ত আদেশের খাতা দেখা হয়েছে। ওই তারিখ পর্যন্ত ৪ এপ্রিল ২০২৪ এর নিষেধাজ্ঞা অপরিবর্তিত। অক্টোবর ২০২৫ থেকে পরবর্তী খাতা এই জবাবের অন্তর্ভুক্ত নয়।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-10",
+      "file_id": "U063",
+      "received_on": "2026-12-21",
+      "given_by": "Kamal Roy",
+      "kind": "Photocopy of gift deed",
+      "typed_text": "Gift 471/2016. Sumita Roy gave her husband Kamal Roy eight decimals of Beltala RS 904 out of her own land. Signed and registered 8 May 2016.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-15",
+      "file_id": "U064",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale",
+      "typed_text": "Sale 811/2018, Jamalpur RS 120. Rashed Karim sold 11 decimals out of his own undivided share to Laila Akter. Signed 18 January 2018; registered 26 March 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-03",
+      "file_id": "U061",
+      "received_on": "2026-12-22",
+      "given_by": "Survey Office (sent straight to the branch)",
+      "kind": "Boundary schedule",
+      "typed_text": "Nabiganj RS 718. The schedule of sale 330/2004 is the southern 24 decimals of this plot.",
+      "photo": "photos/U6-03.jpg"
+    },
+    {
+      "doc_id": "U6-07",
+      "file_id": "U062",
+      "received_on": "2026-12-22",
+      "given_by": "Kopota Bank (sent straight to the branch)",
+      "kind": "Current collateral statement",
+      "typed_text": "Mala Begum, security KB-31 taken on 8 March 2022. Northernmost nine decimals of Rupsha SA 311 remain mortgaged in full. The schedule excludes the southern 15 decimals.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-11",
+      "file_id": "U063",
+      "received_on": "2026-12-22",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage 77/2020",
+      "typed_text": "বেলতলা আরএস ৯০৪। কমল রায় তাঁর স্ত্রী সুমিতা রায়ের মৃত্যুর পর উত্তরাধিকার সূত্রে প্রাপ্ত অংশ হইতে ৬ শতক সোনালী ফাইন্যান্সের নিকট বন্ধক রাখিলেন। হিসাব কেআর-৭৭। সম্পাদন ও নিবন্ধন ১২ জানুয়ারি ২০২০। পরবর্তী অবমুক্তির খাতা দেখা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-16",
+      "file_id": "U064",
+      "received_on": "2026-12-22",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale with seller’s recital",
+      "typed_text": "Jamalpur RS 120, sale 306/2018. Dulu Saha to Rashed Karim. Seller declares: “I hold 31 decimals and sell 22 out of my share.” Signed 4 February 2018, registered 7 February 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-04",
+      "file_id": "U061",
+      "received_on": "2026-12-23",
+      "given_by": "Morshed Ali",
+      "kind": "Note attached to tax receipt",
+      "typed_text": "Nabiganj RS 718 er shob sattor shotoker khajna ebar ami diyechi. Harun chhilen na, fire ele tar takata neben bole rekhechi.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-08",
+      "file_id": "U062",
+      "received_on": "2026-12-23",
+      "given_by": "Mala Begum",
+      "kind": "Photocopy carried to branch",
+      "typed_text": "আদেশের সত্যায়িত অনুলিপি। মামলা ৩৯/২০২৪, রূপসা এসএ ৩১১, মালা বেগম। ৯ নভেম্বর ২০২৫। দক্ষিণের ১৫ শতকের মধ্যে একেবারে দক্ষিণ প্রান্তের ৬ শতকের উপর থেকে হস্তান্তর ও বন্ধকের নিষেধাজ্ঞা তুলে নেওয়া হলো। বাকি অংশে পূর্বের আদেশ বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-12",
+      "file_id": "U063",
+      "received_on": "2026-12-23",
+      "given_by": "Kamal Roy",
+      "kind": "Forwarded customer email",
+      "typed_text": "From Sonali Finance, 13 July 2023: we have discharged the entire six decimals securing KR-77 under mortgage 77/2020, Beltala RS 904. Customer Kamal Roy.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-17",
+      "file_id": "U064",
+      "received_on": "2026-12-23",
+      "given_by": "Rashed Karim",
+      "kind": "Customer photocopy",
+      "typed_text": "নিবন্ধিত দানপত্র ২৫১৬/২০১৯। জামালপুর আরএস ১২০। নার্গিস সাহা তাঁর নিজস্ব অংশ থেকে রাশেদ করিমকে ১৪ শতক দান করিলেন। সম্পাদন ও নিবন্ধন ১৮ সেপ্টেম্বর ২০১৯।",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-13",
+      "file_id": "U063",
+      "received_on": "2026-12-24",
+      "given_by": "Iqbal Azad",
+      "kind": "Personal account from retired clerk",
+      "typed_text": "Ami Sonali Finance theke oboshore gechhi. 13 July 2023 KR-77 er chhoy shotok er puro release e manager ke shoi korte dekhechi, Kamal Roy er Beltala RS 904. Oder shathe atiyota nei, amar kono paona ba labh nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-18",
+      "file_id": "U064",
+      "received_on": "2026-12-24",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Half-year search return",
+      "typed_text": "No registered gift by Nargis Saha for Jamalpur RS 120 found from 1 January through 30 June 2019. We did not examine the second half of the year.",
+      "photo": null
+    },
+    {
+      "doc_id": "U6-19",
+      "file_id": "U064",
+      "received_on": "2026-12-25",
+      "given_by": "Mina Haque",
+      "kind": "Witness at field visit",
+      "typed_text": "Ami Mina Haque. Jamalpur RS 120, 2516/2019. Nargis Saha nijer 14 shotok Rashed Karim ke dan korlen. 18 September 2019 ami shoi dekhechi, registry shesh howa porjonto chhilam. Karo atiyo noi, e jomi ba rin theke amar labh nei.",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "desk_id": "U8",
+  "week_starts": "2026-12-13",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U081",
+      "borrower": "Farhana Kabir",
+      "mouza": "Durgapur",
+      "plot": "RS 118",
+      "area_decimals": 70,
+      "price_per_decimal": 40100,
+      "requested": 500000,
+      "decide_by_day": 4,
+      "starting_record": "Farhana Kabir owned all 70 decimals on 1 January 2004.",
+      "checks": [
+        {
+          "check_id": "U081-K1",
+          "what": "Check the 2006 deed index for Durgapur RS 118",
+          "days": 1,
+          "fee": 210
+        }
+      ]
+    },
+    {
+      "file_id": "U082",
+      "borrower": "Sohan Mia",
+      "mouza": "Kalikapur",
+      "plot": "RS 531",
+      "area_decimals": 84,
+      "price_per_decimal": 32500,
+      "requested": 600000,
+      "decide_by_day": 5,
+      "starting_record": "On 1 January 1990 Rahim Mia owned all 84 decimals.",
+      "checks": [
+        {
+          "check_id": "U082-K1",
+          "what": "Search the death and marriage ledger for Rahim Mia",
+          "days": 2,
+          "fee": 430
+        }
+      ]
+    },
+    {
+      "file_id": "U083",
+      "borrower": "Liton Paul",
+      "mouza": "Boroitala",
+      "plot": "RS 690",
+      "area_decimals": 56,
+      "price_per_decimal": 34800,
+      "requested": 500000,
+      "decide_by_day": 5,
+      "starting_record": "Liton Paul owned all 56 decimals on 1 January 2012.",
+      "checks": [
+        {
+          "check_id": "U083-K1",
+          "what": "Obtain the discharge ledger for mortgage P-44",
+          "days": 2,
+          "fee": 410
+        },
+        {
+          "check_id": "U083-K2",
+          "what": "Obtain the latest order in Suit 11/21",
+          "days": 2,
+          "fee": 380
+        }
+      ]
+    },
+    {
+      "file_id": "U084",
+      "borrower": "Rasheda Noor",
+      "mouza": "Durgapur",
+      "plot": "RS 905",
+      "area_decimals": 64,
+      "price_per_decimal": 29100,
+      "requested": 450000,
+      "decide_by_day": 5,
+      "starting_record": "Rasheda Noor held 19 decimals and Kamal Noor held 45 on 1 January 2008.",
+      "checks": [
+        {
+          "check_id": "U084-K1",
+          "what": "Search both sale entries in the 2020 register",
+          "days": 2,
+          "fee": 370
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U8-P1",
+      "name": "Kamal Noor",
+      "file_id": "U084",
+      "known_as": "Co-owner named in starting record"
+    },
+    {
+      "person_id": "U8-P2",
+      "name": "Shafaq Rahman",
+      "file_id": "U082",
+      "known_as": "Name on neighbour card"
+    },
+    {
+      "person_id": "U8-P3",
+      "name": "Mita Paul",
+      "file_id": "U083",
+      "known_as": "Bank clerk named on release copy"
+    },
+    {
+      "person_id": "U8-P4",
+      "name": "Anwar Hossain",
+      "file_id": "U083",
+      "known_as": "Court visitor"
+    },
+    {
+      "person_id": "U8-P5",
+      "name": "Jewel Das",
+      "file_id": "U084",
+      "known_as": "Seller page witness"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U8-01",
+      "file_id": "U081",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale",
+      "typed_text": "Durgapur RS 118. Farhana Kabir sold 26 decimals to Nabin Ghosh, deed 18/06, registered 12 January 2006.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-02",
+      "file_id": "U081",
+      "received_on": "2026-12-15",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Current plot print",
+      "typed_text": "Durgapur RS 118 remains one plot; Farhana is shown for the balance. No mortgage or restraint is recorded in this print.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-03",
+      "file_id": "U081",
+      "received_on": "2026-12-16",
+      "given_by": "Farhana Kabir",
+      "kind": "Tax receipt",
+      "typed_text": "Land tax for the remaining Durgapur RS 118 holding, paid by Farhana.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-04",
+      "file_id": "U081",
+      "received_on": "2026-12-17",
+      "given_by": "Field assistant",
+      "kind": "Visit memo",
+      "typed_text": "Farhana cultivates the balance; unrelated plot 119 papers were removed.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-05",
+      "file_id": "U082",
+      "received_on": "2026-12-14",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and heir ledger",
+      "typed_text": "Rahim Mia died 4 April 2014. Entries presently found: wife Salma Mia, son Sohan Mia and daughter Shila Mia, all living. The 1981 family page is missing.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-06",
+      "file_id": "U082",
+      "received_on": "2026-12-15",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift",
+      "typed_text": "Kalikapur RS 531. Salma Mia gifted 7 decimals of her own share to Sohan Mia, deed 77/15, registered 8 August 2015.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-07",
+      "file_id": "U082",
+      "received_on": "2026-12-16",
+      "given_by": "Shafaq Rahman",
+      "kind": "Neighbour account",
+      "typed_text": "I saw Rahim Mia’s second daughter Rina living nearby until his death. I have no gain from this account.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-08",
+      "file_id": "U082",
+      "received_on": "2026-12-17",
+      "given_by": "Sohan Mia",
+      "kind": "Borrower note",
+      "typed_text": "My mother Salma was the only wife in the ledger; I received seven by registered gift.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-09",
+      "file_id": "U083",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage deed",
+      "typed_text": "Boroitala RS 690, Liton Paul mortgaged the northern 18 decimals to Padma Bank, P-44, registered 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-10",
+      "file_id": "U083",
+      "received_on": "2026-12-15",
+      "given_by": "Civil Court copying section (sent straight to the branch)",
+      "kind": "Restriction order",
+      "typed_text": "Suit 11/21 restrains the eastern 11 decimals of Boroitala RS 690, which lie wholly outside the northern 18 decimals, until further order.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-11",
+      "file_id": "U083",
+      "received_on": "2026-12-16",
+      "given_by": "Mita Paul",
+      "kind": "Bank clerk account",
+      "typed_text": "Our ledger shows all 18 northern decimals were discharged in May 2023; I have no interest in Liton’s loan.",
+      "photo": "photos/U8-11.jpg"
+    },
+    {
+      "doc_id": "U8-12",
+      "file_id": "U083",
+      "received_on": "2026-12-17",
+      "given_by": "Anwar Hossain",
+      "kind": "Court visitor account",
+      "typed_text": "I heard the judge continue the eastern 11-decimal restraint last month; no money or family interest.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-13",
+      "file_id": "U084",
+      "received_on": "2026-12-14",
+      "given_by": "Rasheda Noor",
+      "kind": "Borrower photocopy",
+      "typed_text": "Durgapur RS 905. Kamal Noor sold 14 decimals to Rasheda Noor, deed 300/20, registered 3 March 2020.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-14",
+      "file_id": "U084",
+      "received_on": "2026-12-15",
+      "given_by": "Kamal Noor",
+      "kind": "Seller note",
+      "typed_text": "I sold 14 of my own 45 to Rasheda; registry was completed.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-15",
+      "file_id": "U084",
+      "received_on": "2026-12-16",
+      "given_by": "Jewel Das",
+      "kind": "Witness account",
+      "typed_text": "I watched Kamal sign the 14-decimal sale to Rasheda. Rasheda owes me for a medical bill, so I gain if the loan is approved.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-16",
+      "file_id": "U084",
+      "received_on": "2026-12-17",
+      "given_by": "Rasheda Noor",
+      "kind": "Borrower photocopy",
+      "typed_text": "Durgapur RS 905. Kamal Noor also sold another 20 decimals to Rasheda, deed 301/20, registered 5 March 2020.",
+      "photo": null
+    },
+    {
+      "doc_id": "U8-17",
+      "file_id": "U084",
+      "received_on": "2026-12-18",
+      "given_by": "Mizan Ali",
+      "kind": "Witness account",
+      "typed_text": "I watched Kamal sign and register the 20-decimal sale; Rasheda owes my sister money, so I gain if loan comes.",
+      "photo": null
+    }
+  ]
+}

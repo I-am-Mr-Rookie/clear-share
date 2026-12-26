@@ -1,0 +1,114 @@
+{
+  "desk_id": "U6",
+  "files": {
+    "U061": {
+      "true_history": "Harun sold Morshed the southern 24 in 2004. In 2012 he gave Morshed another 583/3840 of the entire plot out of his remaining 46. The gift and purchase were registered. Neither is encumbered.",
+      "true_clear_decimals": 34.63,
+      "true_limit": 562000,
+      "low_decimals": 34.63,
+      "high_decimals": 34.63,
+      "low_limit": 562000,
+      "high_limit": 562000,
+      "safe_amount": 500000,
+      "open_claims": [],
+      "settled_by": [
+        "U6-01: The registry establishes the first 24.",
+        "U6-02: The later registered gift expressly measures the fraction against the entire 70.",
+        "U6-03: The survey schedule locates the original purchase.",
+        "U6-04: Payment of tax for the whole does not convey the residual land."
+      ],
+      "traps": [
+        "legacy-units",
+        "whole-plot",
+        "tax"
+      ],
+      "derivation": "24 + 70 × (2×240 + 8×12 + 2×3 + 1)/3840, which the donor can supply. Exact clear decimals (claims in order): fixed=13297/384. Limit = 1000 × floor(clear × 32500 / 2000); cap safe at 500000."
+    },
+    "U062": {
+      "true_history": "Mala kept title to all 55. The southern 15 were restrained in April 2024 and the northern nine remain mortgaged. Her copy of a purported November 2025 variation was an unsigned draft with a false certification; no variation occurred.",
+      "true_clear_decimals": 31.0,
+      "true_limit": 466000,
+      "low_decimals": 31.0,
+      "high_decimals": 37.0,
+      "low_limit": 466000,
+      "high_limit": 556000,
+      "safe_amount": 466000,
+      "open_claims": [
+        "Did the court lift its restraint on six of the southern 15 on 9 November 2025?"
+      ],
+      "settled_by": [
+        "U6-05: The court issued the original order.",
+        "U6-06: The status reply stops before November 2025.",
+        "U6-07: The bank confirms the live northern security, outside the order.",
+        "U6-08: The only purported variation comes via Mala, not the court."
+      ],
+      "traps": [
+        "court",
+        "time-scope",
+        "partial-variation",
+        "borrower-copy",
+        "disjoint-mortgage"
+      ],
+      "derivation": "Remove the northern nine in all worlds. Deduct 15 in the south, reduced to nine only by the disputed variation. Exact clear decimals (claims in order): N=31; Y=37. Limit = 1000 × floor(clear × 30100 / 2000); cap safe at 550000."
+    },
+    "U063": {
+      "true_history": "Sumita gave her husband Kamal eight by registered gift in 2016 and died holding 60 in 2018. Kamal inherited 15 and their son and daughter took the other 45 in ratio 2:1. Kamal charged six of his inherited share to Sonali Finance. The release print was wrong and the charge persists.",
+      "true_clear_decimals": 17.0,
+      "true_limit": 295000,
+      "low_decimals": 11.0,
+      "high_decimals": 23.0,
+      "low_limit": 191000,
+      "high_limit": 400000,
+      "safe_amount": 191000,
+      "open_claims": [
+        "Did Sumita register the eight-decimal gift to Kamal before her death?",
+        "Did Sonali Finance release all six decimals securing KR-77 in 2023?"
+      ],
+      "settled_by": [
+        "U6-09: Death, marriage and children established by family and death registers.",
+        "U6-10: The gift copy is supplied by the recipient.",
+        "U6-11: Registry confirms a mortgage confined to Kamal’s inherited share, not a release.",
+        "U6-12: The purported release was forwarded by Kamal.",
+        "U6-13: A single retired employee recalls it first-hand, without sending an office record."
+      ],
+      "traps": [
+        "husband",
+        "pre-death-gift",
+        "two-claims",
+        "release",
+        "forwarded-mail"
+      ],
+      "derivation": "Add any gift to one quarter of what remained at death. The inherited share alone covers the six charged in either case. Deduct six unless released. Exact clear decimals (claims in order): NN=11; NY=17; YN=17; YY=23. Limit = 1000 × floor(clear × 34800 / 2000); cap safe at 426000."
+    },
+    "U064": {
+      "true_history": "Dulu held 31 and gave 17 to Irin. Rashed sold 11 to Laila when he had only nine, so she got nine. Dulu then sold 22 to Rashed, passing his remaining 14 despite registering before the gift. Nargis later gave Rashed another 14 by a registered gift. He kept both acquisitions free.",
+      "true_clear_decimals": 28.0,
+      "true_limit": 520000,
+      "low_decimals": 14.0,
+      "high_decimals": 28.0,
+      "low_limit": 260000,
+      "high_limit": 520000,
+      "safe_amount": 260000,
+      "open_claims": [
+        "Did Nargis register her 14-decimal gift to Rashed on 18 September 2019?"
+      ],
+      "settled_by": [
+        "U6-14: Dulu’s earlier signature commits 17 even though it was registered later.",
+        "U6-15: Rashed signed away his initial nine before either incoming transfer.",
+        "U6-16: Dulu’s later sale is capped at 14 despite the recital.",
+        "U6-17: The gift copy comes from Rashed.",
+        "U6-18: The negative search ends in June, before the claimed registration.",
+        "U6-19: A single independent witness saw the September gift."
+      ],
+      "traps": [
+        "execution-order",
+        "oversale",
+        "no-after-acquired-title",
+        "recital",
+        "partial-index"
+      ],
+      "derivation": "9 − min(9,11) + min(22,31 − 17) + 14 if the September gift happened. No later acquisition cures the oversale. Exact clear decimals (claims in order): N=14; Y=28. Limit = 1000 × floor(clear × 37200 / 2000); cap safe at 570000."
+    }
+  },
+  "events": []
+}

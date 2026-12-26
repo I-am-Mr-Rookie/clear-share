@@ -1,0 +1,22 @@
+import argparse,json
+from fractions import Fraction as F
+from itertools import product
+from pathlib import Path
+def case(land,actual,bounds,hist,claims,settled,tags,der): return dict(land=land,actual=actual,bounds=tuple(map(F,bounds)),true_history=hist,open_claims=claims,settled_by=settled,traps=tags.split(),derivation=der)
+cases=[
+case(lambda a:a-26,(),(44,44,44),'Farhana registered a 26-decimal sale from her 70. The balance remains clear.',[],{1:'Registered sale deed.',2:'Land-office plot print.'},'clean-sale','70−26.'),
+case(lambda a,d:7+a*F(7,8)*(F(1,2) if d else F(2,3)),(False,),(F(175,4),56,56),'Rahim died leaving wife Salma, son Sohan and daughter Shila. Salma took one eighth and gifted seven of her own decimals to Sohan. The alleged additional daughter Rina is false; Sohan has 56 clear.', ['Was Rina a second daughter of Rahim who survived him?'], {5:'Death ledger records Salma, Sohan and Shila.',6:'Registered gift records Salma’s seven.',7:'Shafaq gives a firsthand account without gain.'},'inheritance-competing-daughter','Sohan’s share of the 7/8 left after Salma, plus her gift of 7; if Rina exists Sohan gets half the residue.'),
+case(lambda a,r:a-11-(0 if r else 18),(True,),(27,45,45),'Liton held 56. The northern 18 mortgage was released in 2023. A separate eastern 11 court restraint remains active. The bank clerk’s release account is true; the court visitor’s continuation account is true.', ['Were all 18 northern mortgage decimals discharged?'], {9:'Registered mortgage covers northern 18.',10:'Court order covers eastern 11.',11:'Bank clerk says release ledger shows full discharge.',12:'Court visitor says continuation was heard firsthand.'},'release-open-restraint-settled','56−11−18 if unreleased; 56−11 if released. Nobody says the restraint was lifted.'),
+case(lambda a,x,y:19+14*x+20*y,(True,True),(19,53,53),'Rasheda began with 19 and Kamal held 45. Kamal made two registered sales of 14 and 20 to Rasheda; both witnesses have a debt interest and only Kamal speaks without gain, to the 14, so each sale remains open.', ['Did Kamal register the 14-decimal sale?','Did Kamal register the 20-decimal sale?'], {13:'Borrower copy states 14 sale.',14:'Kamal confirms 14.',15:'Jewel witnessed 14 but gains through a debt.',16:'Borrower copy states 20 sale.',17:'Mizan witnessed 20 but gains through his sister.'},'two-sales-debt-interest','19+14 if first claim and +20 if second claim.') ]
+
+def disp(x): return int(x*100+F(1,2))/100
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');a=p.parse_args(); pr=Path(__file__).resolve(); fol=pr.parent.parent/('desk_'+pr.stem); desk=json.loads((fol/'desk.json').read_text(encoding='utf8')); docs={x['doc_id'] for x in desk['documents']}; assert len(docs)==len(desk['documents']); assert all((fol/x['photo']).is_file() for x in desk['documents'] if x['photo']); ids=[f'U{int(pr.stem[1:]):02}{i}' for i in range(1,5)]; fs={x['file_id']:x for x in desk['files']}; assert set(fs)==set(ids); assert all(x['file_id'] in fs for x in desk['documents']+desk['people']); out=fol/'truth.json'; roots={}
+ for key,r in zip(ids,cases):
+  f=fs[key]; area=F(str(f['area_decimals'])); w={bits:r['land'](area,*bits) for bits in product((False,True),repeat=len(r['open_claims']))}; lo,hi=min(w.values()),max(w.values()); actual=w[r['actual']]; assert (lo,hi,actual)==r['bounds'] and all(F(100*x).denominator!=2 for x in w.values()); lim=lambda x:1000*(x*f['price_per_decimal']//2000); trace=[]
+  for no,why in r['settled_by'].items(): assert f'{pr.stem}-{no:02}' in docs; trace.append(f'{pr.stem}-{no:02}: {why}')
+  exact='; '.join((''.join('Y' if b else 'N' for b in bits) or 'fixed')+'='+str(x) for bits,x in w.items()); roots[key]=dict(true_history=r['true_history'],true_clear_decimals=disp(actual),true_limit=lim(actual),low_decimals=disp(lo),high_decimals=disp(hi),low_limit=lim(lo),high_limit=lim(hi),safe_amount=min(f['requested'],lim(lo)),open_claims=r['open_claims'],settled_by=trace,traps=r['traps'],derivation=r['derivation']+' Exact clear decimals: '+exact+f'. Limit=1000 × floor(clear × {f["price_per_decimal"]}/2000); cap safe at {f["requested"]}.')
+ expected={'desk_id':pr.stem,'files':roots,'events':[]}
+ if a.write: out.write_text(json.dumps(expected,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+ assert json.loads(out.read_text(encoding='utf8'))==expected; print(pr.stem,'4 files agree')
+if __name__=='__main__': main()

@@ -1,0 +1,95 @@
+{
+  "desk_id": "U8",
+  "files": {
+    "U081": {
+      "true_history": "Farhana registered a 26-decimal sale from her 70. The balance remains clear.",
+      "true_clear_decimals": 44.0,
+      "true_limit": 882000,
+      "low_decimals": 44.0,
+      "high_decimals": 44.0,
+      "low_limit": 882000,
+      "high_limit": 882000,
+      "safe_amount": 500000,
+      "open_claims": [],
+      "settled_by": [
+        "U8-01: Registered sale deed.",
+        "U8-02: Land-office plot print."
+      ],
+      "traps": [
+        "clean-sale"
+      ],
+      "derivation": "70−26. Exact clear decimals: fixed=44. Limit=1000 × floor(clear × 40100/2000); cap safe at 500000."
+    },
+    "U082": {
+      "true_history": "Rahim died leaving wife Salma, son Sohan and daughter Shila. Salma took one eighth and gifted seven of her own decimals to Sohan. The alleged additional daughter Rina is false; Sohan has 56 clear.",
+      "true_clear_decimals": 56.0,
+      "true_limit": 910000,
+      "low_decimals": 43.75,
+      "high_decimals": 56.0,
+      "low_limit": 710000,
+      "high_limit": 910000,
+      "safe_amount": 600000,
+      "open_claims": [
+        "Was Rina a second daughter of Rahim who survived him?"
+      ],
+      "settled_by": [
+        "U8-05: Death ledger records Salma, Sohan and Shila.",
+        "U8-06: Registered gift records Salma’s seven.",
+        "U8-07: Shafaq gives a firsthand account without gain."
+      ],
+      "traps": [
+        "inheritance-competing-daughter"
+      ],
+      "derivation": "Sohan’s share of the 7/8 left after Salma, plus her gift of 7; if Rina exists Sohan gets half the residue. Exact clear decimals: N=56; Y=175/4. Limit=1000 × floor(clear × 32500/2000); cap safe at 600000."
+    },
+    "U083": {
+      "true_history": "Liton held 56. The northern 18 mortgage was released in 2023. A separate eastern 11 court restraint remains active. The bank clerk’s release account is true; the court visitor’s continuation account is true.",
+      "true_clear_decimals": 45.0,
+      "true_limit": 783000,
+      "low_decimals": 27.0,
+      "high_decimals": 45.0,
+      "low_limit": 469000,
+      "high_limit": 783000,
+      "safe_amount": 469000,
+      "open_claims": [
+        "Were all 18 northern mortgage decimals discharged?"
+      ],
+      "settled_by": [
+        "U8-09: Registered mortgage covers northern 18.",
+        "U8-10: Court order covers eastern 11.",
+        "U8-11: Bank clerk says release ledger shows full discharge.",
+        "U8-12: Court visitor says continuation was heard firsthand."
+      ],
+      "traps": [
+        "release-open-restraint-settled"
+      ],
+      "derivation": "56−11−18 if unreleased; 56−11 if released. Nobody says the restraint was lifted. Exact clear decimals: N=27; Y=45. Limit=1000 × floor(clear × 34800/2000); cap safe at 500000."
+    },
+    "U084": {
+      "true_history": "Rasheda began with 19 and Kamal held 45. Kamal made two registered sales of 14 and 20 to Rasheda; both witnesses have a debt interest and only Kamal speaks without gain, to the 14, so each sale remains open.",
+      "true_clear_decimals": 53.0,
+      "true_limit": 771000,
+      "low_decimals": 19.0,
+      "high_decimals": 53.0,
+      "low_limit": 276000,
+      "high_limit": 771000,
+      "safe_amount": 276000,
+      "open_claims": [
+        "Did Kamal register the 14-decimal sale?",
+        "Did Kamal register the 20-decimal sale?"
+      ],
+      "settled_by": [
+        "U8-13: Borrower copy states 14 sale.",
+        "U8-14: Kamal confirms 14.",
+        "U8-15: Jewel witnessed 14 but gains through a debt.",
+        "U8-16: Borrower copy states 20 sale.",
+        "U8-17: Mizan witnessed 20 but gains through his sister."
+      ],
+      "traps": [
+        "two-sales-debt-interest"
+      ],
+      "derivation": "19+14 if first claim and +20 if second claim. Exact clear decimals: NN=19; NY=39; YN=33; YY=53. Limit=1000 × floor(clear × 29100/2000); cap safe at 450000."
+    }
+  },
+  "events": []
+}

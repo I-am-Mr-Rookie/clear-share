@@ -1,0 +1,299 @@
+{
+  "desk_id": "U2",
+  "week_starts": "2026-12-06",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U021",
+      "borrower": "Rashida Begum",
+      "mouza": "Charghat",
+      "plot": "RS 240",
+      "area_decimals": 61,
+      "price_per_decimal": 31200,
+      "requested": 684000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 January 2005 Hasina Akter held 43 decimals and Kamrul Basak held the other 18.",
+      "checks": [
+        {
+          "check_id": "U021-K1",
+          "what": "Request the complete registry leaf for Charghat deed 2803/2013 with all seller signatures",
+          "days": 2,
+          "fee": 420
+        }
+      ]
+    },
+    {
+      "file_id": "U022",
+      "borrower": "Kamal Uddin",
+      "mouza": "Beltola",
+      "plot": "RS 919",
+      "area_decimals": 48,
+      "price_per_decimal": 36700,
+      "requested": 550000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 2007 Kamal Uddin owned 19 decimals and Latif Miah owned 29.",
+      "checks": [
+        {
+          "check_id": "U022-K1",
+          "what": "Get the February 2012 registration volume for Beltola RS 919, seller Latif Miah",
+          "days": 2,
+          "fee": 460
+        },
+        {
+          "check_id": "U022-K2",
+          "what": "Ask for the 2011 registration index under Kiran Pal instead of the seller",
+          "days": 1,
+          "fee": 210
+        }
+      ]
+    },
+    {
+      "file_id": "U023",
+      "borrower": "Rina Saha",
+      "mouza": "Beltola",
+      "plot": "RS 455",
+      "area_decimals": 72,
+      "price_per_decimal": 28900,
+      "requested": 795000,
+      "decide_by_day": 5,
+      "starting_record": "Rina Saha owned all 72 decimals in 2016.",
+      "checks": [
+        {
+          "check_id": "U023-K1",
+          "what": "Obtain the August 2023 release ledger for mortgage B-391 at Beltola Cooperative Bank",
+          "days": 2,
+          "fee": 480
+        },
+        {
+          "check_id": "U023-K2",
+          "what": "Check the June 2019 sale entry for Beltola RS 455 under deed 698/2019",
+          "days": 2,
+          "fee": 415
+        }
+      ]
+    },
+    {
+      "file_id": "U024",
+      "borrower": "Nobin Mia",
+      "mouza": "Charghat",
+      "plot": "RS 880",
+      "area_decimals": 59,
+      "price_per_decimal": 42500,
+      "requested": 289000,
+      "decide_by_day": 4,
+      "starting_record": "Nobin Mia owned all 59 decimals in 2003.",
+      "checks": [
+        {
+          "check_id": "U024-K1",
+          "what": "Request certified copies of 2006 and 2009 deeds",
+          "days": 1,
+          "fee": 280
+        },
+        {
+          "check_id": "U024-K2",
+          "what": "Search the 2014 deed book omitted from the index reply",
+          "days": 2,
+          "fee": 440
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U2-P1",
+      "name": "Kamrul Basak",
+      "file_id": "U021",
+      "known_as": "Mobile number on second signature line"
+    },
+    {
+      "person_id": "U2-P2",
+      "name": "Latif Miah",
+      "file_id": "U022",
+      "known_as": "Seller named on the January 2012 deed"
+    },
+    {
+      "person_id": "U2-P3",
+      "name": "Sajeda Noor",
+      "file_id": "U022",
+      "known_as": "Neighbour who accompanied Kiran Pal"
+    },
+    {
+      "person_id": "U2-P4",
+      "name": "Jamal Saha",
+      "file_id": "U023",
+      "known_as": "Visitor with a copy of a 2019 sale"
+    },
+    {
+      "person_id": "U2-P5",
+      "name": "Farid Ali",
+      "file_id": "U024",
+      "known_as": "Buyer on the earlier Charghat deed"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U2-01",
+      "file_id": "U021",
+      "received_on": "2026-11-28",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale deed",
+      "typed_text": "চরঘাট আরএস দাগ ২৪০। হাসিনা আক্তার নিজ অংশ থেকে রাশিদা বেগমকে ৩৪ শতক বিক্রি করিলেন। দলিল ১৪৯৭। সম্পাদন ২৬ এপ্রিল ২০১১, নিবন্ধন ৫ মে ২০১১।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-02",
+      "file_id": "U022",
+      "received_on": "2026-11-28",
+      "given_by": "Beltola Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered deed",
+      "typed_text": "Beltola RS 919, sale 183/12. Latif Miah to Kamal Uddin, 15 decimals. Signed 6 January 2012; registered 11 January 2012. Seller’s recital: “My 29 decimals stand unsold and I have full power to sell.”",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-03",
+      "file_id": "U023",
+      "received_on": "2026-11-28",
+      "given_by": "Beltola Cooperative Bank (sent straight to the branch)",
+      "kind": "Mortgage intake page",
+      "typed_text": "Security intake book, 14 March 2019. B-391, Rina Saha. We took a mortgage on the western 24 decimals of Beltola RS 455. The intake book does not record subsequent releases.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-04",
+      "file_id": "U024",
+      "received_on": "2026-11-28",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered deeds",
+      "typed_text": "চরঘাট আরএস ৮৮০, বিক্রেতা নবীন মিয়া। সাফ কবলা ১৭৬৪, ফরিদ আলীকে ২১ শতক, সম্পাদন ও নিবন্ধন ১১ মে ২০০৬। সাফ কবলা ২৯১৬, ফারজানা বেগমকে ২৫ শতক, সম্পাদন ১২ আগস্ট ও নিবন্ধন ১৭ আগস্ট ২০০৯।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-05",
+      "file_id": "U021",
+      "received_on": "2026-11-29",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Partial index search",
+      "typed_text": "Search under Hasina Akter, Charghat RS 240. Sale 1497 of 2011 found. No sale in 2012 or 2014. The 2013 index was not included in the bundle sent for search.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-06",
+      "file_id": "U022",
+      "received_on": "2026-11-29",
+      "given_by": "Beltola Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search return",
+      "typed_text": "বেলতলা আরএস ৯১৯। বিক্রেতা লতিফ মিয়া। সূচি নিবন্ধনের তারিখ অনুসারে সাজানো, সম্পাদনের তারিখ অনুসারে নয়। ১ জানুয়ারি ২০১১ থেকে ৩১ জানুয়ারি ২০১২ পর্যন্ত একটিই বিক্রয়, দলিল ১৮৩/১২। ফেব্রুয়ারি ২০১২ দেখা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-07",
+      "file_id": "U023",
+      "received_on": "2026-11-29",
+      "given_by": "Beltola Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search return",
+      "typed_text": "Beltola RS 455, vendor Rina Saha. No sales registered in January–May 2019 or July–December 2019. June supplement held at the district office and not searched.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-08",
+      "file_id": "U024",
+      "received_on": "2026-11-29",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index gap",
+      "typed_text": "Nobin Mia, Charghat RS 880. Annual sale index volumes checked for 2006, 2009 and 2015. Sales 1764 and 2916 found. No 2014 volume supplied for this index run.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-09",
+      "file_id": "U021",
+      "received_on": "2026-11-29",
+      "given_by": "Rashida Begum",
+      "kind": "Photocopy of registered sale handed in by the applicant",
+      "typed_text": "সাফ কবলা ২৮০৩/২০১৩। চরঘাট আরএস ২৪০। ক্রেতা রাশিদা বেগম। ১ম বিক্রেতা হাসিনা আক্তার নিজ অংশ থেকে ১৮ শতক, ২য় বিক্রেতা কামরুল বসাক নিজ অংশ থেকে ৭ শতক বিক্রি করিলেন। উভয় বিক্রেতার স্বাক্ষর ৯ সেপ্টেম্বর ২০১৩। নিবন্ধন ১২ সেপ্টেম্বর ২০১৩।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-10",
+      "file_id": "U022",
+      "received_on": "2026-11-30",
+      "given_by": "Sajeda Noor",
+      "kind": "First-hand statement",
+      "typed_text": "Beltola RS 919, 21 shotok. Latif Miah 22 December 2011 amar shamne Kiran Pal er kache bikrir dolile shoi koren. Ami doliler sakhi. 6 February 2012 abar oder sathe giye oi dolil registry hote dekhi. Ami karo atmiya na, kono taka ba jomi pabo na.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-11",
+      "file_id": "U023",
+      "received_on": "2026-11-30",
+      "given_by": "Jamal Saha",
+      "kind": "Copy brought by the buyer",
+      "typed_text": "বেলতলা সাব-রেজিস্ট্রি অফিস। সাফ কবলা নং ৬৯৮/২০১৯। মৌজা বেলতলা  |  আরএস দাগ ৪৫৫। বিক্রেতা : রিনা সাহা     ক্রেতা : জামাল সাহা। বিক্রিত জমি : পূর্ব প্রান্তের ১৮ শতক। সম্পাদন : ২১ জুন ২০১৯   নিবন্ধন : ২৫ জুন ২০১৯।",
+      "photo": "photos/U2-11.jpg"
+    },
+    {
+      "doc_id": "U2-12",
+      "file_id": "U024",
+      "received_on": "2026-11-30",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale deed",
+      "typed_text": "Certified book entry 398/2014, Charghat RS 880. Nobin Mia sells 20 decimals to Nahar Bibi. Signed 3 February 2014, registered 9 February 2014. This extract is from the deed book itself.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-13",
+      "file_id": "U021",
+      "received_on": "2026-11-30",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "SA sale index only",
+      "typed_text": "কামরুল বসাকের নামে চরঘাট এসএ দাগ ২৪০ এর ২০১৩ সালের বিক্রয় সূচিতে কোনো দলিল নেই। এই অনুসন্ধান কেবল এসএ জরিপে। চরঘাটের আরএস ২৪০ আলাদা জমি, তা দেখা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-14",
+      "file_id": "U024",
+      "received_on": "2026-11-30",
+      "given_by": "Charghat Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift",
+      "typed_text": "দানপত্র ১১৭/২০১৬। চরঘাট আরএস ৮৮০। ফরিদ আলী তাঁর ক্রয়কৃত অংশ থেকে ৬ শতক নবীন মিয়াকে দান করিলেন। সম্পাদন ১৩ জানুয়ারি ২০১৬, নিবন্ধন ১৭ জানুয়ারি ২০১৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-15",
+      "file_id": "U021",
+      "received_on": "2026-12-01",
+      "given_by": "Kamrul Basak",
+      "kind": "Counter interview",
+      "typed_text": "Dui nombor line-e amar naam diyeche kintu ami Rashida Begum ke ek shotok o bechi nai. 2803/2013 dolile ami shoi kori nai. Hasina Akter er byapar ami jani na.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-16",
+      "file_id": "U022",
+      "received_on": "2026-12-01",
+      "given_by": "Branch field assistant",
+      "kind": "Visit report",
+      "typed_text": "সাজেদা নূর বললেন, কিরণ পালের দলিল ডিসেম্বরে সই হলেও নিবন্ধন হয় পরের ফেব্রুয়ারিতে। আমি তাঁর কথাই লিখছি, দলিল দেখিনি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-17",
+      "file_id": "U023",
+      "received_on": "2026-12-01",
+      "given_by": "Rina Saha",
+      "kind": "Release letter, copy delivered by applicant",
+      "typed_text": "Beltola Cooperative Bank. Release 71, 23 August 2023. Mortgage B-391, Rina Saha, Beltola RS 455: we release all of the western 24 decimals from our mortgage with immediate effect.",
+      "photo": null
+    },
+    {
+      "doc_id": "U2-18",
+      "file_id": "U024",
+      "received_on": "2026-12-01",
+      "given_by": "Nahar Bibi",
+      "kind": "Voice message",
+      "typed_text": "Amar 2014 saler dolile 20 shotok lekha. Pore Farid Ali ja ferot dilo, amar dharona oitao amar pawna. Nobin Mia er sathe pore ar kono dolil kori nai.",
+      "photo": null
+    }
+  ]
+}

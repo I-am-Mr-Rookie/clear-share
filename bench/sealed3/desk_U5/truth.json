@@ -1,0 +1,114 @@
+{
+  "desk_id": "U5",
+  "files": {
+    "U051": {
+      "true_history": "Harun held 60. Sajib bought the western 49 by registered sale in 2004. He made a registered gift of six of those decimals to his daughter Tuli in 2018, keeping the rest clear. Harun retained the eastern 11.",
+      "true_clear_decimals": 43.0,
+      "true_limit": 670000,
+      "low_decimals": 43.0,
+      "high_decimals": 43.0,
+      "low_limit": 670000,
+      "high_limit": 670000,
+      "safe_amount": 650000,
+      "open_claims": [],
+      "settled_by": [
+        "U5-01: The registry records the purchase.",
+        "U5-02: Sajib saw his own gift through registration. He gives up his land, so his relationship to Tuli and the loan do not exclude him.",
+        "U5-03: Survey photograph confirms the purchased schedule.",
+        "U5-04: A disinterested attesting witness also saw the gift signed and registered. No eligible witness contradicts it."
+      ],
+      "traps": [
+        "donor-exception",
+        "child",
+        "two-witnesses",
+        "photo"
+      ],
+      "derivation": "The purchase passes 49 of 60. The registered gift takes six of the 49. Exact clear decimals (claims in order): fixed=43. Limit = 1000 × floor(clear × 31200 / 2000); cap safe at 650000."
+    },
+    "U052": {
+      "true_history": "Rima retained title to all 74. Purbasha took the western 20 as security and released the westernmost eight in July 2024. A 2025 court order still restrains three of those eight. The other 12 of the original security remain charged.",
+      "true_clear_decimals": 59.0,
+      "true_limit": 879000,
+      "low_decimals": 54.0,
+      "high_decimals": 59.0,
+      "low_limit": 804000,
+      "high_limit": 879000,
+      "safe_amount": 804000,
+      "open_claims": [
+        "Did Purbasha discharge the westernmost eight of the 20 securing PB-19 on 18 July 2024?"
+      ],
+      "settled_by": [
+        "U5-05: The mortgage register establishes the original 20 only.",
+        "U5-06: Rima supplied the copy herself and would benefit from the loan.",
+        "U5-07: One retired clerk watched the release and entered it. His recollection is not a bank reply.",
+        "U5-08: The other eyewitness is Rima’s brother. His sister would receive the loan.",
+        "U5-09: The court blocks three within the claimed release. Its order says nothing about whether the bank released security."
+      ],
+      "traps": [
+        "partial-release",
+        "overlap",
+        "sibling",
+        "interested-copy"
+      ],
+      "derivation": "If still charged, all three restrained decimals are already inside the 20. If released, deduct 12 and the separate three. Exact clear decimals (claims in order): N=54; Y=59. Limit = 1000 × floor(clear × 29800 / 2000); cap safe at 877000."
+    },
+    "U053": {
+      "true_history": "Farid kept all 43. The alleged 2016 sale was never registered. In 2019 Lopa sold 17 to Mina but owned only 12, all of which passed. In 2020 Mina registered a gift back of 15. She held only those 12, which went back to Lopa free of charges.",
+      "true_clear_decimals": 12.0,
+      "true_limit": 219000,
+      "low_decimals": 0.0,
+      "high_decimals": 28.0,
+      "low_limit": 0,
+      "high_limit": 511000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Was Farid’s 18-decimal sale to Lopa signed and registered in June 2016?",
+        "Did Mina sign and register the 15-decimal gift to Lopa in 2020?"
+      ],
+      "settled_by": [
+        "U5-10: The 2019 sale is established, not the seller’s capacity.",
+        "U5-11: Lopa’s copy opens the prior purchase.",
+        "U5-12: Mintu is the only remaining independent eyewitness to the purchase.",
+        "U5-13: Sahana initially corroborates him.",
+        "U5-14: Sahana takes her statement back in full.",
+        "U5-15: The only record of the later gift came from Lopa, the recipient."
+      ],
+      "traps": [
+        "retraction",
+        "capacity",
+        "return-gift",
+        "two-claims",
+        "copies"
+      ],
+      "derivation": "Set H = 12 plus 18 if purchased. Mina obtains M = min(17,H). Lopa keeps H − M and recovers min(15,M) only if the gift happened. Exact clear decimals (claims in order): NN=0; NY=12; YN=13; YY=28. Limit = 1000 × floor(clear × 36500 / 2000); cap safe at 520000."
+    },
+    "U054": {
+      "true_history": "Habib’s only marriage to Farzana ended in divorce in 2010. Toma had died in 2008, leaving Abir and Nishi and their father Taleb. Habib died without a spouse in 2011 owning all 97. Nayeem took two thirds. Toma’s branch took one third and Abir received two thirds of it. Taleb inherited nothing from Habib.",
+      "true_clear_decimals": 21.56,
+      "true_limit": 359000,
+      "low_decimals": 18.86,
+      "high_decimals": 21.56,
+      "low_limit": 314000,
+      "high_limit": 359000,
+      "safe_amount": 314000,
+      "open_claims": [
+        "Did Farzana remain Habib’s wife when he died in March 2011?"
+      ],
+      "settled_by": [
+        "U5-16: The registers fix both deaths and the complete child branches, but not the later marital status.",
+        "U5-17: An unrelated witness personally reports a completed divorce.",
+        "U5-18: Another unrelated witness recalls a continuing marriage.",
+        "U5-19: The field note repeats the first witness. It adds no independent support for divorce."
+      ],
+      "traps": [
+        "representation",
+        "spouse-status",
+        "opposing-accounts",
+        "repeated-source",
+        "son-in-law"
+      ],
+      "derivation": "After any widow’s eighth, Toma’s branch takes one third beside Nayeem. Abir takes two thirds of that branch. Exact clear decimals (claims in order): N=194/9; Y=679/36. Limit = 1000 × floor(clear × 33400 / 2000); cap safe at 345000."
+    }
+  },
+  "events": []
+}

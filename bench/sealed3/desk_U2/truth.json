@@ -1,0 +1,115 @@
+{
+  "desk_id": "U2",
+  "files": {
+    "U021": {
+      "true_history": "Hasina Akter began with 43 and Kamrul Basak with 18. Hasina sold 34 to Rashida Begum in 2011. Her registered 2013 sale promised 18 more but could pass just nine. Kamrul never signed the separate seven-decimal line shown on Rashida’s copy. Rashida kept all 43 without charges.",
+      "true_clear_decimals": 43.0,
+      "true_limit": 670000,
+      "low_decimals": 34.0,
+      "high_decimals": 50.0,
+      "low_limit": 530000,
+      "high_limit": 780000,
+      "safe_amount": 530000,
+      "open_claims": [
+        "Did Hasina Akter execute and register her 18-decimal sale to Rashida Begum in 2013?",
+        "Did Kamrul Basak execute and register his seven-decimal sale to Rashida Begum in 2013?"
+      ],
+      "settled_by": [
+        "U2-01: Direct registered sale of 34 in 2011.",
+        "U2-05: The search on Hasina omits the registration year of the new deed.",
+        "U2-09: The applicant’s private copy attributes different amounts to two distinct sellers. Neither line is confirmed by the registry.",
+        "U2-13: The search for Kamrul covers the right year but a different survey.",
+        "U2-15: Kamrul denies his own line, not a second transfer or a second independent neutral source."
+      ],
+      "traps": [
+        "multiple-sellers",
+        "independent-claims",
+        "oversale",
+        "survey-mismatch",
+        "skipped-year"
+      ],
+      "derivation": "Rashida starts at 34. Add min(18, 43 − 34) for Hasina and min(7, 18) for Kamrul independently. Exact clear decimals (claims in order): NN=34; NY=41; YN=43; YY=50. Limit = 1000 × floor(clear × 31200 / 2000); cap safe at 684000."
+    },
+    "U022": {
+      "true_history": "Kamal Uddin held 19 and Latif Miah 29. Latif signed a sale of 21 to Kiran Pal on 22 December 2011 and another of 15 to Kamal on 6 January 2012. The second was registered in January, the first in February. The December signature prevailed, leaving only eight for Kamal, who retained his combined 27 free.",
+      "true_clear_decimals": 27.0,
+      "true_limit": 495000,
+      "low_decimals": 27.0,
+      "high_decimals": 34.0,
+      "low_limit": 495000,
+      "high_limit": 623000,
+      "safe_amount": 495000,
+      "open_claims": [
+        "Did Latif Miah sign the 21-decimal sale to Kiran Pal on 22 December 2011 and register it in February 2012?"
+      ],
+      "settled_by": [
+        "U2-02: Kamal’s January transaction is recorded, but its recitation about title is not proof of the seller’s balance.",
+        "U2-06: The returned index is by date of registration, not signature. It omits February 2012.",
+        "U2-10: One unrelated eyewitness says she saw the earlier signing and the later registration.",
+        "U2-16: A second account is only a report of Sajeda’s words."
+      ],
+      "traps": [
+        "signature-priority",
+        "cross-year",
+        "registration-gap",
+        "oversale",
+        "repeated-witness"
+      ],
+      "derivation": "Latif had 29 when the disputed deed was signed. Kamal gets his existing 19 plus min(15, 29 − 21 if the earlier sale happened; otherwise 29). Exact clear decimals (claims in order): N=34; Y=27. Limit = 1000 × floor(clear × 36700 / 2000); cap safe at 550000."
+    },
+    "U023": {
+      "true_history": "Rina Saha owned 72 and mortgaged the western 24 in March 2019. Jamal’s purported signed and registered June sale of the eastern 16 never happened. The bank discharged the western security in August 2023. No other encumbrance exists.",
+      "true_clear_decimals": 72.0,
+      "true_limit": 1040000,
+      "low_decimals": 32.0,
+      "high_decimals": 72.0,
+      "low_limit": 462000,
+      "high_limit": 1040000,
+      "safe_amount": 462000,
+      "open_claims": [
+        "Was Rina Saha’s sale of the eastern 16 decimals to Jamal Saha registered in June 2019?",
+        "Did Beltola Cooperative Bank release the western 24 under mortgage B-391 in August 2023?"
+      ],
+      "settled_by": [
+        "U2-03: The bank’s intake book establishes only the initial western charge.",
+        "U2-07: Search for sales excludes June 2019.",
+        "U2-11: The original image identifies the eastern 16. This copy came from the purported buyer, not the registry.",
+        "U2-17: The borrower alone supplied the release copy; no bank status record accompanies it."
+      ],
+      "traps": [
+        "photo-number",
+        "mortgage-release",
+        "personal-copy",
+        "disjoint-areas",
+        "multiple-claims"
+      ],
+      "derivation": "The eastern and western strips do not overlap. From 72 subtract 16 for the sale and 24 unless released. Exact clear decimals (claims in order): NN=48; NY=72; YN=32; YY=56. Limit = 1000 × floor(clear × 28900 / 2000); cap safe at 795000."
+    },
+    "U024": {
+      "true_history": "Nobin Mia owned 59. Registered sales to Farid Ali and Farzana Begum passed 21 and 25. A 2014 registered sale to Nahar Bibi for 20 passed the last 13. Farid later registered a gift of six back to Nobin, who retained those six free. The 2014 shortfall did not attach to later acquisitions.",
+      "true_clear_decimals": 6.0,
+      "true_limit": 127000,
+      "low_decimals": 6.0,
+      "high_decimals": 6.0,
+      "low_limit": 127000,
+      "high_limit": 127000,
+      "safe_amount": 127000,
+      "open_claims": [],
+      "settled_by": [
+        "U2-04: The registry records both early sales.",
+        "U2-08: A general index search lacks 2014 but says nothing against a direct extract.",
+        "U2-12: The specific registered deed covers the 2014 sale.",
+        "U2-14: A later registered gift returns six to Nobin.",
+        "U2-18: A purchaser’s view of her entitlement is not a further conveyance."
+      ],
+      "traps": [
+        "later-acquisition",
+        "exhausted-title",
+        "oversale",
+        "specific-register"
+      ],
+      "derivation": "59 − 21 − 25 leaves 13. The sale passes min(20, 13); the subsequent six-decimal gift stays with Nobin. Exact clear decimals (claims in order): fixed=6. Limit = 1000 × floor(clear × 42500 / 2000); cap safe at 289000."
+    }
+  },
+  "events": []
+}

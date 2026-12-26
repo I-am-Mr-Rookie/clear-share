@@ -1,0 +1,299 @@
+{
+  "desk_id": "U9",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U091",
+      "borrower": "Ayesha Rahman",
+      "mouza": "Kalikapur",
+      "plot": "RS 614",
+      "area_decimals": 92,
+      "price_per_decimal": 32600,
+      "requested": 480000,
+      "decide_by_day": 5,
+      "starting_record": "Harun Rahman owned the whole plot in 2004.",
+      "checks": [
+        {
+          "check_id": "U091-K1",
+          "what": "Read the missing birth-register pages for Harun Rahman’s children",
+          "days": 2,
+          "fee": 430
+        },
+        {
+          "check_id": "U091-K2",
+          "what": "Obtain the current mortgage ledger for security Q-44",
+          "days": 1,
+          "fee": 260
+        }
+      ]
+    },
+    {
+      "file_id": "U092",
+      "borrower": "Basir Uddin",
+      "mouza": "Dhopakhali",
+      "plot": "RS 209",
+      "area_decimals": 70,
+      "price_per_decimal": 41800,
+      "requested": 710000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 July 2012 Basir Uddin owned 20 decimals, Karim Ali owned 13 and Jalal Ali owned the other 37.",
+      "checks": [
+        {
+          "check_id": "U092-K1",
+          "what": "Inspect both execution endorsements of sale 811/2018 to Basir Uddin",
+          "days": 2,
+          "fee": 510
+        }
+      ]
+    },
+    {
+      "file_id": "U093",
+      "borrower": "Momtaz Yasmin",
+      "mouza": "Baliadanga",
+      "plot": "RS 881",
+      "area_decimals": 55,
+      "price_per_decimal": 28900,
+      "requested": 392000,
+      "decide_by_day": 3,
+      "starting_record": "Momtaz Yasmin held the entire plot on 9 April 2018.",
+      "checks": [
+        {
+          "check_id": "U093-K1",
+          "what": "Request the court status sheet for injunction 12/24",
+          "days": 1,
+          "fee": 240
+        }
+      ]
+    },
+    {
+      "file_id": "U094",
+      "borrower": "Rokon Mia",
+      "mouza": "Charpara",
+      "plot": "RS 477",
+      "area_decimals": 96,
+      "price_per_decimal": 30400,
+      "requested": 1180000,
+      "decide_by_day": 5,
+      "starting_record": "Rokon Mia owned all 96 decimals in 2009.",
+      "checks": [
+        {
+          "check_id": "U094-K1",
+          "what": "Call the redemption register for mortgage L-18",
+          "days": 2,
+          "fee": 380
+        },
+        {
+          "check_id": "U094-K2",
+          "what": "Obtain the latest order in court case 44/21",
+          "days": 2,
+          "fee": 420
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U9-P1",
+      "name": "Milon Sarker",
+      "file_id": "U091",
+      "known_as": "Neighbour who kept a nursery beside Harun’s house"
+    },
+    {
+      "person_id": "U9-P2",
+      "name": "Rina Begum",
+      "file_id": "U091",
+      "known_as": "Retired midwife at the old clinic"
+    },
+    {
+      "person_id": "U9-P3",
+      "name": "Sajjad Karim",
+      "file_id": "U092",
+      "known_as": "Read the sale copy at Basir’s request"
+    },
+    {
+      "person_id": "U9-P4",
+      "name": "Hasina Akter",
+      "file_id": "U094",
+      "known_as": "Brought a copy of a bank schedule"
+    },
+    {
+      "person_id": "U9-P5",
+      "name": "Mofazzel Haque",
+      "file_id": "U094",
+      "known_as": "Court clerk’s former assistant"
+    },
+    {
+      "person_id": "U9-P6",
+      "name": "Jalal Ali",
+      "file_id": "U092",
+      "known_as": "Phone number in the second schedule"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U9-01",
+      "file_id": "U091",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death entry and child index",
+      "typed_text": "কালিকাপুর, খানা ৪১। হারুন রহমানের মৃত্যু ১৭ মে ২০১৯। স্ত্রী সালমা রহমান, পুত্র রাফি রহমান ও কন্যা আয়েশা রহমান জীবিত। ১৯৮৮ সালের সন্তানসূচির পাতা নষ্ট, ওই বছরে আর কোনো সন্তান জন্মেছিল কি না এই নথি থেকে বলা যাচ্ছে না। অন্য সব বছরের পাতা দেখা হয়েছে।",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-04",
+      "file_id": "U091",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage entry 9120",
+      "typed_text": "Registered 8 November 2021, Kalikapur RS 614. Ayesha Rahman mortgages 12 undivided decimals from her inherited share to Padma Bank, loan Q-44.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-06",
+      "file_id": "U092",
+      "received_on": "2026-12-20",
+      "given_by": "Basir Uddin",
+      "kind": "Sale 811/2018, buyer’s photocopy",
+      "typed_text": "মৌজা ধোপাখালি, আরএস দাগ ২০৯। ক্রেতা বসির উদ্দিন। ক তফসিল: করিম আলী নিজ অংশ হইতে ১৪ শতক বিক্রয় করিলেন। খ তফসিল: জালাল আলী নিজ অংশ হইতে ১২ শতক বিক্রয় করিলেন। উভয় বিক্রেতার সম্পাদন ৪ জুন ২০১৮। উভয় তফসিলের নিবন্ধন ৭ জুন ২০১৮।",
+      "photo": "photos/U9-06.jpg"
+    },
+    {
+      "doc_id": "U9-11",
+      "file_id": "U094",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage 3019",
+      "typed_text": "Charpara RS 477. Rokon Mia mortgaged the western 21 decimals to Padma Bank for advance L-18. Signed and registered 15 June 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-12",
+      "file_id": "U094",
+      "received_on": "2026-12-20",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Restraint order",
+      "typed_text": "Case 44/21, 8 August 2021. Rokon Mia shall not transfer or mortgage the eastern 17 decimals of Charpara RS 477 until further order. These lie wholly outside the Padma Bank schedule for L-18.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-18",
+      "file_id": "U093",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift 3566/2020",
+      "typed_text": "মৌজা বালিয়াডাঙ্গা আরএস দাগ ৮৮১। দাতা মমতাজ ইয়াসমিন, গ্রহীতা পপি আক্তার। সম্পূর্ণ দাগের হিসাবে ৩ আনা ২ গণ্ডা ১ কড়া ২ ক্রান্তি দান। সম্পাদন ৮ অক্টোবর ২০২০, নিবন্ধন ১১ অক্টোবর ২০২০।",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-02",
+      "file_id": "U091",
+      "received_on": "2026-12-21",
+      "given_by": "Milon Sarker",
+      "kind": "Nursery owner’s note",
+      "typed_text": "Harun Rahman er arek chele Nabil Rahman, oi je bari 93 er Nabil. Or jonmo 1988. Pasher bari theke chhoto thekei oke chini, Harun er nijer chele. Ami oder attiyo na, kono paona ba labh nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-07",
+      "file_id": "U092",
+      "received_on": "2026-12-21",
+      "given_by": "Sajjad Karim",
+      "kind": "Reading at the bazaar",
+      "typed_text": "Basir Uddin er oi fotocopy ta pore bolechhi, duto tofsil ei shoi ar registry lekha. Ami nijer chokhe shoi korte ba registry hote dekhi nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-09",
+      "file_id": "U093",
+      "received_on": "2026-12-21",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "অন্তর্বর্তী আদেশ ১২/২৪",
+      "typed_text": "বালিয়াডাঙ্গা আরএস ৮৮১। মমতাজ ইয়াসমিনের নিজের অবশিষ্ট জমির মধ্য থেকে পুকুরপাড়ের ১৬ শতক হস্তান্তর বা বন্ধক দেওয়া নিষেধ। পপি আক্তারের দানপ্রাপ্ত জমি এই আদেশের বাইরে। তারিখ ৯ এপ্রিল ২০২৪।",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-13",
+      "file_id": "U094",
+      "received_on": "2026-12-21",
+      "given_by": "Hasina Akter",
+      "kind": "Customer copy with covering note",
+      "typed_text": "পদ্মা ব্যাংক। এল-১৮, চরপাড়া আরএস ৪৭৭। ২১ শতকের মধ্যে রাস্তার ধারের ৯ শতক ৪ ডিসেম্বর ২০২৪ বন্ধকমুক্ত করা হলো। সংযুক্ত চিরকুট: আমি হাসিনা, ভাই রোকন মিয়ার টাকা এলে আমার পাওনা ফেরত পাব।",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-05",
+      "file_id": "U091",
+      "received_on": "2026-12-22",
+      "given_by": "Ayesha Rahman",
+      "kind": "Release slip, photocopy",
+      "typed_text": "পদ্মা ব্যাংক। কিউ-৪৪। দলিল ৯১২০। কালিকাপুর আরএস ৬১৪, আয়েশা রহমানের ১২ শতক বন্ধক ৩ মার্চ ২০২৩ সম্পূর্ণ অবমুক্ত করা হলো।",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-14",
+      "file_id": "U094",
+      "received_on": "2026-12-22",
+      "given_by": "Mofazzel Haque",
+      "kind": "Former assistant’s statement",
+      "typed_text": "November 2025 e 44/21 er shunanite ami nije chhilam. Judge Charpara RS 477 er purber 17 shotoker nishedhajna puro uthiye dilen, amar shamne order e shoi holo. Ami kono pokkher lok na, amar kono labh nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-03",
+      "file_id": "U091",
+      "received_on": "2026-12-23",
+      "given_by": "Rina Begum",
+      "kind": "Correction on clinic pad",
+      "typed_text": "খানা ৯৩ এর নাবিল রহমানের বাবা হারুন রহমান, এই বলে আগে যে সাক্ষ্য দিয়েছি, তা ফিরিয়ে নিচ্ছি। তখন দুই বাড়িতে একই ডাকনামের শিশু ছিল। বাবার নাম ঠিক জানি না।",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-08",
+      "file_id": "U092",
+      "received_on": "2026-12-23",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index scope",
+      "typed_text": "Dhopakhali RS 209, sales by Karim Ali or Jalal Ali to Basir Uddin. No entries in 2017 or 2019. The 2018 book was sent out for binding; we did not search that year.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-15",
+      "file_id": "U094",
+      "received_on": "2026-12-23",
+      "given_by": "Rokon Mia",
+      "kind": "Interview note",
+      "typed_text": "For the nine decimals I am relying on my sister’s slip. I missed the hearing. Whatever I know of the court comes from Mofazzel Haque.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-10",
+      "file_id": "U093",
+      "received_on": "2026-12-24",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Order sheet through 24 December 2026",
+      "typed_text": "Baliadanga RS 881, case 12/24, Momtaz Yasmin. The restraint of 9 April 2024 continues on the same 16 decimals without variation.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-16",
+      "file_id": "U091",
+      "received_on": "2026-12-24",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and dependants, household 93",
+      "typed_text": "Kalikapur household 93. Nabil Rahman, born 1988, died 12 July 2016. Both his sons, Rakib and Shohel, are living; no other children. This register lists dependants, not the names of parents.",
+      "photo": null
+    },
+    {
+      "doc_id": "U9-17",
+      "file_id": "U092",
+      "received_on": "2026-12-24",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift entry 145/2020",
+      "typed_text": "Dhopakhali RS 209. Basir Uddin gives Shapla Miah eight undivided decimals. Signed and registered 13 January 2020. Donor’s declaration: “I bought from both men named in 811/2018.” No earlier book was examined for this return.",
+      "photo": null
+    }
+  ]
+}

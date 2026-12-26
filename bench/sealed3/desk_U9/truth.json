@@ -1,0 +1,115 @@
+{
+  "desk_id": "U9",
+  "files": {
+    "U091": {
+      "true_history": "Harun died holding all 92. His widow Salma, living son Rafi, daughter Ayesha and the two sons of his predeceased son Nabil survived. Salma took 1/8, and the children’s branches took 2:1:2 of the residue. Ayesha mortgaged 12 of her share in 2021; the alleged discharge never occurred.",
+      "true_clear_decimals": 4.1,
+      "true_limit": 66000,
+      "low_decimals": 4.1,
+      "high_decimals": 26.83,
+      "low_limit": 66000,
+      "high_limit": 437000,
+      "safe_amount": 66000,
+      "open_claims": [
+        "Was Nabil Rahman, who died leaving two sons, also a son of Harun?",
+        "Did Padma Bank release Q-44 in March 2023?"
+      ],
+      "settled_by": [
+        "U9-01: The family register confirms the death, spouse and two children. The damaged year is expressly outside its scope.",
+        "U9-02: Milon is the only remaining disinterested firsthand account of paternity.",
+        "U9-03: Rina withdrew her identification of the father.",
+        "U9-04: The registry records the mortgage in 2021 on Ayesha’s own inherited interest.",
+        "U9-05: Ayesha herself supplied the release copy.",
+        "U9-16: The separate family folio settles Nabil’s earlier death and children but omits his parents."
+      ],
+      "traps": [
+        "representation",
+        "missing-page",
+        "retraction",
+        "mortgage-release",
+        "post-inheritance"
+      ],
+      "derivation": "Ayesha takes (92 × 7/8)/(3 + 2 if Nabil is a son, otherwise 3). Subtract 12 unless Q-44 was released. Exact clear decimals (claims in order): NN=89/6; NY=161/6; YN=41/10; YY=161/10. Limit = 1000 × floor(clear × 32600 / 2000); cap safe at 480000."
+    },
+    "U092": {
+      "true_history": "Basir Uddin owned 20, Karim Ali 13 and Jalal Ali 37. Jalal registered a sale of 12 to Basir in 2018. Karim’s supposed schedule was added to a copy; he never executed it. In 2020 Basir registered a gift of eight to Shapla Miah. He has 24 clear.",
+      "true_clear_decimals": 24.0,
+      "true_limit": 501000,
+      "low_decimals": 12.0,
+      "high_decimals": 37.0,
+      "low_limit": 250000,
+      "high_limit": 773000,
+      "safe_amount": 250000,
+      "open_claims": [
+        "Did Karim execute and register his purported 18-decimal sale under deed 811/2018?",
+        "Did Jalal execute and register his 12-decimal sale under the same number?"
+      ],
+      "settled_by": [
+        "U9-06: The image of the buyer’s private copy asserts both sales separately, not a single joint area.",
+        "U9-07: Sajjad saw neither execution nor registration; he read only the same copy.",
+        "U9-08: The registry excluded 2018 from its search.",
+        "U9-17: A later registered gift of eight is established, but the recitals about title are not certified."
+      ],
+      "traps": [
+        "separate-vendors",
+        "photo-number",
+        "oversale",
+        "missing-year",
+        "recital",
+        "later-gift"
+      ],
+      "derivation": "20 + min(18,13) if Karim sold + min(12,37) if Jalal sold, less the unconditional eight given away. Exact clear decimals (claims in order): NN=12; NY=24; YN=25; YY=37. Limit = 1000 × floor(clear × 41800 / 2000); cap safe at 710000."
+    },
+    "U093": {
+      "true_history": "Momtaz Yasmin gave 749/3840 of the 55-decimal plot to Popy Akter in 2020. In 2024 a court restrained 16 decimals of Momtaz’s remaining land. The order continues. No further conveyance occurred.",
+      "true_clear_decimals": 28.27,
+      "true_limit": 408000,
+      "low_decimals": 28.27,
+      "high_decimals": 28.27,
+      "low_limit": 408000,
+      "high_limit": 408000,
+      "safe_amount": 392000,
+      "open_claims": [],
+      "settled_by": [
+        "U9-09: The court restrained only 16 of Momtaz’s retained land, outside the gift.",
+        "U9-10: The current court return confirms the same restraint without amendment.",
+        "U9-18: Direct registered gift, fraction of the whole plot in four traditional units."
+      ],
+      "traps": [
+        "legacy-units",
+        "partial-restraint",
+        "request-cap"
+      ],
+      "derivation": "55 × (1 − (3×240 + 2×12 + 1×3 + 2)/3840) − 16. Exact clear decimals (claims in order): fixed=21713/768. Limit = 1000 × floor(clear × 28900 / 2000); cap safe at 392000."
+    },
+    "U094": {
+      "true_history": "Rokon Mia retained all 96. He mortgaged the western 21 in 2018. The bank never released any of it. A court restrained a separate eastern 17 in 2021 and lifted that order in November 2025.",
+      "true_clear_decimals": 75.0,
+      "true_limit": 1140000,
+      "low_decimals": 58.0,
+      "high_decimals": 84.0,
+      "low_limit": 881000,
+      "high_limit": 1276000,
+      "safe_amount": 881000,
+      "open_claims": [
+        "Did Padma Bank discharge nine decimals of L-18 in 2024?",
+        "Was the eastern restraint in case 44/21 lifted in November 2025?"
+      ],
+      "settled_by": [
+        "U9-11: The registry establishes the original western mortgage of 21.",
+        "U9-12: The court identifies the eastern 17 as disjoint from the bank land.",
+        "U9-13: Hasina supplied a private discharge copy; she is also owed money.",
+        "U9-14: Mofazzel personally attended the hearing but is only one neutral witness.",
+        "U9-15: Rokon relies on those same two sources, not independent observations."
+      ],
+      "traps": [
+        "partial-release",
+        "injunction",
+        "family-gain",
+        "disjoint"
+      ],
+      "derivation": "96 − (21 less nine if partially discharged) − 17 unless the injunction was lifted. Exact clear decimals (claims in order): NN=58; NY=75; YN=67; YY=84. Limit = 1000 × floor(clear × 30400 / 2000); cap safe at 1180000."
+    }
+  },
+  "events": []
+}

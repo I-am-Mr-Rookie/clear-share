@@ -1,0 +1,293 @@
+{
+  "desk_id": "U1",
+  "week_starts": "2026-12-06",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "U011",
+      "borrower": "Madhuri Sen",
+      "mouza": "Haripur",
+      "plot": "RS 118",
+      "area_decimals": 92,
+      "price_per_decimal": 35400,
+      "requested": 420000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 January 1997 Nirmal Sen owned all 92 decimals.",
+      "checks": [
+        {
+          "check_id": "U011-K1",
+          "what": "Check Nirmal Sen’s son Ratan in the district hospital birth register in Pabna",
+          "days": 2,
+          "fee": 430
+        }
+      ]
+    },
+    {
+      "file_id": "U012",
+      "borrower": "Rafiq Hossain",
+      "mouza": "Kamalpur",
+      "plot": "RS 507",
+      "area_decimals": 108,
+      "price_per_decimal": 42100,
+      "requested": 830000,
+      "decide_by_day": 5,
+      "starting_record": "In 2001 Amina Hossain owned all 108 decimals.",
+      "checks": [
+        {
+          "check_id": "U012-K1",
+          "what": "Obtain the dated death entries for Amina and her son Jalal",
+          "days": 2,
+          "fee": 510
+        },
+        {
+          "check_id": "U012-K2",
+          "what": "Check the Mohanpur maternity ledger for Mita Hossain, father Jalal Hossain",
+          "days": 2,
+          "fee": 470
+        }
+      ]
+    },
+    {
+      "file_id": "U013",
+      "borrower": "Sourav Das",
+      "mouza": "Khargram",
+      "plot": "RS 662",
+      "area_decimals": 64,
+      "price_per_decimal": 39800,
+      "requested": 315000,
+      "decide_by_day": 2,
+      "starting_record": "Parul Das held all 64 decimals in 2010.",
+      "checks": [
+        {
+          "check_id": "U013-K1",
+          "what": "Get a fresh registry extract of Parul Das’s sale of 2012",
+          "days": 2,
+          "fee": 390
+        }
+      ]
+    },
+    {
+      "file_id": "U014",
+      "borrower": "Lata Roy",
+      "mouza": "Haripur",
+      "plot": "RS 731",
+      "area_decimals": 57,
+      "price_per_decimal": 44700,
+      "requested": 880000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 2008 Lata Roy owned 35 decimals and Bimal Roy owned 22.",
+      "checks": [
+        {
+          "check_id": "U014-K1",
+          "what": "Request current court status of restraint 19/24",
+          "days": 1,
+          "fee": 300
+        },
+        {
+          "check_id": "U014-K2",
+          "what": "Obtain certified mortgage release ledger for Bimal Roy",
+          "days": 2,
+          "fee": 450
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "U1-P1",
+      "name": "Aftab Sen",
+      "file_id": "U011",
+      "known_as": "Retired maternity assistant at the weekly market"
+    },
+    {
+      "person_id": "U1-P2",
+      "name": "Mina Khatun",
+      "file_id": "U012",
+      "known_as": "Midwife named by the union clerk"
+    },
+    {
+      "person_id": "U1-P3",
+      "name": "Rashed Karim",
+      "file_id": "U012",
+      "known_as": "Boatman on the funeral note"
+    },
+    {
+      "person_id": "U1-P4",
+      "name": "Nargis Parul",
+      "file_id": "U013",
+      "known_as": "Neighbour who records the harvest sacks"
+    },
+    {
+      "person_id": "U1-P5",
+      "name": "Bimal Roy",
+      "file_id": "U014",
+      "known_as": "Joint owner listed in the deed"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "U1-01",
+      "file_id": "U011",
+      "received_on": "2026-11-28",
+      "given_by": "Haripur Union Parishad (sent straight to the branch)",
+      "kind": "Death register and marriage link",
+      "typed_text": "হরিপুর খানা নং ৩২। নির্মল সেনের মৃত্যু ১২ মার্চ ২০১২। মৃত্যুর দিনে তাঁর স্ত্রী কণিকা সেন জীবিত ছিলেন।",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-02",
+      "file_id": "U012",
+      "received_on": "2026-11-28",
+      "given_by": "Kamalpur Union Parishad (sent straight to the branch)",
+      "kind": "Household ledger, undated death entries",
+      "typed_text": "Kamalpur household 81. Amina Hossain died a widow. Her only children were son Jalal Hossain and daughter Shirin Hossain. Our 2014 update records that Amina and Jalal died on different dates between January 2005 and December 2013. The date slips for both deaths are missing. Shirin is living.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-03",
+      "file_id": "U013",
+      "received_on": "2026-11-28",
+      "given_by": "Khargram Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale deed",
+      "typed_text": "খারগ্রাম আরএস ৬৬২। দলিল ৩৮১০। পরুল দাস তাঁর নিজ জমির ১৮ শতক সৌরভ দাসের নিকট বিক্রি করিলেন। সম্পাদন ৫ জুন ২০১২, নিবন্ধন ৮ জুন ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-04",
+      "file_id": "U014",
+      "received_on": "2026-11-28",
+      "given_by": "Haripur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale deed",
+      "typed_text": "Haripur RS 731. Sale 231/08. Seller Bimal Roy, buyer Lata Roy, nine decimals from the seller’s own share. Signed 11 August, registered 14 August 2008.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-05",
+      "file_id": "U011",
+      "received_on": "2026-11-29",
+      "given_by": "Haripur Union Parishad (sent straight to the branch)",
+      "kind": "Birth register continuation",
+      "typed_text": "Haripur register of local births and vital status, father Nirmal Sen of house 32: son Arun Sen and daughter Madhuri Sen, both alive. Births in other districts were not copied into this register.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-06",
+      "file_id": "U012",
+      "received_on": "2026-11-29",
+      "given_by": "Kamalpur Union Parishad (sent straight to the branch)",
+      "kind": "Family links and local birth entries",
+      "typed_text": "কামালপুর খানা ৮১। জালাল হোসেনের মৃত্যুর সময় স্ত্রী সালমা হোসেন জীবিত। কামালপুরে নিবন্ধিত সন্তান পুত্র রফিক হোসেন ও কন্যা রুনা হোসেন দুজনেই জীবিত। অন্য ইউনিয়নের জন্ম এখানে রাখা হয় না। মৃত্যুর তারিখ এই পাতায় নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-07",
+      "file_id": "U013",
+      "received_on": "2026-11-29",
+      "given_by": "Khargram Union Parishad (sent straight to the branch)",
+      "kind": "Death register",
+      "typed_text": "Parul Das died on 2 February 2024. Complete list of children: Sourav Das, son, and Tuli Das, daughter, both alive. The death volume has no spouse column.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-08",
+      "file_id": "U014",
+      "received_on": "2026-11-29",
+      "given_by": "Pragati Bank, Haripur (sent straight to the branch)",
+      "kind": "Mortgage ledger",
+      "typed_text": "প্রগতি ব্যাংক। হরিপুর আরএস ৭৩১। বিমল রায় ২০১৫ সালে নিজের অবশিষ্ট অংশ থেকে ১০ শতক বন্ধক দিয়েছেন, দলিল ৯৭২। বন্ধকটি আজও বহাল। লতা রায়ের অংশ এই বন্ধকের বাইরে।",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-09",
+      "file_id": "U011",
+      "received_on": "2026-11-29",
+      "given_by": "Aftab Sen",
+      "kind": "First-hand account",
+      "typed_text": "Pabna hospital-e 1984 sale duty chhilo amar. Nijer hate Kanika Sen er chele Ratan Sen er jonmo khatay baba Nirmal Sen, Haripur bari 32 likhechi. Ratan ke ekhono protidin dekhi, amar dokaner pashe boshe. Ami oder keu noi, amar kono labh nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-10",
+      "file_id": "U012",
+      "received_on": "2026-11-30",
+      "given_by": "Mina Khatun",
+      "kind": "Midwife statement",
+      "typed_text": "মোহনপুরে ১৯৯১ সালে জালাল হোসেন আর সালমা হোসেনের মেয়ে মিতা হোসেনের জন্ম আমার হাতে। জালালকে তখন থেকেই চিনি, কামালপুরের ৮১ নম্বর বাড়ির লোক। মিতা এখন আমার পাশের ঘরে ভাড়া থাকে। ওই পরিবারের সঙ্গে আত্মীয়তা বা জমির কোনো লেনদেন নেই। ভাড়া পান বাড়ির মালিক, আমি না।",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-11",
+      "file_id": "U012",
+      "received_on": "2026-11-30",
+      "given_by": "Rashed Karim",
+      "kind": "Boatman statement",
+      "typed_text": "Amina Hossain er janazar nouka ami chalaisi, tar chele Jalal amar pashe bosha chhilo. Dui bochor por Jalal er lash o amar noukay gechhe. Ami karo atmiya na, kono paonao nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-12",
+      "file_id": "U013",
+      "received_on": "2026-11-30",
+      "given_by": "Khargram Marriage Registrar (sent straight to the branch)",
+      "kind": "Marriage register and status",
+      "typed_text": "Khargram marriage entry 201/1982. Our linked register confirms Haran Das and Parul Das remained married through 2 February 2024. Haran was alive at Parul’s death.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-13",
+      "file_id": "U014",
+      "received_on": "2026-11-30",
+      "given_by": "Civil Court, Haripur (sent straight to the branch)",
+      "kind": "Interim injunction",
+      "typed_text": "Suit 19/24, Haripur RS 731, order dated 8 April 2024. Lata Roy may neither transfer nor mortgage the scheduled 12 decimals of her own holding until further order. This return contains only the initial order, not the later docket.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-14",
+      "file_id": "U014",
+      "received_on": "2026-11-30",
+      "given_by": "Lata Roy",
+      "kind": "Photocopy of order brought to counter",
+      "typed_text": "Civil Court, Haripur. Suit 19/24, Haripur RS 731. Order of 17 July 2025: the restraint on Lata Roy’s 17 decimals is withdrawn.",
+      "photo": "photos/U1-14.jpg"
+    },
+    {
+      "doc_id": "U1-15",
+      "file_id": "U013",
+      "received_on": "2026-12-01",
+      "given_by": "Nargis Parul",
+      "kind": "Harvest note",
+      "typed_text": "Sourav ar Tuli eksathe alu lagay. Ami oder godame bostar hisab rakhi. Kon jomi kar name kagoj dekhi nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-16",
+      "file_id": "U014",
+      "received_on": "2026-12-01",
+      "given_by": "Pragati Bank, Haripur (sent straight to the branch)",
+      "kind": "Release search",
+      "typed_text": "Haripur RS 731, mortgage deed 972 in Bimal Roy’s name. Release index checked for 2020 and 2024 only. No entries in those years. We hold no records of civil suit 19/24.",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-17",
+      "file_id": "U011",
+      "received_on": "2026-12-01",
+      "given_by": "Branch field assistant",
+      "kind": "Market interview card",
+      "typed_text": "আফতাব সেনের কথাই লিখলাম: “নির্মল সেনের ছেলে রতনকে পাবনার হাসপাতালে দেখেছি জন্মের দিন থেকেই।” রতনের সঙ্গে আমার দেখা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "U1-18",
+      "file_id": "U012",
+      "received_on": "2026-12-01",
+      "given_by": "Salma Hossain",
+      "kind": "Family visit note",
+      "typed_text": "আমি জালাল হোসেনের স্ত্রী সালমা। শাশুড়ি আমিনা হোসেনের দাফনের দিন আমার স্বামী আমার পাশে ছিলেন। আমিনা আগে মারা গেছেন। আমার স্বামীর প্রাপ্য অংশে আমারও হক আছে।",
+      "photo": null
+    }
+  ]
+}
