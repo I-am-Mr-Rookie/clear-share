@@ -11,12 +11,13 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
 const LEADS: &str = "A bank officer plans one week for one loan file. You get the land, the open claims (numbered), \
-the checks a field assistant can order and the people who can be phoned. Return one JSON object: \
+the papers on the file, the checks a field assistant can order and the people who can be phoned. Return one JSON object: \
 {\"checks\":[{\"check_id\":\"..\",\"claims\":[1]}],\"people\":[{\"person_id\":\"..\",\"claims\":[1]}]}.\n\
 checks: the claims that the paper the check brings back would settle, yes or no. An office's record covers only \
 the names, plot number, survey (SA is older, RS newer), mouza, deed or account number and years it names. A check \
 naming another plot number, survey, person, number or years settles nothing. Another copy of a paper already held, \
-a tax receipt or a record of rights settles nothing. If unsure, leave the claim out.\n\
+a tax receipt or a record of rights settles nothing. The papers on the file show which account, deed and years belong to \
+each claim: a check aimed at that same account, deed, case or search does settle it.\n\
 people: the claims this person could know first-hand AND would gain nothing by. A person gains if the claim's \
 answer, or the loan it supports, brings or saves land or money for them or their husband, wife, parent, child, \
 brother or sister. Someone who gives up their own land by the fact does not gain. The borrower gains.";
@@ -86,7 +87,13 @@ pub async fn leads(ai: &Ai, desk: &Desk, facts: &[Fact], accepted: &[Vec<Change>
             return Ok(Leads::default());
         };
         let people: Vec<&Person> = desk.people.iter().filter(|p| p.file_id == file.file_id).collect();
-        file_leads(ai, file, &result, &people).await
+        let papers: Vec<&str> = desk
+            .documents
+            .iter()
+            .filter(|p| p.file_id == file.file_id || result.claims.iter().any(|c| c.evidence.iter().any(|e| e.doc_id == p.doc_id)))
+            .map(|p| p.typed_text.as_str())
+            .collect();
+        file_leads(ai, file, &result, &papers, &people).await
     });
     let mut all = Leads::default();
     for found in futures::future::join_all(jobs).await {
@@ -97,7 +104,7 @@ pub async fn leads(ai: &Ai, desk: &Desk, facts: &[Fact], accepted: &[Vec<Change>
     Ok(all)
 }
 
-async fn file_leads(ai: &Ai, file: &LoanFile, result: &FileResult, people: &[&Person]) -> Result<Leads, String> {
+async fn file_leads(ai: &Ai, file: &LoanFile, result: &FileResult, papers: &[&str], people: &[&Person]) -> Result<Leads, String> {
     let open: Vec<&Claim> = result.claims.iter().filter(|c| c.status == Status::Open).collect();
     if open.is_empty() || (file.checks.is_empty() && people.is_empty()) {
         return Ok(Leads::default());
@@ -110,6 +117,7 @@ async fn file_leads(ai: &Ai, file: &LoanFile, result: &FileResult, people: &[&Pe
     let user = json!({
         "borrower": file.borrower, "mouza": file.mouza, "plot": file.plot,
         "open_claims": claims,
+        "papers": papers,
         "checks": file.checks.iter().map(|c| json!({"check_id": c.check_id, "what": c.what})).collect::<Vec<_>>(),
         "people": people,
     });
@@ -349,7 +357,10 @@ pub fn plan(w: &Week) -> Plan {
         if i < left {
             calls.push(PlannedCall {
                 person_id: person.person_id.clone(),
-                why: format!("Free: {} may know first-hand whether {claim}, and gains nothing.", person.name),
+                why: format!(
+                    "Free: {} may know first-hand whether {claim}. Their word counts only if they gain nothing by it.",
+                    person.name
+                ),
             });
         } else {
             rejected.push(Rejected {
@@ -424,5 +435,32 @@ mod tests {
         // The whole plot may be gone: nothing is safe, and only a planned check keeps it open.
         assert_eq!(run(4, 500, 1, 40.0).decisions["T1"], "DECLINE");
         assert_eq!(run(2, 500, 1, 40.0).decisions["T1"], "CHECK");
+    }
+
+    /// cargo test plans_the_dev_desks -- --ignored --nocapture
+    #[tokio::test]
+    #[ignore = "spends money on the AI"]
+    async fn plans_the_dev_desks() {
+        let ai = Ai::new("anthropic/claude-haiku-5.5", None);
+        for id in ["D1", "D2", "D3"] {
+            let folder = format!("{}/bench/dev/desk_{id}", env!("CARGO_MANIFEST_DIR"));
+            let (desk, photos) = crate::reader::load_folder(std::path::Path::new(&folder)).unwrap();
+            let facts = crate::reader::read_each(&ai, &desk, &photos).await.unwrap();
+            let leads = leads(&ai, &desk, &facts, &[]).await.unwrap();
+            let p = plan(&Week {
+                desk: &desk,
+                facts: &facts,
+                accepted: &[],
+                day: 1,
+                back: &[],
+                started: None,
+                called: &[],
+                calls_used: 0,
+                leads: &leads,
+            });
+            println!("{id} {:?}\n{}", p.decisions, serde_json::to_string_pretty(&p).unwrap());
+        }
+        let usage = ai.usage.lock().unwrap().clone();
+        println!("AI: {} calls, {} stored, ${:.4}", usage.calls, usage.cached, usage.cost);
     }
 }

@@ -240,7 +240,11 @@ pub fn from_head_office(from: &str) -> bool {
     let mut name = from.to_lowercase().replace('\u{9df}', "\u{9af}\u{9bc}");
     for extra in [
         "sent straight to the branch",
+        "padmapar bank's",
+        "padmapar bank’s",
         "padmapar bank",
+        "rajshahi",
+        "dhaka",
         "পদ্মাপার ব্যাংক",
         "credit division",
         "credit department",
@@ -594,7 +598,12 @@ mod tests {
 
     #[test]
     fn only_head_office_itself_counts() {
-        for ok in ["Padmapar Bank Head Office (sent straight to the branch)", "Head Office", "প্রধান কার্যালয়"] {
+        for ok in [
+            "Padmapar Bank Head Office (sent straight to the branch)",
+            "Padmapar Bank's Head Office, Dhaka",
+            "Head Office",
+            "প্রধান কার্যালয়",
+        ] {
             assert!(from_head_office(ok), "{ok}");
         }
         for no in [
