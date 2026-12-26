@@ -5,7 +5,8 @@ import { callView } from './call.js';
 import { deskView, shell } from './desk.js';
 import { alertUser, button, clearAlert, el, type Child } from './dom.js';
 import { fileView } from './file.js';
-import { addPaperView, circularView, openView } from './forms.js';
+import { addPaperView, circularView } from './forms.js';
+import { homeView } from './home.js';
 import { proofView } from './proof.js';
 
 const app = document.getElementById('app')!;
@@ -78,7 +79,7 @@ function start(): void {
     put(el('p', {}, 'Opening the desk…'));
     void desk(mine, id, rest, new URLSearchParams(search));
   } else {
-    put(openView());
+    put(homeView());
   }
 }
 

@@ -26,6 +26,13 @@ pub fn running(r: &Record) -> Option<(String, u32)> {
     Some((id.clone(), r.started.get(id).copied().unwrap_or(r.day)))
 }
 
+/// The first day the assistant can start something: a check that is back took until the end of its last day.
+pub fn free_from(r: &Record) -> u32 {
+    let back = |id: &str| r.checks.get(id).is_some_and(|s| s == "back");
+    let done = r.desk.files.iter().flat_map(|f| &f.checks).filter(|c| back(&c.check_id));
+    done.filter_map(|c| Some(r.started.get(&c.check_id)? + c.days)).max().unwrap_or(1)
+}
+
 /// What is still to be done. Files that are still pending count as unknown.
 pub fn plan(r: &Record) -> Value {
     let results: BTreeMap<String, FileResult> = if r.is_reading() {
@@ -41,9 +48,5 @@ pub fn plan(r: &Record) -> Value {
         calls_used: r.calls.len() as u32,
         pending_files: r.desk.files.iter().map(|f| f.file_id.clone()).filter(|id| !results.contains_key(id)).collect(),
     };
-    // A check that is back kept the assistant busy until the end of its last day.
-    let checks = r.desk.files.iter().flat_map(|f| &f.checks);
-    let done = checks.filter(|c| state.completed_checks.contains(&c.check_id));
-    let free = done.filter_map(|c| Some(r.started.get(&c.check_id)? + c.days)).max().unwrap_or(1);
-    json!(plan_week(&r.desk, r.day.max(free), &results, &r.landed.facts, &desk_policy(&r.circulars), &state))
+    json!(plan_week(&r.desk, r.day.max(free_from(r)), &results, &r.landed.facts, &desk_policy(&r.circulars), &state))
 }

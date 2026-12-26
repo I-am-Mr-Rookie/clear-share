@@ -205,9 +205,13 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
             // Only what an office sent itself can count as an office's record (rules 10 and 12).
             // It always settles the deed it registered or the search it made, but not a story told inside the deed.
             let sender = paper.given_by.to_lowercase();
-            let from_office = sender.contains("straight to the branch");
+            let words: Vec<&str> = sender.split(|c: char| !c.is_alphanumeric() && c != '\'' && c != '’').collect();
+            let passed_on = words
+                .iter()
+                .any(|w| ["not", "never", "borrower", "without"].contains(w) || w.ends_with("n't") || w.ends_with("n’t"));
+            let from_office = sender.contains("straight to the branch") && !passed_on;
             // Someone may say the same in other words. Then the AI has to agree that an office is meant.
-            let in_other_words = ["directly", "সরাসরি"].iter().any(|w| sender.contains(w));
+            let in_other_words = !passed_on && ["directly", "সরাসরি"].iter().any(|w| sender.contains(w));
             let own_record = matches!(f.kind, FactKind::Transfer | FactKind::Mortgage | FactKind::Search | FactKind::PlotAlias) && !f.denies;
             f.speaker_is_office = (from_office && own_record) || ((from_office || in_other_words) && f.speaker_is_office);
         } else if f.kind != FactKind::StartShare {

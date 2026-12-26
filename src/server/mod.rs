@@ -301,6 +301,13 @@ async fn set_check(State(app): State<Shared>, Path((id, check_id)): Path<(String
                 if let Some((other, _)) = week::running(r) {
                     return Err(refuse(format!("The assistant is still on check {other}. One check at a time.")));
                 }
+                let free = week::free_from(r);
+                if r.day < free {
+                    return Err(refuse(format!(
+                        "The last check took until the end of day {}. The next one can start on day {free}.",
+                        free - 1
+                    )));
+                }
                 let (back, last) = (r.day + days.saturating_sub(1), decide_by.min(week::days(r)));
                 if back > last {
                     return Err(refuse(format!("Check {check_id} would be back on day {back}, but it is needed by day {last}.")));

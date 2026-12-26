@@ -1,4 +1,5 @@
 /* The look follows Mercury's banking screens: quiet side bar, thin rules, pill buttons, paper beside details. */
+@font-face { font-family: 'Hanken Grotesk'; src: url(/hanken-grotesk.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 :root { --ink: #1e1e2a; --muted: #666675; --line: #e9eaf0; --soft: #f2f3f8; --side: #fafbfd; --accent: #4a5ce0; --edge: #d6d8e1; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -6,7 +7,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', 'Nirmala UI', Vrinda, sans-serif;
+  font: 15px/1.55 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', 'Nirmala UI', Vrinda, sans-serif;
   overflow-wrap: anywhere;
 }
 h1 { font-size: 1.7rem; font-weight: 500; margin: 6px 0; letter-spacing: -.01em; }
@@ -145,3 +146,34 @@ th, td { padding: 8px 0 8px 12px; text-align: right; border-bottom: 1px solid va
 tbody th { font-weight: 400; }
 th:first-child, td:first-child { padding-left: 0; text-align: left; }
 pre { overflow-x: auto; padding: 12px; border-radius: 8px; background: #f4f4f8; }
+
+/* front page */
+.home { background: linear-gradient(#edf0f7, #fff 620px); }
+.home > * { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.home header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 16px 0; gap: 4px 16px; }
+.wordmark { color: var(--ink); font-size: 1.2rem; font-weight: 600; text-decoration: none; padding: 10px 0; }
+.home nav a { display: inline-block; color: var(--ink); text-decoration: none; padding: 10px 0 10px 22px; }
+.home nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero { text-align: center; padding: 40px 0 24px; }
+.hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.7rem); font-weight: 450; line-height: 1.08; letter-spacing: -.025em; max-width: 25ch; margin: 0 auto 16px; text-wrap: balance; }
+.hero > p { max-width: 38rem; margin: 0 auto 18px; text-wrap: balance; }
+.hero > p:first-of-type { font-size: 1.15rem; }
+.hero button { min-height: 46px; padding: 8px 24px; }
+.hero button:not(.primary) { background: #fff; box-shadow: inset 0 0 0 1px var(--edge); }
+.unseen { display: none !important; }
+.example { margin-top: 28px; padding: 22px 24px; text-align: left; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgb(40 48 90 / .12); }
+.example .chip { cursor: default; }
+.example .stats { margin-top: 14px; }
+.example .path li { padding-bottom: 12px; }
+.what { padding: 56px 0 40px; }
+.home h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 450; letter-spacing: -.015em; line-height: 1.2; }
+.what dl { margin-top: 20px; }
+.what dl > div { display: grid; gap: 4px 32px; padding: 18px 0; border-top: 1px solid var(--line); }
+.what dt { color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+.what dd { color: #4a4b58; font-size: 1.02rem; max-width: 40rem; margin: 0; }
+@media (min-width: 760px) { .what dl > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.tested { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 28px; border-radius: 16px; background: #1e2140; color: #fff; }
+.tested p { margin: 0; color: #d3d6ea; }
+.tested .btn { background: #fff; color: var(--ink); }
+.home footer { padding: 28px 0; }
+@media (max-width: 560px) { .hero { padding-top: 20px; } .hero button { width: 100%; margin-inline: 0; } .example { padding: 16px; } }

@@ -76,4 +76,4 @@ Coding assistants: Claude Opus 5.6 planned, wrote the calculator and the reader,
 
 ## Credits
 
-Rust: axum, tokio, reqwest, serde, serde_json, base64, sha2, zip and futures. TypeScript is compiled with tsc-rs. The practice desks, rules and brief are the organisers'. No code came from earlier projects.
+Rust: axum, tokio, reqwest, serde, serde_json, base64, sha2, zip and futures. TypeScript is compiled with tsc-rs. The typeface is Hanken Grotesk (SIL Open Font License). The look follows Mercury's banking screens, studied on Mobbin. The practice desks, rules and brief are the organisers'. No code came from earlier projects.

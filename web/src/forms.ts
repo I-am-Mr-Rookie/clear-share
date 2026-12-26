@@ -1,51 +1,10 @@
-// Open a desk, add a paper, and apply a circular.
+// Add a paper, and apply a circular.
 
 import { api, enc, type Preview, type PreviewChange, type PreviewWeek, type State } from './api.js';
 import { alertUser, beforeAfter, busy, button, el, type Child } from './dom.js';
 import type { Update } from './desk.js';
 
 const value = (form: HTMLFormElement, name: string): string => (form.elements.namedItem(name) as HTMLInputElement).value;
-
-export function openView(): Child {
-  const submit = el('button', { type: 'submit', class: 'primary' }, 'Open desk');
-  const last = readLast();
-  return el(
-    'section',
-    { class: 'card narrow' },
-    el('h1', {}, 'Clear Share'),
-    el('p', {}, 'Upload one desk as a zip file. Reading a desk usually takes one to two minutes.'),
-    el(
-      'form',
-      {
-        onsubmit: (e) => {
-          e.preventDefault();
-          const data = new FormData(e.target as HTMLFormElement);
-          void busy(submit, async () => {
-            const { id } = await api<{ id: string }>('/api/desks', 'POST', data);
-            try {
-              localStorage.setItem('desk', id);
-            } catch {
-              // Private browsing: the address still holds the desk.
-            }
-            location.hash = `#/d/${enc(id)}`;
-          });
-        },
-      },
-      el('label', {}, 'Desk zip', el('input', { type: 'file', name: 'desk', accept: '.zip', required: true })),
-      submit,
-    ),
-    last ? el('p', {}, el('a', { href: `#/d/${enc(last)}` }, 'Go back to your last desk')) : null,
-    el('p', {}, el('a', { href: '/proof' }, 'How accurate is it?')),
-  );
-}
-
-function readLast(): string | null {
-  try {
-    return localStorage.getItem('desk');
-  } catch {
-    return null;
-  }
-}
 
 export function addPaperView(s: State, query: URLSearchParams, update: Update): Child {
   const submit = el('button', { type: 'submit', class: 'primary' }, 'Add paper');
