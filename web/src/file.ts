@@ -70,7 +70,7 @@ export function fileView(s: State, fileId: string, update: Update): Child {
     el('p', { class: 'muted small' }, `File ${f.file_id} · plot ${f.plot}${f.next_check ? ` · next check ${f.next_check}` : ''}`),
     r
       ? stats(
-          ['Safe to lend today', el('span', { class: 'big' }, money(r.safe_amount))],
+          ['Safe to lend today', el('span', { class: 'big', 'data-amount': f.file_id }, money(r.safe_amount))],
           ['Asks', money(f.requested)],
           ['Lowest case', `${r.low_decimals} dec. · ${money(r.low_limit)}`],
           ['Highest case', `${r.high_decimals} dec. · ${money(r.high_limit)}`],
