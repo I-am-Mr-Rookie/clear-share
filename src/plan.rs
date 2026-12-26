@@ -77,6 +77,8 @@ struct Candidate<'a> {
     effective_fee: i64,
     extra_safe: i64,
     value: f64,
+    /// A planned call may settle the same claims for free.
+    after_call: bool,
     why_pick: String,
 }
 
@@ -161,20 +163,11 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
 
             match evaluate_check(file, check, res, &file_facts, policy) {
                 Ok((extra_safe, claim_summary, matched_kinds)) => {
-                    // Calls come first: if a planned free call can settle every claim this paid check targets, defer the check.
-                    if let Some(caller_name) = call_covered_files.get(&file.file_id)
-                        && !matched_kinds.is_empty()
-                        && matched_kinds.iter().all(|&k| !policy.is_office_only(k) && claim_can_be_settled_by_call(res, k, policy))
-                    {
-                        plan.not_worth_it.push(RejectedItem {
-                            id: check.check_id.clone(),
-                            why: format!(
-                                "Free call to {} can settle this claim on {} first; do not pay Tk {} yet.",
-                                caller_name, file.file_id, effective_fee
-                            ),
-                        });
-                        continue;
-                    }
+                    // A free call may settle the same claims today. The check stays in the plan, because the
+                    // call may settle nothing, but goes after equally good checks.
+                    let caller = call_covered_files
+                        .get(&file.file_id)
+                        .filter(|_| !matched_kinds.is_empty() && matched_kinds.iter().all(|&k| claim_can_be_settled_by_call(res, k, policy)));
                     let expected_gain = (extra_safe as f64) * 0.20 * 0.5;
                     let value = expected_gain - (effective_fee as f64);
                     if value <= 0.0 {
@@ -192,9 +185,15 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
                             effective_fee,
                             extra_safe,
                             value,
+                            after_call: caller.is_some(),
                             why_pick: format!(
-                                "Could unlock up to Tk {} on {} ({}); expected net gain Tk {:.0} after Tk {} fee.",
-                                extra_safe, file.file_id, claim_summary, value, effective_fee
+                                "Could unlock up to Tk {} on {} ({}); expected net gain Tk {:.0} after Tk {} fee.{}",
+                                extra_safe,
+                                file.file_id,
+                                claim_summary,
+                                value,
+                                effective_fee,
+                                caller.map(|c| format!(" Call {c} first: a clear answer would make this unnecessary.")).unwrap_or_default()
                             ),
                         });
                     }
@@ -208,6 +207,8 @@ pub fn plan_week(desk: &Desk, day: u32, results: &BTreeMap<String, FileResult>, 
             }
         }
     }
+
+    candidates.sort_by(|a, b| a.after_call.cmp(&b.after_call).then(b.value.total_cmp(&a.value)));
 
     // 4. Exhaustively try feasible orders of candidate checks starting at `next_day` (with branch-and-bound pruning).
     let mut best_order: Vec<usize> = vec![];
@@ -722,8 +723,8 @@ fn valid_plot_numbers(file: &LoanFile, file_facts: &[&Fact]) -> HashSet<String> 
         }
     }
     for f in file_facts.iter().filter(|f| f.kind == FactKind::PlotAlias) {
-        for num in extract_plot_numbers(&f.quote) {
-            set.insert(num);
+        for num in f.plot.iter().flat_map(|p| p.split(|c: char| !c.is_ascii_digit())).filter(|n| !n.is_empty()) {
+            set.insert(num.trim_start_matches('0').to_string());
         }
     }
     set
@@ -874,7 +875,8 @@ mod tests {
         // F1 has PlotAlias SA 202 -> RS 1001 from 2008, and an open 1997 transfer of 40 decimals.
         facts.push(Fact {
             kind: FactKind::PlotAlias,
-            quote: "SA 202 became RS 1001 in 2008".into(),
+            quote: "সাবেক এসএ দাগ ২০২, নতুন নম্বর আরএস দাগ ১০০১".into(),
+            plot: Some("SA 202 / RS 1001".into()),
             from_year: Some(2008),
             doc_id: "D1".into(),
             id: "A1".into(),
@@ -942,7 +944,7 @@ mod tests {
     }
 
     #[test]
-    fn calls_come_first_and_office_only_policy_blocks_calls() {
+    fn a_free_call_keeps_the_check_planned_and_office_only_policy_blocks_calls() {
         let f1 = mk_file(
             "F1",
             800_000,
@@ -994,15 +996,15 @@ mod tests {
             ..mk_start("F1")
         });
 
-        // Under default policy, free call to P2 comes first and defers paid check F1-SA.
+        // Under default policy, a free call to P2 is suggested and paid check F1-SA stays planned.
         let policy = Policy::default();
         let mut results = BTreeMap::new();
         results.insert("F1".into(), calculate(&f1, &facts, &policy).unwrap());
         let plan = plan_week(&desk, 1, &results, &facts, &policy, &PlanState::default());
         assert_eq!(plan.calls.len(), 1);
         assert_eq!(plan.calls[0].person_id, "P2");
-        assert!(plan.checks.is_empty(), "Paid check should be deferred behind free call");
-        assert!(plan.not_worth_it.iter().any(|r| r.id == "F1-SA"));
+        assert_eq!(plan.checks[0].check_id, "F1-SA");
+        assert!(plan.checks[0].why.contains("Call Neutral Witness first"));
 
         // Under office-only policy for transfers, call P2 cannot settle it, so paid check F1-SA runs!
         let mut office_policy = Policy::default();
