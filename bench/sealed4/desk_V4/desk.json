@@ -1,0 +1,308 @@
+{
+  "desk_id": "V4",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "V041",
+      "borrower": "Zaman Mir",
+      "mouza": "Kachua",
+      "plot": "RS 592",
+      "area_decimals": 103,
+      "price_per_decimal": 23850,
+      "requested": 842000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 March 2002 Zaman Mir owned 15 decimals and Rina Nawaz owned the other 88, both undivided.",
+      "checks": [
+        {
+          "check_id": "V041-K1",
+          "what": "Have the registrar check the Kachua vendor index and deed 3342 for 2013 under Rina Nawaz",
+          "days": 2,
+          "fee": 415
+        }
+      ]
+    },
+    {
+      "file_id": "V042",
+      "borrower": "Asma Shah",
+      "mouza": "Narikelbaria",
+      "plot": "RS 592",
+      "area_decimals": 96,
+      "price_per_decimal": 27350,
+      "requested": 590000,
+      "decide_by_day": 4,
+      "starting_record": "Reba Mondal held the entire plot as of 6 February 2009.",
+      "checks": [
+        {
+          "check_id": "V042-K1",
+          "what": "Obtain a fresh certified print of the 2014 gift schedule from volume 18",
+          "days": 1,
+          "fee": 185
+        }
+      ]
+    },
+    {
+      "file_id": "V043",
+      "borrower": "Jhuma Ray",
+      "mouza": "Shalgaria",
+      "plot": "RS 310",
+      "area_decimals": 67,
+      "price_per_decimal": 33450,
+      "requested": 720000,
+      "decide_by_day": 5,
+      "starting_record": "Jhuma Ray was sole owner of all 67 decimals when 2011 began.",
+      "checks": [
+        {
+          "check_id": "V043-K1",
+          "what": "Collect the 2020 and subsequent order sheets for Shalgaria suit 64/18",
+          "days": 2,
+          "fee": 465
+        },
+        {
+          "check_id": "V043-K2",
+          "what": "Check sale book 3921/2022 under Jhuma Ray and Sujit Kar at the sub-registry",
+          "days": 2,
+          "fee": 445
+        }
+      ]
+    },
+    {
+      "file_id": "V044",
+      "borrower": "Ejaz Miah",
+      "mouza": "Udaypara",
+      "plot": "RS 951",
+      "area_decimals": 120,
+      "price_per_decimal": 41800,
+      "requested": 695000,
+      "decide_by_day": 5,
+      "starting_record": "Hakim Sharif held all sixteen annas of this plot on 1 January 2000.",
+      "checks": [
+        {
+          "check_id": "V044-K1",
+          "what": "Get the two original burial entries for Hakim Sharif and Naila Sharif from the cemetery committee",
+          "days": 3,
+          "fee": 640
+        },
+        {
+          "check_id": "V044-K2",
+          "what": "Order the gift execution and registration pages for deed 784/2023",
+          "days": 1,
+          "fee": 270
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "V4-P1",
+      "name": "Mizan Ukil",
+      "file_id": "V041",
+      "known_as": "Left his number on the back of a payment slip"
+    },
+    {
+      "person_id": "V4-P2",
+      "name": "Ronita Mir",
+      "file_id": "V041",
+      "known_as": "Name from the family register; telephone number from the village school"
+    },
+    {
+      "person_id": "V4-P3",
+      "name": "Sujit Kar",
+      "file_id": "V043",
+      "known_as": "Asked for a boundary visit in Shalgaria"
+    },
+    {
+      "person_id": "V4-P4",
+      "name": "Anima Roy",
+      "file_id": "V043",
+      "known_as": "Former clerk of the advocate who handled suit 64/18"
+    },
+    {
+      "person_id": "V4-P5",
+      "name": "Tahmid Miah",
+      "file_id": "V044",
+      "known_as": "Donor on the copy brought in from Udaypara"
+    },
+    {
+      "person_id": "V4-P6",
+      "name": "Rafi Mahmud",
+      "file_id": "V044",
+      "known_as": "Kept the cemetery gate book before retirement"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "V4-01",
+      "file_id": "V041",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register and linked death entry",
+      "typed_text": "Kachua, household 118. Rina Nawaz died 6 December 2017. Husband Zaman Mir survived her; their marriage was in force at death. Complete list of her children: Nabil Mir (son), Ronita Mir (daughter). Both living. Extract from the permanent family register, folio 89.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-06",
+      "file_id": "V042",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale, book I",
+      "typed_text": "No. 2113/2014. Reba Mondal sells an undivided 58 decimals in Narikelbaria RS 592 to Asma Shah. Executed 25 May 2014. Registration completed 26 May 2014. Value paid in full per vendor’s declaration.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-10",
+      "file_id": "V043",
+      "received_on": "2026-12-20",
+      "given_by": "Lohai Bank (sent straight to the branch)",
+      "kind": "Security register: intake page",
+      "typed_text": "Account SA-362, Jhuma Ray, registered mortgage 117/2014 dated 5 February 2014. Shalgaria RS 310. Southernmost 23 decimals measured from the canal. Borrower has retained the pump motor; it is not included in the security.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-11",
+      "file_id": "V043",
+      "received_on": "2026-12-20",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "স্বত্ব মামলা ৬৪/১৮, আদেশ ৩",
+      "typed_text": "২ এপ্রিল ২০১৮। শালগাড়িয়া মৌজার আরএস ৩১০ দাগের উত্তর সীমানা থেকে দক্ষিণে মাপা প্রথম ১৯ শতক জমি পরবর্তী আদেশ পর্যন্ত হস্তান্তর বা বন্ধক দেওয়া চলিবে না। ঝুমা রায় বিবাদী। দক্ষিণের ২৩ শতক ব্যাংকের তফসিল এই আদেশের বাইরে।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-15",
+      "file_id": "V044",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Udaypara, linked family cards 17 and 43",
+      "typed_text": "Hakim Sharif and daughter Naila Sharif both died during 2011–2012; the dates and order of death were not kept on these cards. Hakim’s wife Sajeda Khanam survived him. His only children were son Badsha Sharif (living) and Naila. Naila’s husband Ejaz Miah and her only child, son Tahmid Miah, both survive. Marriages in force until the respective deaths. These are the entries in our family register.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-02",
+      "file_id": "V041",
+      "received_on": "2026-12-21",
+      "given_by": "Mizan Ukil",
+      "kind": "ক্রেতার লিখিত দরখাস্ত",
+      "typed_text": "কচুয়া মৌজার আরএস ৫৯২ দাগে রিনা নওয়াজ তাঁর অংশের ২৪ শতক আমার কাছে বিক্রি করেন। আমি মিজান উকিল, নিজে দুই দিনই গেছি। ৭ অক্টোবর ২০১৩ দলিল সই, ১০ অক্টোবর ২০১৩ রেজিস্ট্রি, দলিল নং ৩৩৪২। এই জমির খাজনা আমি এখনও আলাদা করতে পারিনি।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-07",
+      "file_id": "V041",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "দানপত্রের নকল",
+      "typed_text": "বালাম ১৮, দলিল ২১৪৬/২০১৪। নারিকেলবাড়িয়া আরএস ৫৯২। রেবা মণ্ডল পিয়াল দেবকে পুরো ৯৬ শতক জমির ৬ আনা ৯ গণ্ডা ২ কড়া ২ ক্রান্তি অবিভক্ত অংশ দান করিলেন। সম্পাদন ১৩ মে ২০১৪, নিবন্ধন ১ জুন ২০১৪।",
+      "photo": "photos/V4-07.jpg"
+    },
+    {
+      "doc_id": "V4-12",
+      "file_id": "V043",
+      "received_on": "2026-12-21",
+      "given_by": "Lohai Bank (sent straight to the branch)",
+      "kind": "বন্ধক অবমুক্তি বহি ও বর্তমান স্থিতি",
+      "typed_text": "ঝুমা রায়, হিসাব এসএ-৩৬২। শালগাড়িয়া আরএস ৩১০, দলিল ১১৭/২০১৪। দক্ষিণের ২৩ শতকের মধ্য হইতে ৮ শতক ১১ মে ২০২১ অবমুক্ত করা হয়। অবশিষ্ট ১৫ শতকের বন্ধক অদ্য ২১ ডিসেম্বর ২০২৬ পর্যন্ত বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-16",
+      "file_id": "V044",
+      "received_on": "2026-12-21",
+      "given_by": "Giyasuddin Matin",
+      "kind": "দাফনের দিনের কথা",
+      "typed_text": "উদয়পাড়ার হাকিম শরিফ আর তাঁর মেয়ে নায়লা শরিফ দুজনের কবরই আমি নিজে খুঁড়েছি। নায়লা আগে মারা যায়। ওর দাফনের দিন ওর বাবা হাকিম আমার পাশে দাঁড়িয়ে ছিলেন। এই পরিবার আমার আত্মীয় নয়, পাওনা বা দেনা কিছুই নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-03",
+      "file_id": "V041",
+      "received_on": "2026-12-22",
+      "given_by": "Ranju Molla",
+      "kind": "Identifier, voice message",
+      "typed_text": "Kachua RS 592, Nabil Mir tar baba Zaman Mir ke 38 shotok bechlo. 14 November 2021 Nabil amar shamne oi kabala shoi kore. 16 November ami shonaktokari hishebe abar jai, amar shamnei registry shesh hoy. Oder shathe amar atmiota ba taka poishar karbar nai. Amar ba amar poribarer keu e theke kono subidha pabe na.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-08",
+      "file_id": "V042",
+      "received_on": "2026-12-22",
+      "given_by": "Lopa Dey",
+      "kind": "Text received by field assistant",
+      "typed_text": "Asma Shah amar kache Narikelbaria RS 592 theke 13 shotok bikri kore registry diyechhe 2022 shale. Ami Lopa Dey. Kalke kagoz ta ene dekhabo.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-13",
+      "file_id": "V043",
+      "received_on": "2026-12-22",
+      "given_by": "Jhuma Ray",
+      "kind": "Folded photocopy brought by account holder",
+      "typed_text": "Order sheet, Title Suit 64/18. Shalgaria RS 310. 13 July 2020. On hearing both parties, order 3 dated 2 April 2018 restraining disposal of the northern 19 decimals is hereby vacated in full. Copy section fee Tk 35.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-17",
+      "file_id": "V044",
+      "received_on": "2026-12-22",
+      "given_by": "Dipa Alam",
+      "kind": "Former ward attendant, signed statement",
+      "typed_text": "I attended both deaths at the clinic. Hakim Sharif died before his daughter Naila Sharif. I remember Naila collecting his things from me, including a pair of glasses. I have no family connection or financial dealings with either household.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-04",
+      "file_id": "V041",
+      "received_on": "2026-12-23",
+      "given_by": "Hasi Bibi",
+      "kind": "Statement at the dairy collection point",
+      "typed_text": "I was a witness on the sale of 38 decimals of Kachua RS 592 by Nabil Mir to Zaman Mir. I watched Nabil sign on 14 November 2021. I went back with them on the 16th and watched the registrar register it. I used to run the tea stall beside that office. Not related to either family; no fee, share or money coming to me or mine.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-09",
+      "file_id": "V042",
+      "received_on": "2026-12-23",
+      "given_by": "Lopa Dey",
+      "kind": "পরদিন কাউন্টারে সংশোধন",
+      "typed_text": "গতকাল আমি লোপা দে যে কথাটা লিখেছি পুরোটা তুলে নিচ্ছি। আসমা শাহ আমার কাছে নারিকেলবাড়িয়া আরএস ৫৯২ এর কোনো জমি বিক্রি করেননি, ওই ১৩ শতকের দলিলও হয়নি। আমার ফাইলে ছিল পাশের ৫৯৩ দাগের একটা বায়নার খসড়া।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-18",
+      "file_id": "V044",
+      "received_on": "2026-12-23",
+      "given_by": "Ejaz Miah",
+      "kind": "নিজ হাতে জমা দেওয়া ফটোকপি",
+      "typed_text": "দানপত্র নং ৭৮৪/২০২৩। উদয়পাড়া আরএস দাগ ৯৫১। দাতা তাহমিদ মিয়া নিজ অংশ হইতে ৩১ শতক অবিভক্ত জমি তাহার পিতা এজাজ মিয়াকে দান করিলেন। সম্পাদন ১৪ ফেব্রুয়ারি ২০২৩। নিবন্ধন ১৯ ফেব্রুয়ারি ২০২৩।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-05",
+      "file_id": "V041",
+      "received_on": "2026-12-24",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "তল্লাশির ফল, পুরোনো বালাম",
+      "typed_text": "মৌজা কচুয়া, আরএস দাগ ৫৯২। বিক্রেতা রিনা নওয়াজ, ক্রেতা মিজান উকিল। ১ জানুয়ারি ২০০২ থেকে ৩১ ডিসেম্বর ২০১২ পর্যন্ত সাফ কবলা সূচিতে উক্ত নামে কোনো বিক্রয় মেলেনি। পরের খণ্ডের ফি জমা পড়েনি।",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-14",
+      "file_id": "V043",
+      "received_on": "2026-12-24",
+      "given_by": "Sujit Kar",
+      "kind": "Boundary visit request",
+      "typed_text": "Ami Sujit Kar. Shalgaria RS 310 e Jhuma Ray er kachh theke majher 12 shotok kinechhi. Uttorer 19 er baire, dokkhiner 23 er o baire. 21 August 2022 dolil shoi, 22 August registry, no. 3921/22. Dui din e ami chhilam. Amake phone diye tarpor mapte ashben.",
+      "photo": null
+    },
+    {
+      "doc_id": "V4-19",
+      "file_id": "V044",
+      "received_on": "2026-12-24",
+      "given_by": "Branch field assistant",
+      "kind": "Back of van voucher",
+      "typed_text": "Udaypara theke ferar pothe cha-er dokane ke jeno bollo 951 naki bank e badha. Ke bolechhe jani na, kono kagoj dekhini, nijer o kichhu jana nai. Van bhara 110 taka, cha 15.",
+      "photo": null
+    }
+  ]
+}

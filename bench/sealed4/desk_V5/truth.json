@@ -1,0 +1,120 @@
+{
+  "desk_id": "V5",
+  "files": {
+    "V051": {
+      "true_history": "Muntasir Bashar held 80 and Tanzila Kader held 40. In 2007 Muntasir gave Fabiha 16 by registered deed. Upon his death in 2013 his widow received eight and Arman and Fabiha divided 56 in the ratio 2:1. Tanzila died widowed in 2020 holding 48. Her sons Dihan and Arman and daughter Fabiha divided that estate 2:2:1. Dihan was not a child of Muntasir. Fabiha retained all three acquisitions free of claims.",
+      "true_clear_decimals": 44.27,
+      "true_limit": 790000,
+      "low_decimals": 33.33,
+      "high_decimals": 50.67,
+      "low_limit": 595000,
+      "high_limit": 904000,
+      "safe_amount": 595000,
+      "open_claims": [
+        "Did Muntasir register the 16-decimal gift to Fabiha in 2007?",
+        "Was Dihan Kamal a son of Tanzila Kader from before her marriage to Muntasir?"
+      ],
+      "settled_by": [
+        "V5-01: The direct register fixes Muntasir’s death, surviving wife and complete list of his children.",
+        "V5-02: The later register fixes Tanzila’s death as a widow, her two children by Muntasir and the gap in its earlier coverage.",
+        "V5-03: Fabiha herself delivered the gift copy; the deed would benefit her.",
+        "V5-04: Dihan claims through his mother and would receive land. His account alone cannot settle it.",
+        "V5-05: The negative gift search starts after the claimed registration year."
+      ],
+      "traps": [
+        "successive-estates",
+        "maternal-half-brother",
+        "pre-death-gift",
+        "interested-claimant",
+        "search-scope"
+      ],
+      "derivation": "For a gift G of 0 or 16, the father leaves E = 80 − G. Fabiha takes G + 7E/24 + (40 + E/8)/k, where k is 5 with Dihan or 3 without him. Exact clear decimals (claims in order): NN=40; NY=100/3; YN=152/3; YY=664/15. Limit = 1000 × floor(clear × 35700 / 2000); cap safe at 826000."
+    },
+    "V052": {
+      "true_history": "Rebati Mondal held 21 and Koruna Ray held 52. Koruna made a registered gift to Rebati of 187/480 of the whole plot in 2014. In 2021 Rebati sold nine by registered deed to Hirak Mitra. The rest of her share remains clear.",
+      "true_clear_decimals": 40.44,
+      "true_limit": 679000,
+      "low_decimals": 40.44,
+      "high_decimals": 40.44,
+      "low_limit": 679000,
+      "high_limit": 679000,
+      "safe_amount": 508000,
+      "open_claims": [],
+      "settled_by": [
+        "V5-06: The registry image gives six annas plus three finer units and specifies the whole plot.",
+        "V5-07: First unrelated witness saw Rebati sign and the office complete registration.",
+        "V5-08: Second unrelated witness independently saw execution and registration of the same sale. Neither gains.",
+        "V5-09: The only opposing account was explicitly withdrawn, leaving no neutral firsthand contradiction."
+      ],
+      "traps": [
+        "legacy-units",
+        "photo-number",
+        "whole-plot",
+        "two-firsthand",
+        "retraction",
+        "request-cap"
+      ],
+      "derivation": "21 + min(52,73 × (6×240 + 4×12 + 2×3 + 2)/3840) − 9. Exact clear decimals (claims in order): fixed=19411/480. Limit = 1000 × floor(clear × 33600 / 2000); cap safe at 508000."
+    },
+    "V053": {
+      "true_history": "Meher Nigar owns all 48. The 2021 mortgage covered every block. The bank released blocks A and B in 2022, leaving C and D charged. The 2023 order restrained A and C. The private copy purporting to lift it was inaccurate; the order remains in force. Only B is free.",
+      "true_clear_decimals": 12.0,
+      "true_limit": 249000,
+      "low_decimals": 0.0,
+      "high_decimals": 21.0,
+      "low_limit": 0,
+      "high_limit": 435000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Tista Bank release blocks A and B under security K-206 in 2022?",
+        "Was the injunction over A and C in case 58/23 vacated in 2025?"
+      ],
+      "settled_by": [
+        "V5-10: The official block sheet fixes the disjoint areas on this plot.",
+        "V5-11: The direct mortgage entry covers the whole plot, not just the roadside blocks.",
+        "V5-12: The alleged partial discharge was delivered by the borrower, not the bank.",
+        "V5-13: The court confirms the original restraint over A and C only.",
+        "V5-14: The later court copy came through a private individual. It is not a direct court return."
+      ],
+      "traps": [
+        "four-block-map",
+        "overlapping-restraints",
+        "conditional-value",
+        "private-copy",
+        "partial-release"
+      ],
+      "derivation": "Without release no block is clear. With release the bank leaves A+B free, 9+12. While the order persists only B survives; the restraint on C does not cost another seven. Exact clear decimals (claims in order): NN=0; NY=0; YN=12; YY=21. Limit = 1000 × floor(clear × 41500 / 2000); cap safe at 382000."
+    },
+    "V054": {
+      "true_history": "Riaj Haque began with 11, Fatema Latif with 40 and Shafqat Noor with 35. Fatema signed a registered sale of 27 to Ira Choudhury on 1 April 2011. The supposed 4 April gift by Shafqat never took place. On 10 April Fatema sold 46 on paper to Riaj but could pass only her remaining 13. Ira’s later registration did not reverse that priority. Riaj retained 24 unencumbered.",
+      "true_clear_decimals": 24.0,
+      "true_limit": 358000,
+      "low_decimals": 24.0,
+      "high_decimals": 57.0,
+      "low_limit": 358000,
+      "high_limit": 850000,
+      "safe_amount": 358000,
+      "open_claims": [
+        "Did Fatema execute the 27-decimal sale to Ira on 1 April 2011 and register it in May?",
+        "Did Shafqat execute the 17-decimal gift to Fatema on 4 April 2011 and register it in May?"
+      ],
+      "settled_by": [
+        "V5-15: The registry establishes the 10 April sale to Riaj, not the assertion that Fatema had 46 to sell.",
+        "V5-16: Ira supplied the earlier sale copy and would acquire land under it.",
+        "V5-17: Shafqat alone claims firsthand knowledge of his own gift. His surrender of land makes him eligible but he is just one source.",
+        "V5-18: The official index reports April registrations only. It rules out neither alleged May registration.",
+        "V5-19: The market note repeats Shafqat. The additional talk of a mortgage is expressly unsourced hearsay."
+      ],
+      "traps": [
+        "signing-priority",
+        "multiple-transfers",
+        "oversale",
+        "recital",
+        "month-scope",
+        "rumour"
+      ],
+      "derivation": "At signing Fatema has X = 40 − (27 if sold earlier, else 0) + (17 if gifted, else 0). Riaj receives min(46,X) in addition to his original 11. Exact clear decimals (claims in order): NN=51; NY=57; YN=24; YY=41. Limit = 1000 × floor(clear × 29850 / 2000); cap safe at 677000."
+    }
+  },
+  "events": []
+}

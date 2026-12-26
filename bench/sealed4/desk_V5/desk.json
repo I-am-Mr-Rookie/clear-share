@@ -1,0 +1,314 @@
+{
+  "desk_id": "V5",
+  "week_starts": "2027-01-17",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "V051",
+      "borrower": "Fabiha Bashar",
+      "mouza": "Dewanpara",
+      "plot": "RS 628",
+      "area_decimals": 120,
+      "price_per_decimal": 35700,
+      "requested": 826000,
+      "decide_by_day": 5,
+      "starting_record": "On 1 January 2002 Muntasir Bashar held 80 decimals and his wife Tanzila Kader held the remaining 40.",
+      "checks": [
+        {
+          "check_id": "V051-K1",
+          "what": "Read the 2007 gift register for Muntasir Bashar and Fabiha Bashar, Dewanpara RS 628",
+          "days": 2,
+          "fee": 420
+        },
+        {
+          "check_id": "V051-K2",
+          "what": "Request the birth entry and maternal details for Dihan Kamal in his former union, birth year 1979",
+          "days": 3,
+          "fee": 680
+        }
+      ]
+    },
+    {
+      "file_id": "V052",
+      "borrower": "Rebati Mondal",
+      "mouza": "Sarbapur",
+      "plot": "RS 493",
+      "area_decimals": 73,
+      "price_per_decimal": 33600,
+      "requested": 508000,
+      "decide_by_day": 3,
+      "starting_record": "On 14 May 2010 Rebati Mondal held 21 decimals and Koruna Ray held the other 52.",
+      "checks": [
+        {
+          "check_id": "V052-K1",
+          "what": "Obtain the 2021 registered sale leaf for Rebati Mondal to Hirak Mitra",
+          "days": 2,
+          "fee": 385
+        }
+      ]
+    },
+    {
+      "file_id": "V053",
+      "borrower": "Meher Nigar",
+      "mouza": "Panchandar",
+      "plot": "RS 807",
+      "area_decimals": 48,
+      "price_per_decimal": 41500,
+      "requested": 382000,
+      "decide_by_day": 4,
+      "starting_record": "Meher Nigar was the sole owner of all 48 decimals at the start of 2019.",
+      "checks": [
+        {
+          "check_id": "V053-K1",
+          "what": "Obtain the discharge ledger for Tista Bank K-206 with the block schedule",
+          "days": 2,
+          "fee": 465
+        },
+        {
+          "check_id": "V053-K2",
+          "what": "Ask the court for the order of 6 August 2025 and current status in case 58/23",
+          "days": 1,
+          "fee": 290
+        }
+      ]
+    },
+    {
+      "file_id": "V054",
+      "borrower": "Riaj Haque",
+      "mouza": "Huzuripara",
+      "plot": "RS 128",
+      "area_decimals": 86,
+      "price_per_decimal": 29850,
+      "requested": 677000,
+      "decide_by_day": 5,
+      "starting_record": "At the start of 2011 Riaj Haque owned 11 decimals, Fatema Latif 40 and Shafqat Noor 35, all undivided.",
+      "checks": [
+        {
+          "check_id": "V054-K1",
+          "what": "Search the May 2011 sale volume for Fatema Latif to Ira Choudhury",
+          "days": 1,
+          "fee": 315
+        },
+        {
+          "check_id": "V054-K2",
+          "what": "Search the May 2011 gift volume for Shafqat Noor to Fatema Latif",
+          "days": 2,
+          "fee": 355
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "V5-P1",
+      "name": "Dihan Kamal",
+      "file_id": "V051",
+      "known_as": "Left his number with the tea garden address"
+    },
+    {
+      "person_id": "V5-P2",
+      "name": "Arman Bashar",
+      "file_id": "V051",
+      "known_as": "Son listed in the two family entries"
+    },
+    {
+      "person_id": "V5-P3",
+      "name": "Prabir Sen",
+      "file_id": "V052",
+      "known_as": "Second witness to a Sarbapur sale"
+    },
+    {
+      "person_id": "V5-P4",
+      "name": "Maliha Zaman",
+      "file_id": "V053",
+      "known_as": "Messenger with the court photocopy"
+    },
+    {
+      "person_id": "V5-P5",
+      "name": "Shafqat Noor",
+      "file_id": "V054",
+      "known_as": "Phone number entered at the field visit"
+    },
+    {
+      "person_id": "V5-P6",
+      "name": "Ira Choudhury",
+      "file_id": "V054",
+      "known_as": "Brought an older sale copy in person"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "V5-01",
+      "file_id": "V051",
+      "received_on": "2027-01-10",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death register and complete child index, entry 51",
+      "typed_text": "দেওয়ানপাড়া। মুনতাসির বাশারের মৃত্যু ১৯ ফেব্রুয়ারি ২০১৩। মৃত্যুকালে স্ত্রী তানজিলা কাদের জীবিত। মুনতাসির বাশারের সন্তান মোট দুইজন, ছেলে আরমান বাশার ও মেয়ে ফাবিহা বাশার। উভয়েই জীবিত। সন্তান দুইজনের মা তানজিলা কাদের।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-06",
+      "file_id": "V052",
+      "received_on": "2027-01-10",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift 3221/2014",
+      "typed_text": "মৌজা সর্বপুর, আরএস দাগ ৪৯৩। দাতা করুণা রায়। গ্রহীতা রেবতী মণ্ডল। দানকৃত অংশ ৮ আনা ৪ গণ্ডা ২ কড়া ২ ক্রান্তি। হিসাব সমগ্র দাগের ষোলো আনা ধরিয়া, দাতার অংশের নয়। সম্পাদন ১৩ জুলাই ২০১৪। নিবন্ধন ২০ জুলাই ২০১৪।",
+      "photo": "photos/V5-06.jpg"
+    },
+    {
+      "doc_id": "V5-10",
+      "file_id": "V053",
+      "received_on": "2027-01-10",
+      "given_by": "District Survey Office (sent straight to the branch)",
+      "kind": "Block schedule from the joint measurement of 2020",
+      "typed_text": "পাঁচন্দর আরএস ৮০৭। পরিমাপ খাতা ৪৬। একই দাগের চারটি পৃথক খণ্ড: A বাঁশঝাড় ৯ শতক, B পুকুরপাড় ১২ শতক, C উঁচু ভিটা ৭ শতক, D নিচু জমি ২০ শতক। একটি খণ্ডের জমি অন্য খণ্ডে ধরা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-11",
+      "file_id": "V053",
+      "received_on": "2027-01-10",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Mortgage 6205/2021",
+      "typed_text": "Panchandar RS 807. Meher Nigar mortgages all 48 decimals, blocks A, B, C and D on measurement sheet 46, to Tista Bank for loan K-206. Signed 7 June 2021, registered 9 June 2021.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-15",
+      "file_id": "V054",
+      "received_on": "2027-01-10",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale 1313/2011",
+      "typed_text": "Huzuripara RS 128. Fatema Latif sells 46 undivided decimals to Riaj Haque. Signed 10 April 2011, registered 14 April 2011. Seller’s declaration: “My share is sufficient for this conveyance.”",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-02",
+      "file_id": "V051",
+      "received_on": "2027-01-11",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and family entries for Tanzila Kader",
+      "typed_text": "Tanzila Kader died widowed on 8 September 2020. Our child index for her begins with her move to Dewanpara in 1984 when she married Muntasir Bashar. It records son Arman Bashar and daughter Fabiha Bashar, both living. No births before her move are covered.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-07",
+      "file_id": "V052",
+      "received_on": "2027-01-11",
+      "given_by": "Anowara Sikder",
+      "kind": "Statement taken at the sewing shop",
+      "typed_text": "I was witness no. 1 on the sale of nine undivided decimals of Sarbapur RS 493 by Rebati Mondal to Hirak Mitra. I watched Rebati sign and stayed until the registrar finished registering the sale on 18 November 2021. I am not related to them. Neither my family nor I have any money or land riding on the sale or on any loan.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-12",
+      "file_id": "V053",
+      "received_on": "2027-01-11",
+      "given_by": "Meher Nigar",
+      "kind": "Customer’s photocopy of a bank endorsement",
+      "typed_text": "তিস্তা ব্যাংক। মেহের নিগার, কে-২০৬। পাঁচন্দর আরএস ৮০৭, পরিমাপ খাতা ৪৬। দলিল ৬২০৫/২০২১ এর বন্ধক থেকে শুধু A ও B খণ্ড ১২ ডিসেম্বর ২০২২ অবমুক্ত করা হলো। অন্য খণ্ডে বন্ধক বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-16",
+      "file_id": "V054",
+      "received_on": "2027-01-11",
+      "given_by": "Ira Choudhury",
+      "kind": "Buyer’s copy of sale 1735/2011",
+      "typed_text": "হুজুরিপাড়া আরএস ১২৮। ফাতেমা লতিফ নিজ অংশ থেকে ইরা চৌধুরীর কাছে ২৭ শতক বিক্রয় করিলেন। সম্পাদন ১ এপ্রিল ২০১১, নিবন্ধন ১২ মে ২০১১।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-03",
+      "file_id": "V051",
+      "received_on": "2027-01-12",
+      "given_by": "Fabiha Bashar",
+      "kind": "Photocopy found in the family’s tax envelope",
+      "typed_text": "দানপত্র ৯৩৬/২০০৭। দেওয়ানপাড়া আরএস ৬২৮। মুনতাসির বাশার নিজ অংশ থেকে ১৬ শতক মেয়ে ফাবিহা বাশারকে দান করিলেন। সম্পাদন ২৭ মার্চ ২০০৭, নিবন্ধন ১ এপ্রিল ২০০৭।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-08",
+      "file_id": "V052",
+      "received_on": "2027-01-12",
+      "given_by": "Prabir Sen",
+      "kind": "Signed note from witness no. 2",
+      "typed_text": "১৮ নভেম্বর ২০২১ আমি দ্বিতীয় সাক্ষী ছিলাম। সর্বপুর আরএস ৪৯৩ থেকে রেবতী মণ্ডল হীরক মিত্রের কাছে ৯ শতক বিক্রি করেন। আমার সামনেই সই আর রেজিস্ট্রি দুটোই সেদিন হয়। কারও সঙ্গে আত্মীয়তা নেই। এই বিক্রি বা ঋণে আমার বা আমার পরিবারের কোনো লাভ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-13",
+      "file_id": "V053",
+      "received_on": "2027-01-12",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Interim order, case 58/23",
+      "typed_text": "On 11 April 2023 the court restrains Meher Nigar from transferring or mortgaging blocks A and C on measurement sheet 46, Panchandar RS 807, until further order. The prayer concerning the other blocks is refused.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-17",
+      "file_id": "V054",
+      "received_on": "2027-01-12",
+      "given_by": "Shafqat Noor",
+      "kind": "Field interview",
+      "typed_text": "Huzuripara RS 128 e amar nijer ongsho theke Fatema Latif ke 17 shotok dan korechi. 4 April 2011 e ami dolile shoi kori. Registry korte deri hoy, 16 May 2011 ami nije giye registry koriyechhi. Amar taka pawar kono kotha nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-04",
+      "file_id": "V051",
+      "received_on": "2027-01-13",
+      "given_by": "Dihan Kamal",
+      "kind": "Visit note, return address at a tea garden",
+      "typed_text": "Ami Dihan Kamal, Tanzila Kader er boro chele. Amar jonmo 1979 e, Ma tokhon amar baba Obaid Kamal er shathe thakten. Muntasir Bashar amar baba non. Ma Dewanpara jawar por ami nanir kachhe theke jai. Mayer jomi theke amar vag chai.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-09",
+      "file_id": "V052",
+      "received_on": "2027-01-13",
+      "given_by": "Ananta Malakar",
+      "kind": "Correction to the previous telephone note",
+      "typed_text": "Ami bolechhilam Rebati Mondal registry na kore chole gechhe. Oi kotha puro ferot nichhi. Amar mone chhilo ration card er line er ghotona. Doliler din ami sekhane chilam na.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-18",
+      "file_id": "V054",
+      "received_on": "2027-01-13",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index for a single calendar month",
+      "typed_text": "Huzuripara RS 128. For documents registered from 1 to 30 April 2011 under Fatema Latif or Shafqat Noor, buyer or seller, donor or donee, we find sale 1313/2011 only. Selection is by registration date, not execution date. May volume not examined.",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-05",
+      "file_id": "V051",
+      "received_on": "2027-01-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift index response",
+      "typed_text": "দেওয়ানপাড়া আরএস ৬২৮। দাতা মুনতাসির বাশার, গ্রহীতা ফাবিহা বাশার। ২০০৮ ও ২০০৯ সালের নিবন্ধিত দানপত্রের সূচিতে পাওয়া যায়নি। ২০০৭ সালের সূচি এই তল্লাশির অন্তর্ভুক্ত নয়।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-14",
+      "file_id": "V053",
+      "received_on": "2027-01-14",
+      "given_by": "Maliha Zaman",
+      "kind": "Loose court photocopy delivered from a private chamber",
+      "typed_text": "মামলা ৫৮/২৩। পাঁচন্দর আরএস ৮০৭। মেহের নিগারের বিরুদ্ধে A ও C খণ্ডের উপর জারি করা ১১ এপ্রিল ২০২৩ তারিখের নিষেধাজ্ঞা সম্পূর্ণ প্রত্যাহার করা হলো। আদেশের তারিখ ৬ আগস্ট ২০২৫।",
+      "photo": null
+    },
+    {
+      "doc_id": "V5-19",
+      "file_id": "V054",
+      "received_on": "2027-01-14",
+      "given_by": "Branch field assistant",
+      "kind": "Market notebook",
+      "typed_text": "সতেরো শতক দানের কথাটা শাফকাত নূরের মুখেই শুনেছি, দলিল বা রেজিস্ট্রি আমি দেখিনি। বাজারে আরও গুজব, রিয়াজ হকের জমি কোথাও নাকি বন্ধক। কে বলেছে তার হদিস নেই, সরাসরি জানেন এমন কাউকেও পেলাম না।",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "desk_id": "V2",
+  "files": {
+    "V021": {
+      "true_history": "Afsana Kabir held 54 and Sathi Ahmed 26. Afsana sold 28 to Joba Banu in 2013; Sathi sold 13 to Afsana in 2015. In 2019 Afsana charged 17 of her 39. A court restrained eight of her decimals in 2021. The bank released all 17 in 2023, but the court restraint remains in force over the eight.",
+      "true_clear_decimals": 31.0,
+      "true_limit": 580000,
+      "low_decimals": 31.0,
+      "high_decimals": 31.0,
+      "low_limit": 580000,
+      "high_limit": 580000,
+      "safe_amount": 477500,
+      "open_claims": [],
+      "settled_by": [
+        "V2-01: The registry photograph reads five annas twelve gandas of the entire plot, not two gandas after the five annas.",
+        "V2-02: Registry records Sathi’s sale of thirteen to Afsana.",
+        "V2-03: The bank took seventeen of Afsana’s decimals as security.",
+        "V2-04: The court confirms that its eight-decimal restraint still applies to Afsana.",
+        "V2-05: The same bank released all of that security, not the separate court restraint."
+      ],
+      "traps": [
+        "photo-number",
+        "old-units",
+        "whole-plot-denominator",
+        "full-release",
+        "continuing-order",
+        "request-cap"
+      ],
+      "derivation": "Afsana sold 80 × (5 × 20 + 12)/320 = 28. Her title is 54 − 28 + 13 = 39. No bank security survives. Deduct the court’s eight once. Exact clear decimals (claims in order): fixed=31. Limit = 1000 × floor(clear × 37450 / 2000); cap safe at 477500."
+    },
+    "V022": {
+      "true_history": "Widower Mohabbat Sheikh died in March 2011, before his daughter Ruma Sheikh died in October 2011. His son Kadir received 72 and Ruma 36. Ruma’s husband Kazi Reza received nine, son Turan 18 and daughter Sharika nine. Kazi never registered the alleged gift. Turan’s inheritance is unencumbered.",
+      "true_clear_decimals": 18.0,
+      "true_limit": 389000,
+      "low_decimals": 18.0,
+      "high_decimals": 25.0,
+      "low_limit": 389000,
+      "high_limit": 541000,
+      "safe_amount": 389000,
+      "open_claims": [
+        "Did Ruma die before her father Mohabbat in 2011?",
+        "Did Kazi Reza execute and register the seven-decimal gift to Turan in 2016?"
+      ],
+      "settled_by": [
+        "V2-06: The parishad establishes both deaths, family relationships and spouse status, but not the order of death.",
+        "V2-07: A single unrelated funeral attendant places Mohabbat first.",
+        "V2-08: Turan says his mother died first. This is the opposite answer to the same question, not corroboration.",
+        "V2-09: Turan supplied the gift copy; the registry did not send it."
+      ],
+      "traps": [
+        "death-order",
+        "daughter-branch",
+        "widower",
+        "capped-gift",
+        "personal-copy",
+        "multi-claim"
+      ],
+      "derivation": "Ruma’s branch is 108/3 = 36. If Ruma died first, her children divide the branch directly, 24 to Turan and 12 to Sharika; Kazi has nothing to give. Otherwise Kazi takes nine and Turan takes 2/3 of 27 = 18, plus seven if the deed is genuine. Exact clear decimals (claims in order): NN=18; NY=25; YN=24; YY=24. Limit = 1000 × floor(clear × 43300 / 2000); cap safe at 510000."
+    },
+    "V023": {
+      "true_history": "Joynal Molla sold Firoza Khatun 34 of his 58 in 2010. She mortgaged 20 of them to Pakhiraj Bank in 2016 and obtained a full discharge in 2019. No new mortgage was granted in 2024; the purported security advice was spurious. Firoza owns her full 34 free of charges.",
+      "true_clear_decimals": 34.0,
+      "true_limit": 590000,
+      "low_decimals": 0.0,
+      "high_decimals": 34.0,
+      "low_limit": 0,
+      "high_limit": 590000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Firoza grant a new mortgage over all 34 of her decimals to Palash Bank in 2024?"
+      ],
+      "settled_by": [
+        "V2-10: The registry establishes Firoza’s purchase of 34.",
+        "V2-11: Pakhiraj’s closing ledger settles both intake and discharge of the old security.",
+        "V2-12: A private copy of the alleged new mortgage is one source, not an office response.",
+        "V2-13: The bank searched another mouza and expressly did not cover the subject land."
+      ],
+      "traps": [
+        "second-mortgage",
+        "discharged-loan",
+        "wrong-mouza",
+        "private-copy",
+        "zero-low"
+      ],
+      "derivation": "The old 20 have been released. Starting from Firoza’s 34, subtract 34 only if the later mortgage exists. Exact clear decimals (claims in order): N=34; Y=0. Limit = 1000 × floor(clear × 34750 / 2000); cap safe at 540000."
+    },
+    "V024": {
+      "true_history": "Bijon Malakar held 12, Tahmina Pal 61 and Kamini Roy 18. Tahmina registered a gift of 14 to Bijon in 2010. Kamini signed a sale of 11 to Arman Sarker in Bhadra 1418. She then signed a sale of 25 to Bijon in Ashwin. Both sales were registered, the latter first. Kamini could pass only seven to Bijon. There is no charge.",
+      "true_clear_decimals": 33.0,
+      "true_limit": 477000,
+      "low_decimals": 33.0,
+      "high_decimals": 44.0,
+      "low_limit": 477000,
+      "high_limit": 636000,
+      "safe_amount": 477000,
+      "open_claims": [
+        "Did Kamini register the sale of eleven decimals to Arman Sarker signed in Bhadra 1418?"
+      ],
+      "settled_by": [
+        "V2-14: The survey office links the entire SA parcel to this RS parcel without a split.",
+        "V2-15: An unrelated deed writer personally saw execution and registration of the gift and has no stake.",
+        "V2-16: An independent attesting witness also saw both acts and has no stake. Together they settle the gift.",
+        "V2-17: Only Arman supplied his own alleged deed; the earlier sale is not established.",
+        "V2-18: Registry confirms the later sale to Bijon and its dates, not Kamini’s ability to convey all 25."
+      ],
+      "traps": [
+        "survey-conversion",
+        "bangla-calendar",
+        "signature-priority",
+        "oversale",
+        "two-witnesses"
+      ],
+      "derivation": "Bijon has 12 + 14 before the sales. Bhadra precedes Ashwin; the Kartik registration of the alleged earlier sale would not reverse priority. Add min(25, 18 − 11) if that sale occurred, otherwise min(25, 18). Exact clear decimals (claims in order): N=44; Y=33. Limit = 1000 × floor(clear × 28950 / 2000); cap safe at 620000."
+    }
+  },
+  "events": []
+}

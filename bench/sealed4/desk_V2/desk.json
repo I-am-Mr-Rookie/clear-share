@@ -1,0 +1,293 @@
+{
+  "desk_id": "V2",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "V021",
+      "borrower": "Afsana Kabir",
+      "mouza": "Bakultala",
+      "plot": "RS 486",
+      "area_decimals": 80,
+      "price_per_decimal": 37450,
+      "requested": 477500,
+      "decide_by_day": 2,
+      "starting_record": "In January 2009 Afsana Kabir held 54 decimals and Sathi Ahmed held the other 26 in Bakultala RS 486.",
+      "checks": [
+        {
+          "check_id": "V021-K1",
+          "what": "Collect a fresh copy of the sale schedule to deed 1993/2013 from Bakultala registry",
+          "days": 1,
+          "fee": 295
+        }
+      ]
+    },
+    {
+      "file_id": "V022",
+      "borrower": "Turan Reza",
+      "mouza": "Dighirpar",
+      "plot": "RS 869",
+      "area_decimals": 108,
+      "price_per_decimal": 43300,
+      "requested": 510000,
+      "decide_by_day": 5,
+      "starting_record": "On 8 October 1994 Mohabbat Sheikh owned all 108 decimals of Dighirpar RS 869.",
+      "checks": [
+        {
+          "check_id": "V022-K1",
+          "what": "Get both dated burial entries for Mohabbat Sheikh and Ruma Sheikh from Dighirpar cemetery committee, 2011",
+          "days": 2,
+          "fee": 470
+        },
+        {
+          "check_id": "V022-K2",
+          "what": "Inspect the 2016 gift index and execution page for deed 2135, Kazi Reza to Turan Reza",
+          "days": 1,
+          "fee": 365
+        }
+      ]
+    },
+    {
+      "file_id": "V023",
+      "borrower": "Firoza Khatun",
+      "mouza": "Bakultala",
+      "plot": "RS 715",
+      "area_decimals": 58,
+      "price_per_decimal": 34750,
+      "requested": 540000,
+      "decide_by_day": 3,
+      "starting_record": "Joynal Molla was the sole owner of Bakultala RS 715 in January 2005.",
+      "checks": [
+        {
+          "check_id": "V023-K1",
+          "what": "Ask Palash Bank to search Firoza Khatun’s security register for Bakultala RS 715, 2024 to date, including PB-612",
+          "days": 2,
+          "fee": 535
+        },
+        {
+          "check_id": "V023-K2",
+          "what": "Obtain the original payoff voucher for Pakhiraj Bank account 304/L",
+          "days": 1,
+          "fee": 190
+        }
+      ]
+    },
+    {
+      "file_id": "V024",
+      "borrower": "Bijon Malakar",
+      "mouza": "Sundarpur",
+      "plot": "RS 623",
+      "area_decimals": 91,
+      "price_per_decimal": 28950,
+      "requested": 620000,
+      "decide_by_day": 4,
+      "starting_record": "In April 2003 the land now numbered Sundarpur RS 623 was held by Bijon Malakar (12 decimals), Tahmina Pal (61 decimals) and Kamini Roy (18 decimals).",
+      "checks": [
+        {
+          "check_id": "V024-K1",
+          "what": "Look up Arman Sarker’s claimed sale in the Sundarpur deed book for Kartik 1418, including the signed schedule",
+          "days": 2,
+          "fee": 485
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "V2-P1",
+      "name": "Maksud Alam",
+      "file_id": "V022",
+      "known_as": "Dighirpar burial ground caretaker until 2015"
+    },
+    {
+      "person_id": "V2-P2",
+      "name": "Kazi Reza",
+      "file_id": "V022",
+      "known_as": "Donor named on the copy submitted at reception"
+    },
+    {
+      "person_id": "V2-P3",
+      "name": "Mahua Saha",
+      "file_id": "V023",
+      "known_as": "Number written on the envelope containing the Palash Bank slip"
+    },
+    {
+      "person_id": "V2-P4",
+      "name": "Arman Sarker",
+      "file_id": "V024",
+      "known_as": "Brought the Kartik endorsement to the branch"
+    },
+    {
+      "person_id": "V2-P5",
+      "name": "Sujon Dhar",
+      "file_id": "V024",
+      "known_as": "Retired record keeper at the Sundarpur deed writers’ association"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "V2-01",
+      "file_id": "V021",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office, Bakultala (sent straight to the branch)",
+      "kind": "Registered sale, photographic extract",
+      "typed_text": "সাফ কবলা, নিবন্ধন বহি। দলিল ১৯৯৩/২০১৩। মৌজা বকুলতলা, আরএস দাগ ৪৮৬। বিক্রেতা আফসানা কবির। ক্রেতা জবা বানু। বিক্রীত হিস্যা: ৫ আনা ২ গণ্ডা। হিস্যা সমগ্র দাগের ষোলো আনা হিসাবে। সম্পাদন ১৩ মে ২০১৩। নিবন্ধন ১৯ মে ২০১৩।",
+      "photo": "photos/V2-01.jpg"
+    },
+    {
+      "doc_id": "V2-06",
+      "file_id": "V022",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad, Dighirpar (sent straight to the branch)",
+      "kind": "Linked household and mortality registers",
+      "typed_text": "Our family rolls 55 and 56, complete lists of children. Mohabbat Sheikh was a widower at death. He had one son Kadir Sheikh (living) and one daughter Ruma Sheikh. Ruma died married to Kazi Reza, who survives her. Her children are son Turan Reza and daughter Sharika Reza, both living. The annual deaths ledger puts both Mohabbat and Ruma in 2011; it has no months or days and is arranged by house number, not date.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-10",
+      "file_id": "V023",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office, Bakultala (sent straight to the branch)",
+      "kind": "সাফ কবলা, রেজিস্টার থেকে",
+      "typed_text": "দলিল নং ৭২৮/২০১০। বকুলতলা আরএস ৭১৫। জয়নাল মোল্লা উক্ত দাগ হইতে ৩৪ শতক ফিরোজা খাতুনের নিকট বিক্রয় করিলেন। সম্পাদন ১৭ ফেব্রুয়ারি ২০১০, নিবন্ধন ২২ ফেব্রুয়ারি ২০১০।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-14",
+      "file_id": "V024",
+      "received_on": "2026-12-20",
+      "given_by": "District Survey Office (sent straight to the branch)",
+      "kind": "সাবেক ও হাল দাগের তুলনা",
+      "typed_text": "সুন্দরপুর মৌজা। এসএ ১৫৭ সমুদয় ৯১ শতক জরিপে আরএস ৬২৩ হইয়াছে। অন্য দাগের জমি যোগ হয় নাই, অংশও বাদ যায় নাই। নতুন মানচিত্র চূড়ান্ত প্রকাশ ২০১৪ সালে।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-02",
+      "file_id": "V021",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office, Bakultala (sent straight to the branch)",
+      "kind": "Sale book, volume 8",
+      "typed_text": "Entry 2571/2015. Sathi Ahmed sold thirteen decimals from her undivided holding in Bakultala RS 486 to Afsana Kabir. Executed 8 July 2015. Registered 12 July 2015.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-07",
+      "file_id": "V022",
+      "received_on": "2026-12-21",
+      "given_by": "Ibrahim Dewan",
+      "kind": "Statement taken at the ferry landing",
+      "typed_text": "Ami Dighirpar e 2011 shale duita janazatei chilam. Mohabbat Sheikh er dafoner din tar meye Ruma Sheikh ke ami nije noukay bari pouchhe dei. Ruma oi bochhor pore mara jay. Ami oder keu na, oder jomi ba taka poishay amar kono shartho nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-11",
+      "file_id": "V023",
+      "received_on": "2026-12-21",
+      "given_by": "Pakhiraj Bank, deeds section (sent straight to the branch)",
+      "kind": "Closed security ledger 304/L",
+      "typed_text": "ফিরোজা খাতুন, বকুলতলা আরএস ৭১৫। ২০১৬ সালের ৯ মার্চ ৩০৪/এল হিসাবে গ্রাহকের ২০ শতক বন্ধক নেওয়া হয়। ২০১৯ সালের ২১ জানুয়ারি উক্ত ২০ শতকের বন্ধক সম্পূর্ণ অবমুক্ত করা হয়। আমাদের হেফাজতে এই হিসাবের আর কোনো জামানত নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-15",
+      "file_id": "V024",
+      "received_on": "2026-12-21",
+      "given_by": "Hasib Akand",
+      "kind": "Deed writer’s signed note",
+      "typed_text": "আমার লেখা দানপত্র ৩৬১/২০১০। সুন্দরপুর এসএ ১৫৭ থেকে তাহমিনা পাল নিজের ১৪ শতক বিজন মালাকারকে দান করেন। ৩ ফেব্রুয়ারি ২০১০ আমার সামনেই তিনি সই করেন, ওই দিনই রেজিস্ট্রিও আমার চোখের সামনে হয়। লেখার টাকা সেই দিন বুঝে নিয়েছি। কারও সঙ্গে আত্মীয়তা বা লেনদেন নেই, জমি বা ঋণ থেকে কিছু পাব না।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-03",
+      "file_id": "V021",
+      "received_on": "2026-12-22",
+      "given_by": "Shapla Krishi Bank (sent straight to the branch)",
+      "kind": "Mortgage intake sheet",
+      "typed_text": "খতিয়ান সংযুক্তি ১২/কে। বকুলতলা আরএস ৪৮৬। আফসানা কবির নিজ নামীয় অংশ হইতে সতেরো শতক আমাদের অনুকূলে বন্ধক রাখিলেন। নিবন্ধিত বন্ধকী দলিল ৩৮১০/২০১৯, তারিখ ৭ অক্টোবর ২০১৯।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-08",
+      "file_id": "V022",
+      "received_on": "2026-12-22",
+      "given_by": "Turan Reza",
+      "kind": "Interview at branch",
+      "typed_text": "আমার মনে আছে, মা রুমা শেখের দাফনের সময় নানা মহব্বত শেখ আমার হাত ধরে ছিলেন। মাকে আমি আগে হারিয়েছি, নানাকে তার পরে। দুজনই একই বছরে গেছেন।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-12",
+      "file_id": "V023",
+      "received_on": "2026-12-22",
+      "given_by": "Mahua Saha",
+      "kind": "Photocopy of security advice, delivered by hand",
+      "typed_text": "Palash Bank. Security advice PB-612, 23 September 2024. Borrower: Firoza Khatun. We have taken a registered mortgage today of her entire 34 decimals in Bakultala RS 715 for a new crop storage advance.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-16",
+      "file_id": "V024",
+      "received_on": "2026-12-22",
+      "given_by": "Bonani Majhi",
+      "kind": "Attesting witness, counter note",
+      "typed_text": "Ami Bonani Majhi, shakkhi hishabe 361/2010 dolile tip disi. Sundarpur SA 157 theke Tahmina Pal 14 shotok Bijon Malakar ke dan korlen. 3 February 2010 ami shamne chilam, Tahmina shoi korlo ar registrar oidin amar shamne dolil registry korlen. Dui poribarer sathei amar kono atmiota nai, jomi ba rin theke kichu pabo na.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-04",
+      "file_id": "V021",
+      "received_on": "2026-12-23",
+      "given_by": "Civil Court, Bakultala (sent straight to the branch)",
+      "kind": "Suit 68/21, operative order and status as of 23 December 2026",
+      "typed_text": "On 11 August 2021 we restrained transfer or mortgage of eight decimals out of Afsana Kabir’s own share in Bakultala RS 486. Three of those eight lay inside the schedule of mortgage 3810/2019, the other five outside it. Our restraint on all eight continues without variation.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-09",
+      "file_id": "V022",
+      "received_on": "2026-12-23",
+      "given_by": "Turan Reza",
+      "kind": "Gift deed with endorsement, photocopy brought by applicant",
+      "typed_text": "দানপত্র নং ২১৩৫/২০১৬। দিঘিরপাড় আরএস ৮৬৯। আমি কাজী রেজা আমার স্ত্রী রুমা শেখের নিকট হইতে উত্তরাধিকারসূত্রে প্রাপ্ত অংশ হইতে সাত শতক আমার পুত্র তুরান রেজাকে দান করিলাম। সম্পাদন ১ জুন ২০১৬। নিবন্ধন ৫ জুন ২০১৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-13",
+      "file_id": "V023",
+      "received_on": "2026-12-23",
+      "given_by": "Palash Bank, district office (sent straight to the branch)",
+      "kind": "Reply to security search request",
+      "typed_text": "Our search for Firoza Khatun, Kalitola mouza, RS 715, from 1 January 2024 to 23 December 2026 returned no mortgage, including under PB-612, on that land. This search covers Kalitola only. We did not search the separate Bakultala mouza.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-17",
+      "file_id": "V024",
+      "received_on": "2026-12-23",
+      "given_by": "Arman Sarker",
+      "kind": "Buyer’s photocopy, including registration stamp",
+      "typed_text": "সাফ কবলা দলিল নং ৪১৭৯। সুন্দরপুর এসএ ১৫৭। কামিনী রায় নিজের হিস্যা থেকে আরমান সরকারকে ১১ শতক বিক্রয় করিলেন। সম্পাদন ২১ ভাদ্র ১৪১৮ বঙ্গাব্দ। নিবন্ধন ১০ কার্তিক ১৪১৮ বঙ্গাব্দ।",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-05",
+      "file_id": "V021",
+      "received_on": "2026-12-24",
+      "given_by": "Shapla Krishi Bank (sent straight to the branch)",
+      "kind": "Release register, page 103",
+      "typed_text": "12/K, Afsana Kabir, Bakultala RS 486. We discharged the entire seventeen decimals secured by mortgage 3810/2019 on 18 June 2023. No part of that mortgage remains outstanding.",
+      "photo": null
+    },
+    {
+      "doc_id": "V2-18",
+      "file_id": "V024",
+      "received_on": "2026-12-24",
+      "given_by": "Sub-Registry Office, Sundarpur (sent straight to the branch)",
+      "kind": "Certified sale book entry 3904",
+      "typed_text": "সুন্দরপুর এসএ ১৫৭। বিক্রেতা কামিনী রায়, ক্রেতা বিজন মালাকার। বিক্রয়ের পরিমাণ ২৫ শতক। সম্পাদন ৯ আশ্বিন ১৪১৮ বঙ্গাব্দ, নিবন্ধন ২২ আশ্বিন ১৪১৮ বঙ্গাব্দ। দলিল নং ৩৯০৪।",
+      "photo": null
+    }
+  ]
+}

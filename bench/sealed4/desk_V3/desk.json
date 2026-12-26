@@ -1,0 +1,317 @@
+{
+  "desk_id": "V3",
+  "week_starts": "2026-12-13",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "V031",
+      "borrower": "Nazif Sikder",
+      "mouza": "Baniapara",
+      "plot": "RS 267",
+      "area_decimals": 109,
+      "price_per_decimal": 34900,
+      "requested": 656000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 January 2001 Nasiba Tariq held 46 decimals and her husband Motin Sikder held the other 63 in Baniapara RS 267.",
+      "checks": [
+        {
+          "check_id": "V031-K1",
+          "what": "Obtain deed 1786/2022 with the execution endorsement for Ruma Sikder",
+          "days": 1,
+          "fee": 315
+        }
+      ]
+    },
+    {
+      "file_id": "V032",
+      "borrower": "Zarin Tasfia",
+      "mouza": "Ratanpur",
+      "plot": "RS 683",
+      "area_decimals": 81,
+      "price_per_decimal": 28460,
+      "requested": 820000,
+      "decide_by_day": 5,
+      "starting_record": "২০০৫ সালের শুরুতে রতনপুর আরএস ৬৮৩ দাগে জারিন তাসফিয়ার নিজস্ব ২৬ শতক এবং তারিক হেলালের ৫৫ শতক ছিল।",
+      "checks": [
+        {
+          "check_id": "V032-K1",
+          "what": "Read the 2007 sale volume for Tarik Helal to Enamul Pasha in Ratanpur RS 683",
+          "days": 2,
+          "fee": 475
+        },
+        {
+          "check_id": "V032-K2",
+          "what": "Request the original security register and present status for RKB-84 from Rupali Krishi Bank",
+          "days": 2,
+          "fee": 510
+        }
+      ]
+    },
+    {
+      "file_id": "V033",
+      "borrower": "Rifat Hazra",
+      "mouza": "Lahiripara",
+      "plot": "RS 1955",
+      "area_decimals": 73,
+      "price_per_decimal": 39700,
+      "requested": 710000,
+      "decide_by_day": 3,
+      "starting_record": "Ferdousi Yasmin owned all sixteen annas of Lahiripara RS 1955 in January 2008.",
+      "checks": [
+        {
+          "check_id": "V033-K1",
+          "what": "Get the dated April and June 2010 burial entries from the Lahiripara graveyard committee for Ferdousi Yasmin",
+          "days": 2,
+          "fee": 385
+        },
+        {
+          "check_id": "V033-K2",
+          "what": "Order another copy of sale 2018/2010 showing the execution date",
+          "days": 1,
+          "fee": 240
+        }
+      ]
+    },
+    {
+      "file_id": "V034",
+      "borrower": "Farhana Shahi",
+      "mouza": "Chandibari",
+      "plot": "SA 546",
+      "area_decimals": 99,
+      "price_per_decimal": 42082,
+      "requested": 731000,
+      "decide_by_day": 5,
+      "starting_record": "At the end of 2009 Farhana Shahi owned 34 decimals and Ujjal Huda owned the remaining 65 decimals of Chandibari SA 546.",
+      "checks": [
+        {
+          "check_id": "V034-K1",
+          "what": "Ask the civil court for the signed order sheet and current status in suit 63/2025",
+          "days": 1,
+          "fee": 360
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "V3-P1",
+      "name": "Ruma Sikder",
+      "file_id": "V031",
+      "known_as": "Daughter on Motin’s family entry"
+    },
+    {
+      "person_id": "V3-P2",
+      "name": "Enamul Pasha",
+      "file_id": "V032",
+      "known_as": "Visitor who supplied an old sale print"
+    },
+    {
+      "person_id": "V3-P3",
+      "name": "Partha Sanyal",
+      "file_id": "V032",
+      "known_as": "Former agricultural credit officer at the Ratanpur counter"
+    },
+    {
+      "person_id": "V3-P4",
+      "name": "Kakoli Jamil",
+      "file_id": "V033",
+      "known_as": "Nurse who attended a home visit in 2010"
+    },
+    {
+      "person_id": "V3-P5",
+      "name": "Wazed Ali",
+      "file_id": "V033",
+      "known_as": "Caretaker who telephoned twice"
+    },
+    {
+      "person_id": "V3-P6",
+      "name": "Ruhul Kazi",
+      "file_id": "V034",
+      "known_as": "Petitioner shown in the filing book"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "V3-01",
+      "file_id": "V031",
+      "received_on": "2026-12-06",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death register and linked family page",
+      "typed_text": "বানিয়াপাড়া, খানা ৮১। নাসিবা তারিকের মৃত্যু ১৯ ফেব্রুয়ারি ২০০৭। মৃত্যুকালে জীবিত স্বামী মতিন সিকদার। নাসিবার মোট দুই সন্তান, পুত্র রাজীব হোসেন ও কন্যা হামিদা হোসেন। দুইজনই তাঁর আগের সংসারের সন্তান, মতিনের সন্তান নন। উভয়েই জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-06",
+      "file_id": "V032",
+      "received_on": "2026-12-06",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale extract",
+      "typed_text": "সাফ কবলা দলিল ৯১১/২০০৯। রতনপুর আরএস ৬৮৩। তারিক হেলাল নিজ অংশ হতে ৩৬ শতক জারিন তাসফিয়ার নিকট বিক্রয় করেন। সম্পাদন ১১ মার্চ ২০০৯, নিবন্ধন ৮ এপ্রিল ২০০৯।",
+      "photo": "photos/V3-06.jpg"
+    },
+    {
+      "doc_id": "V3-11",
+      "file_id": "V033",
+      "received_on": "2026-12-06",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Damaged death register, linked family entry",
+      "typed_text": "লাহিড়ীপাড়া, মৃত্যু বহি ২০১০, ক্রমিক ১৫৯। ফেরদৌসী ইয়াসমিনের মৃত্যুর দিনের ঘরে ১২। মাসের ঘরে কালি লেগেছে। ত্রৈমাসিক তালিকার সঙ্গে মিলিয়ে দুটি তারিখ সম্ভব: ১২ এপ্রিল ২০১০ অথবা ১২ জুন ২০১০। মূল বহি থেকে কোনটি তা বলা যাচ্ছে না। পারিবারিক বহিতে মৃত্যুকালে জীবিত স্বামী বাহা উদ্দিন, একমাত্র পুত্র বনি চৌধুরী ও একমাত্র কন্যা কুহু চৌধুরী। অন্য সন্তান নেই। তিনজনই এখনও জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-16",
+      "file_id": "V034",
+      "received_on": "2026-12-06",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale, fractional schedule",
+      "typed_text": "চণ্ডীবাড়ি এসএ ৫৪৬, কবলা ১৬৩৯/২০১৫। উজ্জ্বল হুদা তাঁর নিজস্ব ৬৫ শতককে ১৬ আনা ধরিয়া তাহার ৩ আনা ৭ গণ্ডা ২ কড়া ১ ক্রান্তি ফারহানা শাহীর নিকট বিক্রয় করিলেন। এই অংশ সম্পূর্ণ দাগের হিসাবে নয়। সম্পাদন ও নিবন্ধন ২৪ মার্চ ২০১৫।",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-02",
+      "file_id": "V031",
+      "received_on": "2026-12-07",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register, continuation for house 81",
+      "typed_text": "Baniapara. Motin Sikder died 11 December 2019 without a surviving spouse. His wife Nasiba Tariq died in 2007; he never remarried. His complete list of children: son Nazif Sikder and daughters Sheuli Sikder and Ruma Sikder, all three living, all from his first marriage before Nasiba. Motin and Nasiba had no children together.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-07",
+      "file_id": "V032",
+      "received_on": "2026-12-07",
+      "given_by": "Enamul Pasha",
+      "kind": "Photocopy brought to branch",
+      "typed_text": "রতনপুর আরএস ৬৮৩। কবলা ৩৮১১/২০০৭। বিক্রেতা তারিক হেলাল, ক্রেতা এনামুল পাশা। বিক্রেতার নিজ অংশ হতে ৩২ শতক বিক্রয় করা হইল। সম্পাদন ও নিবন্ধন ১৫ নভেম্বর ২০০৭।",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-12",
+      "file_id": "V033",
+      "received_on": "2026-12-07",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale deed and registration receipt",
+      "typed_text": "Sale 2018/2010. Lahiripara RS 1955. Bony Chowdhury sells 42 decimals of his undivided interest to Rifat Hazra. Date of execution: 13 May 2010. Registration completed 7 July 2010.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-17",
+      "file_id": "V034",
+      "received_on": "2026-12-07",
+      "given_by": "Kumud Bank (sent straight to the branch)",
+      "kind": "Current security book, KB-603",
+      "typed_text": "Farhana Shahi, Chandibari SA 546. Mortgage taken 12 September 2018 over 11 decimals out of her original 34, excluding all land bought under sale 1639/2015. We discharged five of the 11 on 4 July 2022. The other six are still held as security.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-03",
+      "file_id": "V031",
+      "received_on": "2026-12-08",
+      "given_by": "Hafiz Noman",
+      "kind": "Personal account of attesting witness",
+      "typed_text": "I attested gift 1786/2022. Ruma Sikder gave her brother Nazif Sikder three decimals from her share of Motin’s land in Baniapara RS 267. I read the schedule, watched Ruma sign and stayed until registration was completed on 21 June 2022. Neither family is related to me and I have no financial or property interest here.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-08",
+      "file_id": "V032",
+      "received_on": "2026-12-08",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Buyer index search reply",
+      "typed_text": "Ratanpur RS 683. No registered sale by Tarik Helal to Enamul Pasha found between 1 January 2008 and 31 December 2011 inclusive. The older buyer index, up to the end of 2007, was not examined.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-13",
+      "file_id": "V033",
+      "received_on": "2026-12-08",
+      "given_by": "Kakoli Jamil",
+      "kind": "Home nurse, personal statement",
+      "typed_text": "I was beside Ferdousi Yasmin in her Lahiripara home when she died. It was 12 April 2010, two days before the Bangla New Year. I knew her son Bony and daughter Kuhu as her carers. I have no relation to either household and no financial interest in the land or any loan.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-18",
+      "file_id": "V034",
+      "received_on": "2026-12-08",
+      "given_by": "Ruhul Kazi",
+      "kind": "Photocopy of order brought by petitioner",
+      "typed_text": "দেওয়ানি মোকদ্দমা ৬৩/২০২৫। বাদী রুহুল কাজী, বিবাদী ফারহানা শাহী। আদেশ ৮ সেপ্টেম্বর ২০২৫। চণ্ডীবাড়ি এসএ ৫৪৬ দাগে ফারহানা শাহী ১৬৩৯/২০১৫ নং দলিলমূলে যে অংশ ক্রয় করেছেন সেই অংশের পুরোটাই পরবর্তী আদেশ পর্যন্ত হস্তান্তর বা বন্ধক নিষিদ্ধ।",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-04",
+      "file_id": "V031",
+      "received_on": "2026-12-09",
+      "given_by": "Keya Sharmeen",
+      "kind": "Telephone note, former deed writer",
+      "typed_text": "Baniapara RS 267. Ami nije 1786/2022 likhechhilam. Ruma Sikder tar babar kachh theke pawa jomi theke 3 shotok Nazif Sikder ke dan korlo. 21 June 2022 amar shamne shoi ar registry dutoi hoy. Ami karo atiyo noi, ei jomi ba rin theke amar kono pawna nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-09",
+      "file_id": "V032",
+      "received_on": "2026-12-09",
+      "given_by": "Mokbul Reza",
+      "kind": "Identification witness, bazaar interview",
+      "typed_text": "Enamul Pasha ke ami shonakto korechhilam. Ratanpur RS 683 er 32 shotok, Tarik Helal theke Enamul Pasha. 15 November 2007 ami 3811 nombor dolile Tarik ke shoi korte dekhi, oikhanei registry shesh hoy amar shamne. Oder karo atiyo noi, jomi ba takay amar kono shartho nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-14",
+      "file_id": "V033",
+      "received_on": "2026-12-09",
+      "given_by": "Wazed Ali",
+      "kind": "First telephone note",
+      "typed_text": "Ami Wazed Ali, Lahiripara koborsthan dekhi. Ferdousi Yasmin 12 April 2010 mara jan, oi din ami nije tar kobor diyechi. Bony Chowdhury o chhilo. Ei poribar ba Rifat er shathe atiyota nei, takapoysha ba jomiteo shartho nei.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-19",
+      "file_id": "V034",
+      "received_on": "2026-12-09",
+      "given_by": "Civil Court, filing section (sent straight to the branch)",
+      "kind": "Application receipt book",
+      "typed_text": "Ruhul Kazi v Farhana Shahi, civil suit 63/2025. We received a petition on 3 September 2025 asking the court to bar transfer or mortgage of Farhana’s purchase under 1639/2015, Chandibari SA 546. This section keeps the book of applications, not the judge’s orders. No order sheet was consulted.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-05",
+      "file_id": "V031",
+      "received_on": "2026-12-10",
+      "given_by": "Branch field assistant",
+      "kind": "Notebook, ferry landing",
+      "typed_text": "ঘাটে উড়ো কথা, নাকি নাজিফ ওই দাগের জমি পরে কার কাছে বেচেছেন। কে বলেছে কেউ জানে না। নিজের চোখে দেখেছে এমন কাউকে পেলাম না, কাগজও কেউ দেখায়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-10",
+      "file_id": "V032",
+      "received_on": "2026-12-10",
+      "given_by": "Partha Sanyal",
+      "kind": "Personal recollection after retirement",
+      "typed_text": "I was the credit officer on RKB-84 at Rupali Krishi Bank. On 8 February 2021 I personally witnessed Zarin Tasfia sign and complete a mortgage to our bank of 16 decimals in Ratanpur RS 683 out of the 26 she already held before buying from Tarik. I am retired and have no family or financial connection to Zarin. I have no bank records with me.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-20",
+      "file_id": "V034",
+      "received_on": "2026-12-10",
+      "given_by": "Hasib Nandi",
+      "kind": "Petition typist, field note",
+      "typed_text": "Ruhul Kazi er 63/2025 er abedon ami type kore 3 September joma diyechi. Pore court e jai ni. Adesh hoyechhe kina ami nijey jani na.",
+      "photo": null
+    },
+    {
+      "doc_id": "V3-15",
+      "file_id": "V033",
+      "received_on": "2026-12-11",
+      "given_by": "Wazed Ali",
+      "kind": "Correction, personal call from home",
+      "typed_text": "আগের ফোনে ফেরদৌসী ইয়াসমিনের মৃত্যু আর দাফন নিয়ে এপ্রিল মাসের যে কথা বলেছিলাম তা পুরোটা ফিরিয়ে নিচ্ছি। আমার নিজের দিনপঞ্জি খুলে মনে পড়ল। বনির মা ফেরদৌসী ইয়াসমিনের শেষ সময় আমি বাড়িতে উপস্থিত ছিলাম। তাঁর মৃত্যু ১২ জুন ২০১০ সকালে, সেদিনই আমি মাটি দিই। এপ্রিলের দিনটি অন্য একজনের ছিল।",
+      "photo": null
+    }
+  ]
+}

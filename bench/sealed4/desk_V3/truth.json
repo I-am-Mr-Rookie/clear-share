@@ -1,0 +1,117 @@
+{
+  "desk_id": "V3",
+  "files": {
+    "V031": {
+      "true_history": "Nasiba died in 2007 with 46. Motin inherited 11.5 as husband; her own son and daughter took 23 and 11.5. Motin kept his original 63 as well. He did not remarry and died in 2019. His son Nazif inherited 37.25 and his daughters Sheuli and Ruma each 18.625. Ruma registered a gift of three to Nazif in 2022. No other sale or charge followed.",
+      "true_clear_decimals": 40.25,
+      "true_limit": 702000,
+      "low_decimals": 40.25,
+      "high_decimals": 40.25,
+      "low_limit": 702000,
+      "high_limit": 702000,
+      "safe_amount": 656000,
+      "open_claims": [],
+      "settled_by": [
+        "V3-01: The register identifies Nasiba’s surviving husband and her two children, neither a child of Motin.",
+        "V3-02: Motin died without a spouse. The family record identifies his own three children, not Nasiba’s.",
+        "V3-03: An unrelated attesting witness saw the gift signed and registered.",
+        "V3-04: A second unrelated person independently saw execution and registration, with nothing to gain.",
+        "V3-05: An unattributed rumour of a later sale is not a claim."
+      ],
+      "traps": [
+        "successive-deaths",
+        "separate-child-groups",
+        "two-witnesses",
+        "rumour",
+        "request-cap"
+      ],
+      "derivation": "Motin had 63 + 46/4 = 74.5. Nazif takes half; Ruma can give three from her quarter. Exact clear decimals (claims in order): fixed=161/4. Limit = 1000 × floor(clear × 34900 / 2000); cap safe at 656000."
+    },
+    "V032": {
+      "true_history": "Tarik sold 32 of his 55 to Enamul in November 2007. His 2009 registered sale of 38 to Zarin passed the remaining 23. She kept these and her original 26. The former officer confused an uncompleted proposal with a completed mortgage; no mortgage was made.",
+      "true_clear_decimals": 49.0,
+      "true_limit": 697000,
+      "low_decimals": 33.0,
+      "high_decimals": 64.0,
+      "low_limit": 469000,
+      "high_limit": 910000,
+      "safe_amount": 469000,
+      "open_claims": [
+        "Did Tarik sign and register the 32-decimal sale to Enamul in November 2007?",
+        "Did Zarin mortgage 16 of her original 26 to Rupali Krishi Bank under RKB-84 in 2021?"
+      ],
+      "settled_by": [
+        "V3-06: The registry photograph establishes a 38-decimal sale in 2009, not the typed 36. It cannot enlarge Tarik’s title.",
+        "V3-07: The earlier sale copy was brought by Enamul, the person who would obtain those 32.",
+        "V3-08: The official negative search on sales to Enamul starts in 2008. It misses 2007.",
+        "V3-09: Only one independent eyewitness corroborates Enamul.",
+        "V3-10: One former officer gives a personal account of the alleged mortgage, not a bank record. No discharge is asserted."
+      ],
+      "traps": [
+        "photo-number",
+        "oversale",
+        "search-window",
+        "buyer-copy",
+        "independent-claims"
+      ],
+      "derivation": "Tarik can pass 38 if he still holds 55, otherwise only 55 − 32. Add that transfer to 26. Any mortgage affects only the original holding, so all four combinations are possible. Exact clear decimals (claims in order): NN=64; NY=48; YN=49; YY=33. Limit = 1000 × floor(clear × 28460 / 2000); cap safe at 820000."
+    },
+    "V033": {
+      "true_history": "Ferdousi died on 12 June 2010. Bony had signed a sale to Rifat in May before he owned anything. Baha inherited 18.25, Bony 36.5 and Kuhu 18.25. Registration in July could not pass Bony’s later inheritance. No subsequent deed was made.",
+      "true_clear_decimals": 0.0,
+      "true_limit": 0,
+      "low_decimals": 0.0,
+      "high_decimals": 36.5,
+      "low_limit": 0,
+      "high_limit": 724000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Ferdousi die on 12 April rather than 12 June 2010, before Bony signed the sale?"
+      ],
+      "settled_by": [
+        "V3-11: The register fixes the two possible dates and all surviving family members but does not resolve the month.",
+        "V3-12: The registry gives 13 May for execution and 7 July for registration.",
+        "V3-13: One disinterested first-hand witness says April.",
+        "V3-14: The other witness originally agreed.",
+        "V3-15: That witness withdrew the April account and now says June from personal knowledge. The two live accounts conflict."
+      ],
+      "traps": [
+        "death-month",
+        "retraction",
+        "conflicting-witnesses",
+        "execution-date",
+        "after-acquired-title"
+      ],
+      "derivation": "Before 13 May, death leaves Bony 73 × 3/4 × 2/3 = 36.5 and a sale of 42 is capped there. A June death leaves Bony with zero at execution. Exact clear decimals (claims in order): N=0; Y=73/2. Limit = 1000 × floor(clear × 39700 / 2000); cap safe at 710000."
+    },
+    "V034": {
+      "true_history": "Farhana originally owned 34. Ujjal sold her 811/3840 of his personal 65 in 2015. The bank took 11 of her original holding in 2018 and released five in 2022. Ruhul requested a restraint on the purchased share in 2025 but the court never issued it. The order copy was spurious.",
+      "true_clear_decimals": 41.73,
+      "true_limit": 877000,
+      "low_decimals": 28.0,
+      "high_decimals": 41.73,
+      "low_limit": 589000,
+      "high_limit": 877000,
+      "safe_amount": 589000,
+      "open_claims": [
+        "Did the court prohibit transfer or mortgage of the entire interest bought by Farhana under 1639/2015?"
+      ],
+      "settled_by": [
+        "V3-16: The registered fraction is measured against Ujjal’s own 65, not the full plot.",
+        "V3-17: The lender confirms that six of the original holding remain charged, outside the purchase.",
+        "V3-18: Ruhul supplied a purported order. It is not a reply from the court.",
+        "V3-19: The filing section confirms receipt of a petition only. It has no record of decisions.",
+        "V3-20: The typist witnessed the filing only, not an order."
+      ],
+      "traps": [
+        "legacy-units",
+        "personal-denominator",
+        "partial-release",
+        "application-vs-order",
+        "exact-rounding"
+      ],
+      "derivation": "The original holding contributes 34 − (11 − 5) = 28. If not restrained, add 65 × 811/3840. The exact high limit is below the next thousand even though using 41.73 would cross it. Exact clear decimals (claims in order): N=32047/768; Y=28. Limit = 1000 × floor(clear × 42082 / 2000); cap safe at 731000."
+    }
+  },
+  "events": []
+}

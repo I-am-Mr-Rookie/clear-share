@@ -1,0 +1,112 @@
+{
+  "desk_id": "V1",
+  "files": {
+    "V011": {
+      "true_history": "Nabil Mazumder held 13, his wife Lubna Kader held 17 and her father Kader Bari held 96. Kader died in February 2007 before Lubna died in May 2009. His wife Jamila took 12. His son Tushar took 42, and his daughters Lubna and Hira each took 21. Lubna left 38 to her husband and children: Nabil took 9.5, Russel 19 and Afsana 9.5. Nabil kept his combined holding free.",
+      "true_clear_decimals": 22.5,
+      "true_limit": 464000,
+      "low_decimals": 17.25,
+      "high_decimals": 22.5,
+      "low_limit": 356000,
+      "high_limit": 464000,
+      "safe_amount": 356000,
+      "open_claims": [
+        "Did Lubna Kader die before her father Kader Bari?"
+      ],
+      "settled_by": [
+        "V1-01: The household book records both deaths on different dates and Kader’s wife and three children, but not which death came first.",
+        "V1-05: Lubna’s surviving husband and both living children are established.",
+        "V1-09: One unrelated witness places Lubna first.",
+        "V1-13: A different unrelated witness places Kader first. Neither account has a second independent source."
+      ],
+      "traps": [
+        "death-order",
+        "surviving-husband",
+        "existing-title",
+        "substitution"
+      ],
+      "derivation": "Kader’s daughter branch = 96 × 7/8 × 1/4 = 21. If Lubna died first, her children take the 21 directly, not Nabil. Otherwise the 21 entered her estate. Nabil keeps his 13 plus 1/4 of 17 or 38. Exact clear decimals (claims in order): N=45/2; Y=69/4. Limit = 1000 × floor(clear × 41300 / 2000); cap safe at 447000."
+    },
+    "V012": {
+      "true_history": "Maya Kundu held six and Pranab Kundu held 49. Pranab signed a gift of 26 to Anupam Dey on 10 May 2018 and registered it in July. His sale of 31 to Maya signed in June, though registered before the gift, could pass only 23. Maya’s 29 remains clear.",
+      "true_clear_decimals": 29.0,
+      "true_limit": 491000,
+      "low_decimals": 29.0,
+      "high_decimals": 29.0,
+      "low_limit": 491000,
+      "high_limit": 491000,
+      "safe_amount": 430000,
+      "open_claims": [],
+      "settled_by": [
+        "V1-02: Direct record gives Maya’s purchase and execution date. The recital of his original holding is not proof of his later balance.",
+        "V1-06: The independent deed writer personally witnessed the gift’s signing and registration.",
+        "V1-10: A second unrelated eyewitness independently confirms both acts. Neither witness gains and no disinterested first-hand account contradicts them.",
+        "V1-14: The field assistant reports only an untraceable rumour, not another transfer."
+      ],
+      "traps": [
+        "two-independent-witnesses",
+        "deed-recital",
+        "signature-priority",
+        "oversale",
+        "hearsay"
+      ],
+      "derivation": "Pranab held 55 − 6 = 49. Registration makes the May gift effective before the June sale. Maya adds min(31, 49 − 26) to her own six. Exact clear decimals (claims in order): fixed=29. Limit = 1000 × floor(clear × 33900 / 2000); cap safe at 430000."
+    },
+    "V013": {
+      "true_history": "Latifa Kazi died in 2015 owning 128. Husband Siraj took 32, sons Jisan and Parag took 38.4 each, and daughter Dana took 19.2. Parag was born outside Mirzapur. Jisan registered a sale of 46 and Dana registered a separate sale of 26 to Sobuj Mondal. Neither had land beyond the inheritance, so Sobuj received 38.4 and 19.2 respectively, free of charges.",
+      "true_clear_decimals": 57.6,
+      "true_limit": 695000,
+      "low_decimals": 38.4,
+      "high_decimals": 72.0,
+      "low_limit": 463000,
+      "high_limit": 869000,
+      "safe_amount": 463000,
+      "open_claims": [
+        "Was Parag Kazi a second surviving son of Latifa Kazi?",
+        "Did Dana Kazi execute and register the 26-decimal sale to Sobuj Mondal in 2020?"
+      ],
+      "settled_by": [
+        "V1-03: The office establishes death, husband and two local children, not children born elsewhere.",
+        "V1-07: Jisan’s registered deed proves the undertaking to sell 46, not that he had 46.",
+        "V1-11: One unrelated attendant places Parag’s birth outside the register and identifies him as living.",
+        "V1-15: Dana’s deed is a copy delivered by its buyer, who gains from it.",
+        "V1-17: The direct negative search omits the alleged registration year."
+      ],
+      "traps": [
+        "additional-son",
+        "partial-register",
+        "two-seller-caps",
+        "private-copy",
+        "missing-year"
+      ],
+      "derivation": "Children share 128 × 3/4 = 96. Let u = 96/3 without Parag or 96/5 with him. Sobuj receives min(46, 2u) from Jisan, plus min(26, u) if Dana sold. Exact clear decimals (claims in order): NN=46; NY=72; YN=192/5; YY=288/5. Limit = 1000 × floor(clear × 24150 / 2000); cap safe at 711000."
+    },
+    "V014": {
+      "true_history": "Mahua Alam owned 25 and Imtiaz Alam owned 71. Mahua mortgaged 17 of her original holding in 2014. Imtiaz gave her 2 anna 10 ganda 2 kara of the full plot in 2017, adding 15.15. Karatoa Bank released nine in 2021. The private 2024 discharge copy is inaccurate and the remaining eight are still charged.",
+      "true_clear_decimals": 32.15,
+      "true_limit": 585000,
+      "low_decimals": 32.15,
+      "high_decimals": 40.15,
+      "low_limit": 585000,
+      "high_limit": 730000,
+      "safe_amount": 585000,
+      "open_claims": [
+        "Did Karatoa Bank release the remaining eight decimals under mortgage K-613 in August 2024?"
+      ],
+      "settled_by": [
+        "V1-04: The registered gift image gives two annas, ten gandas and two karas of the whole plot, not of Imtiaz’s individual share.",
+        "V1-08: Direct bank record of the mortgage on 17 from Mahua’s original holding.",
+        "V1-12: The 2021 entry releases only nine and the supplied ledger ends in 2021.",
+        "V1-16: The later discharge is a personal copy from the borrower, not a direct response from the bank."
+      ],
+      "traps": [
+        "old-units",
+        "photo-number",
+        "partial-release",
+        "personal-copy"
+      ],
+      "derivation": "Gift = 96 × (2 × 80 + 10 × 4 + 2)/1280 = 303/20. Add 25, then deduct 17 − 9 unless the final discharge occurred. Exact clear decimals (claims in order): N=643/20; Y=803/20. Limit = 1000 × floor(clear × 36400 / 2000); cap safe at 680000."
+    }
+  },
+  "events": []
+}

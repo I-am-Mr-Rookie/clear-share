@@ -1,0 +1,290 @@
+{
+  "desk_id": "V1",
+  "week_starts": "2027-01-03",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "V011",
+      "borrower": "Nabil Mazumder",
+      "mouza": "Sonabari",
+      "plot": "RS 817",
+      "area_decimals": 126,
+      "price_per_decimal": 41300,
+      "requested": 447000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 1998 the joint holding was Nabil Mazumder 13 decimals, Lubna Kader 17 decimals and Kader Bari 96 decimals.",
+      "checks": [
+        {
+          "check_id": "V011-K1",
+          "what": "Trace the dated burial entries for Kader Bari and Lubna Kader in the Sonabari committee book for 2004–2011",
+          "days": 2,
+          "fee": 460
+        }
+      ]
+    },
+    {
+      "file_id": "V012",
+      "borrower": "Maya Kundu",
+      "mouza": "Khejuria",
+      "plot": "RS 906",
+      "area_decimals": 55,
+      "price_per_decimal": 33900,
+      "requested": 430000,
+      "decide_by_day": 2,
+      "starting_record": "On 1 March 2010 Maya Kundu held six decimals and Pranab Kundu held 49 decimals.",
+      "checks": [
+        {
+          "check_id": "V012-K1",
+          "what": "Get the registry’s July 2018 gift page for Khejuria RS 906",
+          "days": 2,
+          "fee": 350
+        }
+      ]
+    },
+    {
+      "file_id": "V013",
+      "borrower": "Sobuj Mondal",
+      "mouza": "Mirzapur",
+      "plot": "RS 339",
+      "area_decimals": 128,
+      "price_per_decimal": 24150,
+      "requested": 711000,
+      "decide_by_day": 5,
+      "starting_record": "Latifa Kazi held the full 128 decimals on 1 July 2002.",
+      "checks": [
+        {
+          "check_id": "V013-K1",
+          "what": "Look up the district maternity register in Bogura for Parag Kazi under mother Latifa Kazi",
+          "days": 3,
+          "fee": 630
+        },
+        {
+          "check_id": "V013-K2",
+          "what": "Obtain the registered copy and signatures for Dana Kazi’s alleged deed 516/2020 in Mirzapur",
+          "days": 2,
+          "fee": 430
+        }
+      ]
+    },
+    {
+      "file_id": "V014",
+      "borrower": "Mahua Alam",
+      "mouza": "Sonabari",
+      "plot": "RS 472",
+      "area_decimals": 96,
+      "price_per_decimal": 36400,
+      "requested": 680000,
+      "decide_by_day": 3,
+      "starting_record": "On 1 January 2012 Mahua Alam owned 25 decimals and Imtiaz Alam owned 71 decimals.",
+      "checks": [
+        {
+          "check_id": "V014-K1",
+          "what": "Ask Karatoa Bank for the current balance of land held under K-613 and the August 2024 release entry",
+          "days": 1,
+          "fee": 290
+        },
+        {
+          "check_id": "V014-K2",
+          "what": "Collect the mutation schedule after the 2017 gift from Imtiaz Alam",
+          "days": 2,
+          "fee": 330
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "V1-P1",
+      "name": "Hasna Morshed",
+      "file_id": "V011",
+      "known_as": "Attended funerals in the old neighbourhood"
+    },
+    {
+      "person_id": "V1-P2",
+      "name": "Saif Majumdar",
+      "file_id": "V011",
+      "known_as": "Caretaker at the north burial ground"
+    },
+    {
+      "person_id": "V1-P3",
+      "name": "Alo Deb",
+      "file_id": "V012",
+      "known_as": "Name given by the deed writer"
+    },
+    {
+      "person_id": "V1-P4",
+      "name": "Dana Kazi",
+      "file_id": "V013",
+      "known_as": "Seller’s mobile written on the submitted copy"
+    },
+    {
+      "person_id": "V1-P5",
+      "name": "Jhinuk Alam",
+      "file_id": "V013",
+      "known_as": "Former maternity assistant in Bogura"
+    },
+    {
+      "person_id": "V1-P6",
+      "name": "Mahua Alam",
+      "file_id": "V014",
+      "known_as": "Number on the counter receipt"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "V1-01",
+      "file_id": "V011",
+      "received_on": "2026-12-27",
+      "given_by": "Sonabari Union Parishad (sent straight to the branch)",
+      "kind": "Family register, household 117",
+      "typed_text": "Kader Bari died leaving his wife Jamila Bari. His complete child list is son Tushar Bari and daughters Hira Bari and Lubna Kader. Jamila, Tushar and Hira are living. Kader Bari and Lubna Kader died on different dates between January 2004 and December 2011. The dated leaves are missing; the surviving household index gives no order of death.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-02",
+      "file_id": "V012",
+      "received_on": "2026-12-27",
+      "given_by": "Khejuria Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale deed 1452/2018",
+      "typed_text": "Khejuria RS 906. Pranab Kundu sells 31 decimals to Maya Kundu. Signed 13 June 2018 and registered 19 June 2018. Seller’s declaration in the deed: “My original holding in the 2010 record of rights is 49 decimals.”",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-03",
+      "file_id": "V013",
+      "received_on": "2026-12-27",
+      "given_by": "Mirzapur Union Parishad (sent straight to the branch)",
+      "kind": "Linked death, marriage and local birth registers",
+      "typed_text": "লতিফা কাজী ১৬ নভেম্বর ২০১৫ তারিখে মারা যান। মৃত্যুর সময় স্বামী সিরাজ কাজী জীবিত। মির্জাপুরে নিবন্ধিত সন্তান পুত্র জিসান কাজী ও কন্যা ডানা কাজী (Dana Kazi), দুজনই জীবিত। অন্য জেলায় জন্ম হলে এই বইয়ে নাম তোলা হয় না।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-04",
+      "file_id": "V014",
+      "received_on": "2026-12-27",
+      "given_by": "Sonabari Sub-Registry Office (sent straight to the branch)",
+      "kind": "দানপত্রের প্রত্যয়িত অনুলিপি",
+      "typed_text": "সোনাবাড়ি সাব-রেজিস্ট্রি অফিস। দানপত্র নং ৩৫১৭/২০১৭। সোনাবাড়ি আরএস ৪৭২। দাতা ইমতিয়াজ আলম, গ্রহীতা মহুয়া আলম। দানকৃত অংশ ২ আনা ১০ গণ্ডা ৩ কড়া, সম্পূর্ণ দাগের হিসাবে। সম্পাদন ২ জুলাই ২০১৭, নিবন্ধন ৫ জুলাই ২০১৭।",
+      "photo": "photos/V1-04.jpg"
+    },
+    {
+      "doc_id": "V1-05",
+      "file_id": "V011",
+      "received_on": "2026-12-28",
+      "given_by": "Sonabari Union Parishad (sent straight to the branch)",
+      "kind": "Marriage and family return, household 289",
+      "typed_text": "লুবনা কাদের, পিতা কাদের বারী। লুবনার মৃত্যুর সময় তাঁর স্বামী নাবিল মজুমদার জীবিত। তাঁদের সন্তান মোট দুইজন, পুত্র রাসেল মজুমদার ও কন্যা আফসানা মজুমদার। নাবিল ও উভয় সন্তান বর্তমানে জীবিত। এ পাতায় মৃত্যুর তারিখ লেখা নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-06",
+      "file_id": "V012",
+      "received_on": "2026-12-28",
+      "given_by": "Kamalendu Pal",
+      "kind": "Retired deed writer’s statement",
+      "typed_text": "I wrote Pranab Kundu’s gift to Anupam Dey for 26 decimals of Khejuria RS 906. Pranab signed it in front of me on 10 May 2018. I went back with both men on 2 July 2018 and watched it registered. My writing fee was fixed and paid in May regardless of registration. I am unrelated to all three landholders and have no claim or money at stake.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-07",
+      "file_id": "V013",
+      "received_on": "2026-12-28",
+      "given_by": "Mirzapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale deed 5062/2017",
+      "typed_text": "Mirzapur RS 339. Seller Jisan Kazi, buyer Sobuj Mondal, subject 46 decimals out of the seller’s inheritance from Latifa Kazi. Execution 11 December 2017. Registration 14 December 2017.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-08",
+      "file_id": "V014",
+      "received_on": "2026-12-28",
+      "given_by": "Karatoa Bank, Sonabari (sent straight to the branch)",
+      "kind": "Security intake, K-613",
+      "typed_text": "মহুয়া আলমের নিজস্ব ২৫ শতক থেকে ১৭ শতক আমাদের কাছে বন্ধক রাখা হয় ১২ মার্চ ২০১৪। মৌজা সোনাবাড়ি, আরএস দাগ ৪৭২। বন্ধক নম্বর কে-৬১৩।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-09",
+      "file_id": "V011",
+      "received_on": "2026-12-29",
+      "given_by": "Hasna Morshed",
+      "kind": "Neighbour’s account",
+      "typed_text": "Lubna Kader age mara gechhe. Ami nije oke gosol korai. Or baba Kader Bari tokhon uthane chhilen, amar kachhe chabi dilen. Pore unar janazateo gechi. Ami oi barir keu na, kono taka poisha ba jomir shartho nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-10",
+      "file_id": "V012",
+      "received_on": "2026-12-29",
+      "given_by": "Alo Deb",
+      "kind": "Written witness statement",
+      "typed_text": "আমি ওই দানপত্রের সাক্ষী। খেজুরিয়া আরএস ৯০৬ দাগের ২৬ শতক অনুপম দে-কে দান করে ১০ মে ২০১৮ আমার সামনেই সই করেন প্রণব কুণ্ডু। ২ জুলাই ২০১৮ আমিও অফিসে ছিলাম, দলিলটি রেজিস্ট্রি হতে নিজের চোখে দেখি। আমি কারও আত্মীয় নই, জমি বা টাকার কোনো স্বার্থ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-11",
+      "file_id": "V013",
+      "received_on": "2026-12-29",
+      "given_by": "Jhinuk Alam",
+      "kind": "Maternity assistant’s message",
+      "typed_text": "Bogura shohore 1992 sale Latifa Kazi-r chele Parag Kazi-r delivery te ami chilam. Latifa ar tar shami Siraj Kazi ke Mirzapur theke chintam. Parag ekhon amar pasher barite thake, aj shokaleo dekhlam. Oder sathe amar kono atmiota ba taka poishar shomporko nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-12",
+      "file_id": "V014",
+      "received_on": "2026-12-29",
+      "given_by": "Karatoa Bank, Sonabari (sent straight to the branch)",
+      "kind": "Archived discharge page through 31 December 2021",
+      "typed_text": "Security K-613, Mahua Alam, Sonabari RS 472. On 16 March 2021 we released nine decimals out of the 17 mortgaged. The remaining eight were still pledged at the close of this volume on 31 December 2021. No later volume enclosed.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-13",
+      "file_id": "V011",
+      "received_on": "2026-12-30",
+      "given_by": "Saif Majumdar",
+      "kind": "Cemetery caretaker’s account",
+      "typed_text": "I dug Kader Bari’s grave. His daughter Lubna Kader came to the gate the next morning to give me a plant for his grave. More than a year later I dug her grave as well. I knew them both personally. No family connection, no money owing, no interest in this land or the loan.",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-14",
+      "file_id": "V012",
+      "received_on": "2026-12-30",
+      "given_by": "Branch field assistant",
+      "kind": "Roadside visit",
+      "typed_text": "হাটের ভিড়ে কে যেন বলল মায়া নাকি কিছু জমি আবার বেচেছেন। কে বলেছে চিনি না, কারও কাছে নিজে দেখা বা দলিলের খবর পেলাম না। আমি নিজেও এমন কোনো লেনদেন দেখিনি।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-15",
+      "file_id": "V013",
+      "received_on": "2026-12-30",
+      "given_by": "Sobuj Mondal",
+      "kind": "Photocopy carried in by the applicant",
+      "typed_text": "সাফ কবলা ৫১৬/২০২০। ডানা কাজী তাঁর মা লতিফা কাজীর কাছ থেকে পাওয়া অংশ হতে মির্জাপুর আরএস দাগ ৩৩৯ এর ২৬ শতক সবুজ মণ্ডলের কাছে বিক্রি করিলেন। সম্পাদন ১০ ফেব্রুয়ারি ২০২০। নিবন্ধন ১২ ফেব্রুয়ারি ২০২০।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-16",
+      "file_id": "V014",
+      "received_on": "2026-12-30",
+      "given_by": "Mahua Alam",
+      "kind": "Bank release photocopy submitted at counter",
+      "typed_text": "করতোয়া ব্যাংক, সোনাবাড়ি। কে-৬১৩। মহুয়া আলমের সোনাবাড়ি আরএস ৪৭২ দাগে বন্ধক থাকা অবশিষ্ট ৮ শতক ২১ আগস্ট ২০২৪ তারিখে সম্পূর্ণ অবমুক্ত করা হলো।",
+      "photo": null
+    },
+    {
+      "doc_id": "V1-17",
+      "file_id": "V013",
+      "received_on": "2026-12-31",
+      "given_by": "Mirzapur Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sales index reply",
+      "typed_text": "Search by seller Dana Kazi, Mirzapur RS 339. No sales registered in calendar years 2018, 2019 or 2021. Our 2020 index was away for repair and no deed book was consulted for that year.",
+      "photo": null
+    }
+  ]
+}
