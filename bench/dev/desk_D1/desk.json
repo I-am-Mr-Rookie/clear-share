@@ -1,0 +1,299 @@
+{
+  "desk_id": "D1",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "D11",
+      "borrower": "Runa Yasmin",
+      "mouza": "Kanchitala",
+      "plot": "RS 293",
+      "area_decimals": 107,
+      "price_per_decimal": 44200,
+      "requested": 345000,
+      "decide_by_day": 5,
+      "starting_record": "On 1 July 1994 Mahmuda Nahar owned the entire orchard.",
+      "checks": [
+        {
+          "check_id": "D11-K1",
+          "what": "Collect another copy of deed 1967/2022",
+          "days": 1,
+          "fee": 225
+        }
+      ]
+    },
+    {
+      "file_id": "D12",
+      "borrower": "Sabbir Kabir",
+      "mouza": "Charbil",
+      "plot": "RS 836",
+      "area_decimals": 83,
+      "price_per_decimal": 31850,
+      "requested": 947000,
+      "decide_by_day": 3,
+      "starting_record": "Rowshan Ara held all 16 annas on 1 January 2001.",
+      "checks": [
+        {
+          "check_id": "D12-K1",
+          "what": "Compare the signing dates against both original volumes, deeds 4865 and 4179 of 2015",
+          "days": 2,
+          "fee": 475
+        }
+      ]
+    },
+    {
+      "file_id": "D13",
+      "borrower": "Parul Sarker",
+      "mouza": "Charbil",
+      "plot": "RS 862",
+      "area_decimals": 63,
+      "price_per_decimal": 27250,
+      "requested": 825000,
+      "decide_by_day": 5,
+      "starting_record": "Parul Sarker owned the entire 63 decimals on 9 May 2012.",
+      "checks": [
+        {
+          "check_id": "D13-K1",
+          "what": "Get the discharge entry for account 7451 directly from Punarbhaba Bank",
+          "days": 3,
+          "fee": 425
+        },
+        {
+          "check_id": "D13-K2",
+          "what": "Read the injunction book in civil suit 67/2025 and copy any order",
+          "days": 2,
+          "fee": 325
+        }
+      ]
+    },
+    {
+      "file_id": "D14",
+      "borrower": "Mostafa Zaman",
+      "mouza": "Boroitala",
+      "plot": "RS 1673",
+      "area_decimals": 39,
+      "price_per_decimal": 38400,
+      "requested": 682000,
+      "decide_by_day": 2,
+      "starting_record": "On 10 April 2008 Mostafa Zaman was sole owner.",
+      "checks": [
+        {
+          "check_id": "D14-K1",
+          "what": "Search gifts registered against Mostafa Zaman on Boroitala RS 1673 in 2023",
+          "days": 2,
+          "fee": 375
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "D1-P1",
+      "name": "Bijoy Kumar",
+      "file_id": "D14",
+      "known_as": "Typist at the registry, number on D1-16"
+    },
+    {
+      "person_id": "D1-P2",
+      "name": "Parul Sarker",
+      "file_id": "D13",
+      "known_as": "Account holder, asked to bring her discharge voucher"
+    },
+    {
+      "person_id": "D1-P3",
+      "name": "Zerin Sultana",
+      "file_id": "D13",
+      "known_as": "Litigant named on the photocopy D1-14"
+    },
+    {
+      "person_id": "D1-P4",
+      "name": "Halima Parvin",
+      "file_id": "D12",
+      "known_as": "Donee from the Charbil deed"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "D1-01",
+      "file_id": "D11",
+      "received_on": "2026-12-19",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register extract",
+      "typed_text": "কাঞ্চিতলা খানা ও মৃত্যু বহি। মাহমুদা নাহার মারা যান ২২/০২/২০১৮। স্বামী শওকত মণ্ডল জীবিত। সন্তান মোট দুইজন: ছেলে খায়রুল মণ্ডল (জীবিত), মেয়ে ফারজানা ইয়াসমিন (মৃত্যু ০৬/১০/২০১৩)।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-02",
+      "file_id": "D11",
+      "received_on": "2026-12-19",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register extract",
+      "typed_text": "House 132. Farzana Yasmin, daughter of Mahmuda Nahar. Surviving husband: Samiul Karim. Only children: son Riyad Karim and daughter Runa Yasmin, both living. Shaukat Mondal is the children’s maternal grandfather.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-06",
+      "file_id": "D12",
+      "received_on": "2026-12-19",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "নিবন্ধিত হেবা দলিল ৪৮৬৫/২০১৫। দাতা রওশন আরা। গ্রহীতা হালিমা পারভীন। মৌজা চরবিল, আরএস দাগ ৮৩৬। দানকৃত জমির পরিমাণ ১৭ শতক। সম্পাদন ৯ আষাঢ় ১৪২২ বঙ্গাব্দ। নিবন্ধন ২৭ শ্রাবণ ১৪২২ বঙ্গাব্দ।",
+      "photo": "photos/D1-06.jpg"
+    },
+    {
+      "doc_id": "D1-11",
+      "file_id": "D13",
+      "received_on": "2026-12-19",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "বন্ধক দলিল নং ৫৩২৭/২০১৮। পারুল সরকার, চরবিল আরএস ৮৬২ এর উত্তর প্রান্তের ১৯ শতক পুনর্ভবা ব্যাংকে বন্ধক রাখিলেন। ঋণ ৭৪৫১। সম্পাদন ও নিবন্ধন ১৫/১১/২০১৮।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-16",
+      "file_id": "D14",
+      "received_on": "2026-12-19",
+      "given_by": "Bijoy Kumar",
+      "kind": "Phone note",
+      "typed_text": "Bijoy Kumar, deed typist: “২০২৩ এর জুনে আমি নিজে লিখে দিছি। মোস্তফা জামান বড়ইতলা আরএস ১৬৭৩ এর পুরা ৩৯ শতক জুঁই দাসকে হেবা করে দেয়। সই আর রেজিস্ট্রি দুইটাই আমার সামনে ওই মাসেই।”",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-07",
+      "file_id": "D12",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "সাফ কবলা নং ৪১৭৯/২০১৫। রওশন আরা হইতে সাব্বির কবির, চরবিল আরএস ৮৩৬ এর ৬৫ শতক। সম্পাদন ১৯ আষাঢ় ১৪২২, রেজিস্ট্রি ২০ আষাঢ় ১৪২২।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-12",
+      "file_id": "D13",
+      "received_on": "2026-12-20",
+      "given_by": "Punarbhaba Bank (sent straight to the branch)",
+      "kind": "Release advice",
+      "typed_text": "Parul Sarker: we discharged the security on equipment loan 7457 (two power tillers) on 14 May 2024. Please return the blue token.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-17",
+      "file_id": "D14",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search letter",
+      "typed_text": "Boroitala RS 1673, all gifts by Mostafa Zaman. Register searched 1 January 2024 through 30 November 2026 inclusive. No entry.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-03",
+      "file_id": "D11",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "নিবন্ধিত দানপত্র ১৯৬৭/২০২২। দাতা শওকত মণ্ডল, গ্রহীতা নাতনি রুনা ইয়াসমিন। মৌজা কাঞ্চিতলা, আরএস ২৯৩। আমার অবিভক্ত অংশ হইতে সাত (৭) শতক। সম্পাদন ২ মে, রেজিস্ট্রি ৮ মে ২০২২।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-08",
+      "file_id": "D12",
+      "received_on": "2026-12-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "Sale deed 829/2019. Halima Parvin sells back 13 decimals from her gift on Charbil RS 836 to Rowshan Ara. Executed 11 February 2019, registered 14 February 2019.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-18",
+      "file_id": "D14",
+      "received_on": "2026-12-21",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Crop survey",
+      "typed_text": "জমির শ্রেণি ধানি। বড়ইতলা আরএস ১৬৭৩, ৩৯ শতক। মাঠে ধানের খড় আছে।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-04",
+      "file_id": "D11",
+      "received_on": "2026-12-22",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Aam bagan e giye dekhi shob gachhe rong diya number deya. Runa ar Riyad milay aam beche. Vag er beray nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-09",
+      "file_id": "D12",
+      "received_on": "2026-12-22",
+      "given_by": "Borrower",
+      "kind": "Record of rights",
+      "typed_text": "নামজারি খতিয়ান ১৭১, চরবিল। আরএস ৮৩৬। সাব্বির কবিরের নামের পাশে ৬৫ শতক লেখা।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-13",
+      "file_id": "D13",
+      "received_on": "2026-12-22",
+      "given_by": "Borrower",
+      "kind": "Phone note",
+      "typed_text": "Parul: 7451 er uttor math er 19 shotok o 2025 e chharaisi, nije giya bondhok mukto korar kagoj anchi. Duita chithi chhilo, ekhon ekta khuje pai.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-14",
+      "file_id": "D13",
+      "received_on": "2026-12-22",
+      "given_by": "Zerin Sultana",
+      "kind": "Court order (photocopy)",
+      "typed_text": "দেওয়ানি মোকদ্দমা ৬৭/২০২৫। জেরিন সুলতানা বনাম পারুল সরকার। ১১/০৩/২০২৫: চরবিল আরএস ৮৬২ এর দক্ষিণ প্রান্তের ১১ শতক হস্তান্তর বা বন্ধক দেওয়া পরবর্তী আদেশ পর্যন্ত নিষিদ্ধ।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-19",
+      "file_id": "D14",
+      "received_on": "2026-12-22",
+      "given_by": "Borrower",
+      "kind": "Rent receipt",
+      "typed_text": "পাম্প ভাড়া রসিদ: মোস্তফা জামান। বড়ইতলা নলকূপ সমিতি। তিন মাসের ভাড়া পরিশোধ।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-05",
+      "file_id": "D11",
+      "received_on": "2026-12-23",
+      "given_by": "Borrower",
+      "kind": "Tax receipt",
+      "typed_text": "কাঞ্চিতলা ২৯৩। বাগানের খাজনা ১৪৩২ সন পর্যন্ত জমা। জমা দিলেন রুনা ইয়াসমিন।",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-10",
+      "file_id": "D12",
+      "received_on": "2026-12-23",
+      "given_by": "Rowshan Ara",
+      "kind": "Text message",
+      "typed_text": "Ami Rowshan. Halima theke pore je tuku kinsi oi tuku ekhon ami chash kori. Sabbir er shathe notun kono dolil hoy nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-15",
+      "file_id": "D13",
+      "received_on": "2026-12-23",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Measured the north strip and checked the sketch of the south strip. They do not overlap. There is a large potato field between them.",
+      "photo": null
+    },
+    {
+      "doc_id": "D1-20",
+      "file_id": "D14",
+      "received_on": "2026-12-23",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Mostafa mathe chhilo na. Jui Das er bari bondho. Typist er mobile number counter theke nilam.",
+      "photo": null
+    }
+  ]
+}

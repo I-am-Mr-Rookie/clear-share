@@ -1,0 +1,311 @@
+{
+  "desk_id": "D2",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "D21",
+      "borrower": "Rima Siddika",
+      "mouza": "Kolabagan",
+      "plot": "RS 921",
+      "area_decimals": 131,
+      "price_per_decimal": 43700,
+      "requested": 233000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 1999 Shamsunnahar alone owned the entire plot.",
+      "checks": [
+        {
+          "check_id": "D21-K1",
+          "what": "Obtain both 2007 dates from the Kolabagan clinic death log",
+          "days": 3,
+          "fee": 515
+        },
+        {
+          "check_id": "D21-K2",
+          "what": "Request the same family register by post",
+          "days": 1,
+          "fee": 105
+        }
+      ]
+    },
+    {
+      "file_id": "D22",
+      "borrower": "Mita Barua",
+      "mouza": "Chandpara",
+      "plot": "RS 259",
+      "area_decimals": 77,
+      "price_per_decimal": 22950,
+      "requested": 812000,
+      "decide_by_day": 5,
+      "starting_record": "On 3 March 2002 the only owners were Kiran Sen (18 decimals), Bipul Deb (23 decimals) and Tara Bala (36 decimals), all undivided.",
+      "checks": [
+        {
+          "check_id": "D22-K1",
+          "what": "Get every seller page and endorsement for sale 6851/2017",
+          "days": 3,
+          "fee": 675
+        }
+      ]
+    },
+    {
+      "file_id": "D23",
+      "borrower": "Anjali Roy",
+      "mouza": "Pakhirchar",
+      "plot": "RS 1934",
+      "area_decimals": 117,
+      "price_per_decimal": 37750,
+      "requested": 851000,
+      "decide_by_day": 2,
+      "starting_record": "On 1 May 1985 Shyamal Kundu owned the whole of this plot, then recorded as SA 493.",
+      "checks": [
+        {
+          "check_id": "D23-K1",
+          "what": "Search the SA 493 sale index of Pakhirchar, entries under Anjali Roy in 1997",
+          "days": 2,
+          "fee": 355
+        },
+        {
+          "check_id": "D23-K2",
+          "what": "Get the RS 1934 index for 1997",
+          "days": 1,
+          "fee": 135
+        }
+      ]
+    },
+    {
+      "file_id": "D24",
+      "borrower": "Naim Haque",
+      "mouza": "Chandpara",
+      "plot": "RS 283",
+      "area_decimals": 53,
+      "price_per_decimal": 28650,
+      "requested": 479000,
+      "decide_by_day": 5,
+      "starting_record": "Naim Haque owned the entire plot on 1 January 2013.",
+      "checks": [
+        {
+          "check_id": "D24-K1",
+          "what": "Request a certified duplicate of the injunction of 18 June 2026",
+          "days": 1,
+          "fee": 165
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "D2-P1",
+      "name": "Niloy Hasan",
+      "file_id": "D21",
+      "known_as": "Son listed on D2-01"
+    },
+    {
+      "person_id": "D2-P2",
+      "name": "Tuli Akter",
+      "file_id": "D21",
+      "known_as": "Arif’s sister, address from family register"
+    },
+    {
+      "person_id": "D2-P3",
+      "name": "Tara Bala",
+      "file_id": "D22",
+      "known_as": "Former school cook on the sale copy"
+    },
+    {
+      "person_id": "D2-P4",
+      "name": "Bipul Deb",
+      "file_id": "D22",
+      "known_as": "Chandpara co-owner"
+    },
+    {
+      "person_id": "D2-P5",
+      "name": "Dilip Das",
+      "file_id": "D23",
+      "known_as": "Name in the 1997 sale account"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "D2-01",
+      "file_id": "D21",
+      "received_on": "2026-12-18",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register extract",
+      "typed_text": "কলাবাগান, বাড়ি ৩৪। শামসুন্নাহার, বিধবা (১৯৮১ থেকে)। সন্তান দুইজন: পুত্র আরিফ হাসান, কন্যা তুলি আক্তার। শামসুন্নাহার ও আরিফ দুজনেরই মৃত্যু ২০০৭ সালে। মৃত্যুর মাস ও দিন এই বহিতে নাই। তুলি জীবিত। আরিফের স্ত্রী রিমা সিদ্দিকা, একমাত্র পুত্র নিলয় হাসান। স্ত্রী ও পুত্র উভয়েই জীবিত।",
+      "photo": "photos/D2-01.jpg"
+    },
+    {
+      "doc_id": "D2-06",
+      "file_id": "D22",
+      "received_on": "2026-12-18",
+      "given_by": "Borrower",
+      "kind": "Sale deed (photocopy)",
+      "typed_text": "দলিল ৬৮৫১/২০১৭, মৌজা চাঁদপাড়া আরএস ২৫৯। মিতা বড়ুয়ার নিকট বিক্রয়: কিরণ সেন ১৮ শতক, বিপুল দেব ২৩ শতক, তারা বালা ৩৬ শতক। প্রত্যেকের নিজ অংশ। সম্পাদন ও নিবন্ধন ১৪ ডিসেম্বর ২০১৭। শেষ পাতায় কালি লেপা।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-11",
+      "file_id": "D23",
+      "received_on": "2026-12-18",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "সাফ কবলা দলিল নং ৭৪৩/১৯৯৩। দাতা শ্যামল কুণ্ডু। গ্রহীতা অঞ্জলি রায়। মৌজা পাখিরচর, এসএ দাগ ৪৯৩। সমগ্র দাগের ৬ আনা ৯ গণ্ডা ৩ কড়া ১ ক্রান্তি। সম্পাদন ২১ মার্চ ১৯৯৩। নিবন্ধন ২৩ মার্চ ১৯৯৩।",
+      "photo": "photos/D2-11.jpg"
+    },
+    {
+      "doc_id": "D2-16",
+      "file_id": "D24",
+      "received_on": "2026-12-18",
+      "given_by": "Assistant Judge’s Court (sent straight to the branch)",
+      "kind": "Injunction",
+      "typed_text": "Order 28, case 83/2026, issued 18 June 2026 and still operative. Neither transfer nor mortgage of the eastern 16 decimals of Chandpara RS 283 belonging to Naim Haque is permitted. No restraint on the residue.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-02",
+      "file_id": "D21",
+      "received_on": "2026-12-19",
+      "given_by": "Borrower",
+      "kind": "Heir certificate",
+      "typed_text": "ওয়ারিশ সনদ, কলাবাগান। আবেদনকারী রিমা সিদ্দিকার মুখের কথায় প্রস্তুত। আরিফ হাসান তাঁহার মায়ের মৃত্যুর সময় জীবিত ছিলেন। আরিফের ওয়ারিশ স্ত্রী রিমা ও ছেলে নিলয়। আবেদনকারীর দেওয়া তারিখ যাচাই হয় নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-07",
+      "file_id": "D22",
+      "received_on": "2026-12-19",
+      "given_by": "Chandan Saha",
+      "kind": "Phone note",
+      "typed_text": "I run the public photocopier. I was beside the registrar on 14 Dec 2017 and watched Kiran Sen sign and register his sale of 18 on Chandpara RS 259 to Mita Barua, deed 6851. I left then. No kin, no money in it.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-12",
+      "file_id": "D23",
+      "received_on": "2026-12-19",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Survey index",
+      "typed_text": "Pakhirchar: SA 493 (117 decimals) became RS 1934 effective July 2008 without any split, merger or area change. Prior deed indexes use the SA number.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-03",
+      "file_id": "D21",
+      "received_on": "2026-12-20",
+      "given_by": "Borrower",
+      "kind": "Phone note",
+      "typed_text": "Rima: shashuri age gesen, Arif tokhon amar shathe clinic e chhilo. Union e amii form likhsi.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-08",
+      "file_id": "D22",
+      "received_on": "2026-12-20",
+      "given_by": "Bani Dey",
+      "kind": "Phone note",
+      "typed_text": "আমি বাণী দে, সেদিন নিজের ভাড়ার চুক্তি নিয়ে গেছিলাম। ৬৮৫১ দলিলে কিরণ সেন ১৮ আর বিপুল দেব ২৩ শতক মিতা বড়ুয়াকে বিক্রি করলেন। দুইজনের সই আর রেজিস্ট্রি সামনে দেখলাম। চাঁদপাড়া ২৫৯, ১৪ ডিসেম্বর ২০১৭। পরে কী হইছে জানি না। কারও আত্মীয় না, কোনো লাভ নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-13",
+      "file_id": "D23",
+      "received_on": "2026-12-20",
+      "given_by": "Dilip Das",
+      "kind": "Phone note",
+      "typed_text": "অঞ্জলি রায় পাখিরচর এসএ ৪৯৩ থেকে আমার কাছে ১৪ শতক বিক্রি করেন। দলিল লেখা আর রেজিস্ট্রি দুইটাই ইংরেজি ১৯৯৭ সালের ডিসেম্বর মাসে। আমি নিজে গেছিলাম।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-17",
+      "file_id": "D24",
+      "received_on": "2026-12-20",
+      "given_by": "Borrower",
+      "kind": "Agreement to sell",
+      "typed_text": "বায়নাপত্র। চাঁদপাড়া আরএস ২৮৩, পশ্চিমের ২১ শতক। নাঈম হক আগামী চৈত্র মাসে পূর্ণ দাম পেলে নাসির ব্যাপারীকে সাফ কবলা করে দিবেন। অগ্রিম ৩২ হাজার টাকা। ৯ সেপ্টেম্বর ২০২৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-04",
+      "file_id": "D21",
+      "received_on": "2026-12-21",
+      "given_by": "Niloy Hasan",
+      "kind": "Text message",
+      "typed_text": "আমি নিলয়। আব্বার দাফনে দাদি আমার হাত ধরে ছিলেন, নিজের চোখে দেখছি। দাদি পরে মারা যান। আমি ৯২১ দাগে বাবার ভাগটা পুরাই পাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-09",
+      "file_id": "D22",
+      "received_on": "2026-12-21",
+      "given_by": "Pranab Pal",
+      "kind": "Phone note",
+      "typed_text": "Ami Pranab Pal. 14 December 2017 e 6851 dolile Chandpara 259 er Bipul er 23 ar Tara r 36 shotok Mita Barua ke becha, duijoner soi ar registry amar shamne hoise.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-14",
+      "file_id": "D23",
+      "received_on": "2026-12-21",
+      "given_by": "Pritha Basu",
+      "kind": "Signed statement",
+      "typed_text": "I bought a further six decimals of Pakhirchar SA 493 from Anjali Roy. She executed and registered my sale in July 2001. I was present.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-18",
+      "file_id": "D24",
+      "received_on": "2026-12-21",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "At the western bund Pranab Pal was unloading seed trays. His words: “Mita Barua amar nijer meye. Mita r bank er loan hoile oi taka theke amar dokan bhara baki 62 hajar mitabe.” The pump shed lies outside the case map.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-10",
+      "file_id": "D22",
+      "received_on": "2026-12-22",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Kiran now in Sylhet. Bipul and Tara use different numbers. Mita showed a second photocopy, same smear on the last page.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-15",
+      "file_id": "D23",
+      "received_on": "2026-12-22",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search letter",
+      "typed_text": "পাখিরচর। এসএ ৪৯৩ এ ২০০০ থেকে ২০০৭ পর্যন্ত অঞ্জলি রায়ের সকল বিক্রয় খোঁজা হইল, প্রীথা বসুর নামেও অনুসন্ধান করা হয়। কোনো বিক্রয় মেলে নাই। আরএস ১৯৩৪ এর সূচি ১৯৯৪–২০২৬ পর্যন্ত খুঁজেও অঞ্জলি রায়ের বিক্রয় মেলে নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-19",
+      "file_id": "D24",
+      "received_on": "2026-12-22",
+      "given_by": "Ranju Biswas",
+      "kind": "Phone note",
+      "typed_text": "লোকের মুখে শুনি নাঈম নাকি বাকি জমি বন্ধক দিছে। কার কাছে জানি না, আমি দেখি নাই। গুজবও হইতে পারে।",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-05",
+      "file_id": "D21",
+      "received_on": "2026-12-23",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Clinic register is on the old ward shelf, clerk on leave. Tuli now stays above the bakery; got number but no answer.",
+      "photo": null
+    },
+    {
+      "doc_id": "D2-20",
+      "file_id": "D24",
+      "received_on": "2026-12-23",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Field sketch",
+      "typed_text": "চাঁদপাড়া। আরএস ২৮৩ পূর্ব সীমানার লাল দাগের ভেতর ১৬ শতক। পশ্চিম সীমানায় পুরনো নালা শুকনা।",
+      "photo": null
+    }
+  ]
+}

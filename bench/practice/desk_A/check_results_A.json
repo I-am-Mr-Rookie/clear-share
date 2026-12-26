@@ -1,0 +1,38 @@
+{
+ "A1-K1": {
+  "doc_id": "A-R1",
+  "file_id": "A1",
+  "received_on": "result",
+  "given_by": "Union Parishad office (sent straight to the branch)",
+  "kind": "Birth register extract",
+  "typed_text": "জন্ম নিবন্ধন বহি ১৯৭৮। শেফালী খাতুন, পিতা মোঃ কাসেম আলী, মাতা জমিলা, সাং শিবপুর। কাসেম আলীর আর কোনো সন্তানের নাম: রফিকুল ইসলাম (১৯৮৩)। আর নাই। বর্তমান খোঁজ: শেফালী জীবিত, স্বামীর বাড়ি নাটোর।",
+  "photo": null
+ },
+ "A2-K1": {
+  "doc_id": "A-R2",
+  "file_id": "A2",
+  "received_on": "result",
+  "given_by": "Gorai Bank (sent straight to the branch)",
+  "kind": "Bank reply",
+  "typed_text": "Our register shows loan 1874 fully repaid. The mortgage in deed 3302/2016 over 15 decimals of RS plot 340 was released on 9 August 2021 by release deed 2716/2021. We hold no other charge on this plot.",
+  "photo": null
+ },
+ "A2-K2": {
+  "doc_id": "A-R3",
+  "file_id": "A2",
+  "received_on": "result",
+  "given_by": "Sub-Registry Office (sent straight to the branch)",
+  "kind": "Certified deed copy",
+  "typed_text": "Certified copy. Sale deed 642/1998. Same contents as the copy sent on 20 December 2026.",
+  "photo": null
+ },
+ "A3-K1": {
+  "doc_id": "A-R4",
+  "file_id": "A3",
+  "received_on": "result",
+  "given_by": "Tetulia Graveyard Committee (sent straight to the branch)",
+  "kind": "Burial register extract",
+  "typed_text": "দাফন বহি। ক্রমিক ২১৭: বাবুল, পিতা নূর মোহাম্মদ, মৃত্যু ৩ আষাঢ় ১৩৯৫, দাফন ৪ আষাঢ় ১৩৯৫। ক্রমিক ২৪৯: নূর মোহাম্মদ, মৃত্যু ১৮ মাঘ ১৩৯৬, দাফন ১৯ মাঘ ১৩৯৬।",
+  "photo": null
+ }
+}

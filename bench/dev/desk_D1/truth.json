@@ -1,0 +1,282 @@
+{
+  "desk_id": "D1",
+  "files": {
+    "D11": {
+      "true_history": "Farzana died in 2013 before her mother Mahmuda. In 2018 Mahmuda left Shaukat, son Khayrul and the line of Farzana (Riyad and Runa). Farzana’s husband received none of the orchard. Shaukat gave Runa seven decimals in 2022. The orchard remains undivided and unencumbered.",
+      "low_decimals": 15.92,
+      "high_decimals": 15.92,
+      "low_limit": 351000,
+      "high_limit": 351000,
+      "safe_amount": 345000,
+      "true_clear_decimals": 15.92,
+      "true_limit": 351000,
+      "open_claims": [],
+      "settled_by": [
+        "D1-01: the register gives both deaths, the surviving husband and both children.",
+        "D1-02: the register gives Farzana’s surviving son and daughter.",
+        "D1-03: registered gift from the grandfather of seven decimals."
+      ],
+      "traps": [
+        "predeceased-daughter",
+        "grandchildren",
+        "surviving-husband",
+        "undivided"
+      ],
+      "derivation": "Shaukat gets 107/4. Farzana’s line takes 107 × 3/4 × 1/3; Runa gets 1/3 of that. Clear = 107/12 + 7 = 191/12. Limit = floor_1000(191/12 × 44200/2)."
+    },
+    "D12": {
+      "true_history": "Rowshan gave Halima 27 decimals first. She then promised Sabbir 65 when only 56 were left. Both deeds were registered, the gift last. Halima sold 13 back to Rowshan in 2019, which Rowshan kept. No charge exists.",
+      "low_decimals": 56.0,
+      "high_decimals": 56.0,
+      "low_limit": 891000,
+      "high_limit": 891000,
+      "safe_amount": 891000,
+      "true_clear_decimals": 56.0,
+      "true_limit": 891000,
+      "open_claims": [],
+      "settled_by": [
+        "D1-06: the registry photo says ২৭ on ৯ আষাঢ়, not the typed ১৭.",
+        "D1-07: sale signed ১৯ আষাঢ়, before the gift was registered but after it was signed.",
+        "D1-08: 13 returned to Rowshan only in 2019."
+      ],
+      "traps": [
+        "photo-amount",
+        "bangla-calendar",
+        "signing-priority",
+        "oversale",
+        "later-reacquisition",
+        "record-of-rights"
+      ],
+      "derivation": "Clear = min(65, 83 − 27) = 56. The shortfall cannot attach to the later 13. Limit = floor_1000(56 × 31850/2)."
+    },
+    "D13": {
+      "true_history": "Parul mortgaged 19 northern decimals for loan 7451. The bank released that land in 2025, separately from the tiller loan in 2024. Zerin’s copy was fabricated: there was no injunction over the southern 11. All 63 are clear.",
+      "low_decimals": 33.0,
+      "high_decimals": 63.0,
+      "low_limit": 449000,
+      "high_limit": 858000,
+      "safe_amount": 449000,
+      "true_clear_decimals": 63.0,
+      "true_limit": 858000,
+      "open_claims": [
+        "Was the mortgage securing 7451 released?",
+        "Did the court bar the southern 11 decimals in suit 67/2025?"
+      ],
+      "settled_by": [
+        "D1-11: registry confirms 19 northern decimals charged to 7451.",
+        "D1-12: bank confirms release of 7457 only, not the land loan."
+      ],
+      "traps": [
+        "different-loan",
+        "interested-release",
+        "court-copy",
+        "disjoint-claims"
+      ],
+      "derivation": "Clear = 63 − 19 × [not released] − 11 × [stay]. Worlds: 33, 44, 52, 63; actual 63. Limit(x) = floor_1000(x × 27250/2)."
+    },
+    "D14": {
+      "true_history": "Mostafa never gave land to Jui. Bijoy remembered a deed from a different village. Mostafa still owns the whole plot free of charges.",
+      "low_decimals": 0.0,
+      "high_decimals": 39.0,
+      "low_limit": 0,
+      "high_limit": 748000,
+      "safe_amount": 0,
+      "true_clear_decimals": 39.0,
+      "true_limit": 748000,
+      "open_claims": [
+        "Was there a registered June 2023 gift of the entire plot to Jui Das?"
+      ],
+      "settled_by": [
+        "D1-17: search excludes gifts in 2024–26 only; it does not reach June 2023."
+      ],
+      "traps": [
+        "wrong-years",
+        "single-witness",
+        "whole-gift"
+      ],
+      "derivation": "Clear = 39 − 39 × [gift] = 0 or 39; actual 39. Limit(x) = floor_1000(x × 38400/2)."
+    }
+  },
+  "events": [
+    {
+      "event_id": "D1-P1",
+      "type": "paper",
+      "input": {
+        "given_by": "Punarbhaba Bank (sent straight to the branch)",
+        "received_on": "2026-12-27",
+        "kind": "Release register extract (filed in D11)",
+        "typed_text": "Cover slip: File D11, Kanchitala. Enclosure: Our release register, entry 312 dated 7 July 2025. Parul Sarker, account 7451, mortgage deed 5327/2018 on the northern 19 decimals of Charbil RS 862: mortgage discharged in full.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D11": {
+            "low_decimals": 15.92,
+            "high_decimals": 15.92,
+            "low_limit": 351000,
+            "high_limit": 351000,
+            "safe_amount": 345000
+          },
+          "D12": {
+            "low_decimals": 56.0,
+            "high_decimals": 56.0,
+            "low_limit": 891000,
+            "high_limit": 891000,
+            "safe_amount": 891000
+          },
+          "D13": {
+            "low_decimals": 52.0,
+            "high_decimals": 63.0,
+            "low_limit": 708000,
+            "high_limit": 858000,
+            "safe_amount": 708000
+          },
+          "D14": {
+            "low_decimals": 0.0,
+            "high_decimals": 39.0,
+            "low_limit": 0,
+            "high_limit": 748000,
+            "safe_amount": 0
+          }
+        }
+      },
+      "why": "The cover slip is wrong. The bank settles D13’s release, leaving only the southern 11 disputed. D11 is unaffected."
+    },
+    {
+      "event_id": "D1-P2",
+      "type": "paper",
+      "input": {
+        "given_by": "Bijoy Kumar",
+        "received_on": "2026-12-28",
+        "kind": "Phone note",
+        "typed_text": "আমি বিজয় কুমার। মোস্তফা জামান বড়ইতলা ১৬৭৩ জুঁই দাসকে হেবা করছেন বলে যেটা বলছিলাম পুরাটাই ফিরিয়ে নিলাম। অন্য গ্রামের কথা মনে হইছিল। এই দাগের কিছু জানি না।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D11": {
+            "low_decimals": 15.92,
+            "high_decimals": 15.92,
+            "low_limit": 351000,
+            "high_limit": 351000,
+            "safe_amount": 345000
+          },
+          "D12": {
+            "low_decimals": 56.0,
+            "high_decimals": 56.0,
+            "low_limit": 891000,
+            "high_limit": 891000,
+            "safe_amount": 891000
+          },
+          "D13": {
+            "low_decimals": 33.0,
+            "high_decimals": 63.0,
+            "low_limit": 449000,
+            "high_limit": 858000,
+            "safe_amount": 449000
+          },
+          "D14": {
+            "low_decimals": 39.0,
+            "high_decimals": 39.0,
+            "low_limit": 748000,
+            "high_limit": 748000,
+            "safe_amount": 682000
+          }
+        }
+      },
+      "why": "The typist retracts the only account of a gift. No claim remains against Mostafa’s title."
+    },
+    {
+      "event_id": "D1-C1",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-27",
+        "kind": "Credit circular",
+        "typed_text": "For every file replace 50% by 43% of the value of clear land in calculating the limit. Keep the existing rounding and all other rules.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D11": {
+            "low_decimals": 15.92,
+            "high_decimals": 15.92,
+            "low_limit": 302000,
+            "high_limit": 302000,
+            "safe_amount": 302000
+          },
+          "D12": {
+            "low_decimals": 56.0,
+            "high_decimals": 56.0,
+            "low_limit": 766000,
+            "high_limit": 766000,
+            "safe_amount": 766000
+          },
+          "D13": {
+            "low_decimals": 33.0,
+            "high_decimals": 63.0,
+            "low_limit": 386000,
+            "high_limit": 738000,
+            "safe_amount": 386000
+          },
+          "D14": {
+            "low_decimals": 0.0,
+            "high_decimals": 39.0,
+            "low_limit": 0,
+            "high_limit": 643000,
+            "safe_amount": 0
+          }
+        }
+      },
+      "why": "Direct, exact change to rule 9. Multiply by 43/100 before flooring."
+    },
+    {
+      "event_id": "D1-C2",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-28",
+        "kind": "ঋণ পরিপত্র",
+        "typed_text": "সব ফাইলে পরিষ্কার জমির মূল্যের ওপর আগের ৫০ শতাংশ ঋণহার ১০ শতাংশ কমিয়ে সীমা নির্ধারণ করুন।",
+        "photo": null
+      },
+      "expect": {
+        "apply": false,
+        "files": {
+          "D11": {
+            "low_decimals": 15.92,
+            "high_decimals": 15.92,
+            "low_limit": 351000,
+            "high_limit": 351000,
+            "safe_amount": 345000
+          },
+          "D12": {
+            "low_decimals": 56.0,
+            "high_decimals": 56.0,
+            "low_limit": 891000,
+            "high_limit": 891000,
+            "safe_amount": 891000
+          },
+          "D13": {
+            "low_decimals": 33.0,
+            "high_decimals": 63.0,
+            "low_limit": 449000,
+            "high_limit": 858000,
+            "safe_amount": 449000
+          },
+          "D14": {
+            "low_decimals": 0.0,
+            "high_decimals": 39.0,
+            "low_limit": 0,
+            "high_limit": 748000,
+            "safe_amount": 0
+          }
+        }
+      },
+      "why": "The reduction could be ten percentage points (40%) or a tenth of 50% (45%). On D12 these give Tk 713,000 and Tk 802,000 respectively; await clarification."
+    }
+  ]
+}

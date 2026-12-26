@@ -1,0 +1,232 @@
+{
+ "desk_id": "A",
+ "week_starts": "2026-12-27",
+ "assistant_days": 5,
+ "calls_allowed": 3,
+ "questions_per_call": 6,
+ "files": [
+  {
+   "file_id": "A1",
+   "borrower": "Rafiqul Islam",
+   "mouza": "Shibpur",
+   "plot": "RS 1207",
+   "area_decimals": 48,
+   "price_per_decimal": 40000,
+   "requested": 500000,
+   "decide_by_day": 5,
+   "starting_record": "On 1 January 1990 Md. Kasem Ali owned the whole plot (16 annas).",
+   "checks": [
+    {
+     "check_id": "A1-K1",
+     "what": "Ask the Union Parishad to read its old birth register for children of Kasem Ali",
+     "days": 1,
+     "fee": 150
+    }
+   ]
+  },
+  {
+   "file_id": "A2",
+   "borrower": "Selim Reza",
+   "mouza": "Shibpur",
+   "plot": "RS 340",
+   "area_decimals": 66,
+   "price_per_decimal": 30000,
+   "requested": 600000,
+   "decide_by_day": 5,
+   "starting_record": "On 1 January 1990 Abdus Sobhan owned the whole plot (16 annas).",
+   "checks": [
+    {
+     "check_id": "A2-K1",
+     "what": "Ask Gorai Bank in writing about the mortgage in deed 3302/2016",
+     "days": 2,
+     "fee": 300
+    },
+    {
+     "check_id": "A2-K2",
+     "what": "Get a second certified copy of deed 642/1998",
+     "days": 1,
+     "fee": 200
+    }
+   ]
+  },
+  {
+   "file_id": "A3",
+   "borrower": "Hasan Ali",
+   "mouza": "Tetulia",
+   "plot": "RS 91",
+   "area_decimals": 80,
+   "price_per_decimal": 25000,
+   "requested": 900000,
+   "decide_by_day": 5,
+   "starting_record": "On 1 January 1987 Nur Mohammad owned the whole plot (16 annas).",
+   "checks": [
+    {
+     "check_id": "A3-K1",
+     "what": "Read the burial register of Tetulia graveyard committee, 1986 to 1992",
+     "days": 4,
+     "fee": 800
+    }
+   ]
+  }
+ ],
+ "people": [
+  {
+   "person_id": "A-P1",
+   "name": "Nazrul",
+   "file_id": "A1",
+   "known_as": "Tea stall owner named in A-04"
+  },
+  {
+   "person_id": "A-P2",
+   "name": "Rokeya Begum",
+   "file_id": "A3",
+   "known_as": "Daughter of Nur Mohammad, named in A-13"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "A-01",
+   "file_id": "A1",
+   "received_on": "2026-12-20",
+   "given_by": "Union Parishad office (sent straight to the branch)",
+   "kind": "Death register extract",
+   "typed_text": "মৃত্যু নিবন্ধন বহি, পৃষ্ঠা ৪১। মৃতের নাম: মোঃ কাসেম আলী, পিতা মৃত রহিম বক্স, সাং শিবপুর। মৃত্যুর তারিখ: ১৭/০৬/২০১১।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-02",
+   "file_id": "A1",
+   "received_on": "2026-12-20",
+   "given_by": "Borrower",
+   "kind": "Heir certificate",
+   "typed_text": "ওয়ারিশ সনদ। আবেদনকারী রফিকুল ইসলামের দেওয়া তথ্যের ভিত্তিতে প্রত্যয়ন করা যাচ্ছে যে, মৃত কাসেম আলীর ওয়ারিশ: ১) স্ত্রী জমিলা বেওয়া ২) একমাত্র সন্তান, পুত্র রফিকুল ইসলাম। স্বাক্ষর: চেয়ারম্যান, শিবপুর ইউনিয়ন পরিষদ।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-07",
+   "file_id": "A2",
+   "received_on": "2026-12-20",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "সাফ কবলা দলিল নং ১২১১/১৯৯৮। দাতা আব্দুস সোবহান। গ্রহীতা সেলিম রেজা। জমি আরএস দাগ ৩৪০, ৪০ শতক। সম্পাদনের তারিখ: ১২ ফাল্গুন ১৪০৪ বঙ্গাব্দ। রেজিস্ট্রির তারিখ: ২০ এপ্রিল ১৯৯৮।",
+   "photo": "photos/A-07.jpg"
+  },
+  {
+   "doc_id": "A-08",
+   "file_id": "A2",
+   "received_on": "2026-12-20",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "Certified copy. Sale deed 642/1998. Seller Abdus Sobhan, son of late Mokbul Hossain. Buyer Abdul Motaleb. RS plot 340, 44 decimals. Signed 3 March 1998. Registered 5 March 1998.",
+   "photo": null
+  },
+  {
+   "doc_id": "A-13",
+   "file_id": "A3",
+   "received_on": "2026-12-20",
+   "given_by": "Union Parishad office (sent straight to the branch)",
+   "kind": "Household register extract",
+   "typed_text": "পুরাতন খানা বহি (১৯৮০ থেকে)। নূর মোহাম্মদ, স্ত্রী মৃত (১৯৭৯)। সন্তান মোট তিনজন: পুত্র আলিম, পুত্র বাবুল, কন্যা রোকেয়া। বাবুলের স্ত্রী মনোয়ারা, একমাত্র সন্তান হাসান। বর্তমান অবস্থা: নূর মোহাম্মদ ও বাবুল মৃত, মৃত্যুর তারিখ এই বহিতে নাই, তবে দুজনেই ২০০০ সালের আগে মারা গেছেন। আলিম, রোকেয়া, মনোয়ারা ও হাসান জীবিত।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-03",
+   "file_id": "A1",
+   "received_on": "2026-12-21",
+   "given_by": "Union Parishad office (sent straight to the branch)",
+   "kind": "Household register extract",
+   "typed_text": "খানা নিবন্ধন বহি (চালু: ২০১২)। বাড়ি নং ২২। বর্তমানে বসবাসকারী: জমিলা বেওয়া (মৃত কাসেম আলীর স্ত্রী), রফিকুল ইসলাম (মৃত কাসেম আলীর পুত্র)। যারা অন্যত্র থাকেন তাদের নাম এই বহিতে তোলা হয় না।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-09",
+   "file_id": "A2",
+   "received_on": "2026-12-21",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "বন্ধকী দলিল নং ৩৩০২/২০১৬। বন্ধকদাতা সেলিম রেজা। গ্রহীতা গড়াই ব্যাংক। আরএস দাগ ৩৪০ এর ১৫ শতক। ঋণ হিসাব নং ১৮৭৪। সম্পাদন ও রেজিস্ট্রি ১১/০৯/২০১৬।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-14",
+   "file_id": "A3",
+   "received_on": "2026-12-21",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "Certified copy. Sale deed 1980/2015. Seller Md. Alim, son of late Nur Mohammad. Buyer Hasan Ali, son of late Babul. RS plot 91, mouza Tetulia. 'I sell my whole share, being 40 decimals.' Signed and registered 22 February 2015.",
+   "photo": null
+  },
+  {
+   "doc_id": "A-04",
+   "file_id": "A1",
+   "received_on": "2026-12-22",
+   "given_by": "Branch field assistant",
+   "kind": "Visit note",
+   "typed_text": "Visited plot. Boro seedbed ready, Rafiq cultivates all of it. Cha-er dokandar Nazrul (no relation, 30 yrs in the village) bollo: 'Rafiq-er boro bon Shefali Natore thake, ami or biye-te khaisi. Prottek Eid-e ashe.' Rafiq er samne jiggesh kori nai.",
+   "photo": null
+  },
+  {
+   "doc_id": "A-05",
+   "file_id": "A1",
+   "received_on": "2026-12-22",
+   "given_by": "Borrower",
+   "kind": "Stamp paper",
+   "typed_text": "৩০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প। আমি জমিলা বেওয়া, আমার স্বামীর জমিতে আমার সমুদয় অংশ আমার পুত্র রফিকুল ইসলামকে দান করিলাম। তারিখ ০৫/০২/২০২৪। (রেজিস্ট্রি করা হয় নাই। নোটারি পাবলিক দ্বারা সত্যায়িত।)",
+   "photo": null
+  },
+  {
+   "doc_id": "A-06",
+   "file_id": "A1",
+   "received_on": "2026-12-22",
+   "given_by": "Borrower",
+   "kind": "Land tax receipt",
+   "typed_text": "ভূমি উন্নয়ন কর পরিশোধ রসিদ। দাতা: রফিকুল ইসলাম। দাগ আরএস ১২০৭, জমি ৪৮ শতক, অংশ ১৬ আনা। সন ১৪৩২।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-10",
+   "file_id": "A2",
+   "received_on": "2026-12-22",
+   "given_by": "Borrower",
+   "kind": "Bank letter (photocopy)",
+   "typed_text": "গড়াই ব্যাংক। প্রিয় গ্রাহক সেলিম রেজা, আপনার ঋণ হিসাব নং ২২০৯ (গবাদি পশু ঋণ) ১৪/০৮/২০২১ তারিখে সম্পূর্ণ পরিশোধিত ও বন্ধ হয়েছে। ধন্যবাদান্তে, শাখা ব্যবস্থাপক।",
+   "photo": null
+  },
+  {
+   "doc_id": "A-11",
+   "file_id": "A2",
+   "received_on": "2026-12-22",
+   "given_by": "Borrower",
+   "kind": "Phone note",
+   "typed_text": "সেলিম: 'গড়াই ব্যাংকের সব টাকা ২০২১ সালেই শোধ, বন্ধকও ছাড়ানো হয়ে গেছে। চিঠি তো দিলামই।'",
+   "photo": null
+  },
+  {
+   "doc_id": "A-15",
+   "file_id": "A3",
+   "received_on": "2026-12-22",
+   "given_by": "Md. Alim",
+   "kind": "Phone note",
+   "typed_text": "আলিম: 'বাবুল আগে গেছে, সাপে কাটছিল। আব্বা তার পরের বছর। আমি নিজে দুইজনেরই কবর দিছি।'",
+   "photo": null
+  },
+  {
+   "doc_id": "A-16",
+   "file_id": "A3",
+   "received_on": "2026-12-22",
+   "given_by": "Monowara Bewa",
+   "kind": "Phone note",
+   "typed_text": "মনোয়ারা: 'না বাবা, শ্বশুর আগে মারা গেছেন। তার চল্লিশা আমার স্বামী নিজে করছে। তারপর উনি মারা যান। জমিতে আমারও হক আছে।'",
+   "photo": null
+  },
+  {
+   "doc_id": "A-12",
+   "file_id": "A2",
+   "received_on": "2026-12-23",
+   "given_by": "Abdul Motaleb",
+   "kind": "Text message",
+   "typed_text": "Bhai ami Motaleb. Selim re loan diben na. Amar dolil age registry hoise, or ta pore. 44 shotok amar, court e gele amie jitbo.",
+   "photo": null
+  }
+ ]
+}

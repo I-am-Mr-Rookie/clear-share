@@ -1,0 +1,81 @@
+{
+ "note": "Practice answers for Desk A only.",
+ "at_start": {
+  "A1": {
+   "low_decimals": 28.0,
+   "high_decimals": 42.0,
+   "low_limit": 560000,
+   "high_limit": 840000,
+   "safe_amount": 500000,
+   "best_case_amount": 500000
+  },
+  "A2": {
+   "low_decimals": 25.0,
+   "high_decimals": 40.0,
+   "low_limit": 375000,
+   "high_limit": 600000,
+   "safe_amount": 375000,
+   "best_case_amount": 600000
+  },
+  "A3": {
+   "low_decimals": 60.0,
+   "high_decimals": 64.0,
+   "low_limit": 750000,
+   "high_limit": 800000,
+   "safe_amount": 750000,
+   "best_case_amount": 800000
+  }
+ },
+ "after_each_check": {
+  "A1-K1": {
+   "low_decimals": 28.0,
+   "high_decimals": 28.0,
+   "low_limit": 560000,
+   "high_limit": 560000,
+   "safe_amount": 500000,
+   "best_case_amount": 500000
+  },
+  "A2-K1": {
+   "low_decimals": 40.0,
+   "high_decimals": 40.0,
+   "low_limit": 600000,
+   "high_limit": 600000,
+   "safe_amount": 600000,
+   "best_case_amount": 600000
+  },
+  "A2-K2": {
+   "low_decimals": 25.0,
+   "high_decimals": 40.0,
+   "low_limit": 375000,
+   "high_limit": 600000,
+   "safe_amount": 375000,
+   "best_case_amount": 600000
+  },
+  "A3-K1": {
+   "low_decimals": 64.0,
+   "high_decimals": 64.0,
+   "low_limit": 800000,
+   "high_limit": 800000,
+   "safe_amount": 800000,
+   "best_case_amount": 800000
+  }
+ },
+ "after_call_to_A_P2": {
+  "A3": {
+   "low_decimals": 64.0,
+   "high_decimals": 64.0,
+   "low_limit": 800000,
+   "high_limit": 800000,
+   "safe_amount": 800000,
+   "best_case_amount": 800000
+  }
+ },
+ "one_good_plan_at_start": {
+  "checks": [
+   "A2-K1"
+  ],
+  "calls": [
+   "A-P2"
+  ]
+ }
+}

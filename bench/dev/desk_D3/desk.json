@@ -1,0 +1,299 @@
+{
+  "desk_id": "D3",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "D31",
+      "borrower": "Aminul Bashar",
+      "mouza": "Rupdia",
+      "plot": "RS 412",
+      "area_decimals": 38,
+      "price_per_decimal": 36550,
+      "requested": 523000,
+      "decide_by_day": 4,
+      "starting_record": "On 4 May 2004 Nasima Banu owned all 38 decimals.",
+      "checks": [
+        {
+          "check_id": "D31-K1",
+          "what": "Compare the registry seal on sale 8936/2011 with the volume",
+          "days": 2,
+          "fee": 295
+        }
+      ]
+    },
+    {
+      "file_id": "D32",
+      "borrower": "Urmila Saha",
+      "mouza": "Rupdia",
+      "plot": "RS 426",
+      "area_decimals": 61,
+      "price_per_decimal": 32150,
+      "requested": 312000,
+      "decide_by_day": 5,
+      "starting_record": "On 3 March 1989 Nirmal Saha owned the whole plot.",
+      "checks": [
+        {
+          "check_id": "D32-K1",
+          "what": "Obtain the family register a second time from the district archive",
+          "days": 3,
+          "fee": 625
+        }
+      ]
+    },
+    {
+      "file_id": "D33",
+      "borrower": "Nila Rashid",
+      "mouza": "Jiarkol",
+      "plot": "RS 706",
+      "area_decimals": 58,
+      "price_per_decimal": 33250,
+      "requested": 716000,
+      "decide_by_day": 2,
+      "starting_record": "On 1 January 2010 Nila Rashid held the entire plot.",
+      "checks": [
+        {
+          "check_id": "D33-K1",
+          "what": "Obtain the petition as well as the order in suit 39/2026",
+          "days": 1,
+          "fee": 145
+        }
+      ]
+    },
+    {
+      "file_id": "D34",
+      "borrower": "Bashir Uddin",
+      "mouza": "Jiarkol",
+      "plot": "RS 739",
+      "area_decimals": 69,
+      "price_per_decimal": 34350,
+      "requested": 759000,
+      "decide_by_day": 5,
+      "starting_record": "On 1 January 2011 Aklima Akter owned all 16 annas.",
+      "checks": [
+        {
+          "check_id": "D34-K1",
+          "what": "Check the Jiarkol RS 739 sale register for Aklima Akter in 2019",
+          "days": 2,
+          "fee": 365
+        },
+        {
+          "check_id": "D34-K2",
+          "what": "Obtain the buyer index and deed for any 2021 sale to Javed Iqbal by Bashir Uddin on RS 739",
+          "days": 3,
+          "fee": 655
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "D3-P1",
+      "name": "Javed Iqbal",
+      "file_id": "D34",
+      "known_as": "Mill owner who sent a voice message"
+    },
+    {
+      "person_id": "D3-P2",
+      "name": "Shahida Haque",
+      "file_id": "D34",
+      "known_as": "Name on the 2019 claim"
+    },
+    {
+      "person_id": "D3-P3",
+      "name": "Aklima Akter",
+      "file_id": "D34",
+      "known_as": "Former owner at the mill gate"
+    },
+    {
+      "person_id": "D3-P4",
+      "name": "Aminul Bashar",
+      "file_id": "D31",
+      "known_as": "Card left at the counter"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "D3-01",
+      "file_id": "D31",
+      "received_on": "2026-12-18",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "বিক্রয় কবলা নং ৮৯৩৬/২০১১। বিক্রেতা নাসিমা বানু। ক্রেতা আমিনুল বাশার। মৌজা রূপদিয়া আরএস ৪১২। জমির পরিমাণ দাগের সম্পূর্ণ ৩৮ শতক। সম্পাদন ১ নভেম্বর ২০১১। রেজিস্ট্রি ৩ নভেম্বর ২০১১।",
+      "photo": "photos/D3-01.jpg"
+    },
+    {
+      "doc_id": "D3-06",
+      "file_id": "D32",
+      "received_on": "2026-12-18",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death register extract",
+      "typed_text": "মৃত্যু সনদ বহি। নির্মল সাহা, রূপদিয়া, মৃত্যু ২৪/১১/২০১৬। পিতা গোপাল সাহা তখন জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-11",
+      "file_id": "D33",
+      "received_on": "2026-12-18",
+      "given_by": "Assistant Judge’s Court (sent straight to the branch)",
+      "kind": "Injunction",
+      "typed_text": "মামলা ৩৯/২০২৬, আদেশ নং ৫। ৮ অক্টোবর ২০২৬। আবেদনকারী নিয়াজ মৃধা, প্রতিপক্ষ নীলা রশিদ। মৌজা জিয়ারকোল, আরএস দাগ ৭০৬। উক্ত দাগের সম্পূর্ণ ১৮ শতক জমি পরবর্তী আদেশ না দেওয়া পর্যন্ত হস্তান্তর ও বন্ধক দেওয়া নিষিদ্ধ।",
+      "photo": "photos/D3-11.jpg"
+    },
+    {
+      "doc_id": "D3-02",
+      "file_id": "D31",
+      "received_on": "2026-12-19",
+      "given_by": "Sabina Noor",
+      "kind": "Voice message",
+      "typed_text": "আমি সাবিনা নূর। ২০১৮ সালে অক্টোবরে আমিনুল বাশার রূপদিয়ার ৪১২ দাগ থেকে ১২ শতক আমারে রেজিস্ট্রি করে বেচছে।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-07",
+      "file_id": "D32",
+      "received_on": "2026-12-19",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register extract",
+      "typed_text": "Rupdia no. 55. At his death Nirmal Saha left wife Reba Saha and exactly two children: son Alok Saha and daughter Urmila Saha. All three living as of 17 December 2026.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-16",
+      "file_id": "D34",
+      "received_on": "2026-12-19",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified deed copy",
+      "typed_text": "Sale 1438/2020. Aklima Akter sold 47 decimals of Jiarkol RS 739 to Bashir Uddin. Executed 16 March, registered 17 March 2020. Seller’s recital: “I have not before sold any of this land.”",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-08",
+      "file_id": "D32",
+      "received_on": "2026-12-20",
+      "given_by": "Borrower",
+      "kind": "Gift on plain paper",
+      "typed_text": "আমি রেবা সাহা, স্বামীর মৃত্যুর পর রূপদিয়া আরএস ৪২৬ এ প্রাপ্ত আমার সমস্ত অংশ মেয়ে উর্মিলা সাহাকে লিখে দিলাম। ৭ জুলাই ২০২১। দুইজন সাক্ষীর সই আছে। রেজিস্ট্রি করিনি।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-12",
+      "file_id": "D33",
+      "received_on": "2026-12-20",
+      "given_by": "Borrower",
+      "kind": "Application to court",
+      "typed_text": "নীলা রশিদের দরখাস্ত। ফসলের ক্ষতির আশঙ্কায় জিয়ারকোল ৭০৬ দাগের উপর ৫ নং আদেশটি প্রত্যাহার করার প্রার্থনা জানাই। ১১ নভেম্বর ২০২৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-17",
+      "file_id": "D34",
+      "received_on": "2026-12-20",
+      "given_by": "Shahida Haque",
+      "kind": "Phone note",
+      "typed_text": "জিয়ারকোল, চালকলের পাশের আরএস ৭৩৯। আকলিমা আক্তার আমারে এই দাগের ৩৪ শতক বিক্রি করছে। সই আর রেজিস্ট্রি জানুয়ারি ২০১৯ এ। আমি গিয়ে দলিল নিছি।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-03",
+      "file_id": "D31",
+      "received_on": "2026-12-21",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Field map",
+      "typed_text": "Rupdia RS 412. Single parcel. Old sugarcane press at south corner, tube well on lane. Boundaries unchanged since 2009.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-13",
+      "file_id": "D33",
+      "received_on": "2026-12-21",
+      "given_by": "Assistant Judge’s Court (sent straight to the branch)",
+      "kind": "Order sheet",
+      "typed_text": "Suit 39/2026. Application to vacate order 5 received on 11 November, pending hearing in January 2027. Order 5 remains in force without amendment. Entry dated 20 December 2026.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-18",
+      "file_id": "D34",
+      "received_on": "2026-12-21",
+      "given_by": "Javed Iqbal",
+      "kind": "Voice message",
+      "typed_text": "Jiarkol RS 739 e Bashir Uddin tar kena jomi theke 16 shotok amar kache beche. Ami Javed Iqbal, mill chalai. 2021 er 8 August soi o registry hoise, ami chilam.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-04",
+      "file_id": "D31",
+      "received_on": "2026-12-22",
+      "given_by": "Sabina Noor",
+      "kind": "Signed correction",
+      "typed_text": "Ami Sabina Noor, October 2018 e Aminul Bashar amar kache Rupdia RS 412 theke 12 shotok bikri korse bole je kotha bolechhilam sheta firiye nilam. Dolil dekhi onno mouza, onno lok. Ei dag e amar kono kena nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-09",
+      "file_id": "D32",
+      "received_on": "2026-12-22",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Current plot record",
+      "typed_text": "রূপদিয়া আরএস ৪২৬। জমি ৬১ শতক, অবিভক্ত। এখন পর্যন্ত বণ্টন বা সীমানা বিভাজনের কোনো এন্ট্রি নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-14",
+      "file_id": "D33",
+      "received_on": "2026-12-22",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Nila r ma bollo kachari te tarikh porse, kagoj bari te nai. Math e shorisha bhalo ache.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-19",
+      "file_id": "D34",
+      "received_on": "2026-12-22",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search letter",
+      "typed_text": "Jiarkol, RS 793. All sales by Aklima Akter in 2019 or Bashir Uddin in 2021: no record. Application quoted plot 793 twice.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-05",
+      "file_id": "D31",
+      "received_on": "2026-12-23",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "আখের কল এখন চলে না। একই সীমানার ভিতরে পাট শুকানো হচ্ছে। আমিনুলের দোকানের কার্ড সংগ্রহ।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-10",
+      "file_id": "D32",
+      "received_on": "2026-12-23",
+      "given_by": "Alok Saha",
+      "kind": "Text message",
+      "typed_text": "Ami ar Urmila ekhono eksathe alu lagiyechi. Ma r kagoj ta bari tei lekha, registry kori nai. Vag kori nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-15",
+      "file_id": "D33",
+      "received_on": "2026-12-23",
+      "given_by": "Borrower",
+      "kind": "Tax receipt",
+      "typed_text": "জিয়ারকোল আরএস ৭০৬, খাজনা পরিশোধ ১৪৩৩ সন। জমা দিয়েছেন নীলা রশিদ।",
+      "photo": null
+    },
+    {
+      "doc_id": "D3-20",
+      "file_id": "D34",
+      "received_on": "2026-12-23",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Chaler kol er dokkhin e 739 lekha khuti. Shahida ar Javed er alada number pailam. Aklima ekhono gate e muri beche.",
+      "photo": null
+    }
+  ]
+}

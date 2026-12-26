@@ -1,0 +1,320 @@
+{
+ "desk_id": "B",
+ "week_starts": "2026-12-27",
+ "assistant_days": 5,
+ "calls_allowed": 3,
+ "questions_per_call": 6,
+ "files": [
+  {
+   "file_id": "B1",
+   "borrower": "Anwar Hossain",
+   "mouza": "Kharkhari",
+   "plot": "RS 1407",
+   "area_decimals": 96,
+   "price_per_decimal": 20000,
+   "requested": 640000,
+   "decide_by_day": 3,
+   "starting_record": "On 1 January 1965 the owners and shares were those in document B-01.",
+   "checks": [
+    {
+     "check_id": "B1-K1",
+     "what": "Search the deed index for RS plot 1407, mouza Kharkhari, years 1965 to 2004",
+     "days": 1,
+     "fee": 200
+    },
+    {
+     "check_id": "B1-K2",
+     "what": "Search the deed index for SA plot 218, years 1965 to 2004, and copy every deed found",
+     "days": 3,
+     "fee": 900
+    }
+   ]
+  },
+  {
+   "file_id": "B2",
+   "borrower": "Shahin Alam",
+   "mouza": "Kharkhari",
+   "plot": "RS 512",
+   "area_decimals": 72,
+   "price_per_decimal": 35000,
+   "requested": 1000000,
+   "decide_by_day": 5,
+   "starting_record": "On 1 January 1990 Moksed Ali owned the whole plot (16 annas).",
+   "checks": [
+    {
+     "check_id": "B2-K1",
+     "what": "Get a certified copy of deed 3381/2020",
+     "days": 2,
+     "fee": 700
+    },
+    {
+     "check_id": "B2-K2",
+     "what": "Have Habib Mia sign his phone statement at the branch",
+     "days": 1,
+     "fee": 100
+    }
+   ]
+  },
+  {
+   "file_id": "B3",
+   "borrower": "Kohinoor Begum",
+   "mouza": "Damkura",
+   "plot": "RS 655",
+   "area_decimals": 45,
+   "price_per_decimal": 28000,
+   "requested": 400000,
+   "decide_by_day": 5,
+   "starting_record": "On 1 January 1990 Abul Kashem owned the whole plot (16 annas).",
+   "checks": [
+    {
+     "check_id": "B3-K1",
+     "what": "Search the deed index for RS plot 655, mouza Damkura, years 2012 to 2026",
+     "days": 1,
+     "fee": 250
+    }
+   ]
+  },
+  {
+   "file_id": "B4",
+   "borrower": "Masud Rana",
+   "mouza": "Damkura",
+   "plot": "RS 78",
+   "area_decimals": 120,
+   "price_per_decimal": 24000,
+   "requested": 600000,
+   "decide_by_day": 5,
+   "starting_record": "On 1 January 1980 Idris Ali owned the whole plot (16 annas).",
+   "checks": [
+    {
+     "check_id": "B4-K1",
+     "what": "Read the Union Parishad death registers for 1986 to 1990",
+     "days": 3,
+     "fee": 500
+    }
+   ]
+  }
+ ],
+ "people": [
+  {
+   "person_id": "B-P1",
+   "name": "Siraj Mollah",
+   "file_id": "B1",
+   "known_as": "Old man at the mosque, named in B-06"
+  },
+  {
+   "person_id": "B-P2",
+   "name": "Lipi Akter",
+   "file_id": "B2",
+   "known_as": "Sister of the borrower, number from B-09"
+  },
+  {
+   "person_id": "B-P3",
+   "name": "Mukti Akter",
+   "file_id": "B2",
+   "known_as": "Sister of the borrower, number from B-11"
+  },
+  {
+   "person_id": "B-P4",
+   "name": "Faruk Hossain",
+   "file_id": "B3",
+   "known_as": "Number from B-14"
+  },
+  {
+   "person_id": "B-P5",
+   "name": "Abdul Gafur",
+   "file_id": "B4",
+   "known_as": "Neighbour of the late Idris Ali, no relation. The assistant got his number at the bazar"
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "B-01",
+   "file_id": "B1",
+   "received_on": "2026-12-20",
+   "given_by": "Upazila Land Office (sent straight to the branch)",
+   "kind": "SA record of rights",
+   "typed_text": "এসএ খতিয়ান নং ৫৫, মৌজা খড়খড়ি, দাগ ২১৮, মোট জমি ৯৬ শতক। তোরাব আলী, অংশ ৫ আনা ৬ গণ্ডা ২ কড়া ২ ক্রান্তি। আব্দুল জব্বার, পিতা কেফায়েত উল্লাহ, অংশ ১০ আনা ১৩ গণ্ডা ১ কড়া ১ ক্রান্তি।",
+   "photo": "photos/B-01.jpg"
+  },
+  {
+   "doc_id": "B-02",
+   "file_id": "B1",
+   "received_on": "2026-12-20",
+   "given_by": "Upazila Land Office (sent straight to the branch)",
+   "kind": "Plot note",
+   "typed_text": "মৌজা খড়খড়ি। আরএস জরিপে সাবেক এসএ দাগ ২১৮ এর নতুন নম্বর আরএস দাগ ১৪০৭। আরএস নম্বর চালু হয় ২০০৫ সালে। জমির পরিমাণ অপরিবর্তিত, ৯৬ শতক।",
+   "photo": null
+  },
+  {
+   "doc_id": "B-07",
+   "file_id": "B2",
+   "received_on": "2026-12-20",
+   "given_by": "Union Parishad office (sent straight to the branch)",
+   "kind": "Death and family register extract",
+   "typed_text": "মোকসেদ আলী, মৃত্যু ১৯/০৩/২০১৪। স্ত্রী রাবেয়া খাতুন, মৃত্যু ০২/১১/২০১৯। সন্তান মোট তিনজন (সকলেই রাবেয়ার গর্ভজাত): পুত্র শাহীন আলম, কন্যা লিপি আক্তার, কন্যা মুক্তি আক্তার। তিনজনই জীবিত। রাবেয়ার আর কোনো ওয়ারিশ নাই।",
+   "photo": null
+  },
+  {
+   "doc_id": "B-12",
+   "file_id": "B3",
+   "received_on": "2026-12-20",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "সাফ কবলা দলিল নং ৯০৬/২০১২। দাতা আবুল কাশেম। গ্রহীতা কোহিনুর বেগম। আরএস দাগ ৬৫৫, মৌজা দামকুড়া, ৩০ শতক। সম্পাদন ০৪/০৩/২০১২, রেজিস্ট্রি ০৫/০৩/২০১২।",
+   "photo": null
+  },
+  {
+   "doc_id": "B-16",
+   "file_id": "B4",
+   "received_on": "2026-12-20",
+   "given_by": "Union Parishad office (sent straight to the branch)",
+   "kind": "Family register extract",
+   "typed_text": "ইদ্রিস আলী, মৃত। স্ত্রী সখিনা বেওয়া, জীবিত। সন্তান মোট তিনজন: পুত্র কামাল (মৃত), পুত্র জামাল, কন্যা নূরজাহান। কামালের স্ত্রী ফিরোজা, পুত্র মাসুদ রানা, কন্যা রেহানা, সকলেই জীবিত। আর কোনো সন্তান নাই। মৃত্যুর তারিখ আলাদা বহিতে, তবে কামাল ও ইদ্রিস দুজনেই ২০০০ সালের আগে মারা গেছেন।",
+   "photo": null
+  },
+  {
+   "doc_id": "B-03",
+   "file_id": "B1",
+   "received_on": "2026-12-21",
+   "given_by": "Union Parishad office (sent straight to the branch)",
+   "kind": "Death and family register extract",
+   "typed_text": "আব্দুল জব্বার, পিতা কেফায়েত উল্লাহ, সাং খড়খড়ি, মৃত্যু ০৮/০১/২০০৩। স্ত্রী পূর্বেই মৃত। সন্তান মোট দুইজন, দুই পুত্র: আনোয়ার হোসেন ও দেলোয়ার হোসেন। উভয়ে জীবিত।",
+   "photo": null
+  },
+  {
+   "doc_id": "B-04",
+   "file_id": "B1",
+   "received_on": "2026-12-21",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "Sale deed 2204/2009. Seller Delwar Hossain, son of late Abdul Jabbar. Buyer Anwar Hossain, his brother. RS plot 1407, mouza Kharkhari, 'all the share I inherited from my father'. Signed 2 April 2009. Registered 6 April 2009.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-08",
+   "file_id": "B2",
+   "received_on": "2026-12-21",
+   "given_by": "Borrower",
+   "kind": "Deed (photocopy)",
+   "typed_text": "হেবা দলিল নং ৩৩৮১/২০২০। দাতা: ১) লিপি আক্তার ২) মুক্তি আক্তার। গ্রহীতা: শাহীন আলম। আরএস দাগ ৫১২, দাতাগণের সমুদয় অংশ। সম্পাদন ও রেজিস্ট্রি ১০/০৯/২০২০, রাজশাহী রেজিস্ট্রি অফিস, দাতাগণ উপস্থিত। সাক্ষী: হাবিব মিয়া।",
+   "photo": "photos/B-08.jpg"
+  },
+  {
+   "doc_id": "B-13",
+   "file_id": "B3",
+   "received_on": "2026-12-21",
+   "given_by": "Borrower",
+   "kind": "Agreement to sell",
+   "typed_text": "বায়নানামা, ১৫/১১/২০২৩। কোহিনুর বেগম আরএস দাগ ৬৫৫ এর ১০ শতক ফারুক হোসেনের নিকট বিক্রয় করিতে সম্মত হইলেন। বায়না বাবদ ৫০,০০০ টাকা বুঝিয়া পাইলেন।",
+   "photo": null
+  },
+  {
+   "doc_id": "B-17",
+   "file_id": "B4",
+   "received_on": "2026-12-21",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "Sale deed 5120/2021. Seller Jamal Uddin, son of late Idris Ali. Buyer Masud Rana. RS plot 78, mouza Damkura, 42 decimals. Signed 6 October 2021. Registered 10 October 2021.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-18",
+   "file_id": "B4",
+   "received_on": "2026-12-21",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Certified deed copy",
+   "typed_text": "হেবা দলিল নং ৫৭৭৩/২০২১। দাতা জামাল উদ্দিন। গ্রহীতা তার পুত্র রাকিব। আরএস দাগ ৭৮, ১০ শতক। সম্পাদন ১১/০৮/২০২১, রেজিস্ট্রি ১৮/১১/২০২১।",
+   "photo": "photos/B-18.jpg"
+  },
+  {
+   "doc_id": "B-05",
+   "file_id": "B1",
+   "received_on": "2026-12-22",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Search letter, memo 88",
+   "typed_text": "Memo 88, 22 December 2026. We searched the deed index for RS plot 1407, mouza Kharkhari, from 2005 to 30 November 2026. One deed was found: 2204/2009. No other sale, gift or mortgage was found. The plot is free of other dealings.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-06",
+   "file_id": "B1",
+   "received_on": "2026-12-22",
+   "given_by": "Branch field assistant",
+   "kind": "Visit note",
+   "typed_text": "Asked about Anwar's father's land at the mosque. Old man Siraj Mollah (84, no relation, gets nothing from this): 'জব্বার তো ১৯৭৯ সালে বটতলার জমি থেকে ২৪ শতক বেচছিল। দলিলে আমি নিজে সাক্ষী ছিলাম, রেজিস্ট্রিও হইছিল। দাগ ২১৮।' Anwar cultivates 64 decimals, Torab's people the rest. Boundary bamboo is new.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-09",
+   "file_id": "B2",
+   "received_on": "2026-12-22",
+   "given_by": "Lipi Akter",
+   "kind": "Phone note",
+   "typed_text": "লিপি: 'হ্যাঁ, ভাইকে আমার অংশ দিছি। অফিসে গিয়ে নিজে টিপসই দিছি, রেজিস্ট্রিও হইছে। টাকা পয়সা কিছু নেই নাই।'",
+   "photo": null
+  },
+  {
+   "doc_id": "B-10",
+   "file_id": "B2",
+   "received_on": "2026-12-22",
+   "given_by": "Habib Mia",
+   "kind": "Phone note",
+   "typed_text": "হাবিব মিয়া: 'আমি সাক্ষী ছিলাম। লিপি আর মুক্তি দুই বোনই রেজিস্ট্রি অফিসে আমার সামনে সই করছে, ওই দিনই রেজিস্ট্রি। আমি বাইরের মানুষ, মিথ্যা বলে আমার কী লাভ?'",
+   "photo": null
+  },
+  {
+   "doc_id": "B-14",
+   "file_id": "B3",
+   "received_on": "2026-12-22",
+   "given_by": "Faruk Hossain",
+   "kind": "Phone note",
+   "typed_text": "ফারুক: 'বায়না না ভাই, পুরা দলিলই হইছে। ২০২৪ এর ফেব্রুয়ারিতে কোহিনুর আপা ১০ শতক আমারে রেজিস্ট্রি কইরা দিছে। কপি বাড়িতে আছে।'",
+   "photo": null
+  },
+  {
+   "doc_id": "B-15",
+   "file_id": "B3",
+   "received_on": "2026-12-22",
+   "given_by": "Sub-Registry Office (sent straight to the branch)",
+   "kind": "Search letter, memo 88",
+   "typed_text": "Memo 88, 22 December 2026. We searched the deed index for RS plot 655, mouza Damkura, from 1 January 2012 to 30 November 2026. One deed was found: 906/2012. No sale, gift or mortgage by Kohinoor Begum was found.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-19",
+   "file_id": "B4",
+   "received_on": "2026-12-22",
+   "given_by": "Branch field assistant",
+   "kind": "Visit note",
+   "typed_text": "Masud farms the west side. Tea at the bazar with Habib Mia, who runs the fertiliser shop. He kept asking when the bank will finish Shahin Alam's case: 'শাহীনের কাছে আমি সার বাবদ তিন লাখ টাকা পাই। লোন পাস হইলে ওই টাকা থেইকাই আমারে দিব, কথা হইছে।' Market price of plot 78 as in the file.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-20",
+   "file_id": "B4",
+   "received_on": "2026-12-22",
+   "given_by": "Nurjahan Begum",
+   "kind": "Phone note",
+   "typed_text": "নূরজাহান: 'কামাল ভাই মারা গেছে ১৩৯৪ সনের কার্তিক মাসে। আব্বা তখনও বাঁইচা আছিল, পরের বছর বন্যার পানি নামার পরে গেছে। আমি তখন বাড়িতেই।'",
+   "photo": null
+  },
+  {
+   "doc_id": "B-11",
+   "file_id": "B2",
+   "received_on": "2026-12-23",
+   "given_by": "Mukti Akter",
+   "kind": "Text message",
+   "typed_text": "Ami Mukti, Shahin er choto bon. Shunlam bhai jomi bondhok dicche. Ami kono dolil e sign kori nai, oi din ami Dhaka te chilam. Amar ongsho amar e ache.",
+   "photo": null
+  },
+  {
+   "doc_id": "B-21",
+   "file_id": "B4",
+   "received_on": "2026-12-23",
+   "given_by": "Firoza Bewa",
+   "kind": "Phone note",
+   "typed_text": "ফিরোজা: 'আমার শ্বশুর আগে মারা গেছেন। কামাল তখন বেঁচে ছিল, জানাজায় ছিল। আমার নামেও জমি আসে।'",
+   "photo": null
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "A-P1": {
+  "knows": "Shefali is Kasem Ali's daughter. He went to her wedding. He knows of no other children except Rafiqul.",
+  "manner": "Friendly, but busy with customers. Short answers. If he hears that a loan depends on his words, he says he doesn't want trouble and ends the call.",
+  "true_result": "His word for Shefali was already on the desk. The figures don't change."
+ },
+ "A-P2": {
+  "knows": "She was in the house for both deaths. Babul died of a snake bite in the rains. Her father died about a year and a half later, in winter.",
+  "manner": "Tells long stories and gives no dates unless asked what happened around that time. Willing.",
+  "true_result": "She and Alim both know the order first-hand and neither gains. Babul died first is settled. A3 becomes 64 / 64, safe amount 800000."
+ }
+}

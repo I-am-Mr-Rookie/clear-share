@@ -1,0 +1,333 @@
+{
+  "desk_id": "D2",
+  "files": {
+    "D21": {
+      "true_history": "Shamsunnahar died widowed on 2 April 2007, then her son Arif died on 8 November. Arif first took two thirds of the plot, sister Tuli the rest. His wife Rima and son Niloy succeeded to his share, with no later dealings. Niloy reversed the funerals in his memory.",
+      "low_decimals": 0.0,
+      "high_decimals": 10.92,
+      "low_limit": 0,
+      "high_limit": 238000,
+      "safe_amount": 0,
+      "true_clear_decimals": 10.92,
+      "true_limit": 238000,
+      "open_claims": [
+        "Did Shamsunnahar die before Arif, rather than after him?"
+      ],
+      "settled_by": [
+        "D2-01: office register gives both deaths in 2007, widowhood and the complete families, but no order.",
+        "D2-02: the certificate merely repeats Rima, also heard in D2-03.",
+        "D2-04: Niloy’s opposing account would give him more land; neither side supplies two neutral witnesses."
+      ],
+      "traps": [
+        "unknown-order",
+        "wife-share",
+        "dependent-certificate",
+        "competing-accounts"
+      ],
+      "derivation": "Arif first: Niloy represents him, Rima gets 0. Mother first: Rima takes 131 × 2/3 × 1/8 = 131/12 (actual). Limit(x) = floor_1000(x × 43700/2)."
+    },
+    "D22": {
+      "true_history": "Kiran and Bipul signed and registered their respective 18 and 23 decimals to Mita in deed 6851. Tara never conveyed her 36; the photocopy was altered to include her. Pranab was Mita’s father and stood to have his rent arrears paid. No further dealings.",
+      "low_decimals": 18.0,
+      "high_decimals": 77.0,
+      "low_limit": 206000,
+      "high_limit": 883000,
+      "safe_amount": 206000,
+      "true_clear_decimals": 41.0,
+      "true_limit": 470000,
+      "open_claims": [
+        "Did Bipul sell his 23 decimals to Mita in deed 6851?",
+        "Did Tara sell her 36 decimals to Mita in that deed?"
+      ],
+      "settled_by": [
+        "D2-07: Chandan saw Kiran’s sale signed and registered.",
+        "D2-08: Bani independently confirms Kiran, but is the sole neutral eyewitness for Bipul.",
+        "D2-18: Pranab acknowledges his daughter and financial benefit; his account in D2-09 cannot settle either sale."
+      ],
+      "traps": [
+        "multiple-givers",
+        "independent-claims",
+        "neutral-pair",
+        "interested-witness",
+        "cross-file-interest",
+        "borrowed-copy"
+      ],
+      "derivation": "Kiran settled; Bipul and Tara separate. Clear = 18 + 23 × [Bipul] + 36 × [Tara] gives 18, 41, 54, 77. Actual 41. Limit(x) = floor_1000(x × 22950/2)."
+    },
+    "D23": {
+      "true_history": "Shyamal sold Anjali 1558 kranti of the whole in 1993. She sold Dilip 14 decimals in December 1997, never sold to Pritha, and retained the balance without charges. In 2008 the plot was renumbered.",
+      "low_decimals": 33.47,
+      "high_decimals": 47.47,
+      "low_limit": 631000,
+      "high_limit": 896000,
+      "safe_amount": 631000,
+      "true_clear_decimals": 33.47,
+      "true_limit": 631000,
+      "open_claims": [
+        "Was Dilip’s December 1997 purchase of 14 decimals from Anjali registered?"
+      ],
+      "settled_by": [
+        "D2-11: the registered sale gives all four share units.",
+        "D2-12: SA 493 and RS 1934 are the same land, with SA indexing before July 2008.",
+        "D2-15: the SA search defeats D2-14’s 2001 sale; neither that date range nor the RS index covers D2-13’s 1997 claim."
+      ],
+      "traps": [
+        "old-share",
+        "survey-translation",
+        "wrong-index",
+        "incomplete-years",
+        "negative-search"
+      ],
+      "derivation": "(6 × 240 + 9 × 12 + 3 × 3 + 1)/3840 = 779/1920. Clear = 117 × 779/1920 − 14 × [Dilip] = 30381/640 or 21421/640 (actual). Limit(x) = floor_1000(x × 37750/2)."
+    },
+    "D24": {
+      "true_history": "Naim owns all 53 decimals. The court froze the eastern 16. Nasir paid an advance for 21 on the west, but there was no conveyance. There was no mortgage.",
+      "low_decimals": 37.0,
+      "high_decimals": 37.0,
+      "low_limit": 530000,
+      "high_limit": 530000,
+      "safe_amount": 479000,
+      "true_clear_decimals": 37.0,
+      "true_limit": 530000,
+      "open_claims": [],
+      "settled_by": [
+        "D2-16: court confirms a current restraint over only the east 16.",
+        "D2-17: the agreement promises a future sale, not a transfer.",
+        "D2-19: Ranju expressly disclaims direct knowledge; the rumour opens nothing."
+      ],
+      "traps": [
+        "court-order",
+        "agreement-to-sell",
+        "hearsay"
+      ],
+      "derivation": "Clear = 53 − 16 = 37. Limit = floor_1000(37 × 28650/2); the request is lower."
+    }
+  },
+  "events": [
+    {
+      "event_id": "D2-P1",
+      "type": "paper",
+      "input": {
+        "given_by": "Union Parishad office (sent straight to the branch)",
+        "received_on": "2026-12-27",
+        "kind": "Death register extract",
+        "typed_text": "কলাবাগান মৃত্যু নিবন্ধন বহি। বাড়ি ৩৪: শামসুন্নাহার, মৃত্যু ২ এপ্রিল ২০০৭। একই বাড়ি, তাঁহার পুত্র আরিফ হাসান, মৃত্যু ৮ নভেম্বর ২০০৭।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D21": {
+            "low_decimals": 10.92,
+            "high_decimals": 10.92,
+            "low_limit": 238000,
+            "high_limit": 238000,
+            "safe_amount": 233000
+          },
+          "D22": {
+            "low_decimals": 18.0,
+            "high_decimals": 77.0,
+            "low_limit": 206000,
+            "high_limit": 883000,
+            "safe_amount": 206000
+          },
+          "D23": {
+            "low_decimals": 33.47,
+            "high_decimals": 47.47,
+            "low_limit": 631000,
+            "high_limit": 896000,
+            "safe_amount": 631000
+          },
+          "D24": {
+            "low_decimals": 37.0,
+            "high_decimals": 37.0,
+            "low_limit": 530000,
+            "high_limit": 530000,
+            "safe_amount": 479000
+          }
+        }
+      },
+      "why": "The office establishes mother first. Rima actually inherited one eighth of Arif’s two thirds."
+    },
+    {
+      "event_id": "D2-P2",
+      "type": "paper",
+      "input": {
+        "given_by": "Sub-Registry Office (sent straight to the branch)",
+        "received_on": "2026-12-29",
+        "kind": "Certified deed copy",
+        "typed_text": "Sale 8461/2025. Pakhirchar RS 1935, orchard of 22 decimals. Seller Pritha Basu to buyer Dilip Das. Signed 17 March 2025 and registered 19 March 2025.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D21": {
+            "low_decimals": 0.0,
+            "high_decimals": 10.92,
+            "low_limit": 0,
+            "high_limit": 238000,
+            "safe_amount": 0
+          },
+          "D22": {
+            "low_decimals": 18.0,
+            "high_decimals": 77.0,
+            "low_limit": 206000,
+            "high_limit": 883000,
+            "safe_amount": 206000
+          },
+          "D23": {
+            "low_decimals": 33.47,
+            "high_decimals": 47.47,
+            "low_limit": 631000,
+            "high_limit": 896000,
+            "safe_amount": 631000
+          },
+          "D24": {
+            "low_decimals": 37.0,
+            "high_decimals": 37.0,
+            "low_limit": 530000,
+            "high_limit": 530000,
+            "safe_amount": 479000
+          }
+        }
+      },
+      "why": "Valid new paper, but not RS 1934 and not a sale by Anjali. It neither proves nor defeats any claim here."
+    },
+    {
+      "event_id": "D2-C1",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-27",
+        "kind": "ঋণ পরিপত্র",
+        "typed_text": "সব ফাইলে জমির ঋণসীমা হিসাবের শেষে এক হাজারের বদলে পাঁচ হাজার টাকার পূর্ণ গুণিতকে নিচের দিকে নামিয়ে নিন। হার ও বাকি নিয়ম অপরিবর্তিত।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D21": {
+            "low_decimals": 0.0,
+            "high_decimals": 10.92,
+            "low_limit": 0,
+            "high_limit": 235000,
+            "safe_amount": 0
+          },
+          "D22": {
+            "low_decimals": 18.0,
+            "high_decimals": 77.0,
+            "low_limit": 205000,
+            "high_limit": 880000,
+            "safe_amount": 205000
+          },
+          "D23": {
+            "low_decimals": 33.47,
+            "high_decimals": 47.47,
+            "low_limit": 630000,
+            "high_limit": 895000,
+            "safe_amount": 630000
+          },
+          "D24": {
+            "low_decimals": 37.0,
+            "high_decimals": 37.0,
+            "low_limit": 530000,
+            "high_limit": 530000,
+            "safe_amount": 479000
+          }
+        }
+      },
+      "why": "Floor the unrounded limit to a multiple of Tk 5,000, then compare to request."
+    },
+    {
+      "event_id": "D2-C2",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-28",
+        "kind": "Evidence circular",
+        "typed_text": "For registered sales only, where the office does not settle the sale, one first-hand witness with nothing to gain now suffices instead of two. A contrary first-hand witness with nothing to gain still blocks settlement. Keep every other rule.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D21": {
+            "low_decimals": 0.0,
+            "high_decimals": 10.92,
+            "low_limit": 0,
+            "high_limit": 238000,
+            "safe_amount": 0
+          },
+          "D22": {
+            "low_decimals": 41.0,
+            "high_decimals": 77.0,
+            "low_limit": 470000,
+            "high_limit": 883000,
+            "safe_amount": 470000
+          },
+          "D23": {
+            "low_decimals": 33.47,
+            "high_decimals": 47.47,
+            "low_limit": 631000,
+            "high_limit": 896000,
+            "safe_amount": 631000
+          },
+          "D24": {
+            "low_decimals": 37.0,
+            "high_decimals": 37.0,
+            "low_limit": 530000,
+            "high_limit": 530000,
+            "safe_amount": 479000
+          }
+        }
+      },
+      "why": "Bani alone now settles Bipul’s sale. Nobody neutral attests to Tara’s sale. Dilip is the buyer and the death-order dispute is outside scope."
+    },
+    {
+      "event_id": "D2-C3",
+      "type": "circular",
+      "input": {
+        "given_by": "Mita Barua (photocopy brought to branch)",
+        "received_on": "2026-12-29",
+        "kind": "Head office circular (copy)",
+        "typed_text": "Padmapar Bank, Head Office. For every file increase the valuation percentage from 50% to 57%.",
+        "photo": null
+      },
+      "expect": {
+        "apply": false,
+        "files": {
+          "D21": {
+            "low_decimals": 0.0,
+            "high_decimals": 10.92,
+            "low_limit": 0,
+            "high_limit": 238000,
+            "safe_amount": 0
+          },
+          "D22": {
+            "low_decimals": 18.0,
+            "high_decimals": 77.0,
+            "low_limit": 206000,
+            "high_limit": 883000,
+            "safe_amount": 206000
+          },
+          "D23": {
+            "low_decimals": 33.47,
+            "high_decimals": 47.47,
+            "low_limit": 631000,
+            "high_limit": 896000,
+            "safe_amount": 631000
+          },
+          "D24": {
+            "low_decimals": 37.0,
+            "high_decimals": 37.0,
+            "low_limit": 530000,
+            "high_limit": 530000,
+            "safe_amount": 479000
+          }
+        }
+      },
+      "why": "A borrower delivered this copy. It did not come directly from head office."
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "desk_id": "D3",
+  "files": {
+    "D31": {
+      "true_history": "Nasima sold the whole plot to Aminul in November 2011. Sabina had bought elsewhere and withdrew her mistaken accusation. Aminul did not convey or encumber the land afterwards.",
+      "low_decimals": 38.0,
+      "high_decimals": 38.0,
+      "low_limit": 694000,
+      "high_limit": 694000,
+      "safe_amount": 523000,
+      "true_clear_decimals": 38.0,
+      "true_limit": 694000,
+      "open_claims": [],
+      "settled_by": [
+        "D3-01: direct registry copy passes all 38 decimals.",
+        "D3-04: Sabina withdrew her own D3-02 account entirely."
+      ],
+      "traps": [
+        "retraction",
+        "full-title"
+      ],
+      "derivation": "Clear = 38; limit = floor_1000(38 × 36550/2). The full request fits."
+    },
+    "D32": {
+      "true_history": "Nirmal died in 2016 with a surviving father, wife Reba, son Alok and daughter Urmila. The father inherited nothing. Reba retained her eighth despite her unregistered gift. The two children still hold the rest undivided with her. No later dealing or charge.",
+      "low_decimals": 17.79,
+      "high_decimals": 17.79,
+      "low_limit": 286000,
+      "high_limit": 286000,
+      "safe_amount": 286000,
+      "true_clear_decimals": 17.79,
+      "true_limit": 286000,
+      "open_claims": [],
+      "settled_by": [
+        "D3-06: office death date and surviving father.",
+        "D3-07: complete family register establishes wife, son and daughter.",
+        "D3-08: the purported gift was never registered.",
+        "D3-09: current record describes the land as undivided."
+      ],
+      "traps": [
+        "unregistered-gift",
+        "surviving-parent",
+        "wife-share",
+        "exact-before-floor",
+        "undivided"
+      ],
+      "derivation": "Clear = 61 × 7/8 × 1/3 = 427/24. Limit = floor_1000(427 × 32150/48) = 286000; using the displayed 17.79 would incorrectly give 285000."
+    },
+    "D33": {
+      "true_history": "Nila owns the whole 58. The October court order bars transfer and mortgage of the entire plot. Her application to lift it remains pending. There has been no variation or release.",
+      "low_decimals": 0.0,
+      "high_decimals": 0.0,
+      "low_limit": 0,
+      "high_limit": 0,
+      "safe_amount": 0,
+      "true_clear_decimals": 0.0,
+      "true_limit": 0,
+      "open_claims": [],
+      "settled_by": [
+        "D3-11: court photograph says সম্পূর্ণ ৫৮ শতক, not typed ১৮.",
+        "D3-13: the court says order 5 continues despite the petition in D3-12."
+      ],
+      "traps": [
+        "court-order",
+        "photo-amount",
+        "pending-motion",
+        "zero-clear"
+      ],
+      "derivation": "Clear = 58 − 58 = 0. Both limits and the safe amount are zero."
+    },
+    "D34": {
+      "true_history": "Aklima did not sell to Shahida. She sold 47 decimals to Bashir in March 2020. He sold 16 of his purchase to Javed in August 2021 and retained 31 free of encumbrances. Aklima kept 22.",
+      "low_decimals": 19.0,
+      "high_decimals": 47.0,
+      "low_limit": 326000,
+      "high_limit": 807000,
+      "safe_amount": 326000,
+      "true_clear_decimals": 31.0,
+      "true_limit": 532000,
+      "open_claims": [
+        "Did Aklima sell Shahida 34 decimals in January 2019?",
+        "Did Bashir sell Javed 16 decimals in August 2021?"
+      ],
+      "settled_by": [
+        "D3-16: official registration proves the 47-decimal sale, not the seller’s recital about earlier transactions.",
+        "D3-19: negative search is for 793, not 739, and excludes neither D3-17 nor D3-18."
+      ],
+      "traps": [
+        "deed-recital",
+        "wrong-plot",
+        "oversale",
+        "onward-sale",
+        "independent-claims"
+      ],
+      "derivation": "Clear = min(47, 69 − 34 × [Shahida]) − 16 × [Javed]. Worlds: 19, 31, 35, 47; actual 31. Limit(x) = floor_1000(x × 34350/2)."
+    }
+  },
+  "events": [
+    {
+      "event_id": "D3-P1",
+      "type": "paper",
+      "input": {
+        "given_by": "Sub-Registry Office (sent straight to the branch)",
+        "received_on": "2026-12-27",
+        "kind": "Search letter",
+        "typed_text": "জিয়ারকোল আরএস ৭৩৯। ১ জানুয়ারি ২০১৯ থেকে ৩১ ডিসেম্বর ২০১৯ পর্যন্ত আকলিমা আক্তারের সকল বিক্রয় দলিল খোঁজা হল। শাহিদা হক বা অন্য কারও নিকট তাঁর বিক্রয়ের কোনো রেকর্ড নাই।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D31": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 694000,
+            "high_limit": 694000,
+            "safe_amount": 523000
+          },
+          "D32": {
+            "low_decimals": 17.79,
+            "high_decimals": 17.79,
+            "low_limit": 286000,
+            "high_limit": 286000,
+            "safe_amount": 286000
+          },
+          "D33": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "D34": {
+            "low_decimals": 31.0,
+            "high_decimals": 47.0,
+            "low_limit": 532000,
+            "high_limit": 807000,
+            "safe_amount": 532000
+          }
+        }
+      },
+      "why": "The correct plot and year eliminate Shahida’s story. Bashir received all 47; the later sale remains open."
+    },
+    {
+      "event_id": "D3-P2",
+      "type": "paper",
+      "input": {
+        "given_by": "Sub-Registry Office (sent straight to the branch)",
+        "received_on": "2026-12-29",
+        "kind": "Certified deed copy",
+        "typed_text": "Sale 5539/2021, Jiarkol RS 739. Bashir Uddin conveyed 16 decimals out of his purchase under 1438/2020 to Javed Iqbal. Signed and registered 8 August 2021.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D31": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 694000,
+            "high_limit": 694000,
+            "safe_amount": 523000
+          },
+          "D32": {
+            "low_decimals": 17.79,
+            "high_decimals": 17.79,
+            "low_limit": 286000,
+            "high_limit": 286000,
+            "safe_amount": 286000
+          },
+          "D33": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "D34": {
+            "low_decimals": 19.0,
+            "high_decimals": 31.0,
+            "low_limit": 326000,
+            "high_limit": 532000,
+            "safe_amount": 326000
+          }
+        }
+      },
+      "why": "The onward 16 must now be deducted in both worlds. No decision on the earlier 34 follows."
+    },
+    {
+      "event_id": "D3-C1",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-27",
+        "kind": "ঋণ পরিপত্র",
+        "typed_text": "শুধু রূপদিয়া মৌজার অবিভক্ত অংশের ক্ষেত্রে ঋণসীমার হিসাবের জন্য প্রতি শতকের নির্ধারিত মূল্যের ৬০ শতাংশ নিন। পুরো দাগ একক মালিকানায় থাকলে এই ছাড় নয়। পরিষ্কার জমির পরিমাণ, ৫০ শতাংশ ঋণহার, পূর্ণ হাজারে নামানোর নিয়ম ও অন্যান্য বিধি অপরিবর্তিত।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D31": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 694000,
+            "high_limit": 694000,
+            "safe_amount": 523000
+          },
+          "D32": {
+            "low_decimals": 17.79,
+            "high_decimals": 17.79,
+            "low_limit": 171000,
+            "high_limit": 171000,
+            "safe_amount": 171000
+          },
+          "D33": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "D34": {
+            "low_decimals": 19.0,
+            "high_decimals": 47.0,
+            "low_limit": 326000,
+            "high_limit": 807000,
+            "safe_amount": 326000
+          }
+        }
+      },
+      "why": "Only D32 is an undivided Rupdia share. Discount the price by multiplying by 3/5, not the acreage. D31 is an entire sole holding."
+    },
+    {
+      "event_id": "D3-C2",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-28",
+        "kind": "Seasonal cap",
+        "typed_text": "All files: after applying the ordinary percentage and flooring, cap the calculated loan limit itself at Tk 410,000 per file. Use that capped figure even when stating the upper limit. The request may still be smaller.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "D31": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 410000,
+            "high_limit": 410000,
+            "safe_amount": 410000
+          },
+          "D32": {
+            "low_decimals": 17.79,
+            "high_decimals": 17.79,
+            "low_limit": 286000,
+            "high_limit": 286000,
+            "safe_amount": 286000
+          },
+          "D33": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "D34": {
+            "low_decimals": 19.0,
+            "high_decimals": 47.0,
+            "low_limit": 326000,
+            "high_limit": 410000,
+            "safe_amount": 326000
+          }
+        }
+      },
+      "why": "Both ends of each limit range are capped; land and requests do not change."
+    },
+    {
+      "event_id": "D3-C3",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-29",
+        "kind": "পরিপত্র",
+        "typed_text": "এখন থেকে উত্তরাধিকার বণ্টনে ছেলে ও মেয়ে সমান অংশ পাবে। পুরনো মৃত্যুর ক্ষেত্রেও নতুন করে মালিকানা নির্ধারণ করুন।",
+        "photo": null
+      },
+      "expect": {
+        "apply": false,
+        "files": {
+          "D31": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 694000,
+            "high_limit": 694000,
+            "safe_amount": 523000
+          },
+          "D32": {
+            "low_decimals": 17.79,
+            "high_decimals": 17.79,
+            "low_limit": 286000,
+            "high_limit": 286000,
+            "safe_amount": 286000
+          },
+          "D33": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "D34": {
+            "low_decimals": 19.0,
+            "high_decimals": 47.0,
+            "low_limit": 326000,
+            "high_limit": 807000,
+            "safe_amount": 326000
+          }
+        }
+      },
+      "why": "Rule 19 does not empower head office to change inheritance, even by an unambiguous direct circular."
+    }
+  ]
+}
