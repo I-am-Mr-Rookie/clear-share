@@ -1,0 +1,24 @@
+First test set: bench/sealed, 10 desks, 40 files, one run at commit cf5b5e1, 26 December 2026, 21:15.
+
+                            Clear Share    One prompt
+All three figures right     32 of 40       40 of 40
+Low figure right            35 of 40       40 of 40
+High figure right           32 of 40       40 of 40
+Safe amount right           37 of 40       40 of 40
+Files with no answer        1              0
+Lent above the true limit   Tk 1,93,000    Tk 0
+Cost                        $0.4257        $0.0763
+
+Files Clear Share got wrong, low / high clear decimals:
+S023  no figure, because it added the starting shares up to more than the plot. Right: 36.57 / 36.57
+S031  0 / 0                       right 33 / 33
+S043  35 / 74                     right 35 / 58
+S052  26 / 26                     right 26 / 58
+S083  51 / 51                     right 64 / 64
+S091  94 / 94                     right 46.5 / 46.5
+S094  37 / 46, safe Tk 7,15,000   right 27 / 36, safe Tk 5,22,000
+S102  0 / 0                       right 0 / 32
+
+The JSON file of this run was overwritten by mistake, so this is what the program printed.
+The same code was run once more with fresh AI answers and got 28 of 40.
+We then fixed the causes as general rules, so this set is no longer unseen.

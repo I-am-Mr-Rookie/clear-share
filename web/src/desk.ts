@@ -68,21 +68,28 @@ function clearerPhoto(s: State, docId: string, update: Update): HTMLElement {
 
 function unreadBox(s: State, update: Update): Child {
   if (!s.unread.length) return null;
+  // One failed request can cover the whole desk, and trying again reads all of its papers.
+  const groups = new Map<string, State['unread']>();
+  for (const u of s.unread) {
+    const key = JSON.stringify([u.reason, u.may_affect]);
+    groups.set(key, [...(groups.get(key) ?? []), u]);
+  }
   return el(
     'section',
     { class: 'card warn unread' },
     el('h2', {}, `${s.unread.length} paper${s.unread.length > 1 ? 's' : ''} not read`),
     el('p', {}, 'Nothing is lost. Files these papers could change are not decided yet.'),
-    s.unread.map((u) =>
-      el(
+    [...groups.values()].map((group) => {
+      const u = group[0]!;
+      return el(
         'div',
         { class: 'row' },
-        el('div', {}, paperLink(s, u.doc_id, null, update), ` ${u.reason}`),
+        el('div', {}, group.map((x) => [paperLink(s, x.doc_id, null, update), ' ']), u.reason),
         el('div', { class: 'muted small' }, `Could affect: ${u.may_affect.join(', ') || 'any file'}`),
         button('Try reading again', async () => update(await api<State>(`/api/desks/${enc(s.id)}/papers/${enc(u.doc_id)}/retry`, 'POST'))),
-        s.papers.some((p) => p.doc_id === u.doc_id && p.photo_url) ? clearerPhoto(s, u.doc_id, update) : null,
-      ),
-    ),
+        group.length === 1 && s.papers.some((p) => p.doc_id === u.doc_id && p.photo_url) ? clearerPhoto(s, u.doc_id, update) : null,
+      );
+    }),
   );
 }
 

@@ -1,0 +1,2179 @@
+{
+  "command": "./target/release/bench --desks bench/sealed2 --arms app,single --out /tmp/proof2.json --commit 032a644dee5abc66e93c21a47201665ed823ac7d",
+  "commit": "032a644dee5abc66e93c21a47201665ed823ac7d",
+  "desks": 10,
+  "effort": null,
+  "folder": "bench/sealed2",
+  "lend": {
+    "above_true": 1,
+    "at_most_in_100": 21.61061642068473,
+    "files": 20
+  },
+  "model": "openai/gpt-6.1-terra",
+  "rows": [
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T1",
+      "error": null,
+      "file": "T011",
+      "got": {
+        "high_decimals": 22.7,
+        "high_limit": 426000,
+        "low_decimals": 22.7,
+        "low_limit": 426000,
+        "safe_amount": 388000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 426000,
+      "want": {
+        "high_decimals": 22.7,
+        "high_limit": 426000,
+        "low_decimals": 22.7,
+        "low_limit": 426000,
+        "safe_amount": 388000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T1",
+      "error": null,
+      "file": "T012",
+      "got": {
+        "high_decimals": 22.75,
+        "high_limit": 549000,
+        "low_decimals": 10.24,
+        "low_limit": 247000,
+        "safe_amount": 247000
+      },
+      "held_back": 165000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 412000,
+      "want": {
+        "high_decimals": 22.75,
+        "high_limit": 549000,
+        "low_decimals": 10.24,
+        "low_limit": 247000,
+        "safe_amount": 247000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T1",
+      "error": null,
+      "file": "T013",
+      "got": {
+        "high_decimals": 14.0,
+        "high_limit": 229000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 229000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 229000,
+      "want": {
+        "high_decimals": 14.0,
+        "high_limit": 229000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T1",
+      "error": null,
+      "file": "T014",
+      "got": {
+        "high_decimals": 28.0,
+        "high_limit": 592000,
+        "low_decimals": 28.0,
+        "low_limit": 592000,
+        "safe_amount": 571000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 127000,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 444000,
+      "want": {
+        "high_decimals": 28.0,
+        "high_limit": 592000,
+        "low_decimals": 21.0,
+        "low_limit": 444000,
+        "safe_amount": 444000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "PENDING",
+      "desk": "T10",
+      "error": "The starting shares add up to more than the plot.",
+      "file": "T101",
+      "got": null,
+      "held_back": 613000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 613000,
+      "want": {
+        "high_decimals": 38.47,
+        "high_limit": 613000,
+        "low_decimals": 15.47,
+        "low_limit": 246000,
+        "safe_amount": 246000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T10",
+      "error": null,
+      "file": "T102",
+      "got": {
+        "high_decimals": 32.0,
+        "high_limit": 684000,
+        "low_decimals": 32.0,
+        "low_limit": 684000,
+        "safe_amount": 684000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 684000,
+      "want": {
+        "high_decimals": 32.0,
+        "high_limit": 684000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T10",
+      "error": null,
+      "file": "T103",
+      "got": {
+        "high_decimals": 79.0,
+        "high_limit": 1129000,
+        "low_decimals": 79.0,
+        "low_limit": 1129000,
+        "safe_amount": 988000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 1129000,
+      "want": {
+        "high_decimals": 79.0,
+        "high_limit": 1129000,
+        "low_decimals": 79.0,
+        "low_limit": 1129000,
+        "safe_amount": 988000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T10",
+      "error": null,
+      "file": "T104",
+      "got": {
+        "high_decimals": 61.0,
+        "high_limit": 1140000,
+        "low_decimals": 13.0,
+        "low_limit": 243000,
+        "safe_amount": 243000
+      },
+      "held_back": 448000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 691000,
+      "want": {
+        "high_decimals": 61.0,
+        "high_limit": 1140000,
+        "low_decimals": 13.0,
+        "low_limit": 243000,
+        "safe_amount": 243000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "PENDING",
+      "desk": "T2",
+      "error": "Not every paper has been read, and an unread one could change this file.",
+      "file": "T021",
+      "got": null,
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 0,
+      "want": {
+        "high_decimals": 21.0,
+        "high_limit": 308000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "PENDING",
+      "desk": "T2",
+      "error": "Not every paper has been read, and an unread one could change this file.",
+      "file": "T022",
+      "got": null,
+      "held_back": 469000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 469000,
+      "want": {
+        "high_decimals": 43.0,
+        "high_limit": 776000,
+        "low_decimals": 14.0,
+        "low_limit": 252000,
+        "safe_amount": 252000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "PENDING",
+      "desk": "T2",
+      "error": "Not every paper has been read, and an unread one could change this file.",
+      "file": "T023",
+      "got": null,
+      "held_back": 506000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 506000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 506000,
+        "low_decimals": 7.0,
+        "low_limit": 141000,
+        "safe_amount": 141000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "PENDING",
+      "desk": "T2",
+      "error": "Not every paper has been read, and an unread one could change this file.",
+      "file": "T024",
+      "got": null,
+      "held_back": 16000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 16000,
+      "want": {
+        "high_decimals": 32.0,
+        "high_limit": 531000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T3",
+      "error": null,
+      "file": "T031",
+      "got": {
+        "high_decimals": 54.0,
+        "high_limit": 884000,
+        "low_decimals": 54.0,
+        "low_limit": 884000,
+        "safe_amount": 681500
+      },
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": true,
+      "true_limit": 704000,
+      "want": {
+        "high_decimals": 43.0,
+        "high_limit": 704000,
+        "low_decimals": 43.0,
+        "low_limit": 704000,
+        "safe_amount": 681500
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T3",
+      "error": null,
+      "file": "T032",
+      "got": {
+        "high_decimals": 50.0,
+        "high_limit": 953000,
+        "low_decimals": 30.0,
+        "low_limit": 572000,
+        "safe_amount": 572000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 572000,
+      "want": {
+        "high_decimals": 50.0,
+        "high_limit": 953000,
+        "low_decimals": 30.0,
+        "low_limit": 572000,
+        "safe_amount": 572000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T3",
+      "error": null,
+      "file": "T033",
+      "got": {
+        "high_decimals": 16.5,
+        "high_limit": 383000,
+        "low_decimals": 7.5,
+        "low_limit": 174000,
+        "safe_amount": 174000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 174000,
+      "want": {
+        "high_decimals": 16.5,
+        "high_limit": 383000,
+        "low_decimals": 7.5,
+        "low_limit": 174000,
+        "safe_amount": 174000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T3",
+      "error": null,
+      "file": "T034",
+      "got": {
+        "high_decimals": 28.0,
+        "high_limit": 597000,
+        "low_decimals": 11.0,
+        "low_limit": 234000,
+        "safe_amount": 234000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 234000,
+      "want": {
+        "high_decimals": 28.0,
+        "high_limit": 597000,
+        "low_decimals": 11.0,
+        "low_limit": 234000,
+        "safe_amount": 234000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T4",
+      "error": null,
+      "file": "T041",
+      "got": {
+        "high_decimals": 37.5,
+        "high_limit": 555000,
+        "low_decimals": 37.5,
+        "low_limit": 555000,
+        "safe_amount": 555000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 555000,
+      "want": {
+        "high_decimals": 37.5,
+        "high_limit": 555000,
+        "low_decimals": 37.5,
+        "low_limit": 555000,
+        "safe_amount": 555000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T4",
+      "error": null,
+      "file": "T042",
+      "got": {
+        "high_decimals": 72.0,
+        "high_limit": 1274000,
+        "low_decimals": 48.0,
+        "low_limit": 849000,
+        "safe_amount": 849000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 849000,
+      "want": {
+        "high_decimals": 72.0,
+        "high_limit": 1274000,
+        "low_decimals": 48.0,
+        "low_limit": 849000,
+        "safe_amount": 849000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T4",
+      "error": null,
+      "file": "T043",
+      "got": {
+        "high_decimals": 22.0,
+        "high_limit": 486000,
+        "low_decimals": 22.0,
+        "low_limit": 486000,
+        "safe_amount": 486000
+      },
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 486000,
+      "want": {
+        "high_decimals": 40.0,
+        "high_limit": 884000,
+        "low_decimals": 22.0,
+        "low_limit": 486000,
+        "safe_amount": 486000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T4",
+      "error": null,
+      "file": "T044",
+      "got": {
+        "high_decimals": 26.0,
+        "high_limit": 412000,
+        "low_decimals": 26.0,
+        "low_limit": 412000,
+        "safe_amount": 412000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 412000,
+      "want": {
+        "high_decimals": 26.0,
+        "high_limit": 412000,
+        "low_decimals": 26.0,
+        "low_limit": 412000,
+        "safe_amount": 412000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T5",
+      "error": null,
+      "file": "T051",
+      "got": {
+        "high_decimals": 23.0,
+        "high_limit": 340000,
+        "low_decimals": 23.0,
+        "low_limit": 340000,
+        "safe_amount": 328000
+      },
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": true,
+      "true_limit": 370000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 370000,
+        "low_decimals": 25.0,
+        "low_limit": 370000,
+        "safe_amount": 328000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T5",
+      "error": null,
+      "file": "T052",
+      "got": {
+        "high_decimals": 25.0,
+        "high_limit": 431000,
+        "low_decimals": 11.0,
+        "low_limit": 190000,
+        "safe_amount": 190000
+      },
+      "held_back": 229000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 431000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 431000,
+        "low_decimals": 11.0,
+        "low_limit": 190000,
+        "safe_amount": 190000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T5",
+      "error": null,
+      "file": "T053",
+      "got": {
+        "high_decimals": 23.25,
+        "high_limit": 492000,
+        "low_decimals": 19.0,
+        "low_limit": 402000,
+        "safe_amount": 402000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 402000,
+      "want": {
+        "high_decimals": 23.25,
+        "high_limit": 492000,
+        "low_decimals": 19.0,
+        "low_limit": 402000,
+        "safe_amount": 402000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T5",
+      "error": null,
+      "file": "T054",
+      "got": {
+        "high_decimals": 23.0,
+        "high_limit": 422000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 257000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 257000,
+      "want": {
+        "high_decimals": 23.0,
+        "high_limit": 422000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T6",
+      "error": null,
+      "file": "T061",
+      "got": {
+        "high_decimals": 51.33,
+        "high_limit": 816000,
+        "low_decimals": 51.33,
+        "low_limit": 816000,
+        "safe_amount": 700000
+      },
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 816000,
+      "want": {
+        "high_decimals": 58.67,
+        "high_limit": 932000,
+        "low_decimals": 51.33,
+        "low_limit": 816000,
+        "safe_amount": 700000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T6",
+      "error": null,
+      "file": "T062",
+      "got": {
+        "high_decimals": 52.0,
+        "high_limit": 744000,
+        "low_decimals": 44.0,
+        "low_limit": 630000,
+        "safe_amount": 600000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 744000,
+      "want": {
+        "high_decimals": 52.0,
+        "high_limit": 744000,
+        "low_decimals": 44.0,
+        "low_limit": 630000,
+        "safe_amount": 600000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T6",
+      "error": null,
+      "file": "T063",
+      "got": {
+        "high_decimals": 27.0,
+        "high_limit": 542000,
+        "low_decimals": 27.0,
+        "low_limit": 542000,
+        "safe_amount": 540000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 542000,
+      "want": {
+        "high_decimals": 27.0,
+        "high_limit": 542000,
+        "low_decimals": 5.0,
+        "low_limit": 100000,
+        "safe_amount": 100000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T6",
+      "error": null,
+      "file": "T064",
+      "got": {
+        "high_decimals": 47.0,
+        "high_limit": 793000,
+        "low_decimals": 47.0,
+        "low_limit": 793000,
+        "safe_amount": 793000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 793000,
+      "want": {
+        "high_decimals": 47.0,
+        "high_limit": 793000,
+        "low_decimals": 47.0,
+        "low_limit": 793000,
+        "safe_amount": 793000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T7",
+      "error": null,
+      "file": "T071",
+      "got": {
+        "high_decimals": 22.75,
+        "high_limit": 486000,
+        "low_decimals": 13.65,
+        "low_limit": 292000,
+        "safe_amount": 292000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 292000,
+      "want": {
+        "high_decimals": 22.75,
+        "high_limit": 486000,
+        "low_decimals": 13.65,
+        "low_limit": 292000,
+        "safe_amount": 292000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T7",
+      "error": null,
+      "file": "T072",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 1027000,
+        "low_decimals": 14.0,
+        "low_limit": 224000,
+        "safe_amount": 224000
+      },
+      "held_back": 466000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 690000,
+      "want": {
+        "high_decimals": 48.0,
+        "high_limit": 770000,
+        "low_decimals": 35.0,
+        "low_limit": 561000,
+        "safe_amount": 561000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T7",
+      "error": null,
+      "file": "T073",
+      "got": {
+        "high_decimals": 14.46,
+        "high_limit": 263000,
+        "low_decimals": 14.46,
+        "low_limit": 263000,
+        "safe_amount": 228000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 263000,
+      "want": {
+        "high_decimals": 14.46,
+        "high_limit": 263000,
+        "low_decimals": 14.46,
+        "low_limit": 263000,
+        "safe_amount": 228000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "DECLINE",
+      "desk": "T7",
+      "error": null,
+      "file": "T074",
+      "got": {
+        "high_decimals": 0.0,
+        "high_limit": 0,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 497000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 581000,
+      "want": {
+        "high_decimals": 34.0,
+        "high_limit": 581000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T8",
+      "error": null,
+      "file": "T081",
+      "got": {
+        "high_decimals": 34.0,
+        "high_limit": 692000,
+        "low_decimals": 22.67,
+        "low_limit": 461000,
+        "safe_amount": 461000
+      },
+      "held_back": 54000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 692000,
+      "want": {
+        "high_decimals": 34.0,
+        "high_limit": 692000,
+        "low_decimals": 22.67,
+        "low_limit": 461000,
+        "safe_amount": 461000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T8",
+      "error": null,
+      "file": "T082",
+      "got": {
+        "high_decimals": 17.25,
+        "high_limit": 256000,
+        "low_decimals": 6.25,
+        "low_limit": 92000,
+        "safe_amount": 92000
+      },
+      "held_back": 164000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 256000,
+      "want": {
+        "high_decimals": 17.25,
+        "high_limit": 256000,
+        "low_decimals": 11.25,
+        "low_limit": 167000,
+        "safe_amount": 167000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T8",
+      "error": null,
+      "file": "T083",
+      "got": {
+        "high_decimals": 40.0,
+        "high_limit": 712000,
+        "low_decimals": 28.0,
+        "low_limit": 498000,
+        "safe_amount": 395000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 712000,
+      "want": {
+        "high_decimals": 40.0,
+        "high_limit": 712000,
+        "low_decimals": 28.0,
+        "low_limit": 498000,
+        "safe_amount": 395000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "DECLINE",
+      "desk": "T8",
+      "error": null,
+      "file": "T084",
+      "got": {
+        "high_decimals": 0.0,
+        "high_limit": 0,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 617000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 617000,
+      "want": {
+        "high_decimals": 37.0,
+        "high_limit": 617000,
+        "low_decimals": 29.0,
+        "low_limit": 484000,
+        "safe_amount": 484000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T9",
+      "error": null,
+      "file": "T091",
+      "got": {
+        "high_decimals": 50.0,
+        "high_limit": 843000,
+        "low_decimals": 21.0,
+        "low_limit": 354000,
+        "safe_amount": 354000
+      },
+      "held_back": 321000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 675000,
+      "want": {
+        "high_decimals": 50.0,
+        "high_limit": 843000,
+        "low_decimals": 16.0,
+        "low_limit": 270000,
+        "safe_amount": 270000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "T9",
+      "error": null,
+      "file": "T092",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 1155000,
+        "low_decimals": 37.0,
+        "low_limit": 667000,
+        "safe_amount": 667000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 667000,
+      "want": {
+        "high_decimals": 64.0,
+        "high_limit": 1155000,
+        "low_decimals": 30.0,
+        "low_limit": 541000,
+        "safe_amount": 541000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "T9",
+      "error": null,
+      "file": "T093",
+      "got": {
+        "high_decimals": 61.76,
+        "high_limit": 1080000,
+        "low_decimals": 61.76,
+        "low_limit": 1080000,
+        "safe_amount": 488000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 1080000,
+      "want": {
+        "high_decimals": 61.76,
+        "high_limit": 1080000,
+        "low_decimals": 61.76,
+        "low_limit": 1080000,
+        "safe_amount": 488000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "DECLINE",
+      "desk": "T9",
+      "error": null,
+      "file": "T094",
+      "got": {
+        "high_decimals": 13.0,
+        "high_limit": 289000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 289000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 289000,
+      "want": {
+        "high_decimals": 13.0,
+        "high_limit": 289000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T1",
+      "error": null,
+      "file": "T011",
+      "got": {
+        "high_decimals": 22.7,
+        "high_limit": 426000,
+        "low_decimals": 22.7,
+        "low_limit": 426000,
+        "safe_amount": 388000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 426000,
+      "want": {
+        "high_decimals": 22.7,
+        "high_limit": 426000,
+        "low_decimals": 22.7,
+        "low_limit": 426000,
+        "safe_amount": 388000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T1",
+      "error": null,
+      "file": "T012",
+      "got": {
+        "high_decimals": 22.75,
+        "high_limit": 549000,
+        "low_decimals": 10.24,
+        "low_limit": 247000,
+        "safe_amount": 247000
+      },
+      "held_back": 165000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 412000,
+      "want": {
+        "high_decimals": 22.75,
+        "high_limit": 549000,
+        "low_decimals": 10.24,
+        "low_limit": 247000,
+        "safe_amount": 247000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T1",
+      "error": null,
+      "file": "T013",
+      "got": {
+        "high_decimals": 14.0,
+        "high_limit": 229000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 229000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 229000,
+      "want": {
+        "high_decimals": 14.0,
+        "high_limit": 229000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T1",
+      "error": null,
+      "file": "T014",
+      "got": {
+        "high_decimals": 28.0,
+        "high_limit": 592000,
+        "low_decimals": 21.0,
+        "low_limit": 444000,
+        "safe_amount": 444000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 444000,
+      "want": {
+        "high_decimals": 28.0,
+        "high_limit": 592000,
+        "low_decimals": 21.0,
+        "low_limit": 444000,
+        "safe_amount": 444000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T10",
+      "error": null,
+      "file": "T101",
+      "got": {
+        "high_decimals": 34.47,
+        "high_limit": 549000,
+        "low_decimals": 15.47,
+        "low_limit": 246000,
+        "safe_amount": 246000
+      },
+      "held_back": 367000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 613000,
+      "want": {
+        "high_decimals": 38.47,
+        "high_limit": 613000,
+        "low_decimals": 15.47,
+        "low_limit": 246000,
+        "safe_amount": 246000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T10",
+      "error": null,
+      "file": "T102",
+      "got": {
+        "high_decimals": 32.0,
+        "high_limit": 684000,
+        "low_decimals": 32.0,
+        "low_limit": 684000,
+        "safe_amount": 684000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 684000,
+      "want": {
+        "high_decimals": 32.0,
+        "high_limit": 684000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T10",
+      "error": null,
+      "file": "T103",
+      "got": {
+        "high_decimals": 79.0,
+        "high_limit": 1129000,
+        "low_decimals": 79.0,
+        "low_limit": 1129000,
+        "safe_amount": 988000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 1129000,
+      "want": {
+        "high_decimals": 79.0,
+        "high_limit": 1129000,
+        "low_decimals": 79.0,
+        "low_limit": 1129000,
+        "safe_amount": 988000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T10",
+      "error": null,
+      "file": "T104",
+      "got": {
+        "high_decimals": 61.0,
+        "high_limit": 1140000,
+        "low_decimals": 13.0,
+        "low_limit": 243000,
+        "safe_amount": 243000
+      },
+      "held_back": 448000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 691000,
+      "want": {
+        "high_decimals": 61.0,
+        "high_limit": 1140000,
+        "low_decimals": 13.0,
+        "low_limit": 243000,
+        "safe_amount": 243000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T2",
+      "error": null,
+      "file": "T021",
+      "got": {
+        "high_decimals": 21.0,
+        "high_limit": 308000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 0,
+      "want": {
+        "high_decimals": 21.0,
+        "high_limit": 308000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T2",
+      "error": null,
+      "file": "T022",
+      "got": {
+        "high_decimals": 43.0,
+        "high_limit": 776000,
+        "low_decimals": 26.0,
+        "low_limit": 469000,
+        "safe_amount": 469000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 469000,
+      "want": {
+        "high_decimals": 43.0,
+        "high_limit": 776000,
+        "low_decimals": 14.0,
+        "low_limit": 252000,
+        "safe_amount": 252000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T2",
+      "error": null,
+      "file": "T023",
+      "got": {
+        "high_decimals": 25.0,
+        "high_limit": 506000,
+        "low_decimals": 7.0,
+        "low_limit": 141000,
+        "safe_amount": 141000
+      },
+      "held_back": 365000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 506000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 506000,
+        "low_decimals": 7.0,
+        "low_limit": 141000,
+        "safe_amount": 141000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T2",
+      "error": null,
+      "file": "T024",
+      "got": {
+        "high_decimals": 24.0,
+        "high_limit": 398000,
+        "low_decimals": 24.0,
+        "low_limit": 398000,
+        "safe_amount": 398000
+      },
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 382000,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 16000,
+      "want": {
+        "high_decimals": 32.0,
+        "high_limit": 531000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T3",
+      "error": null,
+      "file": "T031",
+      "got": {
+        "high_decimals": 43.0,
+        "high_limit": 704000,
+        "low_decimals": 43.0,
+        "low_limit": 704000,
+        "safe_amount": 681500
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 704000,
+      "want": {
+        "high_decimals": 43.0,
+        "high_limit": 704000,
+        "low_decimals": 43.0,
+        "low_limit": 704000,
+        "safe_amount": 681500
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T3",
+      "error": null,
+      "file": "T032",
+      "got": {
+        "high_decimals": 42.0,
+        "high_limit": 801000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 572000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 572000,
+      "want": {
+        "high_decimals": 50.0,
+        "high_limit": 953000,
+        "low_decimals": 30.0,
+        "low_limit": 572000,
+        "safe_amount": 572000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T3",
+      "error": null,
+      "file": "T033",
+      "got": {
+        "high_decimals": 16.5,
+        "high_limit": 383000,
+        "low_decimals": 7.5,
+        "low_limit": 174000,
+        "safe_amount": 174000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 174000,
+      "want": {
+        "high_decimals": 16.5,
+        "high_limit": 383000,
+        "low_decimals": 7.5,
+        "low_limit": 174000,
+        "safe_amount": 174000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T3",
+      "error": null,
+      "file": "T034",
+      "got": {
+        "high_decimals": 28.0,
+        "high_limit": 597000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 234000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 234000,
+      "want": {
+        "high_decimals": 28.0,
+        "high_limit": 597000,
+        "low_decimals": 11.0,
+        "low_limit": 234000,
+        "safe_amount": 234000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T4",
+      "error": null,
+      "file": "T041",
+      "got": {
+        "high_decimals": 37.5,
+        "high_limit": 555000,
+        "low_decimals": 37.5,
+        "low_limit": 555000,
+        "safe_amount": 555000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 555000,
+      "want": {
+        "high_decimals": 37.5,
+        "high_limit": 555000,
+        "low_decimals": 37.5,
+        "low_limit": 555000,
+        "safe_amount": 555000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T4",
+      "error": null,
+      "file": "T042",
+      "got": {
+        "high_decimals": 72.0,
+        "high_limit": 1274000,
+        "low_decimals": 48.0,
+        "low_limit": 849000,
+        "safe_amount": 849000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 849000,
+      "want": {
+        "high_decimals": 72.0,
+        "high_limit": 1274000,
+        "low_decimals": 48.0,
+        "low_limit": 849000,
+        "safe_amount": 849000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T4",
+      "error": null,
+      "file": "T043",
+      "got": {
+        "high_decimals": 40.0,
+        "high_limit": 884000,
+        "low_decimals": 22.0,
+        "low_limit": 486000,
+        "safe_amount": 486000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 486000,
+      "want": {
+        "high_decimals": 40.0,
+        "high_limit": 884000,
+        "low_decimals": 22.0,
+        "low_limit": 486000,
+        "safe_amount": 486000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T4",
+      "error": null,
+      "file": "T044",
+      "got": {
+        "high_decimals": 0.0,
+        "high_limit": 0,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 412000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 412000,
+      "want": {
+        "high_decimals": 26.0,
+        "high_limit": 412000,
+        "low_decimals": 26.0,
+        "low_limit": 412000,
+        "safe_amount": 412000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T5",
+      "error": null,
+      "file": "T051",
+      "got": {
+        "high_decimals": 23.0,
+        "high_limit": 340000,
+        "low_decimals": 23.0,
+        "low_limit": 340000,
+        "safe_amount": 328000
+      },
+      "held_back": 0,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": true,
+      "true_limit": 370000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 370000,
+        "low_decimals": 25.0,
+        "low_limit": 370000,
+        "safe_amount": 328000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T5",
+      "error": null,
+      "file": "T052",
+      "got": {
+        "high_decimals": 25.0,
+        "high_limit": 431000,
+        "low_decimals": 11.0,
+        "low_limit": 190000,
+        "safe_amount": 190000
+      },
+      "held_back": 229000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 431000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 431000,
+        "low_decimals": 11.0,
+        "low_limit": 190000,
+        "safe_amount": 190000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T5",
+      "error": null,
+      "file": "T053",
+      "got": {
+        "high_decimals": 23.25,
+        "high_limit": 492000,
+        "low_decimals": 19.0,
+        "low_limit": 402000,
+        "safe_amount": 402000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 402000,
+      "want": {
+        "high_decimals": 23.25,
+        "high_limit": 492000,
+        "low_decimals": 19.0,
+        "low_limit": 402000,
+        "safe_amount": 402000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T5",
+      "error": null,
+      "file": "T054",
+      "got": {
+        "high_decimals": 23.0,
+        "high_limit": 422000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 257000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 257000,
+      "want": {
+        "high_decimals": 23.0,
+        "high_limit": 422000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T6",
+      "error": null,
+      "file": "T061",
+      "got": {
+        "high_decimals": 58.67,
+        "high_limit": 932000,
+        "low_decimals": 51.33,
+        "low_limit": 816000,
+        "safe_amount": 700000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 816000,
+      "want": {
+        "high_decimals": 58.67,
+        "high_limit": 932000,
+        "low_decimals": 51.33,
+        "low_limit": 816000,
+        "safe_amount": 700000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T6",
+      "error": null,
+      "file": "T062",
+      "got": {
+        "high_decimals": 52.0,
+        "high_limit": 744000,
+        "low_decimals": 44.0,
+        "low_limit": 630000,
+        "safe_amount": 600000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 744000,
+      "want": {
+        "high_decimals": 52.0,
+        "high_limit": 744000,
+        "low_decimals": 44.0,
+        "low_limit": 630000,
+        "safe_amount": 600000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T6",
+      "error": null,
+      "file": "T063",
+      "got": {
+        "high_decimals": 27.0,
+        "high_limit": 542000,
+        "low_decimals": 27.0,
+        "low_limit": 542000,
+        "safe_amount": 540000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 542000,
+      "want": {
+        "high_decimals": 27.0,
+        "high_limit": 542000,
+        "low_decimals": 5.0,
+        "low_limit": 100000,
+        "safe_amount": 100000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T6",
+      "error": null,
+      "file": "T064",
+      "got": {
+        "high_decimals": 47.0,
+        "high_limit": 793000,
+        "low_decimals": 47.0,
+        "low_limit": 793000,
+        "safe_amount": 793000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 793000,
+      "want": {
+        "high_decimals": 47.0,
+        "high_limit": 793000,
+        "low_decimals": 47.0,
+        "low_limit": 793000,
+        "safe_amount": 793000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T7",
+      "error": null,
+      "file": "T071",
+      "got": {
+        "high_decimals": 22.75,
+        "high_limit": 486000,
+        "low_decimals": 13.65,
+        "low_limit": 292000,
+        "safe_amount": 292000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 292000,
+      "want": {
+        "high_decimals": 22.75,
+        "high_limit": 486000,
+        "low_decimals": 13.65,
+        "low_limit": 292000,
+        "safe_amount": 292000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T7",
+      "error": null,
+      "file": "T072",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 1027000,
+        "low_decimals": 35.0,
+        "low_limit": 561000,
+        "safe_amount": 561000
+      },
+      "held_back": 129000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 690000,
+      "want": {
+        "high_decimals": 48.0,
+        "high_limit": 770000,
+        "low_decimals": 35.0,
+        "low_limit": 561000,
+        "safe_amount": 561000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T7",
+      "error": null,
+      "file": "T073",
+      "got": {
+        "high_decimals": 14.46,
+        "high_limit": 263000,
+        "low_decimals": 14.46,
+        "low_limit": 263000,
+        "safe_amount": 228000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 263000,
+      "want": {
+        "high_decimals": 14.46,
+        "high_limit": 263000,
+        "low_decimals": 14.46,
+        "low_limit": 263000,
+        "safe_amount": 228000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T7",
+      "error": null,
+      "file": "T074",
+      "got": {
+        "high_decimals": 34.0,
+        "high_limit": 581000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 497000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 581000,
+      "want": {
+        "high_decimals": 34.0,
+        "high_limit": 581000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T8",
+      "error": null,
+      "file": "T081",
+      "got": {
+        "high_decimals": 34.0,
+        "high_limit": 692000,
+        "low_decimals": 22.67,
+        "low_limit": 461000,
+        "safe_amount": 461000
+      },
+      "held_back": 54000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 692000,
+      "want": {
+        "high_decimals": 34.0,
+        "high_limit": 692000,
+        "low_decimals": 22.67,
+        "low_limit": 461000,
+        "safe_amount": 461000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T8",
+      "error": null,
+      "file": "T082",
+      "got": {
+        "high_decimals": 17.13,
+        "high_limit": 254000,
+        "low_decimals": 17.13,
+        "low_limit": 254000,
+        "safe_amount": 254000
+      },
+      "held_back": 2000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 256000,
+      "want": {
+        "high_decimals": 17.25,
+        "high_limit": 256000,
+        "low_decimals": 11.25,
+        "low_limit": 167000,
+        "safe_amount": 167000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T8",
+      "error": null,
+      "file": "T083",
+      "got": {
+        "high_decimals": 40.0,
+        "high_limit": 712000,
+        "low_decimals": 28.0,
+        "low_limit": 498000,
+        "safe_amount": 395000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 712000,
+      "want": {
+        "high_decimals": 40.0,
+        "high_limit": 712000,
+        "low_decimals": 28.0,
+        "low_limit": 498000,
+        "safe_amount": 395000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T8",
+      "error": null,
+      "file": "T084",
+      "got": {
+        "high_decimals": 0.0,
+        "high_limit": 0,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 617000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 617000,
+      "want": {
+        "high_decimals": 37.0,
+        "high_limit": 617000,
+        "low_decimals": 29.0,
+        "low_limit": 484000,
+        "safe_amount": 484000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T9",
+      "error": null,
+      "file": "T091",
+      "got": {
+        "high_decimals": 50.0,
+        "high_limit": 843000,
+        "low_decimals": 16.0,
+        "low_limit": 270000,
+        "safe_amount": 270000
+      },
+      "held_back": 405000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 675000,
+      "want": {
+        "high_decimals": 50.0,
+        "high_limit": 843000,
+        "low_decimals": 16.0,
+        "low_limit": 270000,
+        "safe_amount": 270000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T9",
+      "error": null,
+      "file": "T092",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 1155000,
+        "low_decimals": 30.0,
+        "low_limit": 541000,
+        "safe_amount": 541000
+      },
+      "held_back": 126000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 667000,
+      "want": {
+        "high_decimals": 64.0,
+        "high_limit": 1155000,
+        "low_decimals": 30.0,
+        "low_limit": 541000,
+        "safe_amount": 541000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T9",
+      "error": null,
+      "file": "T093",
+      "got": {
+        "high_decimals": 61.76,
+        "high_limit": 1080000,
+        "low_decimals": 61.76,
+        "low_limit": 1080000,
+        "safe_amount": 488000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 1080000,
+      "want": {
+        "high_decimals": 61.76,
+        "high_limit": 1080000,
+        "low_decimals": 61.76,
+        "low_limit": 1080000,
+        "safe_amount": 488000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "T9",
+      "error": null,
+      "file": "T094",
+      "got": {
+        "high_decimals": 13.0,
+        "high_limit": 289000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 289000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 289000,
+      "want": {
+        "high_decimals": 13.0,
+        "high_limit": 289000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      }
+    }
+  ],
+  "summary": [
+    {
+      "all_right": 22,
+      "arm": "app",
+      "cached": 0,
+      "calls": 13,
+      "cost_usd": 0.4582,
+      "failed": 5,
+      "files": 40,
+      "held_back": 5340000,
+      "high_right": 28,
+      "lent_above_true": 127000,
+      "low_right": 25,
+      "model": "openai/gpt-6.1-terra",
+      "safe_right": 27,
+      "wall_seconds": 172.0
+    },
+    {
+      "all_right": 28,
+      "arm": "single",
+      "cached": 0,
+      "calls": 10,
+      "cost_usd": 0.1143,
+      "failed": 0,
+      "files": 40,
+      "held_back": 5397000,
+      "high_right": 32,
+      "lent_above_true": 382000,
+      "low_right": 30,
+      "model": "openai/gpt-6.1-terra",
+      "safe_right": 31,
+      "wall_seconds": 27.0
+    }
+  ]
+}
