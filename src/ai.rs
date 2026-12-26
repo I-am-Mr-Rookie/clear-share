@@ -40,6 +40,7 @@ enum Failure {
 }
 
 const ATTEMPTS: u32 = 3;
+const SLOW: Duration = Duration::from_secs(50);
 const UNPLUGGED: &str = "http://127.0.0.1:9";
 const OPENROUTER: &str = "https://openrouter.ai/api/v1";
 const OPENAI: &str = "https://api.openai.com/v1";
@@ -134,7 +135,7 @@ impl Ai {
             if attempt > 0 {
                 tokio::time::sleep(Duration::from_millis(700 << attempt)).await;
             }
-            match self.request(system, user, photos, &problem).await {
+            match self.soonest(system, user, photos, &problem).await {
                 Ok(value) => match accept(&value) {
                     Ok(good) => {
                         // Losing the stored copy only costs a repeat request.
@@ -147,8 +148,26 @@ impl Ai {
                 Err(Failure::Passing(e)) => problem = e,
                 Err(Failure::Lasting(e)) => return Err(e),
             }
+            eprintln!("AI attempt {}: {}", attempt + 1, problem.chars().take(300).collect::<String>());
         }
         Err(problem)
+    }
+
+    /// Now and then one request takes minutes. After a while the same thing is asked again beside it,
+    /// and the first good answer counts.
+    async fn soonest(&self, system: &str, user: &str, photos: &[Photo], problem: &str) -> Result<Value, Failure> {
+        let first = self.request(system, user, photos, problem);
+        tokio::pin!(first);
+        tokio::select! {
+            answer = &mut first => return answer,
+            () = tokio::time::sleep(SLOW) => {}
+        }
+        let second = self.request(system, user, photos, problem);
+        tokio::pin!(second);
+        tokio::select! {
+            answer = &mut first => if answer.is_ok() { answer } else { second.await },
+            answer = &mut second => if answer.is_ok() { answer } else { first.await },
+        }
     }
 
     async fn request(&self, system: &str, user: &str, photos: &[Photo], problem: &str) -> Result<Value, Failure> {

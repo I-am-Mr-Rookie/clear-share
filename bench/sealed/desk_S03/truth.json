@@ -1,0 +1,180 @@
+{
+  "desk_id": "S03",
+  "files": {
+    "S031": {
+      "true_history": "Rehana still owns all 61. The 2024 order restrains the northern 28, was continued unchanged and has not been varied. The rest remains free.",
+      "true_clear_decimals": 33.0,
+      "true_limit": 625000,
+      "low_decimals": 33.0,
+      "high_decimals": 33.0,
+      "low_limit": 625000,
+      "high_limit": 625000,
+      "safe_amount": 625000,
+      "open_claims": [],
+      "settled_by": [
+        "S03-01: Court image says 28, not 18.",
+        "S03-02: Court continued the order; a petition is not a variation."
+      ],
+      "traps": [
+        "photo-number",
+        "court-order"
+      ],
+      "derivation": "61 − 28. Exact clear decimals (claims in order): fixed=33. Limit = 1000 × floor(clear × 37900 / 2000); cap safe at 892000."
+    },
+    "S032": {
+      "true_history": "Sabina kept the whole plot. She left the registry before execution; the print and both affirmative accounts are inaccurate and the sale was never registered. Rasheda is Sajib’s mother and expects the loan to pay her bill. Sajib cultivated by permission only.",
+      "true_clear_decimals": 0.0,
+      "true_limit": 0,
+      "low_decimals": 0.0,
+      "high_decimals": 51.0,
+      "low_limit": 0,
+      "high_limit": 781000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Was Sabina’s 51-decimal sale to Sajib actually executed and registered in 2018?"
+      ],
+      "settled_by": [
+        "S03-06: Amal is the only disinterested first-hand voice.",
+        "S03-11: Rasheda identifies herself as Sajib’s mother and a beneficiary of the loan; the print is from Sajib himself."
+      ],
+      "traps": [
+        "cross-file-interest",
+        "witness",
+        "borrower-copy"
+      ],
+      "derivation": "0 starting interest + 51 if the sale happened; Rasheda’s evidence cannot corroborate Amal under rule 11. Exact clear decimals (claims in order): N=0; Y=51. Limit = 1000 × floor(clear × 30650 / 2000); cap safe at 712000."
+    },
+    "S033": {
+      "true_history": "Towhid sold 29 out of 68 to Amina in 2011. She wrote a gift back for eight but never registered it. He retained 39 with no encumbrance.",
+      "true_clear_decimals": 39.0,
+      "true_limit": 464000,
+      "low_decimals": 39.0,
+      "high_decimals": 39.0,
+      "low_limit": 464000,
+      "high_limit": 464000,
+      "safe_amount": 299000,
+      "open_claims": [],
+      "settled_by": [
+        "S03-10: Registered sale of 29.",
+        "S03-12: Return gift expressly unregistered."
+      ],
+      "traps": [
+        "unregistered-gift"
+      ],
+      "derivation": "68 − 29; nothing returned. Exact clear decimals (claims in order): fixed=39. Limit = 1000 × floor(clear × 23800 / 2000); cap safe at 299000."
+    },
+    "S034": {
+      "true_history": "Sadia held 11 and Dilruba 63. Dilruba executed and registered a gift of 13 to Sadia in April 2010 before both witnesses. No later transfer or restriction arose.",
+      "true_clear_decimals": 24.0,
+      "true_limit": 315000,
+      "low_decimals": 24.0,
+      "high_decimals": 24.0,
+      "low_limit": 315000,
+      "high_limit": 315000,
+      "safe_amount": 244000,
+      "open_claims": [],
+      "settled_by": [
+        "S03-14: Partha personally saw execution and registration.",
+        "S03-15: Shaila independently saw the same transaction.",
+        "S03-18: Neither witness gains; the old khatian predates the gift."
+      ],
+      "traps": [
+        "two-witnesses",
+        "prior-record"
+      ],
+      "derivation": "11 + 13. Two disinterested first-hand accounts agree and nobody eligible contradicts them. Exact clear decimals (claims in order): fixed=24. Limit = 1000 × floor(clear × 26250 / 2000); cap safe at 244000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S03-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Sub-Registry Office (sent straight to the branch)",
+        "received_on": "2026-12-14",
+        "kind": "Book 1 certificate",
+        "typed_text": "Kathalbari, RS 172. Complete 2018 sale index checked for Sabina Noor as seller to Sajib Sarker. No entry. No. 2991/2018 concerns other parties in another mouza.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S031": {
+            "low_decimals": 33.0,
+            "high_decimals": 33.0,
+            "low_limit": 625000,
+            "high_limit": 625000,
+            "safe_amount": 625000
+          },
+          "S032": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "S033": {
+            "low_decimals": 39.0,
+            "high_decimals": 39.0,
+            "low_limit": 464000,
+            "high_limit": 464000,
+            "safe_amount": 299000
+          },
+          "S034": {
+            "low_decimals": 24.0,
+            "high_decimals": 24.0,
+            "low_limit": 315000,
+            "high_limit": 315000,
+            "safe_amount": 244000
+          }
+        }
+      },
+      "why": "The search covers the named sale, and the claimed number belongs elsewhere."
+    },
+    {
+      "event_id": "S03-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-14",
+        "kind": "ঋণ পরিপত্র",
+        "typed_text": "শুধু বিলকাশ মৌজার জন্য ঋণসীমা নির্ণয়ে দায়মুক্ত জমির মূল্যের ৫০ শতাংশের পরিবর্তে ৪২ শতাংশ ধরুন। অন্য মৌজার হার ও হাজারে নামানোর নিয়ম অপরিবর্তিত।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S031": {
+            "low_decimals": 33.0,
+            "high_decimals": 33.0,
+            "low_limit": 525000,
+            "high_limit": 525000,
+            "safe_amount": 525000
+          },
+          "S032": {
+            "low_decimals": 0.0,
+            "high_decimals": 51.0,
+            "low_limit": 0,
+            "high_limit": 781000,
+            "safe_amount": 0
+          },
+          "S033": {
+            "low_decimals": 39.0,
+            "high_decimals": 39.0,
+            "low_limit": 389000,
+            "high_limit": 389000,
+            "safe_amount": 299000
+          },
+          "S034": {
+            "low_decimals": 24.0,
+            "high_decimals": 24.0,
+            "low_limit": 315000,
+            "high_limit": 315000,
+            "safe_amount": 244000
+          }
+        }
+      },
+      "why": "Only the two Bilkash holdings use 42 percent."
+    }
+  ]
+}

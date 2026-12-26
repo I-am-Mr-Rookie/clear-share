@@ -1,0 +1,281 @@
+{
+  "desk_id": "S01",
+  "week_starts": "2026-12-27",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "S011",
+      "borrower": "Tanjila Parvin",
+      "mouza": "Banshpara",
+      "plot": "RS 834",
+      "area_decimals": 57,
+      "price_per_decimal": 32750,
+      "requested": 431000,
+      "decide_by_day": 4,
+      "starting_record": "As at 1 July 2002 the entire parcel stood vested in Sarwar Kabir.",
+      "checks": [
+        {
+          "check_id": "S011-K1",
+          "what": "Collect the current rent roll for holding 27",
+          "days": 1,
+          "fee": 180
+        }
+      ]
+    },
+    {
+      "file_id": "S012",
+      "borrower": "Rashed Mahmud",
+      "mouza": "Noyapara",
+      "plot": "RS 296",
+      "area_decimals": 59,
+      "price_per_decimal": 27100,
+      "requested": 763000,
+      "decide_by_day": 2,
+      "starting_record": "Rashed Mahmud was the sole owner at the close of 2009.",
+      "checks": [
+        {
+          "check_id": "S012-K1",
+          "what": "Obtain the written balance for D-869 from Purbali Krishi Bank",
+          "days": 2,
+          "fee": 430
+        }
+      ]
+    },
+    {
+      "file_id": "S013",
+      "borrower": "Nusrat Jahan",
+      "mouza": "Banshpara",
+      "plot": "RS 835",
+      "area_decimals": 92,
+      "price_per_decimal": 29250,
+      "requested": 988000,
+      "decide_by_day": 5,
+      "starting_record": "On 2 May 1997 Nusrat Jahan owned 19 decimals, Afsar Dewan 31 and Hena Sardar 42 of this plot.",
+      "checks": [
+        {
+          "check_id": "S013-K1",
+          "what": "Look up both transferors against deed 8146/2013 and copy its execution sheet",
+          "days": 3,
+          "fee": 760
+        },
+        {
+          "check_id": "S013-K2",
+          "what": "Get the old mutation case jacket from Banshpara",
+          "days": 1,
+          "fee": 220
+        }
+      ]
+    },
+    {
+      "file_id": "S014",
+      "borrower": "Moin Uddin",
+      "mouza": "Noyapara",
+      "plot": "RS 391",
+      "area_decimals": 83,
+      "price_per_decimal": 38750,
+      "requested": 374000,
+      "decide_by_day": 5,
+      "starting_record": "Laila Banu held all sixteen annas on 1 January 1994.",
+      "checks": [
+        {
+          "check_id": "S014-K1",
+          "what": "Ask the court for the latest entry in suit 67/25",
+          "days": 2,
+          "fee": 510
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S01-P1",
+      "name": "Lubna Sayeed",
+      "file_id": "S011",
+      "known_as": "Number on the advance receipt"
+    },
+    {
+      "person_id": "S01-P2",
+      "name": "Hena Sardar",
+      "file_id": "S013",
+      "known_as": "Contact left on the grain bin"
+    },
+    {
+      "person_id": "S01-P3",
+      "name": "Afsar Dewan",
+      "file_id": "S013",
+      "known_as": "One of the vendors listed on the print"
+    },
+    {
+      "person_id": "S01-P4",
+      "name": "Irfan Moin",
+      "file_id": "S014",
+      "known_as": "Son of Laila Banu"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S01-01",
+      "file_id": "S011",
+      "received_on": "2026-12-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Heba, certified extract",
+      "typed_text": "হেবা দলিল ৪৬২৭/২০১৭। সরওয়ার কবির হইতে তানজিলা পারভিন। বাঁশপাড়া আরএস ৮৩৪ এর ২৪ শতক। সম্পাদন ১৪ জ্যৈষ্ঠ ১৪২৪। নিবন্ধন ৪ জুন ২০১৭।",
+      "photo": "photos/S01-01.jpg"
+    },
+    {
+      "doc_id": "S01-05",
+      "file_id": "S012",
+      "received_on": "2026-12-20",
+      "given_by": "Purbali Krishi Bank (sent straight to the branch)",
+      "kind": "Security ledger",
+      "typed_text": "আমাদের ডি-৮৬৯ হিসাবের জামানত: রাশেদ মাহমুদের নয়াপাড়া আরএস ২৯৬ এর পূর্বাংশের ১৭ শতক। বন্ধক দলিল ৪২১৯/২০১৮। ১৭ ডিসেম্বর ২০২৬ পর্যন্ত বন্ধক বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-09",
+      "file_id": "S013",
+      "received_on": "2026-12-20",
+      "given_by": "Borrower",
+      "kind": "Sale deed, mobile print",
+      "typed_text": "নং ৮১৪৬/২০১৩। বাঁশপাড়া আরএস ৮৩৫। আফসার দেওয়ান তাহার অংশ হইতে ২৭ শতক এবং হেনা সরদার তাহার অংশ হইতে ৩৬ শতক নুসরাত জাহানের নিকট বিক্রয় করিলেন। উভয়ের সম্পাদন ও রেজিস্ট্রি ২১/০৭/২০১৩।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-14",
+      "file_id": "S014",
+      "received_on": "2026-12-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death entry",
+      "typed_text": "নয়াপাড়া, মৃত্যু খাতা। লায়লা বানু, ৮ অগ্রহায়ণ ১৪২৭। স্বামী মঈন উদ্দিন।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-06",
+      "file_id": "S012",
+      "received_on": "2026-12-21",
+      "given_by": "Purbali Krishi Bank (sent straight to the branch)",
+      "kind": "Discharge certificate",
+      "typed_text": "D-968, Rashed Mahmud. Release dated 11 October 2024 covers the pledged power tiller only. Security book vol. II p. 397.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-15",
+      "file_id": "S014",
+      "received_on": "2026-12-21",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register",
+      "typed_text": "Our family roll at the date of death of Laila Banu records husband Moin Uddin, mother Bithi Banu and children (complete): son Irfan Moin, daughter Mehrin Moin. All four still living.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-02",
+      "file_id": "S011",
+      "received_on": "2026-12-22",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Rent roll",
+      "typed_text": "হোল্ডিং ২৭। নামজারি মঞ্জুর, নতুন খাজনার বই ছাপানো হয় নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-10",
+      "file_id": "S013",
+      "received_on": "2026-12-22",
+      "given_by": "Afsar Dewan",
+      "kind": "Voice note",
+      "typed_text": "Ek kagoj e onek nam. Amar 27 ami Nusrat Jahan ke oi 21 July office e sign diye registry korechi. Hena kokhon asche dekhini.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-16",
+      "file_id": "S014",
+      "received_on": "2026-12-22",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Injunction",
+      "typed_text": "মামলা ৬৭/২৫। নয়াপাড়া আরএস ৩৯১ দাগে মঈন উদ্দিনের উত্তরাধিকারসূত্রে প্রাপ্ত অংশের মধ্য হইতে দক্ষিণের ৪ শতক হস্তান্তর বা বন্ধক দেওয়া নিষিদ্ধ। আদেশ বলবৎ।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-07",
+      "file_id": "S012",
+      "received_on": "2026-12-23",
+      "given_by": "Borrower",
+      "kind": "Deposit slip",
+      "typed_text": "নগদ জমা ২২,৭০০ টাকা, ডি-৮৬৯, ১২/১২/২৬, কিস্তি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-11",
+      "file_id": "S013",
+      "received_on": "2026-12-23",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Mutation order sheet",
+      "typed_text": "কেস ৩৯/১৪। নুসরাত জাহানের আবেদন অসম্পূর্ণ থাকায় খারিজ। দলিলের মূল দেখানো হয় নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-03",
+      "file_id": "S011",
+      "received_on": "2026-12-24",
+      "given_by": "Borrower",
+      "kind": "Advance receipt",
+      "typed_text": "Tanjila Parvin took 8,500 taka as earnest for the future sale of six decimals here to Lubna Sayeed. Final deed after harvest. Signed 18 Nov 2026.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-08",
+      "file_id": "S012",
+      "received_on": "2026-12-24",
+      "given_by": "Branch field assistant",
+      "kind": "Site sketch",
+      "typed_text": "পুবের ডোবার পর ধান। রাশেদই দুই পাশে চাষ করেন। দাগের সীমানা ঠিক আছে।",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-12",
+      "file_id": "S013",
+      "received_on": "2026-12-24",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index extract",
+      "typed_text": "Banshpara RS 835. Book 1 search January 2014 through November 2026, vendors Afsar Dewan and Hena Sardar. Nil. The older volumes are with district office.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-17",
+      "file_id": "S014",
+      "received_on": "2026-12-24",
+      "given_by": "Irfan Moin",
+      "kind": "Phone slip",
+      "typed_text": "Ami dhaner vag nani keo dei. Jomi likhe dei nai. Mayer shob kaj abba korten.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-04",
+      "file_id": "S011",
+      "received_on": "2026-12-25",
+      "given_by": "Lubna Sayeed",
+      "kind": "WhatsApp",
+      "typed_text": "Baki taka dei nai apa, kobola o korini. Oi chhoy shotok e ebar ami peyaj lagabo.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-13",
+      "file_id": "S013",
+      "received_on": "2026-12-25",
+      "given_by": "Branch field assistant",
+      "kind": "Visit note",
+      "typed_text": "Hena-r barite tala. Her name and a phone number in chalk on the rice bin. Nusrat farms in strips, no fence.",
+      "photo": null
+    },
+    {
+      "doc_id": "S01-18",
+      "file_id": "S014",
+      "received_on": "2026-12-25",
+      "given_by": "Borrower",
+      "kind": "Fertiliser voucher",
+      "typed_text": "নয়াপাড়া বাজার, টিএসপি দুই বস্তা, মঈন উদ্দিন।",
+      "photo": null
+    }
+  ]
+}

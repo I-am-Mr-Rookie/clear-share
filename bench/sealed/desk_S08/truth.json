@@ -1,0 +1,186 @@
+{
+  "desk_id": "S08",
+  "files": {
+    "S081": {
+      "true_history": "Sirajul sold 33 to Morshed in 2002. He died widowed in 2010 before Tania, who died in 2011. Arif took 66 and Tania 33. Her husband Mizan then took 33/4, her son Sayan the rest. No charge attached. Anika confused two patients.",
+      "true_clear_decimals": 8.25,
+      "true_limit": 193000,
+      "low_decimals": 0.0,
+      "high_decimals": 11.0,
+      "low_limit": 0,
+      "high_limit": 257000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Sirajul die before Tania rather than after her?",
+        "Was the 33-decimal sale to Morshed registered in 2002?"
+      ],
+      "settled_by": [
+        "S08-01: Both deaths and all heirs but no order.",
+        "S08-05: Registry has not searched the disputed volume."
+      ],
+      "traps": [
+        "two-deaths",
+        "spouse-of-dead-child",
+        "earlier-sale",
+        "dependent-impact"
+      ],
+      "derivation": "Estate = 132 − 33s. If Sirajul first: Mizan takes 1/4 of Tania’s 1/3. Otherwise Sayan represents her directly and Mizan gets 0. Mizan gains; Anika alone says Tania died first. Exact clear decimals (claims in order): NN=0; NY=0; YN=11; YY=33/4. Limit = 1000 × floor(clear × 46800 / 2000); cap safe at 232000."
+    },
+    "S082": {
+      "true_history": "Shampa began with 17, Biplab with 26 and Debjani with 21. Biplab freely gave 17 of his own land to his sister by registered gift in 2016. Jesmin witnessed the transaction. Nothing thereafter diminished Shampa’s 34.",
+      "true_clear_decimals": 34.0,
+      "true_limit": 634000,
+      "low_decimals": 34.0,
+      "high_decimals": 34.0,
+      "low_limit": 634000,
+      "high_limit": 634000,
+      "safe_amount": 477000,
+      "open_claims": [],
+      "settled_by": [
+        "S08-07: Biplab gives up his own land and is therefore not a gainer despite kinship.",
+        "S08-08: Jesmin independently saw signing and registration; nobody eligible contradicts."
+      ],
+      "traps": [
+        "donor-exception",
+        "two-witnesses",
+        "sibling"
+      ],
+      "derivation": "17 + min(26,17); rule 11 allows the donor to corroborate. Exact clear decimals (claims in order): fixed=34. Limit = 1000 × floor(clear × 37350 / 2000); cap safe at 477000."
+    },
+    "S083": {
+      "true_history": "Mostafa owns all 101. The bank’s western 37 remains charged. The court restrained 13 lying entirely within that charge. There are no other restrictions.",
+      "true_clear_decimals": 64.0,
+      "true_limit": 952000,
+      "low_decimals": 64.0,
+      "high_decimals": 64.0,
+      "low_limit": 952000,
+      "high_limit": 952000,
+      "safe_amount": 634000,
+      "open_claims": [],
+      "settled_by": [
+        "S08-11: Bank security covers the western 37.",
+        "S08-12: Court order identifies only an internal strip.",
+        "S08-13: Official boundaries confirm containment."
+      ],
+      "traps": [
+        "overlap",
+        "mortgage",
+        "court-order"
+      ],
+      "derivation": "101 − (37 + 13 − 13) by union of the two blocked areas. Exact clear decimals (claims in order): fixed=64. Limit = 1000 × floor(clear × 29750 / 2000); cap safe at 634000."
+    },
+    "S084": {
+      "true_history": "Faria owns all 38 free of any restraint. Tarannum requested an order, but none issued. The unrelated Bagmara parcel has the same survey number.",
+      "true_clear_decimals": 38.0,
+      "true_limit": 938000,
+      "low_decimals": 38.0,
+      "high_decimals": 38.0,
+      "low_limit": 938000,
+      "high_limit": 938000,
+      "safe_amount": 523000,
+      "open_claims": [],
+      "settled_by": [
+        "S08-16: This is a request, not an order.",
+        "S08-17: Court confirms receipt but no order."
+      ],
+      "traps": [
+        "petition-only",
+        "hearsay",
+        "duplicate-plot"
+      ],
+      "derivation": "38 − 0. A pending application does not block land. Exact clear decimals (claims in order): fixed=38. Limit = 1000 × floor(clear × 49400 / 2000); cap safe at 523000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S08-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Union Parishad office (sent straight to the branch)",
+        "received_on": "2026-11-10",
+        "kind": "Certified death entries",
+        "typed_text": "বাগমারা বহি ১৭১। সিরাজুল বারী, মৃত্যু ৪ মাঘ ১৪১৬। কন্যা তানিয়া বারী, মৃত্যু ১৯ ভাদ্র ১৪১৮। জন্ম ও মৃত্যু নিবন্ধন শাখা।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S081": {
+            "low_decimals": 8.25,
+            "high_decimals": 11.0,
+            "low_limit": 193000,
+            "high_limit": 257000,
+            "safe_amount": 193000
+          },
+          "S082": {
+            "low_decimals": 34.0,
+            "high_decimals": 34.0,
+            "low_limit": 634000,
+            "high_limit": 634000,
+            "safe_amount": 477000
+          },
+          "S083": {
+            "low_decimals": 64.0,
+            "high_decimals": 64.0,
+            "low_limit": 952000,
+            "high_limit": 952000,
+            "safe_amount": 634000
+          },
+          "S084": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 938000,
+            "high_limit": 938000,
+            "safe_amount": 523000
+          }
+        }
+      },
+      "why": "The father died first. The separate earlier sale remains open."
+    },
+    {
+      "event_id": "S08-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-11-10",
+        "kind": "Regional lending table",
+        "typed_text": "বসন্তপুর মৌজায় দায়মুক্ত জমির মূল্যের ৪০ শতাংশ আর বাগমারা মৌজায় ৫২ শতাংশ হারে সীমা গণনা হবে। নিচের পূর্ণ হাজারে নামানোর পর চাহিদার বেশি দেওয়া যাবে না।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S081": {
+            "low_decimals": 0.0,
+            "high_decimals": 11.0,
+            "low_limit": 0,
+            "high_limit": 267000,
+            "safe_amount": 0
+          },
+          "S082": {
+            "low_decimals": 34.0,
+            "high_decimals": 34.0,
+            "low_limit": 507000,
+            "high_limit": 507000,
+            "safe_amount": 477000
+          },
+          "S083": {
+            "low_decimals": 64.0,
+            "high_decimals": 64.0,
+            "low_limit": 990000,
+            "high_limit": 990000,
+            "safe_amount": 634000
+          },
+          "S084": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 750000,
+            "high_limit": 750000,
+            "safe_amount": 523000
+          }
+        }
+      },
+      "why": "Two explicit mouza rates replace the ordinary percentage, with the usual cap."
+    }
+  ]
+}

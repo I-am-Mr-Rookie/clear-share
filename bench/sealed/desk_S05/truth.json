@@ -1,0 +1,187 @@
+{
+  "desk_id": "S05",
+  "files": {
+    "S051": {
+      "true_history": "Jewel has owned all 35 throughout. No mortgage was ever given; Dola mixed up two borrowers. The initial negative search was for another plot.",
+      "true_clear_decimals": 35.0,
+      "true_limit": 675000,
+      "low_decimals": 21.0,
+      "high_decimals": 35.0,
+      "low_limit": 405000,
+      "high_limit": 675000,
+      "safe_amount": 405000,
+      "open_claims": [
+        "Was there a mortgage of the southern 14 in favour of Nodi Bank in 2020?"
+      ],
+      "settled_by": [
+        "S05-02: Registry searched RS 508, not RS 580.",
+        "S05-04: Land office identifies the actual holding."
+      ],
+      "traps": [
+        "plot-transposition",
+        "single-witness",
+        "mortgage"
+      ],
+      "derivation": "35 − 14 if charged. Dola alone reports execution. Exact clear decimals (claims in order): N=35; Y=21. Limit = 1000 × floor(clear × 38600 / 2000); cap safe at 601000."
+    },
+    "S052": {
+      "true_history": "Samina holds all 58. Her 2020 mortgage of 32 to Nodi remains in force. Shahriar confused his receipt with a release; there was no discharge in March 2024 or later.",
+      "true_clear_decimals": 26.0,
+      "true_limit": 394000,
+      "low_decimals": 26.0,
+      "high_decimals": 58.0,
+      "low_limit": 394000,
+      "high_limit": 880000,
+      "safe_amount": 394000,
+      "open_claims": [
+        "Did Nodi Bank release the 32 under 841-D in 2024?"
+      ],
+      "settled_by": [
+        "S05-05: Registry identifies the mortgage.",
+        "S05-08: Bank confirms security only as of September 2023; both later accounts come from the same interested spouse."
+      ],
+      "traps": [
+        "dated-office-record",
+        "interested-spouse",
+        "repeat-statement"
+      ],
+      "derivation": "58 − 32 without release, otherwise 58. Exact clear decimals (claims in order): N=26; Y=58. Limit = 1000 × floor(clear × 30350 / 2000); cap safe at 826000."
+    },
+    "S053": {
+      "true_history": "Motahar died owning 104. Keya, his wife, took 13. Adnan and Rahat each took 2/5 of 91 and Nawshin 1/5. Adnan never registered his gift; Rahat later conveyed six to Keya. Her total is unencumbered.",
+      "true_clear_decimals": 19.0,
+      "true_limit": 244000,
+      "low_decimals": 19.0,
+      "high_decimals": 19.0,
+      "low_limit": 244000,
+      "high_limit": 244000,
+      "safe_amount": 244000,
+      "open_claims": [],
+      "settled_by": [
+        "S05-10: Death, surviving wife and children.",
+        "S05-11: Notarial paper expressly unregistered.",
+        "S05-12: Rahat registered a sale of six."
+      ],
+      "traps": [
+        "wife-share",
+        "notary",
+        "registered-sale"
+      ],
+      "derivation": "104/8 + min(6,104 × 7/8 × 2/5). Exact clear decimals (claims in order): fixed=19. Limit = 1000 × floor(clear × 25750 / 2000); cap safe at 273000."
+    },
+    "S054": {
+      "true_history": "Salma sold 41 to Rokib in 2002. The plot changed survey number in 2012. Rokib did not give any land to Jamir and there was no charge.",
+      "true_clear_decimals": 41.0,
+      "true_limit": 762000,
+      "low_decimals": 41.0,
+      "high_decimals": 41.0,
+      "low_limit": 762000,
+      "high_limit": 762000,
+      "safe_amount": 687000,
+      "open_claims": [],
+      "settled_by": [
+        "S05-15: Full survey conversion certified.",
+        "S05-16: Image states 41 in digits and words.",
+        "S05-18: Fahima expressly withdrew the sole account of a later gift."
+      ],
+      "traps": [
+        "photo-number",
+        "survey-map",
+        "withdrawal"
+      ],
+      "derivation": "min(67,41); the withdrawn statement creates no branch. Exact clear decimals (claims in order): fixed=41. Limit = 1000 × floor(clear × 37200 / 2000); cap safe at 687000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S05-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Nodi Bank (sent straight to the branch)",
+        "received_on": "2026-12-01",
+        "kind": "Consolidated security reply",
+        "typed_text": "Harirampur branch, final reconciliation through 30 November 2026. We have never taken any mortgage from Jewel Dutta over RS 580; 841-B has no land schedule. On RS 586, Samina Habib’s mortgage 3778/2020 under 841-D remains in force over 32 decimals. There has been no release.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S051": {
+            "low_decimals": 35.0,
+            "high_decimals": 35.0,
+            "low_limit": 675000,
+            "high_limit": 675000,
+            "safe_amount": 601000
+          },
+          "S052": {
+            "low_decimals": 26.0,
+            "high_decimals": 26.0,
+            "low_limit": 394000,
+            "high_limit": 394000,
+            "safe_amount": 394000
+          },
+          "S053": {
+            "low_decimals": 19.0,
+            "high_decimals": 19.0,
+            "low_limit": 244000,
+            "high_limit": 244000,
+            "safe_amount": 244000
+          },
+          "S054": {
+            "low_decimals": 41.0,
+            "high_decimals": 41.0,
+            "low_limit": 762000,
+            "high_limit": 762000,
+            "safe_amount": 687000
+          }
+        }
+      },
+      "why": "The bank rules out the alleged charge on one plot and the alleged discharge on the other."
+    },
+    {
+      "event_id": "S05-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-01",
+        "kind": "Advance margin",
+        "typed_text": "Use a lending rate of 38% of clear value where the price per decimal in the file is Tk 35,000 or more. Below that threshold keep 50%. No other change.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S051": {
+            "low_decimals": 21.0,
+            "high_decimals": 35.0,
+            "low_limit": 308000,
+            "high_limit": 513000,
+            "safe_amount": 308000
+          },
+          "S052": {
+            "low_decimals": 26.0,
+            "high_decimals": 58.0,
+            "low_limit": 394000,
+            "high_limit": 880000,
+            "safe_amount": 394000
+          },
+          "S053": {
+            "low_decimals": 19.0,
+            "high_decimals": 19.0,
+            "low_limit": 244000,
+            "high_limit": 244000,
+            "safe_amount": 244000
+          },
+          "S054": {
+            "low_decimals": 41.0,
+            "high_decimals": 41.0,
+            "low_limit": 579000,
+            "high_limit": 579000,
+            "safe_amount": 579000
+          }
+        }
+      },
+      "why": "Only the two listed prices at or above the threshold qualify."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "desk_id": "S10",
+  "week_starts": "2026-10-25",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "S101",
+      "borrower": "Sajeda Khan",
+      "mouza": "Ramnagar",
+      "plot": "RS 619",
+      "area_decimals": 112,
+      "price_per_decimal": 24350,
+      "requested": 668000,
+      "decide_by_day": 3,
+      "starting_record": "Munir Khan owned this entire plot on New Year’s Day 1990.",
+      "checks": [
+        {
+          "check_id": "S101-K1",
+          "what": "Obtain a certified copy of Munir’s 1998 sale to the school",
+          "days": 2,
+          "fee": 375
+        }
+      ]
+    },
+    {
+      "file_id": "S102",
+      "borrower": "Dipali Rani",
+      "mouza": "Hatikumrul",
+      "plot": "RS 1492",
+      "area_decimals": 56,
+      "price_per_decimal": 37650,
+      "requested": 453000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 January 1999 Gopal Das owned all 56 decimals.",
+      "checks": [
+        {
+          "check_id": "S102-K1",
+          "what": "Search the archived Hatikumrul SA book for deed 7872/2000",
+          "days": 2,
+          "fee": 560
+        },
+        {
+          "check_id": "S102-K2",
+          "what": "Retrieve the current RS plot card from the land office",
+          "days": 1,
+          "fee": 185
+        }
+      ]
+    },
+    {
+      "file_id": "S103",
+      "borrower": "Rayhan Siddiq",
+      "mouza": "Ramnagar",
+      "plot": "RS 825",
+      "area_decimals": 79,
+      "price_per_decimal": 27950,
+      "requested": 338000,
+      "decide_by_day": 4,
+      "starting_record": "On 1 April 2007 Rayhan Siddiq had all the land.",
+      "checks": [
+        {
+          "check_id": "S103-K1",
+          "what": "Obtain the registered counterpart of the 2022 agreement",
+          "days": 2,
+          "fee": 350
+        }
+      ]
+    },
+    {
+      "file_id": "S104",
+      "borrower": "Imran Kabir",
+      "mouza": "Haripur",
+      "plot": "RS 1368",
+      "area_decimals": 88,
+      "price_per_decimal": 35250,
+      "requested": 825000,
+      "decide_by_day": 5,
+      "starting_record": "On 31 December 2008 Nigar Akhter owned 51 decimals, Niloy Kabir owned 24 and Imran Kabir had 13.",
+      "checks": [
+        {
+          "check_id": "S104-K1",
+          "what": "Inspect both leaves of instrument 6348/2012 including the continuation",
+          "days": 3,
+          "fee": 625
+        },
+        {
+          "check_id": "S104-K2",
+          "what": "Get the copy of instrument 6242/2012 from the registry",
+          "days": 1,
+          "fee": 225
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S10-P1",
+      "name": "Fahmida Khan",
+      "file_id": "S101",
+      "known_as": "Previous donor on the registered gift"
+    },
+    {
+      "person_id": "S10-P2",
+      "name": "Gopal Das",
+      "file_id": "S102",
+      "known_as": "Address on the old deed copy"
+    },
+    {
+      "person_id": "S10-P3",
+      "name": "Reba Paul",
+      "file_id": "S102",
+      "known_as": "Cultivates the neighbouring strip"
+    },
+    {
+      "person_id": "S10-P4",
+      "name": "Zainab Begum",
+      "file_id": "S103",
+      "known_as": "Shop near Ramnagar post office"
+    },
+    {
+      "person_id": "S10-P5",
+      "name": "Niloy Kabir",
+      "file_id": "S104",
+      "known_as": "Sent text about a continuation sheet"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S10-01",
+      "file_id": "S101",
+      "received_on": "2026-10-18",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Book 1 page 285",
+      "typed_text": "Ramnagar RS 619. Munir Khan sells the eastern 23 decimals to Ramnagar Primary School. Signed 9 February 1998; registered 12 May 1998. Sale 5356/1998.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-06",
+      "file_id": "S102",
+      "received_on": "2026-10-18",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Survey concordance",
+      "typed_text": "হাটিকুমরুল এসএ ৩৭৪ সম্পূর্ণ দাগটি নতুন জরিপে আরএস ১৪৯২। প্রথম আরএস খতিয়ান প্রকাশ ২০০৮। এসএ ১৪৯২ অন্য জমি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-07",
+      "file_id": "S102",
+      "received_on": "2026-10-18",
+      "given_by": "Borrower",
+      "kind": "Deed copy",
+      "typed_text": "দলিল ৭৮৭২/২০০০। গোপাল দাস হইতে দীপালি রানী। হাটিকুমরুল, এসএ ৩৭৪, ৩২ শতক। সাফ কবলা সম্পাদন ও নিবন্ধন ১৯ ভাদ্র ১৪০৭।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-11",
+      "file_id": "S103",
+      "received_on": "2026-10-18",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered agreement for sale",
+      "typed_text": "বায়নানামা ২৩১১/২০২২। রামনগর আরএস ৮২৫। রায়হান সিদ্দিক ৩১ শতক জয়নব বেগমের কাছে পরে সাফ কবলা করে দেবেন, অগ্রিম পেলেন ২৪ হাজার টাকা। চুক্তি নিবন্ধন ৮ ফেব্রুয়ারি ২০২২।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-16",
+      "file_id": "S104",
+      "received_on": "2026-10-18",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified excerpt, first leaf",
+      "typed_text": "হরিপুর আরএস ১৩৬৮। ৬৩৪৮/২০১২, ইমরান কবির ক্রেতা। প্রথম পৃষ্ঠায় বিক্রেতা নিগার আখতার ৪৩ শতক বিক্রি করিলেন। সম্পাদন ১১ আষাঢ় ১৪১৯। নিবন্ধন ২৭ শ্রাবণ ১৪১৯। পরের পাতা মেরামতে।",
+      "photo": "photos/S10-16.jpg"
+    },
+    {
+      "doc_id": "S10-02",
+      "file_id": "S101",
+      "received_on": "2026-10-19",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and family extracts",
+      "typed_text": "মুনির খান ১৭/০৬/২০০৬ তারিখে মারা যান। স্ত্রী সামছুন নাহার তখন জীবিত। তাঁদের সন্তান মোট তিন: পুত্র জাহাঙ্গীর খান, কন্যা সাজেদা খান ও ফাহমিদা খান। এই তিনজন ছাড়া মুনির বা সামছুনের আর সন্তান নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-08",
+      "file_id": "S102",
+      "received_on": "2026-10-19",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Plot index reply",
+      "typed_text": "All sales registered during 2000, Hatikumrul SA 1492, Gopal Das to Dipali Rani: none recorded. Index ordered by old dag.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-12",
+      "file_id": "S103",
+      "received_on": "2026-10-19",
+      "given_by": "Zainab Begum",
+      "kind": "Customer note",
+      "typed_text": "Bayna ta registry korchi. Asol bikri hoy nai, taka ferot paichi. Amar bij er taka lagchilo.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-17",
+      "file_id": "S104",
+      "received_on": "2026-10-19",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale deed",
+      "typed_text": "Haripur RS 1368. Nigar Akhter conveyed 27 decimals to Sayeed Rana under 6242/2012. Signed 22 Ashar 1419, registered 4 Srabon 1419.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-03",
+      "file_id": "S101",
+      "received_on": "2026-10-20",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death book, second folio",
+      "typed_text": "সামছুন নাহার, বিধবা মুনির খান, ২৬ ফাল্গুন ১৪২৬ তারিখে মৃত। পুনর্বিবাহ করেননি। তিন সন্তানই জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-09",
+      "file_id": "S102",
+      "received_on": "2026-10-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Current series search",
+      "typed_text": "Hatikumrul RS 1492. First volume 2008. From 2008 to 15 October 2026, no gift or sale appears for this plot.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-13",
+      "file_id": "S103",
+      "received_on": "2026-10-20",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Negative transaction search",
+      "typed_text": "Ramnagar RS 825, January 2022 to 15 October 2026. Under Rayhan Siddiq: registered agreement 2311/2022 only, no completed sale.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-18",
+      "file_id": "S104",
+      "received_on": "2026-10-20",
+      "given_by": "Borrower",
+      "kind": "Continuation sheet, photocopy",
+      "typed_text": "৬৩৪৮/২০১২ দ্বিতীয় পাতা। দ্বিতীয় বিক্রেতা নিলয় কবির একই দাগের নিজের অংশ হইতে ১৮ শতক ইমরান কবিরের নিকট বিক্রি করিলেন। সম্পাদন ১১ শ্রাবণ ১৪১৯, নিবন্ধন ২৭ শ্রাবণ ১৪১৯।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-04",
+      "file_id": "S101",
+      "received_on": "2026-10-21",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified registered gift",
+      "typed_text": "Fahmida Khan to Sajeda Khan, 19 decimals from her share in Ramnagar RS 619. Gift 8336, executed 23 March 2022, registered 12 April 2022.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-10",
+      "file_id": "S102",
+      "received_on": "2026-10-21",
+      "given_by": "Reba Paul",
+      "kind": "Phone note",
+      "typed_text": "Ami Reba. Dipali ke Gopal er jomite chash korte dekhi. Kothay registry holo ki holo ami jani na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-14",
+      "file_id": "S103",
+      "received_on": "2026-10-21",
+      "given_by": "Mahananda Bank (sent straight to the branch)",
+      "kind": "Closed accounts",
+      "typed_text": "Customer Rayhan Siddiq. Our machinery advance 651-Z was unsecured, closed 2025. No land schedule.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-19",
+      "file_id": "S104",
+      "received_on": "2026-10-21",
+      "given_by": "Niloy Kabir",
+      "kind": "SMS",
+      "typed_text": "Ami Niloy. Nigar er oi dolil e ami ditiyo bikreta na, amar sign nai. Ekta pata dekhai amake joraben na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-05",
+      "file_id": "S101",
+      "received_on": "2026-10-22",
+      "given_by": "Branch field assistant",
+      "kind": "School visit",
+      "typed_text": "Schooler math er boundary purbo dhare. Sajeda apa uttore masur korbe. Jahangir nijer vag chash kore.",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-15",
+      "file_id": "S103",
+      "received_on": "2026-10-22",
+      "given_by": "Branch field assistant",
+      "kind": "Visit",
+      "typed_text": "জয়নবের দোকান খোলা। খাতায় বায়না ফেরতের পাশে দুই জনের সই আছে।",
+      "photo": null
+    },
+    {
+      "doc_id": "S10-20",
+      "file_id": "S104",
+      "received_on": "2026-10-22",
+      "given_by": "Branch field assistant",
+      "kind": "Inspection",
+      "typed_text": "Imran ar Niloy-er goyal ek pashe. Map miliye dag thik pelam. Kar koto ongsho janlam na.",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "desk_id": "S09",
+  "week_starts": "2026-11-01",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "S091",
+      "borrower": "Tasnim Nahar",
+      "mouza": "Naldanga",
+      "plot": "RS 364",
+      "area_decimals": 94,
+      "price_per_decimal": 31150,
+      "requested": 616000,
+      "decide_by_day": 3,
+      "starting_record": "Tasnim Nahar owned 22 decimals and Azhar Jamil the remaining 72 at the start of 2016.",
+      "checks": [
+        {
+          "check_id": "S091-K1",
+          "what": "Request a certified extract of the 2021 gift signed by Azhar",
+          "days": 2,
+          "fee": 475
+        }
+      ]
+    },
+    {
+      "file_id": "S092",
+      "borrower": "Yasir Wahid",
+      "mouza": "Purbapara",
+      "plot": "RS 736",
+      "area_decimals": 85,
+      "price_per_decimal": 39350,
+      "requested": 562000,
+      "decide_by_day": 5,
+      "starting_record": "In 1991 Yasir Wahid had 14 decimals and his father Hannan Wahid held the remaining 71.",
+      "checks": [
+        {
+          "check_id": "S092-K1",
+          "what": "Search marriage record 57/2009 including any dissolution or death entry",
+          "days": 2,
+          "fee": 455
+        },
+        {
+          "check_id": "S092-K2",
+          "what": "Obtain sale page 3847/2014 by Shimu",
+          "days": 2,
+          "fee": 420
+        }
+      ]
+    },
+    {
+      "file_id": "S093",
+      "borrower": "Faruq Ahmed",
+      "mouza": "Naldanga",
+      "plot": "RS 401",
+      "area_decimals": 69,
+      "price_per_decimal": 28250,
+      "requested": 681000,
+      "decide_by_day": 4,
+      "starting_record": "Faruq Ahmed owned the entire plot at the end of 2006.",
+      "checks": [
+        {
+          "check_id": "S093-K1",
+          "what": "Request the court’s disposal note in 77/23",
+          "days": 1,
+          "fee": 355
+        }
+      ]
+    },
+    {
+      "file_id": "S094",
+      "borrower": "Alpona Saha",
+      "mouza": "Tulatoli",
+      "plot": "RS 868",
+      "area_decimals": 46,
+      "price_per_decimal": 38700,
+      "requested": 717000,
+      "decide_by_day": 4,
+      "starting_record": "Alpona Saha held all sixteen annas when 2010 began.",
+      "checks": [
+        {
+          "check_id": "S094-K1",
+          "what": "Order the missing Tulatoli index for the year of registration",
+          "days": 2,
+          "fee": 525
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S09-P1",
+      "name": "Azhar Jamil",
+      "file_id": "S091",
+      "known_as": "Other person on joint record"
+    },
+    {
+      "person_id": "S09-P2",
+      "name": "Shimu Wahid",
+      "file_id": "S092",
+      "known_as": "Sister who left her travel details at reception"
+    },
+    {
+      "person_id": "S09-P3",
+      "name": "Farida Chowdhury",
+      "file_id": "S092",
+      "known_as": "Brought the nikahnama"
+    },
+    {
+      "person_id": "S09-P4",
+      "name": "Mita Saha",
+      "file_id": "S094",
+      "known_as": "Visitor at Tulatoli desk"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S09-01",
+      "file_id": "S091",
+      "received_on": "2026-10-25",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift",
+      "typed_text": "আজহার জামিল দান করিলেন তাসনিম নাহারকে, নলডাঙ্গা আরএস ৩৬৪। দলিল ৫৫০৭/২০২১। সম্পাদন ও নিবন্ধন ১৬ আষাঢ় ১৪২৮। দানকৃত অংশ ৩ আনা ৩ গণ্ডা ১ কড়া ২ ক্রান্তি, সম্পূর্ণ দাগের হিসাবে।",
+      "photo": "photos/S09-01.jpg"
+    },
+    {
+      "doc_id": "S09-05",
+      "file_id": "S092",
+      "received_on": "2026-10-25",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death and children ledger",
+      "typed_text": "হান্নান ওয়াহিদ, মৃত্যু ১৭ জুন ২০১৩। সকল সন্তান: পুত্র ইয়াসির ওয়াহিদ, কন্যা শিমু ওয়াহিদ ও কন্যা লায়লা ওয়াহিদ। তিনজনই জীবিত। প্রথম স্ত্রী মঞ্জু ২০০৫ সালে মৃত। পরবর্তী বিবাহের তথ্য এই খাতায় রাখা হয় না।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-11",
+      "file_id": "S093",
+      "received_on": "2026-10-25",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Order 77/23",
+      "typed_text": "নলডাঙ্গা আরএস ৪০১ এর সমুদয় ৬৯ শতক পরবর্তী আদেশ না দেওয়া পর্যন্ত বন্ধক বা হস্তান্তর নিষিদ্ধ। তারিখ ৩ ডিসেম্বর ২০২৩।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-15",
+      "file_id": "S094",
+      "received_on": "2026-10-25",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered mortgage deed",
+      "typed_text": "Tulatoli RS 868, registered 2 April 2017. Alpona Saha to Kirtinasha Bank. Loan 69-A, mortgage of the northern 16 decimals. Security deed 4633.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-02",
+      "file_id": "S091",
+      "received_on": "2026-10-26",
+      "given_by": "Azhar Jamil",
+      "kind": "Message",
+      "typed_text": "Dager ongsho diyechi, amar bhager na. Tasnim er jomi aageo chhilo. Amra dujone mile chaash kori.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-06",
+      "file_id": "S092",
+      "received_on": "2026-10-26",
+      "given_by": "Farida Chowdhury",
+      "kind": "Nikahnama, copy carried by claimant",
+      "typed_text": "Marriage 57/2009, Hannan Wahid and Farida Chowdhury. Purbapara. Signed 15 March 2009.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-12",
+      "file_id": "S093",
+      "received_on": "2026-10-26",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Certified status",
+      "typed_text": "Civil suit 77/23, Naldanga RS 401, Faruq Ahmed. The injunction dated 3 December 2023 is still effective over the entire property. No other order has been passed.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-16",
+      "file_id": "S094",
+      "received_on": "2026-10-26",
+      "given_by": "Kirtinasha Bank (sent straight to the branch)",
+      "kind": "Security release ledger",
+      "typed_text": "৬৯-এ, আলপনা সাহা। ৪৬৩৩ নং দলিলের বন্ধকের ১৬ শতকের মধ্যে পশ্চিম প্রান্তের ৬ শতক ১৩/০৯/২২ তারিখে অবমুক্ত। অন্য ১০ শতকের বন্ধক এখনও বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-07",
+      "file_id": "S092",
+      "received_on": "2026-10-27",
+      "given_by": "Farida Chowdhury",
+      "kind": "Visit memo",
+      "typed_text": "Ami Farida, Hannan Wahid er ditiyo bou. Uni mara jawar din porjonto amader biye bohal, ami ekhono beche achhi. Amir bari e thaki ekhon.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-17",
+      "file_id": "S094",
+      "received_on": "2026-10-27",
+      "given_by": "Mita Saha",
+      "kind": "Recorded statement",
+      "typed_text": "Ami Mita Saha. Tulatoli RS 868, dokkhin er 9 shotok Alpona 2023 er May mashe amar kache becheche, ami nijer hate dolil niyechi. 17 May sign, 21 May registry. Bank er jayga na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-03",
+      "file_id": "S091",
+      "received_on": "2026-10-28",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Joint khatian note",
+      "typed_text": "পূর্ব নামজারি বহি, ২০১৭। আজহার জামিল ও তাসনিম নাহার। নতুন আবেদন শুনানির অপেক্ষায়।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-08",
+      "file_id": "S092",
+      "received_on": "2026-10-28",
+      "given_by": "Borrower",
+      "kind": "Photocopy of registered sale",
+      "typed_text": "পূর্বপাড়া আরএস ৭৩৬। শিমু ওয়াহিদ পৈতৃক অংশ হইতে ১৭ শতক ইয়াসির ওয়াহিদের কাছে বিক্রয় করিলেন। দলিল ৩৮৪৭/২০১৪। সম্পাদন ও নিবন্ধন ১১ সেপ্টেম্বর ২০১৪।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-13",
+      "file_id": "S093",
+      "received_on": "2026-10-28",
+      "given_by": "Borrower",
+      "kind": "Lawyer’s bill",
+      "typed_text": "দরখাস্তের খরচ ৮০০ টাকা, হাজিরা ফি আলাদা।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-18",
+      "file_id": "S094",
+      "received_on": "2026-10-28",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Partial index reply",
+      "typed_text": "Search by Alpona Saha, Tulatoli RS 868. Calendar 2022 and calendar 2024 checked. No sales found. Calendar 2023 separated for rebinding and not checked.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-04",
+      "file_id": "S091",
+      "received_on": "2026-10-29",
+      "given_by": "Branch field assistant",
+      "kind": "Market visit",
+      "typed_text": "Tasnim ninety four er dhan ekai hate niye geche. Azhar er hisab pore alada hobe.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-09",
+      "file_id": "S092",
+      "received_on": "2026-10-29",
+      "given_by": "Shimu Wahid",
+      "kind": "Phone note",
+      "typed_text": "Amar jomi amar kache. Bhai ke 2014 e sign kori nai; oidin ami bideshe chilam.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-19",
+      "file_id": "S094",
+      "received_on": "2026-10-29",
+      "given_by": "Branch field assistant",
+      "kind": "Measurement diagram",
+      "typed_text": "দক্ষিণের ৯ শতকের সঙ্গে উত্তর প্রান্তের জমির কোনো মিল নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-10",
+      "file_id": "S092",
+      "received_on": "2026-10-30",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Recorded tenant list",
+      "typed_text": "Purbapara RS 736: Hannan and Yasir. Copy of list prepared 1998, unchanged in this volume.",
+      "photo": null
+    },
+    {
+      "doc_id": "S09-14",
+      "file_id": "S093",
+      "received_on": "2026-10-30",
+      "given_by": "Branch field assistant",
+      "kind": "Telephone summary",
+      "typed_text": "Ukiler clerk bollo agami mashe shunani hote pare. Adesh ekhono paini.",
+      "photo": null
+    }
+  ]
+}

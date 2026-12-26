@@ -1,0 +1,275 @@
+{
+  "desk_id": "S02",
+  "week_starts": "2026-12-20",
+  "assistant_days": 5,
+  "calls_allowed": 2,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "S021",
+      "borrower": "Kakoli Das",
+      "mouza": "Chatra",
+      "plot": "RS 1719",
+      "area_decimals": 39,
+      "price_per_decimal": 42200,
+      "requested": 658000,
+      "decide_by_day": 3,
+      "starting_record": "Kakoli Das owned the entire 39 decimals in February 2015.",
+      "checks": [
+        {
+          "check_id": "S021-K1",
+          "what": "Get a fresh copy of charge 37-L from Betna Bank",
+          "days": 2,
+          "fee": 360
+        }
+      ]
+    },
+    {
+      "file_id": "S022",
+      "borrower": "Samiul Bari",
+      "mouza": "Chatra",
+      "plot": "RS 1803",
+      "area_decimals": 105,
+      "price_per_decimal": 43250,
+      "requested": 941000,
+      "decide_by_day": 5,
+      "starting_record": "Julekha Khatun owned all the land on the first day of 1992.",
+      "checks": [
+        {
+          "check_id": "S022-K1",
+          "what": "Inspect the archived municipal death index for Julekha and Minara, 2006–08",
+          "days": 2,
+          "fee": 390
+        },
+        {
+          "check_id": "S022-K2",
+          "what": "Collect the family allowance receipts for 2009",
+          "days": 1,
+          "fee": 160
+        }
+      ]
+    },
+    {
+      "file_id": "S023",
+      "borrower": "Sufia Khatun",
+      "mouza": "Kalikapur",
+      "plot": "RS 255",
+      "area_decimals": 77,
+      "price_per_decimal": 33100,
+      "requested": 524000,
+      "decide_by_day": 4,
+      "starting_record": "The shares in S02-10 are established as at 1 January 1972.",
+      "checks": [
+        {
+          "check_id": "S023-K1",
+          "what": "Order a field book for chain survey line 17",
+          "days": 1,
+          "fee": 230
+        }
+      ]
+    },
+    {
+      "file_id": "S024",
+      "borrower": "Farzana Rumi",
+      "mouza": "Sondaha",
+      "plot": "RS 255",
+      "area_decimals": 63,
+      "price_per_decimal": 36200,
+      "requested": 515000,
+      "decide_by_day": 4,
+      "starting_record": "Throughout 1984 the whole parcel was held by Mohsin Talukder.",
+      "checks": [
+        {
+          "check_id": "S024-K1",
+          "what": "Read the Sondaha SA index for 1993–96 under Mohsin Talukder",
+          "days": 2,
+          "fee": 460
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S02-P1",
+      "name": "Ferdousi Akhter",
+      "file_id": "S022",
+      "known_as": "Former village medic in Chatra"
+    },
+    {
+      "person_id": "S02-P2",
+      "name": "Anis Mondal",
+      "file_id": "S022",
+      "known_as": "Minara’s widower"
+    },
+    {
+      "person_id": "S02-P3",
+      "name": "Shanto Roy",
+      "file_id": "S024",
+      "known_as": "Sent a message about mutation"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S02-01",
+      "file_id": "S021",
+      "received_on": "2026-12-13",
+      "given_by": "Betna Bank (sent straight to the branch)",
+      "kind": "Old collateral schedule",
+      "typed_text": "Mortgage 37-L, 14 February 2016; Kakoli Das charged all of Chatra RS 1719 for her fish hatchery account 5935.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-05",
+      "file_id": "S022",
+      "received_on": "2026-12-13",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family history ledger",
+      "typed_text": "খানা ৪৯, চাত্রা। জুলেখা খাতুন স্বামীহারা ১৯৮৯ থেকে। এক ছেলে জোবায়ের বারী, এক মেয়ে মিনারা বারী। মিনারার স্বামী আনিস মণ্ডল, দুই সন্তান পুত্র সামিউল বারী ও কন্যা শিরিন বারী। উভয় পরিবারের পূর্ণ তালিকা। জুলেখা ও মিনারা ২০০৬ সালের শুরুতে জীবিত ছিলেন, ২০০৮ এর শেষে উভয়েই মৃত। অন্য সকলে জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-10",
+      "file_id": "S023",
+      "received_on": "2026-12-13",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Original khatian extract",
+      "typed_text": "কালিকাপুর আরএস ২৫৫, ৭৭ শতক। সুফিয়া খাতুন ৫ আনা ১৪ গণ্ডা ২ কড়া ১ ক্রান্তি। অবশিষ্ট অংশ সায়েম হক।",
+      "photo": "photos/S02-10.jpg"
+    },
+    {
+      "doc_id": "S02-14",
+      "file_id": "S024",
+      "received_on": "2026-12-13",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Survey comparison sheet",
+      "typed_text": "সোনদহ মৌজা। সাবেক এসএ ৮৬২ দাগ সম্পূর্ণ হাল আরএস ২৫৫। নতুন জরিপ চূড়ান্ত ২০০৯। নদীভাঙন নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-06",
+      "file_id": "S022",
+      "received_on": "2026-12-14",
+      "given_by": "Anis Mondal",
+      "kind": "Interview",
+      "typed_text": "My wife Minara Bari survived her mother; she went to close the pension account with me. I have a share through my wife.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-11",
+      "file_id": "S023",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Exchange of correspondence",
+      "typed_text": "We enclose the registered gift, entry 1798/1989: Sayem Haque gave Sufia Khatun nine decimals of his own share in Kalikapur RS 255. Executed 7 Sep, entered 9 Sep 1989.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-15",
+      "file_id": "S024",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Copy of Book 1",
+      "typed_text": "দলিল ৬০২৭/১৯৯৬। মহসিন তালুকদার সোনদহের এসএ ৮৬২ দাগ হইতে ৩৮ শতক ফারজানা রুমির বরাবর বিক্রয় করেন। সম্পাদন ১৮ মাঘ ১৪০২, রেজিস্ট্রি ২০ চৈত্র ১৪০২।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-16",
+      "file_id": "S024",
+      "received_on": "2026-12-14",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Certified sale",
+      "typed_text": "Book 1, entry 5942/1996. Mohsin Talukder to Shanto Roy, 33 decimals Sondaha SA 862. Signed 2 Falgun 1402, entered 7 Falgun 1402.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-02",
+      "file_id": "S021",
+      "received_on": "2026-12-15",
+      "given_by": "Borrower",
+      "kind": "Challan",
+      "typed_text": "শেষ জমা, ৫৯৩৫। জরিমানাসহ আদায় ৯৪৫০ টাকা।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-07",
+      "file_id": "S022",
+      "received_on": "2026-12-15",
+      "given_by": "Ferdousi Akhter",
+      "kind": "Postcard",
+      "typed_text": "আমি ফেরদৌসী আখতার, তখন পল্লী চিকিৎসক। মিনারার শেষ রাতে আমি ঘরে। জুলেখা মেয়ের মাথায় পানি দিচ্ছিল। আমার সঙ্গে এদের লেনদেন বা আত্মীয়তা নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-12",
+      "file_id": "S023",
+      "received_on": "2026-12-15",
+      "given_by": "Sayem Haque",
+      "kind": "Handnote",
+      "typed_text": "আমি সায়েম হক। বাকি জমিতে ওকে পাট করতে দিয়েছি দুই বছরের জন্য। ফসল অর্ধেক করে।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-08",
+      "file_id": "S022",
+      "received_on": "2026-12-16",
+      "given_by": "Chatra Pension Committee (sent straight to the branch)",
+      "kind": "Payment register",
+      "typed_text": "Julekha Khatun last drew her allowance in person in January 2006. The old roll stops here. No further dated information in this book.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-03",
+      "file_id": "S021",
+      "received_on": "2026-12-17",
+      "given_by": "Betna Bank (sent straight to the branch)",
+      "kind": "Release advice",
+      "typed_text": "বন্ধক ৩৭-এল, হিসাব ৫৯৩৫। কাকলি দাসের বন্ধকী চাত্রা আরএস ১৭১৯ দাগের সমুদয় জমি ২৭ মে ২০২৩ অবমুক্ত করা হয়েছে। বর্তমানে আমাদের কাছে দায়মুক্ত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-13",
+      "file_id": "S023",
+      "received_on": "2026-12-17",
+      "given_by": "Borrower",
+      "kind": "Produce statement",
+      "typed_text": "Dui bochor ekshathe pat bechi. Ekta roshid e duijoner taka.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-17",
+      "file_id": "S024",
+      "received_on": "2026-12-17",
+      "given_by": "Borrower",
+      "kind": "Tax statement",
+      "typed_text": "আরএস ২৫৫ সোনদহ, রুমি, ৩৮ শতকের খাজনা জমা।",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-04",
+      "file_id": "S021",
+      "received_on": "2026-12-18",
+      "given_by": "Branch field assistant",
+      "kind": "Pond visit",
+      "typed_text": "Pukur par diye rasta. Ekjon bollo bazare naki abar bondhok er kotha shona jacche. Keu nije dekheni, ke boleche tao jane na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-09",
+      "file_id": "S022",
+      "received_on": "2026-12-18",
+      "given_by": "Borrower",
+      "kind": "Chithi",
+      "typed_text": "Nani r amma dujoner chhobi pathalam. Pichhone tarikh nai. Ami tokhon hostele.",
+      "photo": null
+    },
+    {
+      "doc_id": "S02-18",
+      "file_id": "S024",
+      "received_on": "2026-12-18",
+      "given_by": "Shanto Roy",
+      "kind": "Message",
+      "typed_text": "Age number amar, tai ami aage namjari chai. Dui dolil e dag eki.",
+      "photo": null
+    }
+  ]
+}

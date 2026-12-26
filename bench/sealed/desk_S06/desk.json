@@ -1,0 +1,296 @@
+{
+  "desk_id": "S06",
+  "week_starts": "2026-11-22",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "S061",
+      "borrower": "Badrul Haque",
+      "mouza": "Panchbari",
+      "plot": "RS 1726",
+      "area_decimals": 73,
+      "price_per_decimal": 35350,
+      "requested": 827000,
+      "decide_by_day": 5,
+      "starting_record": "Firoz Matubbar held the entire plot in January 2001.",
+      "checks": [
+        {
+          "check_id": "S061-K1",
+          "what": "Obtain the two missing years, 2003 and 2005, from the district index",
+          "days": 3,
+          "fee": 735
+        },
+        {
+          "check_id": "S061-K2",
+          "what": "Ask the cooperative for mustard delivery receipts",
+          "days": 1,
+          "fee": 140
+        }
+      ]
+    },
+    {
+      "file_id": "S062",
+      "borrower": "Shaila Kabir",
+      "mouza": "Barakanda",
+      "plot": "RS 725",
+      "area_decimals": 97,
+      "price_per_decimal": 26450,
+      "requested": 316000,
+      "decide_by_day": 3,
+      "starting_record": "Nashid Kabir owned the whole area on 1 June 1996.",
+      "checks": [
+        {
+          "check_id": "S062-K1",
+          "what": "Read the marriage and death entries in ward 3",
+          "days": 2,
+          "fee": 420
+        }
+      ]
+    },
+    {
+      "file_id": "S063",
+      "borrower": "Afzal Hossain",
+      "mouza": "Char Ujan",
+      "plot": "RS 1563",
+      "area_decimals": 43,
+      "price_per_decimal": 46300,
+      "requested": 861000,
+      "decide_by_day": 4,
+      "starting_record": "Afzal Hossain owned 43 decimals, being this entire plot, on 5 May 2012.",
+      "checks": [
+        {
+          "check_id": "S063-K1",
+          "what": "Order a fresh certified copy of Civil Suit 28/21’s final page",
+          "days": 1,
+          "fee": 295
+        }
+      ]
+    },
+    {
+      "file_id": "S064",
+      "borrower": "Panna Akter",
+      "mouza": "Panchbari",
+      "plot": "RS 412",
+      "area_decimals": 87,
+      "price_per_decimal": 21650,
+      "requested": 624000,
+      "decide_by_day": 5,
+      "starting_record": "On 31 December 2000 Panna Akter owned 9 decimals, Jahura Bibi owned 78.",
+      "checks": [
+        {
+          "check_id": "S064-K1",
+          "what": "Obtain certified entry 8913/2011 from the sub-registry",
+          "days": 2,
+          "fee": 450
+        },
+        {
+          "check_id": "S064-K2",
+          "what": "Trace the bank’s closure report on G-832",
+          "days": 2,
+          "fee": 345
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S06-P1",
+      "name": "Bina Majhi",
+      "file_id": "S061",
+      "known_as": "Address supplied by auction clerk"
+    },
+    {
+      "person_id": "S06-P2",
+      "name": "Pradip Saha",
+      "file_id": "S061",
+      "known_as": "Was at the mango auction"
+    },
+    {
+      "person_id": "S06-P3",
+      "name": "Nayan Kabir",
+      "file_id": "S062",
+      "known_as": "Number on the house repair bill"
+    },
+    {
+      "person_id": "S06-P4",
+      "name": "Jahura Bibi",
+      "file_id": "S064",
+      "known_as": "Name on both transfers"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S06-01",
+      "file_id": "S061",
+      "received_on": "2026-11-15",
+      "given_by": "Dilara Sultana",
+      "kind": "Letter",
+      "typed_text": "আমি পঞ্চবাড়ির দিলারা সুলতানা। ফিরোজ মাতুব্বরের কাছ থেকে ২০০৩ সালের নভেম্বরে আরএস ১৭২৬ এ ১৮ শতক কিনেছি। সই রেজিস্ট্রি দুটোই নভেম্বরের ২২ তারিখে। দলিল নম্বর খুঁজছি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-02",
+      "file_id": "S061",
+      "received_on": "2026-11-15",
+      "given_by": "Pradip Saha",
+      "kind": "Recorded interview",
+      "typed_text": "In June 2005 I witnessed Firoz Matubbar sign and register a gift of 21 decimals to Bina Majhi on Panchbari RS 1726. We went from the mango auction. I am not related to any of them.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-07",
+      "file_id": "S062",
+      "received_on": "2026-11-15",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Civil register extract",
+      "typed_text": "নাশিদ কবির, মৃত্যু ২ চৈত্র ১৪২১। স্ত্রী মোমেনা কবির জীবিত। দুই সন্তান পুত্র নয়ন কবির এবং কন্যা শায়লা কবির। আর সন্তান নাই, উভয়ে জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-11",
+      "file_id": "S063",
+      "received_on": "2026-11-15",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Temporary order",
+      "typed_text": "Suit 28/21. No party may transfer or mortgage any part of Char Ujan RS 1563 pending disposal of this suit. Order made on 1 February 2021.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-15",
+      "file_id": "S064",
+      "received_on": "2026-11-15",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift",
+      "typed_text": "পঞ্চবাড়ি আরএস ৪১২, দান ৪৫৫১/২০০৭। জহুরা বিবি পান্না আক্তারকে ৩১ শতক হেবা করিলেন, সম্পাদন ৬ আগস্ট, নিবন্ধন ৭ আগস্ট ২০০৭।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-16",
+      "file_id": "S064",
+      "received_on": "2026-11-15",
+      "given_by": "Borrower",
+      "kind": "Copy of sale",
+      "typed_text": "Sale 8913/2011, Jahura Bibi conveys 19 more decimals from her remaining share to Panna Akter. Panchbari RS 412. Signed and registered 21 December 2011.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-03",
+      "file_id": "S061",
+      "received_on": "2026-11-16",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale, certified office copy",
+      "typed_text": "১২ অক্টোবর ২০০৭। ফিরোজ মাতুব্বর পঞ্চবাড়ি আরএস ১৭২৬ এর ৪৯ শতক বদরুল হকের নিকট বিক্রয় করিলেন। সম্পাদন ১২ অক্টোবর, নিবন্ধন ৪ নভেম্বর। দলিল ৬২৬৩।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-08",
+      "file_id": "S062",
+      "received_on": "2026-11-16",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift, certified duplicate",
+      "typed_text": "Gift 4598/2017, Nayan Kabir to Momena Kabir, five decimals from his own inheritance at Barakanda RS 725; signed and registered in July 2017.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-17",
+      "file_id": "S064",
+      "received_on": "2026-11-16",
+      "given_by": "Monai Bank (sent straight to the branch)",
+      "kind": "Mortgage schedule",
+      "typed_text": "G-832, Panna Akter. In 2014 we took a mortgage of 12 decimals exclusively from the gift under 4551/2007 on Panchbari RS 412. Intake copy only, see separate discharge file.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-04",
+      "file_id": "S061",
+      "received_on": "2026-11-17",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Index note",
+      "typed_text": "Search for deeds of Firoz Matubbar over Panchbari RS 1726: 2001, 2002, 2004, 2006 and 2007 only. Return: sale 6263 of 2007. Other volumes on loan to district.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-09",
+      "file_id": "S062",
+      "received_on": "2026-11-17",
+      "given_by": "Borrower",
+      "kind": "Household expense sheet",
+      "typed_text": "মা আর ভাইয়ের ঘর মেরামতের টাকা শায়লা দিয়েছেন। বিকাশ ৩৩,০০০।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-12",
+      "file_id": "S063",
+      "received_on": "2026-11-17",
+      "given_by": "Borrower",
+      "kind": "Hearing card",
+      "typed_text": "২৮/২১ তারিখ এগিয়েছে। বাদী হাজির।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-05",
+      "file_id": "S061",
+      "received_on": "2026-11-18",
+      "given_by": "Branch field assistant",
+      "kind": "Field note",
+      "typed_text": "Bina Majhi ke bari paini. Dilara tar roshid ber korte parlo na. Math char dike eki shorshe.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-13",
+      "file_id": "S063",
+      "received_on": "2026-11-18",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Disposal register",
+      "typed_text": "চর উজান আরএস ১৫৬৩, মামলা ২৮/২১। ৭ মার্চ ২০২৫ মামলা খারিজ। অস্থায়ী নিষেধাজ্ঞা প্রত্যাহার।",
+      "photo": "photos/S06-13.jpg"
+    },
+    {
+      "doc_id": "S06-18",
+      "file_id": "S064",
+      "received_on": "2026-11-18",
+      "given_by": "Panna Akter",
+      "kind": "Phone transcript",
+      "typed_text": "Monai bank e 2019 e shob shodh, G-832 bondhok chharano hoise. Ami nije kagoj niyechi. Ekhon pai na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-06",
+      "file_id": "S061",
+      "received_on": "2026-11-19",
+      "given_by": "Borrower",
+      "kind": "Crop receipt",
+      "typed_text": "সরিষা বিক্রয়, চাঁদা কাটা ৩৯০ টাকা। বদরুল হক, পঞ্চবাড়ি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-10",
+      "file_id": "S062",
+      "received_on": "2026-11-19",
+      "given_by": "Nayan Kabir",
+      "kind": "Phone slip",
+      "typed_text": "Ma ke diyechi, bon ke na. Bon tar vag e gomer bij bunse.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-19",
+      "file_id": "S064",
+      "received_on": "2026-11-19",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search memo",
+      "typed_text": "Panchbari RS 421. All sales by Jahura Bibi in the year 2011: NIL. Extract from index by plot.",
+      "photo": null
+    },
+    {
+      "doc_id": "S06-14",
+      "file_id": "S063",
+      "received_on": "2026-11-20",
+      "given_by": "Branch field assistant",
+      "kind": "Visit",
+      "typed_text": "Afzal er tin er bera ekhono ase. Karor kache notun kono order dekhi nai.",
+      "photo": null
+    }
+  ]
+}

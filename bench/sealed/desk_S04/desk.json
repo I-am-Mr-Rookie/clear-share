@@ -1,0 +1,305 @@
+{
+  "desk_id": "S04",
+  "week_starts": "2026-12-06",
+  "assistant_days": 5,
+  "calls_allowed": 4,
+  "questions_per_call": 5,
+  "files": [
+    {
+      "file_id": "S041",
+      "borrower": "Israt Ara",
+      "mouza": "Mandari",
+      "plot": "RS 613",
+      "area_decimals": 89,
+      "price_per_decimal": 31800,
+      "requested": 485000,
+      "decide_by_day": 4,
+      "starting_record": "On 10 October 1988 Morjina Ara was owner of the whole plot.",
+      "checks": [
+        {
+          "check_id": "S041-K1",
+          "what": "Look for the second son in Mandari and the old maternity register under Morjina Ara",
+          "days": 3,
+          "fee": 660
+        },
+        {
+          "check_id": "S041-K2",
+          "what": "Request a fresh print of the submitted heir application",
+          "days": 1,
+          "fee": 130
+        }
+      ]
+    },
+    {
+      "file_id": "S042",
+      "borrower": "Ratan Biswas",
+      "mouza": "Shonakhali",
+      "plot": "RS 432",
+      "area_decimals": 53,
+      "price_per_decimal": 34150,
+      "requested": 372000,
+      "decide_by_day": 2,
+      "starting_record": "In January 1998 the sole proprietor was Manik Bairagi.",
+      "checks": [
+        {
+          "check_id": "S042-K1",
+          "what": "Examine the 2005 deed book for Manik Bairagi",
+          "days": 2,
+          "fee": 330
+        }
+      ]
+    },
+    {
+      "file_id": "S043",
+      "borrower": "Jannat Ferdous",
+      "mouza": "Mandari",
+      "plot": "RS 957",
+      "area_decimals": 81,
+      "price_per_decimal": 28550,
+      "requested": 950000,
+      "decide_by_day": 5,
+      "starting_record": "Jannat Ferdous held all of this land as of 3 April 2007.",
+      "checks": [
+        {
+          "check_id": "S043-K1",
+          "what": "Call in the redemption register for pledge K-710 at Aduri Bank",
+          "days": 2,
+          "fee": 565
+        },
+        {
+          "check_id": "S043-K2",
+          "what": "Obtain a certified court map of the middle strip",
+          "days": 2,
+          "fee": 440
+        }
+      ]
+    },
+    {
+      "file_id": "S044",
+      "borrower": "Parvez Rana",
+      "mouza": "Madhabdi",
+      "plot": "RS 335",
+      "area_decimals": 49,
+      "price_per_decimal": 41750,
+      "requested": 391000,
+      "decide_by_day": 5,
+      "starting_record": "Mahjabin Sultana had all sixteen annas at the start of 2013.",
+      "checks": [
+        {
+          "check_id": "S044-K1",
+          "what": "Get a khatian copy for holding 98",
+          "days": 1,
+          "fee": 105
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S04-P1",
+      "name": "Nayeem Newaz",
+      "file_id": "S041",
+      "known_as": "Number obtained at the market"
+    },
+    {
+      "person_id": "S04-P2",
+      "name": "Maliha Chowdhury",
+      "file_id": "S041",
+      "known_as": "Retired clinic attendant"
+    },
+    {
+      "person_id": "S04-P3",
+      "name": "Sunil Bairagi",
+      "file_id": "S042",
+      "known_as": "Contact on sale entry 3287"
+    },
+    {
+      "person_id": "S04-P4",
+      "name": "Jannat Ferdous",
+      "file_id": "S043",
+      "known_as": "Handset on the slip submission"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S04-01",
+      "file_id": "S041",
+      "received_on": "2026-11-29",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Death certificate, register copy",
+      "typed_text": "মৃতা মরজিনা আরা, পরিচিতি ৪৯৩৫। মৃত্যু ১৪ জুলাই ২০১৯, বিধবা।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-02",
+      "file_id": "S041",
+      "received_on": "2026-11-29",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Birth register, surviving pages",
+      "typed_text": "মরজিনা আরা (৪৯৩৫) এর সন্তান: পুত্র জাহিদ নেওয়াজ, কন্যা ইসরাত আরা। ১৯৮১ থেকে ১৯৮৫ সালের খণ্ড বন্যায় নষ্ট; অন্য খণ্ডগুলোতে আর নাম নেই। জাহিদ ও ইসরাত জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-06",
+      "file_id": "S042",
+      "received_on": "2026-11-29",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Sale deed 3287",
+      "typed_text": "Shonakhali, RS 432. Sunil Bairagi, describing himself as owner of the south 26 decimals, sells all 26 to Ratan Biswas. Executed 4 August 2005. Registered 10 September 2005.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-11",
+      "file_id": "S043",
+      "received_on": "2026-11-29",
+      "given_by": "Aduri Bank (sent straight to the branch)",
+      "kind": "Security detail",
+      "typed_text": "K-710. We took the western 23 decimals of Jannat Ferdous, Mandari RS 957, under registered mortgage 5113 dated 13 May 2014. This is an extract of the intake page, not the closing ledger.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-17",
+      "file_id": "S044",
+      "received_on": "2026-11-29",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "সাফ কবলা",
+      "typed_text": "দলিল ৬১৯১/২০১৯, বিক্রেতা মাহজাবিন সুলতানা, ক্রেতা পারভেজ রানা। মাধবদী আরএস ৩৩৫, ২২ শতক। সম্পাদন ১৩ জুন ২০১৯, নিবন্ধন ১৬ জুন ২০১৯।",
+      "photo": "photos/S04-17.jpg"
+    },
+    {
+      "doc_id": "S04-03",
+      "file_id": "S041",
+      "received_on": "2026-11-30",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Heir certificate",
+      "typed_text": "আমাদের নথি নং ৮১৭। আবেদনকারী ইসরাত আরার মুখের কথার ভিত্তিতে ইস্যু করা হলো: মা মরজিনা আরা দুই সন্তান জাহিদ নেওয়াজ ও ইসরাত আরা ছাড়া আর কোনো সন্তান রাখেননি। পৃথক তদন্ত হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-07",
+      "file_id": "S042",
+      "received_on": "2026-11-30",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered gift 3212",
+      "typed_text": "মানিক বৈরাগী সোনাখালী আরএস ৪৩২ এর সমুদয় ৫৩ শতক সুনীল বৈরাগীকে দান করিলেন। দলিল সম্পাদন ৯ আগস্ট ২০০৫, নিবন্ধন ১১ আগস্ট ২০০৫।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-12",
+      "file_id": "S043",
+      "received_on": "2026-11-30",
+      "given_by": "Chitra Bank (sent straight to the branch)",
+      "kind": "Agricultural advance register",
+      "typed_text": "জান্নাত ফেরদৌস। মান্দারি আরএস ৯৫৭ এর পূর্ব দিকের ১৬ শতক, বন্ধক ৯০১-পি, ৮ শ্রাবণ ১৪২৫। অদ্যাবধি বন্ধক বহাল।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-13",
+      "file_id": "S043",
+      "received_on": "2026-11-30",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Status of order",
+      "typed_text": "Misc. 85/2023, Mandari RS 957. The central seven decimals marked C, entirely between and outside the two bank schedules, may not be sold, transferred or mortgaged. Order still in force.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-18",
+      "file_id": "S044",
+      "received_on": "2026-11-30",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Plot inspection",
+      "typed_text": "Holding 98. Garden on the roadside. No change in survey number since 2013.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-04",
+      "file_id": "S041",
+      "received_on": "2026-12-01",
+      "given_by": "Maliha Chowdhury",
+      "kind": "Clinic attendant note",
+      "typed_text": "Morjina Ara-r chele Nayeem Newaz, 1983 e amar hate jonmo. Ekhon amar bari r pashe thake. Ami or khalato bon na, gram e shobai khala dake.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-08",
+      "file_id": "S042",
+      "received_on": "2026-12-01",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Record print",
+      "typed_text": "২০০৭ সনে ২৬ শতকের খাজনা রতন বিশ্বাসের নামে। দাগ ৪৩২, সোনাখালী।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-09",
+      "file_id": "S042",
+      "received_on": "2026-12-02",
+      "given_by": "Borrower",
+      "kind": "Personal note",
+      "typed_text": "Dolil er din ami Sonakhali bajare shokal bela taka diyechi. Tarpor theke ami hash pali.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-14",
+      "file_id": "S043",
+      "received_on": "2026-12-02",
+      "given_by": "Borrower",
+      "kind": "Bank slip, photocopy",
+      "typed_text": "আদুরী ব্যাংক। কে-৭১০, দলিল ৫১১৩। সম্পূর্ণ পাওনা বুঝিয়া পশ্চিমের ২৩ শতকের বন্ধক ১০ এপ্রিল ২০২২ অবমুক্ত করা হলো। গ্রাহক জান্নাত ফেরদৌস।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-19",
+      "file_id": "S044",
+      "received_on": "2026-12-02",
+      "given_by": "Branch field assistant",
+      "kind": "Crop inspection",
+      "typed_text": "Parvez er foler bagane ebar am kom. Jomi mapa hoy nai ajke.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-05",
+      "file_id": "S041",
+      "received_on": "2026-12-03",
+      "given_by": "Branch field assistant",
+      "kind": "Market notebook",
+      "typed_text": "মালিহা চৌধুরীর একই কথা আবার শুনলাম। নাঈমের নম্বর নিয়ে এসেছি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-10",
+      "file_id": "S042",
+      "received_on": "2026-12-03",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Results, name search",
+      "typed_text": "Shonakhali RS 432, 1998–November 2026. Entries above (3212 and 3287 of 2005) are the only registered transfers indexed under any of Manik Bairagi, Sunil Bairagi or Ratan Biswas.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-15",
+      "file_id": "S043",
+      "received_on": "2026-12-03",
+      "given_by": "Borrower",
+      "kind": "SMS",
+      "typed_text": "Oi slip er asil hariye geche. Aduri te ar bondhok nai. Chitra baki ache.",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-16",
+      "file_id": "S043",
+      "received_on": "2026-12-04",
+      "given_by": "Branch field assistant",
+      "kind": "Measurement notes",
+      "typed_text": "লাল খুঁটি দিয়ে মাঝের অংশ চিহ্নিত। দুই ব্যাংকের সীমানা আলাদা।",
+      "photo": null
+    },
+    {
+      "doc_id": "S04-20",
+      "file_id": "S044",
+      "received_on": "2026-12-04",
+      "given_by": "Borrower",
+      "kind": "Irrigation bill",
+      "typed_text": "গভীর নলকূপ, লাইন ৫, আমবাগান। চাঁদা জমা।",
+      "photo": null
+    }
+  ]
+}

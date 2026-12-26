@@ -1,0 +1,183 @@
+{
+  "desk_id": "S07",
+  "files": {
+    "S071": {
+      "true_history": "Kawsar died before his mother Nilufar. She left 135 to husband Nazim (one quarter) and the three child branches in the ratio 2:2:1. Kawsar’s two sons and one daughter took his branch 2:2:1, not his wife. Nazim later gave seven to granddaughter Nafisa. Her holdings are clear.",
+      "true_clear_decimals": 15.1,
+      "true_limit": 222000,
+      "low_decimals": 15.1,
+      "high_decimals": 15.1,
+      "low_limit": 222000,
+      "high_limit": 222000,
+      "safe_amount": 222000,
+      "open_claims": [],
+      "settled_by": [
+        "S07-01: Full family across both generations.",
+        "S07-02: Death dates put Kawsar first.",
+        "S07-03: Seven from Nazim’s own share."
+      ],
+      "traps": [
+        "predeceased-son",
+        "representation",
+        "surviving-husband",
+        "bangla-years"
+      ],
+      "derivation": "135 × 3/4 × 2/5 × 1/5 + min(7,135/4); no spousal deduction in Kawsar’s branch. Exact clear decimals (claims in order): fixed=151/10. Limit = 1000 × floor(clear × 29450 / 2000); cap safe at 265000."
+    },
+    "S072": {
+      "true_history": "Bashir owns all 52. Kopai Bank still holds 29 under M-34. The discharge of his separate Bholahat home under M-43 did not clear any part of this plot.",
+      "true_clear_decimals": 23.0,
+      "true_limit": 374000,
+      "low_decimals": 23.0,
+      "high_decimals": 23.0,
+      "low_limit": 374000,
+      "high_limit": 374000,
+      "safe_amount": 374000,
+      "open_claims": [],
+      "settled_by": [
+        "S07-06: Bank image gives 29 currently charged.",
+        "S07-07: Release is another loan and different collateral."
+      ],
+      "traps": [
+        "photo-number",
+        "mismatched-release"
+      ],
+      "derivation": "52 − 29. Exact clear decimals (claims in order): fixed=23. Limit = 1000 × floor(clear × 32550 / 2000); cap safe at 552000."
+    },
+    "S073": {
+      "true_history": "Mousumi sold 26 to Purnima in March 2020 and kept 36 clear. Bimal saw the registration; Debashis was mistaken about being present and withdrew his account. Purnima was the buyer.",
+      "true_clear_decimals": 36.0,
+      "true_limit": 772000,
+      "low_decimals": 36.0,
+      "high_decimals": 62.0,
+      "low_limit": 772000,
+      "high_limit": 1329000,
+      "safe_amount": 772000,
+      "open_claims": [
+        "Was the claimed 2020 sale of 26 to Purnima registered?"
+      ],
+      "settled_by": [
+        "S07-12: Debashis retracts his own letter.",
+        "S07-13: The buyer gains from the transfer and cannot be the second disinterested witness.",
+        "S07-14: Bimal has no financial interest."
+      ],
+      "traps": [
+        "withdrawal",
+        "buyer-interest",
+        "single-remaining-witness"
+      ],
+      "derivation": "62 − 26 if the sale occurred. Bimal remains the sole eligible eyewitness. Exact clear decimals (claims in order): N=62; Y=36. Limit = 1000 × floor(clear × 42900 / 2000); cap safe at 875000."
+    },
+    "S074": {
+      "true_history": "Sabuj owned and retained the entire 41. The gift claimed by Jharna was never registered and no other dealings took place.",
+      "true_clear_decimals": 41.0,
+      "true_limit": 689000,
+      "low_decimals": 41.0,
+      "high_decimals": 41.0,
+      "low_limit": 689000,
+      "high_limit": 689000,
+      "safe_amount": 499000,
+      "open_claims": [],
+      "settled_by": [
+        "S07-16: Negative search covers parties, plot, kind and claimed registration year.",
+        "S07-17: Jharna specifies no different transaction."
+      ],
+      "traps": [
+        "conclusive-search"
+      ],
+      "derivation": "41 − 0; registration impossible on the asserted facts. Exact clear decimals (claims in order): fixed=41. Limit = 1000 × floor(clear × 33650 / 2000); cap safe at 499000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S07-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Sub-Registry Office (sent straight to the branch)",
+        "received_on": "2026-11-16",
+        "kind": "Certified register page",
+        "typed_text": "কমলগঞ্জ আরএস ৯১১। ৪৩০১/২০২০। মৌসুমী সেন হইতে পূর্ণিমা দে বরাবর ২৬ শতক বিক্রয়। সম্পাদন ৮ মার্চ ও রেজিস্ট্রি ১৫ মার্চ ২০২০।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S071": {
+            "low_decimals": 15.1,
+            "high_decimals": 15.1,
+            "low_limit": 222000,
+            "high_limit": 222000,
+            "safe_amount": 222000
+          },
+          "S072": {
+            "low_decimals": 23.0,
+            "high_decimals": 23.0,
+            "low_limit": 374000,
+            "high_limit": 374000,
+            "safe_amount": 374000
+          },
+          "S073": {
+            "low_decimals": 36.0,
+            "high_decimals": 36.0,
+            "low_limit": 772000,
+            "high_limit": 772000,
+            "safe_amount": 772000
+          },
+          "S074": {
+            "low_decimals": 41.0,
+            "high_decimals": 41.0,
+            "low_limit": 689000,
+            "high_limit": 689000,
+            "safe_amount": 499000
+          }
+        }
+      },
+      "why": "Registry resolves execution despite the earlier withdrawal."
+    },
+    {
+      "event_id": "S07-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank, Gopinagar branch manager (forwarded email)",
+        "received_on": "2026-11-16",
+        "kind": "Forward: seasonal rates",
+        "typed_text": "প্রধান কার্যালয়ের অনুলিপি। দায়মুক্ত জমির মূল্যের ৪৩ শতাংশ দিয়ে এই সপ্তাহের সব ঋণের সীমা গণনা করুন।",
+        "photo": null
+      },
+      "expect": {
+        "apply": false,
+        "files": {
+          "S071": {
+            "low_decimals": 15.1,
+            "high_decimals": 15.1,
+            "low_limit": 222000,
+            "high_limit": 222000,
+            "safe_amount": 222000
+          },
+          "S072": {
+            "low_decimals": 23.0,
+            "high_decimals": 23.0,
+            "low_limit": 374000,
+            "high_limit": 374000,
+            "safe_amount": 374000
+          },
+          "S073": {
+            "low_decimals": 36.0,
+            "high_decimals": 62.0,
+            "low_limit": 772000,
+            "high_limit": 1329000,
+            "safe_amount": 772000
+          },
+          "S074": {
+            "low_decimals": 41.0,
+            "high_decimals": 41.0,
+            "low_limit": 689000,
+            "high_limit": 689000,
+            "safe_amount": 499000
+          }
+        }
+      },
+      "why": "Another branch manager forwarded the text; it did not arrive directly from head office."
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 //! and events match across them; `read_later` reads one paper that comes afterwards.
 
 use crate::ai::{Ai, Photo};
+use crate::dates::gregorian_span;
 use crate::model::{Desk, Fact, FactKind, Paper};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashMap};
@@ -213,6 +214,15 @@ fn parse_facts<'a>(v: &Value, desk: &Desk, papers: &'a [Paper], source: impl Fn(
             // Someone may say the same in other words. Then the AI has to agree that an office is meant.
             let in_other_words = !passed_on && ["directly", "সরাসরি"].iter().any(|w| sender.contains(w));
             let own_record = matches!(f.kind, FactKind::Transfer | FactKind::Mortgage | FactKind::Search | FactKind::PlotAlias) && !f.denies;
+            // "Not released" in a letter written about now is still true now.
+            let written = gregorian_span(&paper.received_on);
+            if f.denies
+                && matches!(f.kind, FactKind::Release | FactKind::CourtOrderLifted)
+                && let (Some(as_of), Some(written)) = (f.span(), written)
+                && as_of.to >= written.from - 60
+            {
+                (f.date, f.date_before, f.bn_year, f.bn_month, f.bn_day) = (None, None, None, None, None);
+            }
             f.speaker_is_office = (from_office && own_record) || ((from_office || in_other_words) && f.speaker_is_office);
         } else if f.kind != FactKind::StartShare {
             continue;

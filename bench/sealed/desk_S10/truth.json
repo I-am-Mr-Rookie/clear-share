@@ -1,0 +1,188 @@
+{
+  "desk_id": "S10",
+  "files": {
+    "S101": {
+      "true_history": "Munir sold 23 to the school before death. Of 89 left, widow Shamsun took an eighth and Jahangir, Sajeda and Fahmida divided the balance 2:1:1. When Shamsun died without remarrying her eighth went to the same children 2:1:1. Fahmida gave Sajeda 19 in 2022. No restraints followed.",
+      "true_clear_decimals": 41.25,
+      "true_limit": 502000,
+      "low_decimals": 41.25,
+      "high_decimals": 41.25,
+      "low_limit": 502000,
+      "high_limit": 502000,
+      "safe_amount": 502000,
+      "open_claims": [],
+      "settled_by": [
+        "S10-01: School bought 23 before either death.",
+        "S10-02: First death and children of both spouses.",
+        "S10-03: Widow then died with no new spouse.",
+        "S10-04: Gift from sister after both deaths."
+      ],
+      "traps": [
+        "successive-estates",
+        "prior-sale"
+      ],
+      "derivation": "89 × 7/8 × 1/4 + 89 × 1/8 × 1/4 + min(19,89/4). Exact clear decimals (claims in order): fixed=165/4. Limit = 1000 × floor(clear × 24350 / 2000); cap safe at 668000."
+    },
+    "S102": {
+      "true_history": "Gopal registered a sale of 32 to Dipali on 19 Bhadra 1407. No later dealings occurred. The 2008 survey renumbered the parcel without splitting it. Neither initial search covered that original sale.",
+      "true_clear_decimals": 32.0,
+      "true_limit": 602000,
+      "low_decimals": 0.0,
+      "high_decimals": 32.0,
+      "low_limit": 0,
+      "high_limit": 602000,
+      "safe_amount": 0,
+      "open_claims": [
+        "Did Gopal convey 32 to Dipali by registered sale on SA 374 in 2000?"
+      ],
+      "settled_by": [
+        "S10-06: The old number was 374; SA 1492 was unrelated.",
+        "S10-08: Correct year but wrong old plot.",
+        "S10-09: New-series result starts in 2008."
+      ],
+      "traps": [
+        "survey-conversion",
+        "copy",
+        "wrong-index"
+      ],
+      "derivation": "Dipali starts at zero and takes min(56,32) only if the copied transaction is genuine. Exact clear decimals (claims in order): N=0; Y=32. Limit = 1000 × floor(clear × 37650 / 2000); cap safe at 453000."
+    },
+    "S103": {
+      "true_history": "Rayhan held 79 throughout. The registered agreement with Zainab never led to a transfer; her advance was returned. The separate machinery loan had no land charge.",
+      "true_clear_decimals": 79.0,
+      "true_limit": 1104000,
+      "low_decimals": 79.0,
+      "high_decimals": 79.0,
+      "low_limit": 1104000,
+      "high_limit": 1104000,
+      "safe_amount": 338000,
+      "open_claims": [],
+      "settled_by": [
+        "S10-11: Registered agreement only, sale still in the future.",
+        "S10-13: Registry confirms absence of completed sale.",
+        "S10-14: Bank never took land."
+      ],
+      "traps": [
+        "registered-agreement",
+        "unsecured-debt"
+      ],
+      "derivation": "79 − 0; registering the agreement does not make it a sale. Exact clear decimals (claims in order): fixed=79. Limit = 1000 × floor(clear × 27950 / 2000); cap safe at 338000."
+    },
+    "S104": {
+      "true_history": "Nigar held 51, Niloy 24 and Imran 13. Nigar first sold 27 to Sayeed in Ashar. Her later promise of 43 to Imran in Srabon passed only 24. Niloy never executed the supposed second leaf, so Imran held 37 without encumbrance.",
+      "true_clear_decimals": 37.0,
+      "true_limit": 652000,
+      "low_decimals": 37.0,
+      "high_decimals": 55.0,
+      "low_limit": 652000,
+      "high_limit": 969000,
+      "safe_amount": 652000,
+      "open_claims": [
+        "Did Niloy sell 18 as a second vendor on the continuation of 6348/2012?"
+      ],
+      "settled_by": [
+        "S10-16: The image dates Nigar’s signature to Srabon, not Ashar. The registry certifies only the first leaf.",
+        "S10-17: Earlier Ashar execution already passed 27 to Sayeed."
+      ],
+      "traps": [
+        "photo-month",
+        "order-cap",
+        "partial-office-record",
+        "separate-givers"
+      ],
+      "derivation": "13 + min(43,51 − 27) + 18 if Niloy sold. The first leaf cannot settle a separate giver on the missing leaf. Exact clear decimals (claims in order): N=37; Y=55. Limit = 1000 × floor(clear × 35250 / 2000); cap safe at 825000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S10-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Sub-Registry Office (sent straight to the branch)",
+        "received_on": "2026-10-27",
+        "kind": "Conserved second leaf",
+        "typed_text": "হরিপুর আরএস ১৩৬৮। মূল ৬৩৪৮/২০১২ এর পরের পাতায় সীমানার বর্ণনা মাত্র। নিবন্ধন বহিতে নিগার আখতার একমাত্র বিক্রেতা। নিলয় কবিরের কোনো সম্পাদন বা নিবন্ধন এই দলিলে নাই।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S101": {
+            "low_decimals": 41.25,
+            "high_decimals": 41.25,
+            "low_limit": 502000,
+            "high_limit": 502000,
+            "safe_amount": 502000
+          },
+          "S102": {
+            "low_decimals": 0.0,
+            "high_decimals": 32.0,
+            "low_limit": 0,
+            "high_limit": 602000,
+            "safe_amount": 0
+          },
+          "S103": {
+            "low_decimals": 79.0,
+            "high_decimals": 79.0,
+            "low_limit": 1104000,
+            "high_limit": 1104000,
+            "safe_amount": 338000
+          },
+          "S104": {
+            "low_decimals": 37.0,
+            "high_decimals": 37.0,
+            "low_limit": 652000,
+            "high_limit": 652000,
+            "safe_amount": 652000
+          }
+        }
+      },
+      "why": "The registrar’s complete record excludes the supposed second giver and leaves the first sale unchanged."
+    },
+    {
+      "event_id": "S10-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-10-27",
+        "kind": "Credit committee circular",
+        "typed_text": "Set the loan limit at 44% of clear land value for applications requesting more than Tk 600,000. Retain 50% for all other applications. Round limits down as usual before comparing with the request.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S101": {
+            "low_decimals": 41.25,
+            "high_decimals": 41.25,
+            "low_limit": 441000,
+            "high_limit": 441000,
+            "safe_amount": 441000
+          },
+          "S102": {
+            "low_decimals": 0.0,
+            "high_decimals": 32.0,
+            "low_limit": 0,
+            "high_limit": 602000,
+            "safe_amount": 0
+          },
+          "S103": {
+            "low_decimals": 79.0,
+            "high_decimals": 79.0,
+            "low_limit": 1104000,
+            "high_limit": 1104000,
+            "safe_amount": 338000
+          },
+          "S104": {
+            "low_decimals": 37.0,
+            "high_decimals": 55.0,
+            "low_limit": 573000,
+            "high_limit": 853000,
+            "safe_amount": 573000
+          }
+        }
+      },
+      "why": "The application amount selects the first and fourth files, not the eventual payout."
+    }
+  ]
+}

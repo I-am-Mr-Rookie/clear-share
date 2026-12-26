@@ -1,0 +1,290 @@
+{
+  "desk_id": "S08",
+  "week_starts": "2026-11-08",
+  "assistant_days": 5,
+  "calls_allowed": 2,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "S081",
+      "borrower": "Mizan Talukdar",
+      "mouza": "Bagmara",
+      "plot": "RS 1026",
+      "area_decimals": 132,
+      "price_per_decimal": 46800,
+      "requested": 232000,
+      "decide_by_day": 5,
+      "starting_record": "In March 1995 Sirajul Bari held the whole plot.",
+      "checks": [
+        {
+          "check_id": "S081-K1",
+          "what": "Obtain the village death register for Sirajul Bari and Tania Bari, 2009 to 2012",
+          "days": 3,
+          "fee": 740
+        },
+        {
+          "check_id": "S081-K2",
+          "what": "Search for the 2002 deed to Morshed Alam in the missing volume",
+          "days": 2,
+          "fee": 515
+        }
+      ]
+    },
+    {
+      "file_id": "S082",
+      "borrower": "Shampa Roy",
+      "mouza": "Basantapur",
+      "plot": "RS 348",
+      "area_decimals": 64,
+      "price_per_decimal": 37350,
+      "requested": 477000,
+      "decide_by_day": 2,
+      "starting_record": "On 5 September 2010 Biplab Roy had 26 decimals, Shampa Roy 17 and Debjani Mitra 21.",
+      "checks": [
+        {
+          "check_id": "S082-K1",
+          "what": "Get the gift entry for 1 August 2016 from Basantapur",
+          "days": 2,
+          "fee": 540
+        }
+      ]
+    },
+    {
+      "file_id": "S083",
+      "borrower": "Mostafa Zaman",
+      "mouza": "Bagmara",
+      "plot": "RS 1312",
+      "area_decimals": 101,
+      "price_per_decimal": 29750,
+      "requested": 634000,
+      "decide_by_day": 4,
+      "starting_record": "Mostafa Zaman has title to the whole as at 1 March 2003.",
+      "checks": [
+        {
+          "check_id": "S083-K1",
+          "what": "Ask the court for a certified boundary schedule in suit 159/2022",
+          "days": 1,
+          "fee": 295
+        }
+      ]
+    },
+    {
+      "file_id": "S084",
+      "borrower": "Faria Islam",
+      "mouza": "Basantapur",
+      "plot": "RS 1026",
+      "area_decimals": 38,
+      "price_per_decimal": 49400,
+      "requested": 523000,
+      "decide_by_day": 3,
+      "starting_record": "In 2012 the owner of all 38 decimals was Faria Islam.",
+      "checks": [
+        {
+          "check_id": "S084-K1",
+          "what": "Look for an order in application 603/26",
+          "days": 2,
+          "fee": 465
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S08-P1",
+      "name": "Anika Binte",
+      "file_id": "S081",
+      "known_as": "Ward volunteer whose number was in the hospital log"
+    },
+    {
+      "person_id": "S08-P2",
+      "name": "Arif Bari",
+      "file_id": "S081",
+      "known_as": "Son of Sirajul, contact on family roll"
+    },
+    {
+      "person_id": "S08-P3",
+      "name": "Jesmin Rupa",
+      "file_id": "S082",
+      "known_as": "Bookbinder’s assistant near the registry"
+    },
+    {
+      "person_id": "S08-P4",
+      "name": "Tarannum Islam",
+      "file_id": "S084",
+      "known_as": "Filed the pending application"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S08-01",
+      "file_id": "S081",
+      "received_on": "2026-11-01",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family roll no. 171",
+      "typed_text": "সিরাজুল বারী বিপত্নীক ১৯৯২ হতে। এক ছেলে আরিফ বারী, এক মেয়ে তানিয়া বারী। তানিয়ার স্বামী মিজান তালুকদার। তাদের একমাত্র সন্তান পুত্র সায়ান তালুকদার। সিরাজুল ও তানিয়া দুজনেই ২০০৯ সালের শুরুতে জীবিত ও ২০১২ সালের শেষে মৃত। উল্লিখিত অন্য সবাই জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-07",
+      "file_id": "S082",
+      "received_on": "2026-11-01",
+      "given_by": "Biplab Roy",
+      "kind": "Statement in branch",
+      "typed_text": "আমি বিপ্লব রায়। আমার বোন শম্পা রায়কে বসন্তপুর আরএস ৩৪৮ দাগে আমার ২৬ শতকের মধ্যে ১৭ শতক হেবা করেছি। নিজে ১ আগস্ট ২০১৬ অফিসে সই ও রেজিস্ট্রি করেছি। টাকা নিইনি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-11",
+      "file_id": "S083",
+      "received_on": "2026-11-01",
+      "given_by": "Piyali Bank (sent straight to the branch)",
+      "kind": "Ledger card",
+      "typed_text": "Current charge N-157, registered 2015 against Mostafa Zaman, Bagmara RS 1312, west strip 37 decimals. Still outstanding.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-16",
+      "file_id": "S084",
+      "received_on": "2026-11-01",
+      "given_by": "Tarannum Islam",
+      "kind": "Copy of plaint",
+      "typed_text": "মাননীয় আদালত, বসন্তপুর আরএস ১০২৬ এর ৩৮ শতক জমি বিক্রয় বা বন্ধক হইতে ফারিয়া ইসলামকে বিরত রাখিবার আদেশ চাই। আবেদন ৬০৩/২৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-02",
+      "file_id": "S081",
+      "received_on": "2026-11-02",
+      "given_by": "Mizan Talukdar",
+      "kind": "Visitor note",
+      "typed_text": "Ami Mizan, Tania-r shami. Shoshur er kobore amar bou ke niye ami nije gesi. Tania mara gelo tar koyek mash por.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-03",
+      "file_id": "S081",
+      "received_on": "2026-11-02",
+      "given_by": "Anika Binte",
+      "kind": "Ward volunteer note",
+      "typed_text": "তানিয়ার মৃত্যুসংবাদ প্রথমে আমিই তাঁর বাবা সিরাজুলকে দিয়েছিলাম। বাবা তখন আমার ওয়ার্ডে চিকিৎসাধীন। আমি হাসপাতালের স্বেচ্ছাসেবী, ওদের কেউ নই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-08",
+      "file_id": "S082",
+      "received_on": "2026-11-02",
+      "given_by": "Jesmin Rupa",
+      "kind": "Witness note",
+      "typed_text": "I identified Biplab Roy personally at the registry and watched him sign and register a gift of 17 to his sister Shampa Roy, Basantapur RS 348, on 1 August 2016. No relation or financial interest. I work at the bookbinder’s.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-04",
+      "file_id": "S081",
+      "received_on": "2026-11-03",
+      "given_by": "Morshed Alam",
+      "kind": "Old carbon copy",
+      "typed_text": "দলিল ৫৭২৬/২০০২। বাগমারা আরএস ১০২৬। সিরাজুল বারী ৩৩ শতক মোরশেদ আলমকে বিক্রয় করিলেন। সম্পাদন ৭ মার্চ, রেজিস্ট্রি ১৬ মার্চ ২০০২।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-12",
+      "file_id": "S083",
+      "received_on": "2026-11-03",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Order with map",
+      "typed_text": "বাগমারা আরএস ১৩১২ এর পশ্চিমের ৩৭ শতকের ভেতরে নকশায় নীল দাগ দেওয়া ১৩ শতক বন্ধক ও হস্তান্তর নিষিদ্ধ। মামলা ১৫৯/২০২২। আদেশ বহাল।",
+      "photo": "photos/S08-12.jpg"
+    },
+    {
+      "doc_id": "S08-05",
+      "file_id": "S081",
+      "received_on": "2026-11-04",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Desk reply",
+      "typed_text": "Book 1 volume containing entries 5700 to 5800 for 2002 is with the district auditor. No search on 5726 has yet been made.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-09",
+      "file_id": "S082",
+      "received_on": "2026-11-04",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Field record, unchanged",
+      "typed_text": "বসন্তপুরে আরএস খতিয়ানের পুরানো পাতায় বিপ্লব রায়ের ২৬ শতক। ছাপা ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-13",
+      "file_id": "S083",
+      "received_on": "2026-11-04",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Plot demarcation sheet",
+      "typed_text": "Bagmara RS 1312 is a single rectangle. Blue area in 159/2022 lies wholly within the security boundary N-157.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-17",
+      "file_id": "S084",
+      "received_on": "2026-11-04",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Filing receipt",
+      "typed_text": "Application 603/26 received 26 October 2026. Entered for hearing. Our orders register to 4 November 2026 contains no interim or final order in this matter.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-06",
+      "file_id": "S081",
+      "received_on": "2026-11-05",
+      "given_by": "Branch field assistant",
+      "kind": "Field assistant diary",
+      "typed_text": "Arif bari chhilo na. Sayan er school theke ekta number nilam. Jomir kotha boli nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-10",
+      "file_id": "S082",
+      "received_on": "2026-11-05",
+      "given_by": "Debjani Mitra",
+      "kind": "Telephone",
+      "typed_text": "Amar 21 ami nije dekhashuna kori. Onno kar jomi ke nilo ami sakkhi na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-14",
+      "file_id": "S083",
+      "received_on": "2026-11-05",
+      "given_by": "Borrower",
+      "kind": "Counter letter",
+      "typed_text": "Ami purbo pashe alu kori. Poshchim e pani jome thake.",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-18",
+      "file_id": "S084",
+      "received_on": "2026-11-05",
+      "given_by": "Borrower",
+      "kind": "Crop estimate",
+      "typed_text": "পেঁয়াজ বীজ, প্রতি শতকে ১ প্যাকেট।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-15",
+      "file_id": "S083",
+      "received_on": "2026-11-06",
+      "given_by": "Branch field assistant",
+      "kind": "Sketch",
+      "typed_text": "রাস্তা পূর্বে। পশ্চিমের মাপ নকশামতো।",
+      "photo": null
+    },
+    {
+      "doc_id": "S08-19",
+      "file_id": "S084",
+      "received_on": "2026-11-06",
+      "given_by": "Branch field assistant",
+      "kind": "Conversation",
+      "typed_text": "Rastar dokane shunlam mamla. Adesh keu chokhe dekhe nai, dokani o bole shudhu shuneche.",
+      "photo": null
+    }
+  ]
+}

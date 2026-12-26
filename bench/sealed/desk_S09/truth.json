@@ -1,0 +1,185 @@
+{
+  "desk_id": "S09",
+  "files": {
+    "S091": {
+      "true_history": "Tasnim held 22 and Azhar held 72. Azhar’s registered gift added 1001/3840 of the whole 94, not of Azhar’s personal stake. The two continued farming together. No charges exist.",
+      "true_clear_decimals": 46.5,
+      "true_limit": 724000,
+      "low_decimals": 46.5,
+      "high_decimals": 46.5,
+      "low_limit": 724000,
+      "high_limit": 724000,
+      "safe_amount": 616000,
+      "open_claims": [],
+      "settled_by": [
+        "S09-01: Original image gives four annas plus the smaller units, expressly of the full plot."
+      ],
+      "traps": [
+        "legacy-units",
+        "photo-number",
+        "whole-plot-denominator"
+      ],
+      "derivation": "22 + min(72,94 × (4×240 + 3×12 + 1×3 + 2)/3840). Exact clear decimals (claims in order): fixed=89287/1920. Limit = 1000 × floor(clear × 31150 / 2000); cap safe at 616000."
+    },
+    "S092": {
+      "true_history": "Yasir already held 14. Hannan held 71 and left a surviving second wife Farida, son Yasir and daughters Shimu and Laila. Farida took 71/8. Yasir took half the residue; each sister took a quarter of it. Shimu was abroad and did not make the purported sale. Yasir’s total is free.",
+      "true_clear_decimals": 45.06,
+      "true_limit": 886000,
+      "low_decimals": 45.06,
+      "high_decimals": 66.5,
+      "low_limit": 886000,
+      "high_limit": 1308000,
+      "safe_amount": 562000,
+      "open_claims": [
+        "Was Farida the surviving wife when Hannan died?",
+        "Did Shimu execute and register a 17-decimal sale to Yasir in 2014?"
+      ],
+      "settled_by": [
+        "S09-05: Death and children established; later marriage not covered.",
+        "S09-06: Copy supplied by Farida herself, not the marriage registrar.",
+        "S09-09: Shimu denies selling, opposite to the borrower’s copy."
+      ],
+      "traps": [
+        "spouse-claim",
+        "multi-claim",
+        "oversale",
+        "personal-copy"
+      ],
+      "derivation": "Let R=71 × (7/8 if married else 1). Yasir = 14 + R/2 + sale × min(17,R/4). Exact clear decimals (claims in order): NN=99/2; NY=133/2; YN=721/16; YY=1939/32. Limit = 1000 × floor(clear × 39350 / 2000); cap safe at 562000."
+    },
+    "S093": {
+      "true_history": "Faruq owns all 69 but the court has restrained mortgaging or transferring every decimal since 2023. No variation has been ordered.",
+      "true_clear_decimals": 0.0,
+      "true_limit": 0,
+      "low_decimals": 0.0,
+      "high_decimals": 0.0,
+      "low_limit": 0,
+      "high_limit": 0,
+      "safe_amount": 0,
+      "open_claims": [],
+      "settled_by": [
+        "S09-11: Court restrained all the land.",
+        "S09-12: Current court status confirms no change."
+      ],
+      "traps": [
+        "full-restraint"
+      ],
+      "derivation": "69 − 69. Exact clear decimals (claims in order): fixed=0. Limit = 1000 × floor(clear × 28250 / 2000); cap safe at 681000."
+    },
+    "S094": {
+      "true_history": "Alpona charged the northern 16 of her 46. Six were released in 2022 leaving 10 blocked. In May 2023 she sold a separate southern nine to Mita, retaining 37 of which 27 are clear.",
+      "true_clear_decimals": 27.0,
+      "true_limit": 522000,
+      "low_decimals": 27.0,
+      "high_decimals": 36.0,
+      "low_limit": 522000,
+      "high_limit": 696000,
+      "safe_amount": 522000,
+      "open_claims": [
+        "Did Alpona register the sale of the separate southern nine to Mita in May 2023?"
+      ],
+      "settled_by": [
+        "S09-15: Initial security on 16.",
+        "S09-16: Only six released, ten still charged.",
+        "S09-18: The search misses the sale year."
+      ],
+      "traps": [
+        "partial-release",
+        "missing-year"
+      ],
+      "derivation": "46 − (16 − 6) − 9 if the sale occurred. No overlap with the security. Exact clear decimals (claims in order): N=36; Y=27. Limit = 1000 × floor(clear × 38700 / 2000); cap safe at 717000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S09-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Marriage Registrar, Purbapara (sent straight to the branch)",
+        "received_on": "2026-11-02",
+        "kind": "Register 57/2009 and status",
+        "typed_text": "Marriage entry 57/2009: Hannan Wahid married Farida Chowdhury on 15 March 2009. Our linked status register lists that marriage in force until his death, 17 June 2013, with Farida recorded as surviving wife.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S091": {
+            "low_decimals": 46.5,
+            "high_decimals": 46.5,
+            "low_limit": 724000,
+            "high_limit": 724000,
+            "safe_amount": 616000
+          },
+          "S092": {
+            "low_decimals": 45.06,
+            "high_decimals": 60.59,
+            "low_limit": 886000,
+            "high_limit": 1192000,
+            "safe_amount": 562000
+          },
+          "S093": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "S094": {
+            "low_decimals": 27.0,
+            "high_decimals": 36.0,
+            "low_limit": 522000,
+            "high_limit": 696000,
+            "safe_amount": 522000
+          }
+        }
+      },
+      "why": "The spouse is established. The sister’s purported sale stays open, now capped at her smaller inheritance."
+    },
+    {
+      "event_id": "S09-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-11-02",
+        "kind": "Revised valuation",
+        "typed_text": "For this week’s rural loans apply the special margin. Use either 35% or 45% of clear value, as appropriate. Branch instructions on which rate applies will follow.",
+        "photo": null
+      },
+      "expect": {
+        "apply": false,
+        "files": {
+          "S091": {
+            "low_decimals": 46.5,
+            "high_decimals": 46.5,
+            "low_limit": 724000,
+            "high_limit": 724000,
+            "safe_amount": 616000
+          },
+          "S092": {
+            "low_decimals": 45.06,
+            "high_decimals": 66.5,
+            "low_limit": 886000,
+            "high_limit": 1308000,
+            "safe_amount": 562000
+          },
+          "S093": {
+            "low_decimals": 0.0,
+            "high_decimals": 0.0,
+            "low_limit": 0,
+            "high_limit": 0,
+            "safe_amount": 0
+          },
+          "S094": {
+            "low_decimals": 27.0,
+            "high_decimals": 36.0,
+            "low_limit": 522000,
+            "high_limit": 696000,
+            "safe_amount": 522000
+          }
+        }
+      },
+      "why": "Two explicitly possible rates give different amounts and no selection criterion has been supplied."
+    }
+  ]
+}

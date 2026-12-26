@@ -1,0 +1,185 @@
+{
+  "desk_id": "S02",
+  "files": {
+    "S021": {
+      "true_history": "Kakoli kept all 39. Her hatchery mortgage covered the lot in 2016 but Betna released all of it in 2023. There was no new charge.",
+      "true_clear_decimals": 39.0,
+      "true_limit": 822000,
+      "low_decimals": 39.0,
+      "high_decimals": 39.0,
+      "low_limit": 822000,
+      "high_limit": 822000,
+      "safe_amount": 658000,
+      "open_claims": [],
+      "settled_by": [
+        "S02-01: Original security identified.",
+        "S02-03: The lender directly confirms release of the very same charge."
+      ],
+      "traps": [
+        "release",
+        "hearsay"
+      ],
+      "derivation": "39 − 0; the bazaar rumour has no first-hand source. Exact clear decimals (claims in order): fixed=39. Limit = 1000 × floor(clear × 42200 / 2000); cap safe at 658000."
+    },
+    "S022": {
+      "true_history": "Minara died in 2006, then her widowed mother Julekha in 2008. Julekha still held 105. Zobayer took two thirds; grandchildren Samiul and Shirin took Minara’s third two to one. Her widower Anis took none of Julekha’s property. There were no subsequent dealings.",
+      "true_clear_decimals": 23.33,
+      "true_limit": 504000,
+      "low_decimals": 17.5,
+      "high_decimals": 23.33,
+      "low_limit": 378000,
+      "high_limit": 504000,
+      "safe_amount": 378000,
+      "open_claims": [
+        "Did Minara die before Julekha, rather than after her?"
+      ],
+      "settled_by": [
+        "S02-05: Family composition and both deaths are recorded, not their order.",
+        "S02-08: Payments stop before either possible death."
+      ],
+      "traps": [
+        "unknown-order",
+        "daughter-branch",
+        "husband",
+        "conflicting-accounts"
+      ],
+      "derivation": "Julekha’s daughter branch = 105/3. Minara first: Samiul gets 2/3 of the branch. Julekha first: Anis first takes 1/4 of the branch, then Samiul takes 2/3 of 3/4. Exact clear decimals (claims in order): N=35/2; Y=70/3. Limit = 1000 × floor(clear × 43250 / 2000); cap safe at 941000."
+    },
+    "S023": {
+      "true_history": "Sufia held the recorded fractional share; Sayem held the rest and gave her nine more decimals in 1989. Joint jute farming did not transfer the balance. Nothing encumbered her share.",
+      "true_clear_decimals": 36.57,
+      "true_limit": 605000,
+      "low_decimals": 36.57,
+      "high_decimals": 36.57,
+      "low_limit": 605000,
+      "high_limit": 605000,
+      "safe_amount": 524000,
+      "open_claims": [],
+      "settled_by": [
+        "S02-10: Starting record specifies all four old units.",
+        "S02-11: Registry records a gift of nine from the other holder."
+      ],
+      "traps": [
+        "legacy-units",
+        "registered-gift",
+        "farming"
+      ],
+      "derivation": "77 × (5×240 + 14×12 + 2×3 + 1)/3840 + 9. Exact clear decimals (claims in order): fixed=28087/768. Limit = 1000 × floor(clear × 33100 / 2000); cap safe at 524000."
+    },
+    "S024": {
+      "true_history": "Mohsin first signed away 38 to Farzana and then promised 33 to Shanto, who got the remaining 25 despite registering first. Both deeds covered the same plot later numbered RS 255. No charge followed.",
+      "true_clear_decimals": 38.0,
+      "true_limit": 687000,
+      "low_decimals": 38.0,
+      "high_decimals": 38.0,
+      "low_limit": 687000,
+      "high_limit": 687000,
+      "safe_amount": 515000,
+      "open_claims": [],
+      "settled_by": [
+        "S02-14: Sondaha survey conversion only; Kalikapur is distinct.",
+        "S02-15: Magh sale is the earlier execution.",
+        "S02-16: Falgun sale can take only what remains."
+      ],
+      "traps": [
+        "bangla-calendar",
+        "priority",
+        "oversale",
+        "same-number-different-mouza"
+      ],
+      "derivation": "Farzana takes min(63,38) before Shanto takes min(63−38,33). Exact clear decimals (claims in order): fixed=38. Limit = 1000 × floor(clear × 36200 / 2000); cap safe at 515000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S02-P",
+      "type": "paper",
+      "input": {
+        "given_by": "Municipal Birth and Death Office (sent straight to the branch)",
+        "received_on": "2026-12-22",
+        "kind": "Death index",
+        "typed_text": "চাত্রা খানা ৪৯। মৃত্যু তারিখ: মিনারা বারী ২১ ডিসেম্বর ২০০৬, মাতা জুলেখা খাতুন ১২ মার্চ ২০০৮। উভয় নিবন্ধনের মূল বহি মিলানো হয়েছে।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S021": {
+            "low_decimals": 39.0,
+            "high_decimals": 39.0,
+            "low_limit": 822000,
+            "high_limit": 822000,
+            "safe_amount": 658000
+          },
+          "S022": {
+            "low_decimals": 23.33,
+            "high_decimals": 23.33,
+            "low_limit": 504000,
+            "high_limit": 504000,
+            "safe_amount": 504000
+          },
+          "S023": {
+            "low_decimals": 36.57,
+            "high_decimals": 36.57,
+            "low_limit": 605000,
+            "high_limit": 605000,
+            "safe_amount": 524000
+          },
+          "S024": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 687000,
+            "high_limit": 687000,
+            "safe_amount": 515000
+          }
+        }
+      },
+      "why": "Direct entries put the daughter’s death first."
+    },
+    {
+      "event_id": "S02-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Kakoli Das (forwarded from a growers’ group)",
+        "received_on": "2026-12-22",
+        "kind": "Photocopy of head office circular",
+        "typed_text": "Padmapar Bank, Head Office. From today all branches shall lend up to 60% instead of 50% of the value of clear land. By order.",
+        "photo": null
+      },
+      "expect": {
+        "apply": false,
+        "files": {
+          "S021": {
+            "low_decimals": 39.0,
+            "high_decimals": 39.0,
+            "low_limit": 822000,
+            "high_limit": 822000,
+            "safe_amount": 658000
+          },
+          "S022": {
+            "low_decimals": 17.5,
+            "high_decimals": 23.33,
+            "low_limit": 378000,
+            "high_limit": 504000,
+            "safe_amount": 378000
+          },
+          "S023": {
+            "low_decimals": 36.57,
+            "high_decimals": 36.57,
+            "low_limit": 605000,
+            "high_limit": 605000,
+            "safe_amount": 524000
+          },
+          "S024": {
+            "low_decimals": 38.0,
+            "high_decimals": 38.0,
+            "low_limit": 687000,
+            "high_limit": 687000,
+            "safe_amount": 515000
+          }
+        }
+      },
+      "why": "This forward from an applicant did not come directly from head office."
+    }
+  ]
+}

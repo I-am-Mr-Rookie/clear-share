@@ -1,0 +1,284 @@
+{
+  "desk_id": "S07",
+  "week_starts": "2026-11-15",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "S071",
+      "borrower": "Nafisa Noor",
+      "mouza": "Gopinagar",
+      "plot": "RS 422",
+      "area_decimals": 135,
+      "price_per_decimal": 29450,
+      "requested": 265000,
+      "decide_by_day": 4,
+      "starting_record": "In 1982 the whole holding belonged to Nilufar Chowdhury.",
+      "checks": [
+        {
+          "check_id": "S071-K1",
+          "what": "Obtain the old Gopinagar burial slip for Kawsar",
+          "days": 2,
+          "fee": 385
+        }
+      ]
+    },
+    {
+      "file_id": "S072",
+      "borrower": "Bashir Miah",
+      "mouza": "Gopinagar",
+      "plot": "RS 424",
+      "area_decimals": 52,
+      "price_per_decimal": 32550,
+      "requested": 552000,
+      "decide_by_day": 5,
+      "starting_record": "Bashir Miah had 52 out of 52 decimals on 1 January 2014.",
+      "checks": [
+        {
+          "check_id": "S072-K1",
+          "what": "Check with Kopai Bank on entry M-34",
+          "days": 1,
+          "fee": 275
+        }
+      ]
+    },
+    {
+      "file_id": "S073",
+      "borrower": "Mousumi Sen",
+      "mouza": "Kamalganj",
+      "plot": "RS 911",
+      "area_decimals": 62,
+      "price_per_decimal": 42900,
+      "requested": 875000,
+      "decide_by_day": 3,
+      "starting_record": "From 2 February 2004 Mousumi Sen held this entire parcel.",
+      "checks": [
+        {
+          "check_id": "S073-K1",
+          "what": "Look up sale deed 4301/2020 under both executant and claimant names",
+          "days": 2,
+          "fee": 490
+        }
+      ]
+    },
+    {
+      "file_id": "S074",
+      "borrower": "Sabuj Mandal",
+      "mouza": "Uttarkanda",
+      "plot": "RS 697",
+      "area_decimals": 41,
+      "price_per_decimal": 33650,
+      "requested": 499000,
+      "decide_by_day": 3,
+      "starting_record": "At the start of 2011 Sabuj Mandal was sole proprietor.",
+      "checks": [
+        {
+          "check_id": "S074-K1",
+          "what": "Get the deed search memo with the office seal in red ink",
+          "days": 1,
+          "fee": 115
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S07-P1",
+      "name": "Nazim Chowdhury",
+      "file_id": "S071",
+      "known_as": "Surviving spouse on ward sheet"
+    },
+    {
+      "person_id": "S07-P2",
+      "name": "Bimal Sen",
+      "file_id": "S073",
+      "known_as": "Identifier named on the 2020 account"
+    },
+    {
+      "person_id": "S07-P3",
+      "name": "Debashis Paul",
+      "file_id": "S073",
+      "known_as": "Left two messages with reception"
+    },
+    {
+      "person_id": "S07-P4",
+      "name": "Jharna Saha",
+      "file_id": "S074",
+      "known_as": "Address on the demand letter"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S07-01",
+      "file_id": "S071",
+      "received_on": "2026-11-08",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Ward 7 family sheet",
+      "typed_text": "নীলুফার চৌধুরীর পরিবার: স্বামী নাজিম চৌধুরী, দুই পুত্র কাওসার নূর ও জামিল নূর, এক কন্যা সোহানা নূর। কাওসারের পরিবার: স্ত্রী সুবর্ণা, দুই পুত্র জিসান নূর ও নাহিদ নূর, এক কন্যা নাফিসা নূর। তালিকা সম্পূর্ণ। কাওসার ও নীলুফার মৃত, বাকি সকলে জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-06",
+      "file_id": "S072",
+      "received_on": "2026-11-08",
+      "given_by": "Kopai Bank (sent straight to the branch)",
+      "kind": "Charge register, current entry",
+      "typed_text": "গোপীনগর, আরএস ৪২৪। বশির মিয়া, ঋণ এম-৩৪। বন্ধক ১৯ শতক, দলিল ৭২২৬/২০২২। বর্তমান অবস্থা: বহাল।",
+      "photo": "photos/S07-06.jpg"
+    },
+    {
+      "doc_id": "S07-10",
+      "file_id": "S073",
+      "received_on": "2026-11-08",
+      "given_by": "Bimal Sen",
+      "kind": "Message",
+      "typed_text": "I am Mousumi Sen’s cousin. I was at registration in March 2020 when she sold 26 decimals of Kamalganj RS 911 to Purnima Dey. Sale deed 4301/2020. I signed as identifier. No money due to me.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-15",
+      "file_id": "S074",
+      "received_on": "2026-11-08",
+      "given_by": "Jharna Saha",
+      "kind": "Demand letter",
+      "typed_text": "উত্তরকান্দা আরএস ৬৯৭ এর ১২ শতক সবুজ মণ্ডল আমার অনুকূলে ২০১৯ সালে নিবন্ধিত হেবা করেছেন। সই ২৮ এপ্রিল, নিবন্ধন ৭ মে। আমি দখল চাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-02",
+      "file_id": "S071",
+      "received_on": "2026-11-09",
+      "given_by": "Gopinagar Burial Committee (sent straight to the branch)",
+      "kind": "Burial ledger",
+      "typed_text": "মৃত্যুর তারিখ, পৃষ্ঠা ১২: কাওসার নূর, মাতা নীলুফার চৌধুরী ৯ পৌষ ১৪০৭। পৃষ্ঠা ৯৭: নীলুফার চৌধুরী, স্বামী নাজিম চৌধুরী ১৭ বৈশাখ ১৪১৪।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-03",
+      "file_id": "S071",
+      "received_on": "2026-11-09",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Gift book",
+      "typed_text": "Gopinagar RS 422. Registered instrument 6216/2016. Nazim Chowdhury gifted seven decimals out of his own inherited share to Nafisa Noor. Executed 3 January, registered 8 January 2016.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-11",
+      "file_id": "S073",
+      "received_on": "2026-11-09",
+      "given_by": "Debashis Paul",
+      "kind": "Letter",
+      "typed_text": "চেনা মানুষ না হলে সনাক্ত করতাম না। ২০২০ সালের মার্চে কমলগঞ্জ আরএস ৯১১ এর ২৬ শতক মৌসুমী সেন পূর্ণিমা দেকে বিক্রি করেন। দলিল ৪৩০১। স্বাক্ষর ও রেজিস্ট্রি দুটোই দেখেছি। কোনো আত্মীয়তা বা পাওনা নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-07",
+      "file_id": "S072",
+      "received_on": "2026-11-10",
+      "given_by": "Kopai Bank (sent straight to the branch)",
+      "kind": "Letter of release",
+      "typed_text": "We released the mortgage under M-43 covering Bashir Miah’s homestead in Bholahat RS 127, by registered discharge in April 2025.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-16",
+      "file_id": "S074",
+      "received_on": "2026-11-10",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Search and certified nil return",
+      "typed_text": "Uttarkanda. All gifts registered between 1 January 2018 and 31 December 2020 where Sabuj Mandal is donor and Jharna Saha donee over RS 697: no such registration. Both book and name index checked.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-04",
+      "file_id": "S071",
+      "received_on": "2026-11-11",
+      "given_by": "Borrower",
+      "kind": "Old tax book",
+      "typed_text": "হোল্ডিং খরচ একসঙ্গে সুবর্ণার নামে জমা। কে কত দিয়েছে লেখা নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-08",
+      "file_id": "S072",
+      "received_on": "2026-11-11",
+      "given_by": "Borrower",
+      "kind": "Queue token",
+      "typed_text": "কোপাই ব্যাংক, সেবা কাউন্টার ৩, ফি ৫ টাকা।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-12",
+      "file_id": "S073",
+      "received_on": "2026-11-11",
+      "given_by": "Debashis Paul",
+      "kind": "Correction by phone",
+      "typed_text": "Ami Debashis Paul. Amar chithi ferot nilam, ei dag er dolil dekhechi bole ja likhsi sheta bhul. Amar kotha bad den.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-17",
+      "file_id": "S074",
+      "received_on": "2026-11-11",
+      "given_by": "Jharna Saha",
+      "kind": "Second letter",
+      "typed_text": "২০১৯ এর কথাই বলছি। ওই বছরের আগে বা পরে কোনো দলিল না।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-05",
+      "file_id": "S071",
+      "received_on": "2026-11-12",
+      "given_by": "Branch field assistant",
+      "kind": "Doorstep conversation",
+      "typed_text": "Suborna bollo, shoshur nijer jayga theke natni ke diyechhilen. She nije kono dolil kore nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-13",
+      "file_id": "S073",
+      "received_on": "2026-11-12",
+      "given_by": "Purnima Dey",
+      "kind": "Voice call note",
+      "typed_text": "আমি পূর্ণিমা দে। সেই ২৬ শতক কিনেছি, মৌসুমী অফিসে আমাকে রেজিস্ট্রি করে দিয়েছেন। কপি গ্রামে আছে।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-18",
+      "file_id": "S074",
+      "received_on": "2026-11-12",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Tax register",
+      "typed_text": "হোল্ডিং ২৯১। সবুজ মণ্ডল, ৪১ শতক।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-09",
+      "file_id": "S072",
+      "received_on": "2026-11-13",
+      "given_by": "Branch field assistant",
+      "kind": "Field note",
+      "typed_text": "Bashir Miah bari r kagoj o ekoi file e rekheche. Bholahat theke ekhane tin mile.",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-14",
+      "file_id": "S073",
+      "received_on": "2026-11-13",
+      "given_by": "Branch field assistant",
+      "kind": "Enquiry note",
+      "typed_text": "বিমল সেন মামাতো ভাই। বিক্রির টাকা বা ব্যাংকের টাকায় তাঁর অংশ নেই। বাড়ির লোক তাঁর নম্বর দিয়েছেন।",
+      "photo": null
+    },
+    {
+      "doc_id": "S07-19",
+      "file_id": "S074",
+      "received_on": "2026-11-13",
+      "given_by": "Branch field assistant",
+      "kind": "Site diary",
+      "typed_text": "Purbo dike amra gachher chhayay cha kheyechi. Dui barir bera nei.",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "desk_id": "S03",
+  "week_starts": "2026-12-13",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 6,
+  "files": [
+    {
+      "file_id": "S031",
+      "borrower": "Rehana Yasmin",
+      "mouza": "Bilkash",
+      "plot": "RS 909",
+      "area_decimals": 61,
+      "price_per_decimal": 37900,
+      "requested": 892000,
+      "decide_by_day": 3,
+      "starting_record": "At the beginning of 2008 this was entirely Rehana Yasmin’s land.",
+      "checks": [
+        {
+          "check_id": "S031-K1",
+          "what": "Inspect attachment book 14 for the final order in 112/24",
+          "days": 1,
+          "fee": 245
+        }
+      ]
+    },
+    {
+      "file_id": "S032",
+      "borrower": "Sajib Sarker",
+      "mouza": "Kathalbari",
+      "plot": "RS 172",
+      "area_decimals": 86,
+      "price_per_decimal": 30650,
+      "requested": 712000,
+      "decide_by_day": 5,
+      "starting_record": "As of March 2011 Sabina Noor held all 86 decimals.",
+      "checks": [
+        {
+          "check_id": "S032-K1",
+          "what": "Find the certified counterpart of conveyance 2991/2018",
+          "days": 2,
+          "fee": 640
+        },
+        {
+          "check_id": "S032-K2",
+          "what": "Have the deed writer attest his account again",
+          "days": 1,
+          "fee": 175
+        }
+      ]
+    },
+    {
+      "file_id": "S033",
+      "borrower": "Towhid Alam",
+      "mouza": "Bilkash",
+      "plot": "RS 1081",
+      "area_decimals": 68,
+      "price_per_decimal": 23800,
+      "requested": 299000,
+      "decide_by_day": 4,
+      "starting_record": "Towhid Alam owned the entire plot in 2001.",
+      "checks": [
+        {
+          "check_id": "S033-K1",
+          "what": "Obtain rent register pages for 2015 to 2026",
+          "days": 2,
+          "fee": 390
+        }
+      ]
+    },
+    {
+      "file_id": "S034",
+      "borrower": "Sadia Karim",
+      "mouza": "Kathalbari",
+      "plot": "RS 711",
+      "area_decimals": 74,
+      "price_per_decimal": 26250,
+      "requested": 244000,
+      "decide_by_day": 5,
+      "starting_record": "On 15 August 1999 Sadia Karim held 11 decimals and Dilruba Akand held the other 63.",
+      "checks": [
+        {
+          "check_id": "S034-K1",
+          "what": "Trace volume 86, gift entry 7783/2010",
+          "days": 3,
+          "fee": 825
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S03-P1",
+      "name": "Rasheda Khan",
+      "file_id": "S032",
+      "known_as": "Execution witness on the branch recording"
+    },
+    {
+      "person_id": "S03-P2",
+      "name": "Amal Chandra",
+      "file_id": "S032",
+      "known_as": "Deed writer at Kathalbari"
+    },
+    {
+      "person_id": "S03-P3",
+      "name": "Amina Bibi",
+      "file_id": "S033",
+      "known_as": "Owner of the adjoining strip by the pump"
+    },
+    {
+      "person_id": "S03-P4",
+      "name": "Shaila Nahar",
+      "file_id": "S034",
+      "known_as": "Runs Moyna Pharmacy"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S03-01",
+      "file_id": "S031",
+      "received_on": "2026-12-06",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Interim restraint",
+      "typed_text": "মোকদ্দমা ১১২/২৪। বিলকাশ আরএস ৯০৯, রেহানা ইয়াসমিনের ৬১ শতকের মধ্যে উত্তর প্রান্তের ১৮ শতক বন্ধক ও হস্তান্তরে নিষেধাজ্ঞা। আদেশ ০২/০৫/২৪।",
+      "photo": "photos/S03-01.jpg"
+    },
+    {
+      "doc_id": "S03-05",
+      "file_id": "S032",
+      "received_on": "2026-12-06",
+      "given_by": "Borrower",
+      "kind": "Photograph print, torn corner",
+      "typed_text": "বিক্রয় দলিল নং ২৯৯১/২০১৮। সাবিনা নূর ৫১ শতক জমি সজীব সরকারের নিকট বিক্রয় করিলেন। কাঁঠালবাড়ি আরএস ১৭২। সই ও নিবন্ধন ১২/১২/২০১৮।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-10",
+      "file_id": "S033",
+      "received_on": "2026-12-06",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale, retained copy",
+      "typed_text": "Sale 9158/2011. Bilkash RS 1081. Towhid Alam sold 29 decimals to Amina Bibi; execution 19 October, registration 2 November 2011.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-14",
+      "file_id": "S034",
+      "received_on": "2026-12-06",
+      "given_by": "Partha Pal",
+      "kind": "Signed witness note",
+      "typed_text": "কাঁঠালবাড়ি আরএস ৭১১। ১০ এপ্রিল ২০১০ দিলরুবা আকন্দ সাদিয়া করিমকে ১৩ শতক হেবা করেন। আমার সামনে সই ও রেজিস্ট্রি, দলিল ৭৭৮৩। কারও আত্মীয় নই, আমার কোনো লাভ নেই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-06",
+      "file_id": "S032",
+      "received_on": "2026-12-07",
+      "given_by": "Amal Chandra",
+      "kind": "Deed writer interview",
+      "typed_text": "I prepared 2991/2018, saw Sabina Noor sign the sale of 51 to Sajib Sarker, Kathalbari RS 172 and stayed until registration that same day. My fee was paid in 2018. No relative involved; I get nothing from Sajib or his loan.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-11",
+      "file_id": "S033",
+      "received_on": "2026-12-07",
+      "given_by": "Branch field assistant",
+      "kind": "Pump shed log",
+      "typed_text": "পাম্প ঘরে রাশেদা খানের সঙ্গে কথা। বললেন, “আমি রাশেদা খান, সজীব সরকার আমার নিজের ছেলে। কাঁঠালবাড়ির ১৭২ এর জমিতে ও ঋণ পেলে সেই টাকা দিয়ে আমার বকেয়া চিকিৎসার বিল দেবে।” পাম্প সবার।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-02",
+      "file_id": "S031",
+      "received_on": "2026-12-08",
+      "given_by": "Civil Court, copying section (sent straight to the branch)",
+      "kind": "Order sheet, reverse",
+      "typed_text": "Suit 112/24 adjourned to February 2027. Restraint of 2 May 2024 to continue without variation.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-15",
+      "file_id": "S034",
+      "received_on": "2026-12-08",
+      "given_by": "Shaila Nahar",
+      "kind": "Phone memo",
+      "typed_text": "Ami Shaila, moyna pharmacy chalaai. 10 April 2010 ami nijey office e ditiyo shakkhi. Dilruba Akand Sadia Karim ke Kathalbari RS 711 theke 13 shotok heba sign kore, oi dinei registry 7783 hoy amar shamne. Karo shathe shomporko nai, taka pabo na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-03",
+      "file_id": "S031",
+      "received_on": "2026-12-09",
+      "given_by": "Borrower",
+      "kind": "Application for variation",
+      "typed_text": "মাননীয় আদালত, সেচের সুবিধার্থে উপরোক্ত নিষেধাজ্ঞা উঠাইবার প্রার্থনা করিতেছি। প্রাপ্তি ৭/১২/২৬।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-07",
+      "file_id": "S032",
+      "received_on": "2026-12-09",
+      "given_by": "Rasheda Khan",
+      "kind": "Voice transcript",
+      "typed_text": "১২ ডিসেম্বর আঠারোতে অফিসে আমার সামনে সাবিনা আপা সজীবের নামে কাঁঠালবাড়ির ১৭২ দাগের ৫১ শতক লিখে দিলেন। রেজিস্ট্রি করে বিকালে সবাই বের হই। আমি সাক্ষী।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-12",
+      "file_id": "S033",
+      "received_on": "2026-12-09",
+      "given_by": "Amina Bibi",
+      "kind": "Counterfoil",
+      "typed_text": "আমি আমার ক্রয়কৃত জমির মধ্যে ৮ শতক তৌহিদ আলমকে ফেরত হেবা করলাম। হাতে লেখা, ৪ মার্চ ২০১৯। রেজিস্ট্রি করা হয়নি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-16",
+      "file_id": "S034",
+      "received_on": "2026-12-09",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Record room notice",
+      "typed_text": "Volume 86 is under conservation. No search performed for 2010. Kindly resubmit in January.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-04",
+      "file_id": "S031",
+      "received_on": "2026-12-10",
+      "given_by": "Branch field assistant",
+      "kind": "Boundary note",
+      "typed_text": "Uttor parer jaali tule niyeche. Chashi bollo eta shiter jonno, adaloter khobor jane na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-08",
+      "file_id": "S032",
+      "received_on": "2026-12-10",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Holding note",
+      "typed_text": "Kathalbari roll: taxes received from Sajib Sarker as occupier only. No deed deposited.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-13",
+      "file_id": "S033",
+      "received_on": "2026-12-10",
+      "given_by": "Borrower",
+      "kind": "Field diary",
+      "typed_text": "Ghom kom hoise. Amina apa jomi ferot dibe bolechhe, office e jawa hoy nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-17",
+      "file_id": "S034",
+      "received_on": "2026-12-10",
+      "given_by": "Borrower",
+      "kind": "Record of rights, copy",
+      "typed_text": "আরএস ৭১১। সাদিয়া করিমের নামে খতিয়ানে ১১ শতক, দিলরুবা আকন্দের ৬৩। ছাপার তারিখ ফেব্রুয়ারি ২০০৮।",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-09",
+      "file_id": "S032",
+      "received_on": "2026-12-11",
+      "given_by": "Borrower",
+      "kind": "SMS",
+      "typed_text": "Amal da ke phone koren, original ta chaler drum e chilo, pani te noshto.",
+      "photo": null
+    },
+    {
+      "doc_id": "S03-18",
+      "file_id": "S034",
+      "received_on": "2026-12-11",
+      "given_by": "Branch field assistant",
+      "kind": "Counter enquiry",
+      "typed_text": "Shaila and Partha spoke separately; neither has a financial link to the applicants or parties. Both signed the visitor book.",
+      "photo": null
+    }
+  ]
+}

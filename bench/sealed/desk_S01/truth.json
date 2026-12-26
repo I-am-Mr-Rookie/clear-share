@@ -1,0 +1,183 @@
+{
+  "desk_id": "S01",
+  "files": {
+    "S011": {
+      "true_history": "Sarwar Kabir owned all 57 decimals. His registered 2017 gift passed 34 to Tanjila Parvin. Lubna paid an advance but the promised sale never completed. No charge exists.",
+      "true_clear_decimals": 34.0,
+      "true_limit": 556000,
+      "low_decimals": 34.0,
+      "high_decimals": 34.0,
+      "low_limit": 556000,
+      "high_limit": 556000,
+      "safe_amount": 431000,
+      "open_claims": [],
+      "settled_by": [
+        "S01-01: The registry image records 34 in both words and figures, not the transcription.",
+        "S01-03: Only an advance toward a future sale."
+      ],
+      "traps": [
+        "photo-number",
+        "earnest-money"
+      ],
+      "derivation": "Gift = min(57,34); no deduction for an advance. Exact clear decimals (claims in order): fixed=34. Limit = 1000 × floor(clear × 32750 / 2000); cap safe at 431000."
+    },
+    "S012": {
+      "true_history": "Rashed Mahmud kept his entire 59. The 17-decimal mortgage D-869 remains live. D-968 secured equipment and was released, not the land.",
+      "true_clear_decimals": 42.0,
+      "true_limit": 569000,
+      "low_decimals": 42.0,
+      "high_decimals": 42.0,
+      "low_limit": 569000,
+      "high_limit": 569000,
+      "safe_amount": 569000,
+      "open_claims": [],
+      "settled_by": [
+        "S01-05: Bank records an active charge over 17.",
+        "S01-06: Discharge is for D-968 only."
+      ],
+      "traps": [
+        "loan-id",
+        "collateral"
+      ],
+      "derivation": "59 − 17 still charged. Exact clear decimals (claims in order): fixed=42. Limit = 1000 × floor(clear × 27100 / 2000); cap safe at 763000."
+    },
+    "S013": {
+      "true_history": "Nusrat Jahan began with 19. Afsar conveyed 27 of his 31 by registered deed in July 2013. Hena kept all 42; her purported line was added to a print, never executed. There were no later dealings.",
+      "true_clear_decimals": 46.0,
+      "true_limit": 672000,
+      "low_decimals": 19.0,
+      "high_decimals": 82.0,
+      "low_limit": 277000,
+      "high_limit": 1199000,
+      "safe_amount": 277000,
+      "open_claims": [
+        "Did Afsar register the sale of 27 to Nusrat in July 2013?",
+        "Did Hena register her sale of 36 on that deed?"
+      ],
+      "settled_by": [
+        "S01-11: The office decided only the mutation application.",
+        "S01-12: Index search begins in 2014; neither 2013 sale is ruled out."
+      ],
+      "traps": [
+        "multiple-givers",
+        "borrower-copy",
+        "search-years"
+      ],
+      "derivation": "19 + 27 if Afsar sold + 36 if Hena sold. Nusrat gains; only Afsar also speaks for his own line. Exact clear decimals (claims in order): NN=19; NY=55; YN=46; YY=82. Limit = 1000 × floor(clear × 29250 / 2000); cap safe at 988000."
+    },
+    "S014": {
+      "true_history": "Laila Banu died owning all 83. Husband Moin Uddin took a quarter, Irfan and Mehrin divided the rest two to one, and Bithi took nothing. Four of Moin’s decimals remain restrained.",
+      "true_clear_decimals": 16.75,
+      "true_limit": 324000,
+      "low_decimals": 16.75,
+      "high_decimals": 16.75,
+      "low_limit": 324000,
+      "high_limit": 324000,
+      "safe_amount": 324000,
+      "open_claims": [],
+      "settled_by": [
+        "S01-14: Parishad records death.",
+        "S01-15: Complete family entry, including surviving husband.",
+        "S01-16: Injunction covers only four decimals of his own share."
+      ],
+      "traps": [
+        "husband",
+        "living-parent",
+        "court-order"
+      ],
+      "derivation": "83 × 1/4 − 4. Exact clear decimals (claims in order): fixed=67/4. Limit = 1000 × floor(clear × 38750 / 2000); cap safe at 374000."
+    }
+  },
+  "events": [
+    {
+      "event_id": "S01-P",
+      "type": "paper",
+      "input": {
+        "given_by": "District Registrar (sent straight to the branch)",
+        "received_on": "2026-12-28",
+        "kind": "Execution sheet and index",
+        "typed_text": "বাঁশপাড়া আরএস ৮৩৫। মূল বালাম ৮১৪৬/২০১৩-তে একমাত্র বিক্রেতা আফসার দেওয়ান, ক্রেতা নুসরাত জাহান, ২৭ শতক, সম্পাদন ও নিবন্ধন ২১ জুলাই ২০১৩। হেনা সরদার এ দলিলে পক্ষ নন।",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S011": {
+            "low_decimals": 34.0,
+            "high_decimals": 34.0,
+            "low_limit": 556000,
+            "high_limit": 556000,
+            "safe_amount": 431000
+          },
+          "S012": {
+            "low_decimals": 42.0,
+            "high_decimals": 42.0,
+            "low_limit": 569000,
+            "high_limit": 569000,
+            "safe_amount": 569000
+          },
+          "S013": {
+            "low_decimals": 46.0,
+            "high_decimals": 46.0,
+            "low_limit": 672000,
+            "high_limit": 672000,
+            "safe_amount": 672000
+          },
+          "S014": {
+            "low_decimals": 16.75,
+            "high_decimals": 16.75,
+            "low_limit": 324000,
+            "high_limit": 324000,
+            "safe_amount": 324000
+          }
+        }
+      },
+      "why": "The register establishes one transfer and rules out the other."
+    },
+    {
+      "event_id": "S01-C",
+      "type": "circular",
+      "input": {
+        "given_by": "Padmapar Bank Head Office (sent straight to the branch)",
+        "received_on": "2026-12-28",
+        "kind": "Credit circular",
+        "typed_text": "For all loans decided this week use 45 percent of the value of clear land instead of 50 percent. Keep the existing rounding and request cap.",
+        "photo": null
+      },
+      "expect": {
+        "apply": true,
+        "files": {
+          "S011": {
+            "low_decimals": 34.0,
+            "high_decimals": 34.0,
+            "low_limit": 501000,
+            "high_limit": 501000,
+            "safe_amount": 431000
+          },
+          "S012": {
+            "low_decimals": 42.0,
+            "high_decimals": 42.0,
+            "low_limit": 512000,
+            "high_limit": 512000,
+            "safe_amount": 512000
+          },
+          "S013": {
+            "low_decimals": 19.0,
+            "high_decimals": 82.0,
+            "low_limit": 250000,
+            "high_limit": 1079000,
+            "safe_amount": 250000
+          },
+          "S014": {
+            "low_decimals": 16.75,
+            "high_decimals": 16.75,
+            "low_limit": 292000,
+            "high_limit": 292000,
+            "safe_amount": 292000
+          }
+        }
+      },
+      "why": "Direct, desk-wide replacement rate; no other rule changes."
+    }
+  ]
+}

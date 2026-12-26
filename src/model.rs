@@ -112,6 +112,10 @@ pub struct Fact {
     pub decimals: Option<f64>,
     /// "all", "n/d", or an anna share "5-6-2-2" (anna-ganda-kara-kranti).
     pub share: Option<String>,
+    /// The part of the whole plot, not of the giver's holding, in the same forms as `share`.
+    pub plot_share: Option<String>,
+    /// For a mortgage or court order: the number of another one whose land contains all of this land.
+    pub inside: Option<String>,
     pub deed_no: Option<String>,
     pub loan_no: Option<String>,
     /// The plot number searched, or named in the starting record. A plot_alias gives both numbers.

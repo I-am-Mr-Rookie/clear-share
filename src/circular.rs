@@ -748,6 +748,8 @@ mod tests {
             registered: None,
             decimals: None,
             share: None,
+            plot_share: None,
+            inside: None,
             deed_no: None,
             loan_no: None,
             plot: None,

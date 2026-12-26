@@ -835,6 +835,8 @@ mod tests {
             registered: None,
             decimals: Some(100.0),
             share: None,
+            plot_share: None,
+            inside: None,
             deed_no: None,
             loan_no: None,
             plot: None,

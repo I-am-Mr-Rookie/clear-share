@@ -1,0 +1,290 @@
+{
+  "desk_id": "S05",
+  "week_starts": "2026-11-29",
+  "assistant_days": 5,
+  "calls_allowed": 3,
+  "questions_per_call": 4,
+  "files": [
+    {
+      "file_id": "S051",
+      "borrower": "Jewel Dutta",
+      "mouza": "Harirampur",
+      "plot": "RS 580",
+      "area_decimals": 35,
+      "price_per_decimal": 38600,
+      "requested": 601000,
+      "decide_by_day": 5,
+      "starting_record": "On 20 March 2006 Jewel Dutta held the whole 35 decimals.",
+      "checks": [
+        {
+          "check_id": "S051-K1",
+          "what": "Check all charge entries for Jewel in Nodi Bank, 2020–26",
+          "days": 2,
+          "fee": 510
+        }
+      ]
+    },
+    {
+      "file_id": "S052",
+      "borrower": "Samina Habib",
+      "mouza": "Harirampur",
+      "plot": "RS 586",
+      "area_decimals": 58,
+      "price_per_decimal": 30350,
+      "requested": 826000,
+      "decide_by_day": 3,
+      "starting_record": "Samina Habib alone held this plot on 1 July 2015.",
+      "checks": [
+        {
+          "check_id": "S052-K1",
+          "what": "Have Nodi Bank trace account 841-D and its security schedule",
+          "days": 2,
+          "fee": 380
+        }
+      ]
+    },
+    {
+      "file_id": "S053",
+      "borrower": "Keya Banu",
+      "mouza": "Dhopapara",
+      "plot": "RS 1187",
+      "area_decimals": 104,
+      "price_per_decimal": 25750,
+      "requested": 273000,
+      "decide_by_day": 4,
+      "starting_record": "The full plot belonged to Motahar Bepari on 1 December 1985.",
+      "checks": [
+        {
+          "check_id": "S053-K1",
+          "what": "Have the council copy family roll 32 again",
+          "days": 1,
+          "fee": 155
+        }
+      ]
+    },
+    {
+      "file_id": "S054",
+      "borrower": "Rokib Amin",
+      "mouza": "Pakuria",
+      "plot": "RS 483",
+      "area_decimals": 67,
+      "price_per_decimal": 37200,
+      "requested": 687000,
+      "decide_by_day": 4,
+      "starting_record": "As of 1 January 1993 Salma Mostarin owned this whole field.",
+      "checks": [
+        {
+          "check_id": "S054-K1",
+          "what": "Inspect survey conversion register for Pakuria, old plot 965",
+          "days": 1,
+          "fee": 195
+        },
+        {
+          "check_id": "S054-K2",
+          "what": "Search Book 1, 2012–2025, under Rokib Amin",
+          "days": 2,
+          "fee": 485
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "person_id": "S05-P1",
+      "name": "Dola Ghosh",
+      "file_id": "S051",
+      "known_as": "Retired clerk; signed her note in person"
+    },
+    {
+      "person_id": "S05-P2",
+      "name": "Shahriar Habib",
+      "file_id": "S052",
+      "known_as": "Husband who says he collected an original"
+    },
+    {
+      "person_id": "S05-P3",
+      "name": "Rahat Bepari",
+      "file_id": "S053",
+      "known_as": "Phone printed on the sale receipt"
+    },
+    {
+      "person_id": "S05-P4",
+      "name": "Fahima Banu",
+      "file_id": "S054",
+      "known_as": "Signed the correction in the visitor book"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "S05-01",
+      "file_id": "S051",
+      "received_on": "2026-11-22",
+      "given_by": "Dola Ghosh",
+      "kind": "Recorded statement",
+      "typed_text": "আমি দোলা ঘোষ। নদী ব্যাংকের তৎকালীন কেরানি। হরিরামপুরের আরএস ৫৮০ এর দক্ষিণের ১৪ শতক জুয়েল দত্ত ২০২০ সালে ব্যাংকে বন্ধক দিয়েছেন, আমার সামনে সই। হিসাব ৮৪১-বি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-05",
+      "file_id": "S052",
+      "received_on": "2026-11-22",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered mortgage",
+      "typed_text": "বন্ধক দলিল ৩৭৭৮/২০২০। সামিনা হাবিব, নদী ব্যাংক হিসাব ৮৪১-ডি। হরিরামপুর আরএস ৫৮৬ এর ৩২ শতক। সম্পাদন ০৪ নভেম্বর, নিবন্ধন ০৮ নভেম্বর ২০২০।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-10",
+      "file_id": "S053",
+      "received_on": "2026-11-22",
+      "given_by": "Union Parishad office (sent straight to the branch)",
+      "kind": "Family register and deaths",
+      "typed_text": "মোতাহার ব্যাপারী, মৃত্যু ২২/১১/২০০৪। স্ত্রী কেয়া বানু জীবিত। সন্তান মোট তিনজন: পুত্র আদনান ব্যাপারী, পুত্র রাহাত ব্যাপারী, কন্যা নওশীন ব্যাপারী। সন্তানরা সবাই জীবিত।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-15",
+      "file_id": "S054",
+      "received_on": "2026-11-22",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Gazette schedule",
+      "typed_text": "মৌজা পাকুড়িয়া। এসএ ৯৬৫ পূর্ণ দাগের বর্তমান নম্বর আরএস ৪৮৩। নতুন নম্বর কার্যকর ২০১২।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-02",
+      "file_id": "S051",
+      "received_on": "2026-11-23",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Negative search certificate",
+      "typed_text": "Harirampur RS 508, mortgagor Jewel Dutta; January 2019 to 31 October 2026. No mortgage. Please verify the number on your requisition.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-11",
+      "file_id": "S053",
+      "received_on": "2026-11-23",
+      "given_by": "Adnan Bepari",
+      "kind": "Stamp paper",
+      "typed_text": "আমি আদনান ব্যাপারী মাকে আমার সবটুকু দান করলাম। ৫ জুন ২০১০, নোটারি করা। নিবন্ধিত নয়।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-16",
+      "file_id": "S054",
+      "received_on": "2026-11-23",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale",
+      "typed_text": "বিক্রেতা সালমা মোস্তারীন। ক্রেতা রকিব আমিন। পাকুড়িয়া, এসএ দাগ ৯৬৫। ৪৬ শতক। দলিল ৫৯৬১/২০০২, সম্পাদন ১১ কার্তিক ১৪০৯, নিবন্ধন ১৮ কার্তিক ১৪০৯।",
+      "photo": "photos/S05-16.jpg"
+    },
+    {
+      "doc_id": "S05-06",
+      "file_id": "S052",
+      "received_on": "2026-11-24",
+      "given_by": "Shahriar Habib",
+      "kind": "Text",
+      "typed_text": "Ami Saminar shami. Nijer hate Nodi Bank er release ta nilam 2024 er 8 March. Puro 32 shotok ora chhere diyeche. Number 841-D.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-12",
+      "file_id": "S053",
+      "received_on": "2026-11-24",
+      "given_by": "Sub-Registry Office (sent straight to the branch)",
+      "kind": "Registered sale",
+      "typed_text": "Dhopapara RS 1187, instrument 7425/2018. Rahat Bepari conveyed six decimals from his own share to Keya Banu. Signed and entered 3 June 2018.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-17",
+      "file_id": "S054",
+      "received_on": "2026-11-24",
+      "given_by": "Fahima Banu",
+      "kind": "Visitor register margin",
+      "typed_text": "I signed as witness when Rokib Amin gave 11 decimals in Pakuria RS 483 to Jamir Alam by registered gift, August 2022. I recall it clearly.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-03",
+      "file_id": "S051",
+      "received_on": "2026-11-25",
+      "given_by": "Branch field assistant",
+      "kind": "Home visit",
+      "typed_text": "Jewel er dokan e ledger ta dekhte chailam. Bollen hisab Nodi te, ekhane na.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-07",
+      "file_id": "S052",
+      "received_on": "2026-11-25",
+      "given_by": "Shahriar Habib",
+      "kind": "Counter note",
+      "typed_text": "আমি শাহরিয়ার হাবিব। ফোনে যা বলেছিলাম তাই লিখে দিলাম, ৮৪১-ডি তে আর জমি আটক নাই।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-18",
+      "file_id": "S054",
+      "received_on": "2026-11-25",
+      "given_by": "Fahima Banu",
+      "kind": "Signed correction",
+      "typed_text": "আমার আগের কথাটা পুরো তুলে নিলাম। রকিব আমিনের কোনো দানের সাক্ষী আমি নই। খাতায় অন্য গ্রামের লোকের নাম দেখে ভুল করেছি।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-04",
+      "file_id": "S051",
+      "received_on": "2026-11-26",
+      "given_by": "Upazila Land Office (sent straight to the branch)",
+      "kind": "Holding register",
+      "typed_text": "জুয়েল দত্ত, হরিরামপুর। বহিতে দাগ ৫৮০, ৩৫ শতক।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-08",
+      "file_id": "S052",
+      "received_on": "2026-11-26",
+      "given_by": "Nodi Bank (sent straight to the branch)",
+      "kind": "Balance advice",
+      "typed_text": "At 30 September 2023, Samina Habib’s account 841-D was outstanding and the 32-decimal mortgage had not been released as of that date.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-13",
+      "file_id": "S053",
+      "received_on": "2026-11-26",
+      "given_by": "Rahat Bepari",
+      "kind": "Message",
+      "typed_text": "Ma ke chhoy shotok diyechi. Adnan er kagoj court er pasher notarir, registry kori nai.",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-09",
+      "file_id": "S052",
+      "received_on": "2026-11-27",
+      "given_by": "Borrower",
+      "kind": "Produce permit",
+      "typed_text": "আমন ধান পরিবহন, গাড়ি নং ১৩২, হরিরামপুর।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-14",
+      "file_id": "S053",
+      "received_on": "2026-11-27",
+      "given_by": "Branch field assistant",
+      "kind": "Inspection",
+      "typed_text": "পুকুরভাড়া কেয়া বানু তোলেন। ছেলেরা ঢাকায়।",
+      "photo": null
+    },
+    {
+      "doc_id": "S05-19",
+      "file_id": "S054",
+      "received_on": "2026-11-27",
+      "given_by": "Branch field assistant",
+      "kind": "Telephone log",
+      "typed_text": "Fahima Banu ager kotha ar rakhbe na bollo. Aajker chithi she nije diye geche.",
+      "photo": null
+    }
+  ]
+}
