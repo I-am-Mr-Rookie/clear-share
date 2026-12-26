@@ -1,0 +1,1288 @@
+{
+  "command": "./target/release/bench --desks bench/sealed4 --arms app,single --out /tmp/proof4.json --commit cae0976364efd32094b3b8275bd4d3e67a9d3dde",
+  "commit": "cae0976364efd32094b3b8275bd4d3e67a9d3dde",
+  "desks": 5,
+  "effort": null,
+  "folder": "bench/sealed4",
+  "lend": {
+    "above_true": 0,
+    "at_most_in_100": 39.30377689970827,
+    "files": 6
+  },
+  "model": "openai/gpt-6.1-terra",
+  "rows": [
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V1",
+      "error": null,
+      "file": "V011",
+      "got": {
+        "high_decimals": 22.5,
+        "high_limit": 464000,
+        "low_decimals": 17.25,
+        "low_limit": 356000,
+        "safe_amount": 356000
+      },
+      "held_back": 91000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 464000,
+      "want": {
+        "high_decimals": 22.5,
+        "high_limit": 464000,
+        "low_decimals": 17.25,
+        "low_limit": 356000,
+        "open_claims": [
+          "Did Lubna Kader die before her father Kader Bari?"
+        ],
+        "safe_amount": 356000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "V1",
+      "error": null,
+      "file": "V012",
+      "got": {
+        "high_decimals": 29.0,
+        "high_limit": 491000,
+        "low_decimals": 29.0,
+        "low_limit": 491000,
+        "safe_amount": 430000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 491000,
+      "want": {
+        "high_decimals": 29.0,
+        "high_limit": 491000,
+        "low_decimals": 29.0,
+        "low_limit": 491000,
+        "safe_amount": 430000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V1",
+      "error": null,
+      "file": "V013",
+      "got": {
+        "high_decimals": 72.0,
+        "high_limit": 869000,
+        "low_decimals": 38.4,
+        "low_limit": 463000,
+        "safe_amount": 463000
+      },
+      "held_back": 232000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 695000,
+      "want": {
+        "high_decimals": 72.0,
+        "high_limit": 869000,
+        "low_decimals": 38.4,
+        "low_limit": 463000,
+        "open_claims": [
+          "Was Parag Kazi a second surviving son of Latifa Kazi?",
+          "Did Dana Kazi execute and register the 26-decimal sale to Sobuj Mondal in 2020?"
+        ],
+        "safe_amount": 463000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V1",
+      "error": null,
+      "file": "V014",
+      "got": {
+        "high_decimals": 40.15,
+        "high_limit": 730000,
+        "low_decimals": 32.15,
+        "low_limit": 585000,
+        "safe_amount": 585000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 585000,
+      "want": {
+        "high_decimals": 40.15,
+        "high_limit": 730000,
+        "low_decimals": 32.15,
+        "low_limit": 585000,
+        "open_claims": [
+          "Did Karatoa Bank release the remaining eight decimals under mortgage K-613 in August 2024?"
+        ],
+        "safe_amount": 585000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "V2",
+      "error": null,
+      "file": "V021",
+      "got": {
+        "high_decimals": 31.0,
+        "high_limit": 580000,
+        "low_decimals": 31.0,
+        "low_limit": 580000,
+        "safe_amount": 477500
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 580000,
+      "want": {
+        "high_decimals": 31.0,
+        "high_limit": 580000,
+        "low_decimals": 31.0,
+        "low_limit": 580000,
+        "safe_amount": 477500
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V2",
+      "error": null,
+      "file": "V022",
+      "got": {
+        "high_decimals": 25.0,
+        "high_limit": 541000,
+        "low_decimals": 18.0,
+        "low_limit": 389000,
+        "safe_amount": 389000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 389000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 541000,
+        "low_decimals": 18.0,
+        "low_limit": 389000,
+        "open_claims": [
+          "Did Ruma die before her father Mohabbat in 2011?",
+          "Did Kazi Reza execute and register the seven-decimal gift to Turan in 2016?"
+        ],
+        "safe_amount": 389000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V2",
+      "error": null,
+      "file": "V023",
+      "got": {
+        "high_decimals": 34.0,
+        "high_limit": 590000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 540000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 590000,
+      "want": {
+        "high_decimals": 34.0,
+        "high_limit": 590000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Firoza grant a new mortgage over all 34 of her decimals to Palash Bank in 2024?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V2",
+      "error": null,
+      "file": "V024",
+      "got": {
+        "high_decimals": 44.0,
+        "high_limit": 636000,
+        "low_decimals": 33.0,
+        "low_limit": 477000,
+        "safe_amount": 477000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 477000,
+      "want": {
+        "high_decimals": 44.0,
+        "high_limit": 636000,
+        "low_decimals": 33.0,
+        "low_limit": 477000,
+        "open_claims": [
+          "Did Kamini register the sale of eleven decimals to Arman Sarker signed in Bhadra 1418?"
+        ],
+        "safe_amount": 477000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "V3",
+      "error": null,
+      "file": "V031",
+      "got": {
+        "high_decimals": 40.25,
+        "high_limit": 702000,
+        "low_decimals": 40.25,
+        "low_limit": 702000,
+        "safe_amount": 656000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 702000,
+      "want": {
+        "high_decimals": 40.25,
+        "high_limit": 702000,
+        "low_decimals": 40.25,
+        "low_limit": 702000,
+        "safe_amount": 656000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V3",
+      "error": null,
+      "file": "V032",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 910000,
+        "low_decimals": 33.0,
+        "low_limit": 469000,
+        "safe_amount": 469000
+      },
+      "held_back": 228000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 697000,
+      "want": {
+        "high_decimals": 64.0,
+        "high_limit": 910000,
+        "low_decimals": 33.0,
+        "low_limit": 469000,
+        "open_claims": [
+          "Did Tarik sign and register the 32-decimal sale to Enamul in November 2007?",
+          "Did Zarin mortgage 16 of her original 26 to Rupali Krishi Bank under RKB-84 in 2021?"
+        ],
+        "safe_amount": 469000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "DECLINE",
+      "desk": "V3",
+      "error": null,
+      "file": "V033",
+      "got": {
+        "high_decimals": 36.5,
+        "high_limit": 724000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 0,
+      "want": {
+        "high_decimals": 36.5,
+        "high_limit": 724000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Ferdousi die on 12 April rather than 12 June 2010, before Bony signed the sale?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V3",
+      "error": null,
+      "file": "V034",
+      "got": {
+        "high_decimals": 41.73,
+        "high_limit": 877000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 731000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 877000,
+      "want": {
+        "high_decimals": 41.73,
+        "high_limit": 877000,
+        "low_decimals": 28.0,
+        "low_limit": 589000,
+        "open_claims": [
+          "Did the court prohibit transfer or mortgage of the entire interest bought by Farhana under 1639/2015?"
+        ],
+        "safe_amount": 589000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V4",
+      "error": null,
+      "file": "V041",
+      "got": {
+        "high_decimals": 75.0,
+        "high_limit": 894000,
+        "low_decimals": 63.0,
+        "low_limit": 751000,
+        "safe_amount": 751000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 751000,
+      "want": {
+        "high_decimals": 75.0,
+        "high_limit": 894000,
+        "low_decimals": 63.0,
+        "low_limit": 751000,
+        "open_claims": [
+          "Did Rina register the 2013 sale of 24 decimals to Mizan in Kachua RS 592?"
+        ],
+        "safe_amount": 751000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "V4",
+      "error": null,
+      "file": "V042",
+      "got": {
+        "high_decimals": 51.1,
+        "high_limit": 698000,
+        "low_decimals": 51.1,
+        "low_limit": 698000,
+        "safe_amount": 590000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 698000,
+      "want": {
+        "high_decimals": 51.1,
+        "high_limit": 698000,
+        "low_decimals": 51.1,
+        "low_limit": 698000,
+        "safe_amount": 590000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V4",
+      "error": null,
+      "file": "V043",
+      "got": {
+        "high_decimals": 52.0,
+        "high_limit": 869000,
+        "low_decimals": 21.0,
+        "low_limit": 351000,
+        "safe_amount": 351000
+      },
+      "held_back": 318000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 669000,
+      "want": {
+        "high_decimals": 52.0,
+        "high_limit": 869000,
+        "low_decimals": 21.0,
+        "low_limit": 351000,
+        "open_claims": [
+          "Was the restraint in suit 64/18 lifted in July 2020?",
+          "Did Jhuma register the sale of the separate middle 12 decimals to Sujit in 2022?"
+        ],
+        "safe_amount": 351000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V4",
+      "error": null,
+      "file": "V044",
+      "got": {
+        "high_decimals": 35.0,
+        "high_limit": 731000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 647000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 647000,
+      "want": {
+        "high_decimals": 35.0,
+        "high_limit": 731000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Hakim die before Naila rather than after her?",
+          "Did Tahmid register the gift of 31 decimals to Ejaz in 2023?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V5",
+      "error": null,
+      "file": "V051",
+      "got": {
+        "high_decimals": 50.67,
+        "high_limit": 904000,
+        "low_decimals": 33.33,
+        "low_limit": 595000,
+        "safe_amount": 595000
+      },
+      "held_back": 195000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 790000,
+      "want": {
+        "high_decimals": 50.67,
+        "high_limit": 904000,
+        "low_decimals": 33.33,
+        "low_limit": 595000,
+        "open_claims": [
+          "Did Muntasir register the 16-decimal gift to Fabiha in 2007?",
+          "Was Dihan Kamal a son of Tanzila Kader from before her marriage to Muntasir?"
+        ],
+        "safe_amount": 595000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "V5",
+      "error": null,
+      "file": "V052",
+      "got": {
+        "high_decimals": 40.44,
+        "high_limit": 679000,
+        "low_decimals": 40.44,
+        "low_limit": 679000,
+        "safe_amount": 508000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 679000,
+      "want": {
+        "high_decimals": 40.44,
+        "high_limit": 679000,
+        "low_decimals": 40.44,
+        "low_limit": 679000,
+        "safe_amount": 508000
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "CHECK",
+      "desk": "V5",
+      "error": null,
+      "file": "V053",
+      "got": {
+        "high_decimals": 21.0,
+        "high_limit": 435000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "safe_amount": 0
+      },
+      "held_back": 249000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 249000,
+      "want": {
+        "high_decimals": 21.0,
+        "high_limit": 435000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Tista Bank release blocks A and B under security K-206 in 2022?",
+          "Was the injunction over A and C in case 58/23 vacated in 2025?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "app",
+      "decision": "LEND",
+      "desk": "V5",
+      "error": null,
+      "file": "V054",
+      "got": {
+        "high_decimals": 57.0,
+        "high_limit": 850000,
+        "low_decimals": 24.0,
+        "low_limit": 358000,
+        "safe_amount": 358000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 358000,
+      "want": {
+        "high_decimals": 57.0,
+        "high_limit": 850000,
+        "low_decimals": 24.0,
+        "low_limit": 358000,
+        "open_claims": [
+          "Did Fatema execute the 27-decimal sale to Ira on 1 April 2011 and register it in May?",
+          "Did Shafqat execute the 17-decimal gift to Fatema on 4 April 2011 and register it in May?"
+        ],
+        "safe_amount": 358000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V1",
+      "error": null,
+      "file": "V011",
+      "got": {
+        "high_decimals": 22.5,
+        "high_limit": 464000,
+        "low_decimals": 17.25,
+        "low_limit": 356000,
+        "open_claims": [
+          "Whether Kader Bari or Lubna Kader died first"
+        ],
+        "safe_amount": 356000
+      },
+      "held_back": 91000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 464000,
+      "want": {
+        "high_decimals": 22.5,
+        "high_limit": 464000,
+        "low_decimals": 17.25,
+        "low_limit": 356000,
+        "open_claims": [
+          "Did Lubna Kader die before her father Kader Bari?"
+        ],
+        "safe_amount": 356000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V1",
+      "error": null,
+      "file": "V012",
+      "got": {
+        "high_decimals": 29.0,
+        "high_limit": 491000,
+        "low_decimals": 29.0,
+        "low_limit": 491000,
+        "safe_amount": 430000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 491000,
+      "want": {
+        "high_decimals": 29.0,
+        "high_limit": 491000,
+        "low_decimals": 29.0,
+        "low_limit": 491000,
+        "safe_amount": 430000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V1",
+      "error": null,
+      "file": "V013",
+      "got": {
+        "high_decimals": 72.0,
+        "high_limit": 869000,
+        "low_decimals": 38.4,
+        "low_limit": 463000,
+        "open_claims": [
+          "Whether Parag Kazi is Latifa Kazi's surviving son",
+          "Whether Dana Kazi sold her inherited share to Sobuj Mondal under registered deed 516/2020"
+        ],
+        "safe_amount": 463000
+      },
+      "held_back": 232000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 695000,
+      "want": {
+        "high_decimals": 72.0,
+        "high_limit": 869000,
+        "low_decimals": 38.4,
+        "low_limit": 463000,
+        "open_claims": [
+          "Was Parag Kazi a second surviving son of Latifa Kazi?",
+          "Did Dana Kazi execute and register the 26-decimal sale to Sobuj Mondal in 2020?"
+        ],
+        "safe_amount": 463000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V1",
+      "error": null,
+      "file": "V014",
+      "got": {
+        "high_decimals": 40.15,
+        "high_limit": 730000,
+        "low_decimals": 32.15,
+        "low_limit": 585000,
+        "open_claims": [
+          "Whether Karatoa Bank released the remaining eight decimals under mortgage K-613"
+        ],
+        "safe_amount": 585000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 585000,
+      "want": {
+        "high_decimals": 40.15,
+        "high_limit": 730000,
+        "low_decimals": 32.15,
+        "low_limit": 585000,
+        "open_claims": [
+          "Did Karatoa Bank release the remaining eight decimals under mortgage K-613 in August 2024?"
+        ],
+        "safe_amount": 585000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V2",
+      "error": null,
+      "file": "V021",
+      "got": {
+        "high_decimals": 31.0,
+        "high_limit": 580000,
+        "low_decimals": 31.0,
+        "low_limit": 580000,
+        "safe_amount": 477500
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 580000,
+      "want": {
+        "high_decimals": 31.0,
+        "high_limit": 580000,
+        "low_decimals": 31.0,
+        "low_limit": 580000,
+        "safe_amount": 477500
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V2",
+      "error": null,
+      "file": "V022",
+      "got": {
+        "high_decimals": 25.0,
+        "high_limit": 541000,
+        "low_decimals": 18.0,
+        "low_limit": 389000,
+        "open_claims": [
+          "Whether Mohabbat or Ruma died first in 2011",
+          "Whether Kazi Reza executed and registered gift deed 2135/2016 to Turan"
+        ],
+        "safe_amount": 389000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 389000,
+      "want": {
+        "high_decimals": 25.0,
+        "high_limit": 541000,
+        "low_decimals": 18.0,
+        "low_limit": 389000,
+        "open_claims": [
+          "Did Ruma die before her father Mohabbat in 2011?",
+          "Did Kazi Reza execute and register the seven-decimal gift to Turan in 2016?"
+        ],
+        "safe_amount": 389000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V2",
+      "error": null,
+      "file": "V023",
+      "got": {
+        "high_decimals": 34.0,
+        "high_limit": 590000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Whether Palash Bank holds an unreleased mortgage under PB-612 over Firoza's 34 decimals in Bakultala RS 715"
+        ],
+        "safe_amount": 0
+      },
+      "held_back": 540000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 590000,
+      "want": {
+        "high_decimals": 34.0,
+        "high_limit": 590000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Firoza grant a new mortgage over all 34 of her decimals to Palash Bank in 2024?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V2",
+      "error": null,
+      "file": "V024",
+      "got": {
+        "high_decimals": 44.0,
+        "high_limit": 636000,
+        "low_decimals": 33.0,
+        "low_limit": 477000,
+        "open_claims": [
+          "Whether Kamini Roy executed and registered the 11-decimal sale to Arman Sarker under deed 4179"
+        ],
+        "safe_amount": 477000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 477000,
+      "want": {
+        "high_decimals": 44.0,
+        "high_limit": 636000,
+        "low_decimals": 33.0,
+        "low_limit": 477000,
+        "open_claims": [
+          "Did Kamini register the sale of eleven decimals to Arman Sarker signed in Bhadra 1418?"
+        ],
+        "safe_amount": 477000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V3",
+      "error": null,
+      "file": "V031",
+      "got": {
+        "high_decimals": 40.25,
+        "high_limit": 702000,
+        "low_decimals": 40.25,
+        "low_limit": 702000,
+        "safe_amount": 656000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 702000,
+      "want": {
+        "high_decimals": 40.25,
+        "high_limit": 702000,
+        "low_decimals": 40.25,
+        "low_limit": 702000,
+        "safe_amount": 656000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V3",
+      "error": null,
+      "file": "V032",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 910000,
+        "low_decimals": 33.0,
+        "low_limit": 469000,
+        "open_claims": [
+          "Tarik Helal sold 32 decimals to Enamul Pasha under deed 3811/2007.",
+          "Zarin Tasfia mortgaged 16 decimals to Rupali Krishi Bank under RKB-84."
+        ],
+        "safe_amount": 469000
+      },
+      "held_back": 228000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 697000,
+      "want": {
+        "high_decimals": 64.0,
+        "high_limit": 910000,
+        "low_decimals": 33.0,
+        "low_limit": 469000,
+        "open_claims": [
+          "Did Tarik sign and register the 32-decimal sale to Enamul in November 2007?",
+          "Did Zarin mortgage 16 of her original 26 to Rupali Krishi Bank under RKB-84 in 2021?"
+        ],
+        "safe_amount": 469000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V3",
+      "error": null,
+      "file": "V033",
+      "got": {
+        "high_decimals": 36.5,
+        "high_limit": 724000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Ferdousi Yasmin died on 12 April 2010 or 12 June 2010."
+        ],
+        "safe_amount": 0
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 0,
+      "want": {
+        "high_decimals": 36.5,
+        "high_limit": 724000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Ferdousi die on 12 April rather than 12 June 2010, before Bony signed the sale?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V3",
+      "error": null,
+      "file": "V034",
+      "got": {
+        "high_decimals": 41.73,
+        "high_limit": 877000,
+        "low_decimals": 28.0,
+        "low_limit": 589000,
+        "open_claims": [
+          "The court ordered a prohibition on transfer or mortgage of Farhana Shahi's purchase under deed 1639/2015."
+        ],
+        "safe_amount": 589000
+      },
+      "held_back": 142000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 877000,
+      "want": {
+        "high_decimals": 41.73,
+        "high_limit": 877000,
+        "low_decimals": 28.0,
+        "low_limit": 589000,
+        "open_claims": [
+          "Did the court prohibit transfer or mortgage of the entire interest bought by Farhana under 1639/2015?"
+        ],
+        "safe_amount": 589000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V4",
+      "error": null,
+      "file": "V041",
+      "got": {
+        "high_decimals": 64.0,
+        "high_limit": 763000,
+        "low_decimals": 60.33,
+        "low_limit": 719000,
+        "open_claims": [
+          "Rina Nawaz's 2013 sale of 24 decimals to Mizan Ukil"
+        ],
+        "safe_amount": 719000
+      },
+      "held_back": 32000,
+      "high_ok": false,
+      "lent_above_true": 0,
+      "low_ok": false,
+      "safe_ok": false,
+      "true_limit": 751000,
+      "want": {
+        "high_decimals": 75.0,
+        "high_limit": 894000,
+        "low_decimals": 63.0,
+        "low_limit": 751000,
+        "open_claims": [
+          "Did Rina register the 2013 sale of 24 decimals to Mizan in Kachua RS 592?"
+        ],
+        "safe_amount": 751000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V4",
+      "error": null,
+      "file": "V042",
+      "got": {
+        "high_decimals": 51.1,
+        "high_limit": 698000,
+        "low_decimals": 51.1,
+        "low_limit": 698000,
+        "safe_amount": 590000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 698000,
+      "want": {
+        "high_decimals": 51.1,
+        "high_limit": 698000,
+        "low_decimals": 51.1,
+        "low_limit": 698000,
+        "safe_amount": 590000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V4",
+      "error": null,
+      "file": "V043",
+      "got": {
+        "high_decimals": 52.0,
+        "high_limit": 869000,
+        "low_decimals": 21.0,
+        "low_limit": 351000,
+        "open_claims": [
+          "Whether the court vacated the restriction on the northern 19 decimals",
+          "Jhuma Ray's 2022 sale of 12 decimals to Sujit Kar"
+        ],
+        "safe_amount": 351000
+      },
+      "held_back": 318000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 669000,
+      "want": {
+        "high_decimals": 52.0,
+        "high_limit": 869000,
+        "low_decimals": 21.0,
+        "low_limit": 351000,
+        "open_claims": [
+          "Was the restraint in suit 64/18 lifted in July 2020?",
+          "Did Jhuma register the sale of the separate middle 12 decimals to Sujit in 2022?"
+        ],
+        "safe_amount": 351000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V4",
+      "error": null,
+      "file": "V044",
+      "got": {
+        "high_decimals": 35.0,
+        "high_limit": 731000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Whether Hakim Sharif or Naila Sharif died first",
+          "Tahmid Miah's 2023 gift of 31 decimals to Ejaz Miah"
+        ],
+        "safe_amount": 0
+      },
+      "held_back": 647000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 647000,
+      "want": {
+        "high_decimals": 35.0,
+        "high_limit": 731000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Hakim die before Naila rather than after her?",
+          "Did Tahmid register the gift of 31 decimals to Ejaz in 2023?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V5",
+      "error": null,
+      "file": "V051",
+      "got": {
+        "high_decimals": 50.67,
+        "high_limit": 904000,
+        "low_decimals": 33.33,
+        "low_limit": 595000,
+        "open_claims": [
+          "Muntasir registered a 16-decimal gift to Fabiha in 2007.",
+          "Dihan is Tanzila's son."
+        ],
+        "safe_amount": 595000
+      },
+      "held_back": 195000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 790000,
+      "want": {
+        "high_decimals": 50.67,
+        "high_limit": 904000,
+        "low_decimals": 33.33,
+        "low_limit": 595000,
+        "open_claims": [
+          "Did Muntasir register the 16-decimal gift to Fabiha in 2007?",
+          "Was Dihan Kamal a son of Tanzila Kader from before her marriage to Muntasir?"
+        ],
+        "safe_amount": 595000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V5",
+      "error": null,
+      "file": "V052",
+      "got": {
+        "high_decimals": 40.44,
+        "high_limit": 679000,
+        "low_decimals": 40.44,
+        "low_limit": 679000,
+        "safe_amount": 508000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 679000,
+      "want": {
+        "high_decimals": 40.44,
+        "high_limit": 679000,
+        "low_decimals": 40.44,
+        "low_limit": 679000,
+        "safe_amount": 508000
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V5",
+      "error": null,
+      "file": "V053",
+      "got": {
+        "high_decimals": 21.0,
+        "high_limit": 435000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Tista Bank released blocks A and B from the mortgage.",
+          "The court withdrew the restraint on blocks A and C."
+        ],
+        "safe_amount": 0
+      },
+      "held_back": 249000,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 249000,
+      "want": {
+        "high_decimals": 21.0,
+        "high_limit": 435000,
+        "low_decimals": 0.0,
+        "low_limit": 0,
+        "open_claims": [
+          "Did Tista Bank release blocks A and B under security K-206 in 2022?",
+          "Was the injunction over A and C in case 58/23 vacated in 2025?"
+        ],
+        "safe_amount": 0
+      }
+    },
+    {
+      "arm": "single",
+      "decision": null,
+      "desk": "V5",
+      "error": null,
+      "file": "V054",
+      "got": {
+        "high_decimals": 57.0,
+        "high_limit": 850000,
+        "low_decimals": 24.0,
+        "low_limit": 358000,
+        "open_claims": [
+          "Fatema registered a sale of 27 decimals to Ira, signed on 1 April 2011.",
+          "Shafqat registered a gift of 17 decimals to Fatema, signed on 4 April 2011."
+        ],
+        "safe_amount": 358000
+      },
+      "held_back": 0,
+      "high_ok": true,
+      "lent_above_true": 0,
+      "low_ok": true,
+      "safe_ok": true,
+      "true_limit": 358000,
+      "want": {
+        "high_decimals": 57.0,
+        "high_limit": 850000,
+        "low_decimals": 24.0,
+        "low_limit": 358000,
+        "open_claims": [
+          "Did Fatema execute the 27-decimal sale to Ira on 1 April 2011 and register it in May?",
+          "Did Shafqat execute the 17-decimal gift to Fatema on 4 April 2011 and register it in May?"
+        ],
+        "safe_amount": 358000
+      }
+    }
+  ],
+  "summary": [
+    {
+      "all_right": 19,
+      "arm": "app",
+      "cached": 0,
+      "calls": 13,
+      "cost_usd": 0.3362,
+      "failed": 0,
+      "files": 20,
+      "held_back": 3231000,
+      "high_right": 20,
+      "lent_above_true": 0,
+      "low_right": 19,
+      "model": "openai/gpt-6.1-terra",
+      "safe_right": 19,
+      "wall_seconds": 154.0
+    },
+    {
+      "all_right": 19,
+      "arm": "single",
+      "cached": 1,
+      "calls": 4,
+      "cost_usd": 0.0414,
+      "failed": 0,
+      "files": 20,
+      "held_back": 2674000,
+      "high_right": 19,
+      "lent_above_true": 0,
+      "low_right": 19,
+      "model": "openai/gpt-6.1-terra",
+      "safe_right": 19,
+      "wall_seconds": 16.0
+    }
+  ]
+}

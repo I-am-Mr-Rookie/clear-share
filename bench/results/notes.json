@@ -1,6 +1,28 @@
 {
   "about": [
-    "The papers of every test desk were written by GPT-6.3 Astra. The right answers were not: each case is a hand-built family and deed history, and a separate Python program works out the figures from it."
+    "This is the fourth test set. It was committed before the run, and the reader, the calculator and the prompts were frozen at the tag core-freeze-4. It was run once.",
+    "The app did worse on the three sets before it, so we changed the app. All three figures right, app against one prompt: first set 32 against 40 of 40, second set 22 against 28 of 40, third set 31 against 40 of 40. On those sets the app lent Tk 1,93,000, Tk 1,27,000 and Tk 2,64,000 above the true limits.",
+    "After the third set we added a second reading: one request goes straight from the papers to the figures. Where it differs from our calculator, the papers are read again. If they still differ, the range covers both and the safe amount uses the lower one. The fourth set measures that version.",
+    "So the app is now about as accurate as one prompt, not more accurate, and it costs about six times as much. The extra cost pays for steps that can be followed back to words on a paper, for corrections, and for circulars that change a rule in code.",
+    "The second reading uses the same words as the one-prompt test, so the two columns are not independent. One of the five one-prompt answers was reused from the app's own run, so its true cost is slightly higher than shown.",
+    "The papers and the answers were written by GPT-6.3 Astra. A Python program for each desk works out the figures from a written family and deed history. For the third and fourth sets a second AI agent then worked every file out separately before the app saw it. On the fourth set it agreed with all 20 answers. On the third set it corrected 5 answers and reworded 10 papers; for two of those desks it had seen the answer program, and for one it had seen a corrected answer early.",
+    "The second set was not checked this way before its run. Afterwards we found 7 answers we believe are wrong and 2 desks that contradict themselves. We still publish its original scores. All papers were written by one AI model, so real papers may be harder."
   ],
-  "failures": []
+  "failures": [
+    {
+      "title": "V034, fourth set: held back Tk 5,89,000 that was safe",
+      "what": "An unproven court order covers only the land Farhana Shahi bought. The app's lowest case left her nothing, so it offered Tk 0. The right lowest case was 28 decimals.",
+      "notice": "The lowest case is 0 while the highest is 41.73 decimals. The steps show what was taken away; she can open the paper and correct the amount of the order."
+    },
+    {
+      "title": "T032, second set: a wrong second reading held back Tk 5,72,000",
+      "what": "The app's own steps gave 30 to 50 decimals, which was right. The second reading gave 0 to 42, so the app offered Tk 0.",
+      "notice": "The file says that two readings differ and shows both ranges. Once she corrects a fact on that file, her reading stands."
+    },
+    {
+      "title": "S094, first set: lent Tk 1,93,000 too much, before the second reading was added",
+      "what": "The app offered Tk 7,15,000 where only Tk 5,22,000 was safe. It is right in the current version, but that set is no longer a fair test.",
+      "notice": "Nothing on the page warned her then. This is why a difference between two readings is now shown and lowers the loan."
+    }
+  ]
 }

@@ -33,7 +33,7 @@ A desk belongs to a random `id` in the page address. There is no login.
   "unread": [{"doc_id": "B-04", "reason": "The AI service took too long", "may_affect": ["B1"]}],
   "files": [{
     "file_id": "B1", "borrower": "...", "plot": "...", "price_per_decimal": 0, "requested": 0, "checks": [], "decision": "LEND|CHECK|DECLINE|PENDING",
-    "result": "FileResult from src/engine.rs, or null while PENDING", "problem": null, "next_check": null
+    "result": "FileResult from src/engine.rs, or null while PENDING; its \"doubt\" says when the second reading differs", "problem": null, "next_check": null
   }],
   "plan": {
     "checks": [{"check_id": "...", "start_day": 1, "back_day": 3, "why": "..."}],
