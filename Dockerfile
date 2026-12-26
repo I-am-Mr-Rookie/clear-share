@@ -41,6 +41,8 @@ fi
 mkdir -p -- "$DATA_DIR" "$CACHE_DIR"
 exec "$@"
 EOF
+RUN sed -i 's/\r$//' /usr/local/bin/clear-share-entrypoint \
+    && /bin/sh -n /usr/local/bin/clear-share-entrypoint
 ENV PORT=8080 DATA_DIR=/data/desks CACHE_DIR=/data/cache
 EXPOSE 8080
 USER 10001:10001
