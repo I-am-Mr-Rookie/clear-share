@@ -1,7 +1,7 @@
 //! The server over real HTTP, with a stand-in for the AI service that reads a tiny grammar:
-//! `SALE <decimals> <year>`, `MORTGAGE <decimals> <year>`, `NOTHING`, `SLOW`, and `FAIL` (the
-//! first request for that paper is refused). Each test uses its own plot, so no test meets another's
-//! stored answers.
+//! `SALE <decimals> <year>`, `MORTGAGE <decimals> <year>`, `NOTHING`, `SLOW`, `FAIL` (the first
+//! request for that paper is refused) and `NOLINK` (the first request to match names is refused).
+//! Each test uses its own plot, so no test meets another's stored answers.
 
 use super::{App, MODEL, router};
 use crate::ai::Ai;
@@ -30,7 +30,11 @@ async fn fake_answer(body: axum::Json<Value>) -> Response {
     let content = body["messages"][1]["content"].as_array().unwrap();
     let user = content[0]["text"].as_str().unwrap();
     let fact = |kind: &str, quote: &str| json!({"doc_id": "x", "file_id": "F1", "kind": kind, "quote": quote, "speaker": "Office", "speaker_is_office": true});
+    let refused = || (StatusCode::UNAUTHORIZED, axum::Json(json!({"error": {"message": "test refusal"}}))).into_response();
     let answer = if system.starts_with("Several papers") {
+        if user.contains("NOLINK") && REFUSED.lock().unwrap().insert(user.to_string()) {
+            return refused();
+        }
         json!({"names": {}})
     } else if user.contains("There is no paper here") {
         let mut start = fact("start_share", "Karim owned it all");
@@ -41,7 +45,7 @@ async fn fake_answer(body: axum::Json<Value>) -> Response {
         let text = user.split_once("typed text: ").unwrap().1.lines().next().unwrap();
         let words: Vec<&str> = text.split_whitespace().collect();
         if words.contains(&"FAIL") && REFUSED.lock().unwrap().insert(user.to_string()) {
-            return (StatusCode::UNAUTHORIZED, axum::Json(json!({"error": {"message": "test refusal"}}))).into_response();
+            return refused();
         }
         if words.contains(&"SLOW") {
             tokio::time::sleep(Duration::from_millis(1800)).await;
@@ -277,6 +281,17 @@ async fn an_unread_paper_leaves_files_pending_until_it_is_read() {
     let change = &state["history"][0]["changes"][0];
     assert_eq!((&change["from"]["decision"], &change["to"]["safe_amount"]), (&json!("PENDING"), &json!(35_000)));
     assert_eq!(change["because"], "MORTGAGE 10 2012 FAIL");
+}
+
+#[tokio::test]
+async fn a_failed_request_over_every_paper_leaves_them_all_unread() {
+    let server = Server::start(&scratch("nolink")).await;
+    let (id, state) = server.upload("nolink", &["SALE 20 2010 NOLINK"]).await;
+    assert_eq!(file(&state), ("PENDING", &Value::Null));
+    let unread: Vec<&Value> = state["unread"].as_array().unwrap().iter().map(|u| &u["doc_id"]).collect();
+    assert_eq!(unread, [&json!("P-1"), &json!("START")]);
+    server.post(&format!("/api/desks/{id}/papers/START/retry"), json!({})).await;
+    assert_eq!(file(&server.settled(&id).await), ("LEND", &json!(40_000)));
 }
 
 #[tokio::test]
